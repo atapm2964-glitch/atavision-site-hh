@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail fast when the checked-out static site is not ready for GitHub Pages."""
+"""Check required GitHub Pages files and report full-resolution asset availability."""
 from pathlib import Path
 import sys
 

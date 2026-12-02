@@ -1,4 +1,4 @@
-name: Validate and deploy AtaVision site
+name: Validate AtaVision deployment files
 
 on:
   pull_request:
@@ -10,45 +10,12 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: github-pages
-  cancel-in-progress: true
-
 jobs:
   validate:
-    name: Validate static site
+    name: Validate static site files
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
         uses: actions/checkout@v4
       - name: Validate deployment files
         run: python3 scripts/validate_site.py
-
-  deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: validate
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Check out source
-        uses: actions/checkout@v4
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-      - name: Assemble public site files
-        run: |
-          mkdir -p _site
-          cp index.html CNAME .nojekyll _site/
-          if [ -d art ]; then cp -R art _site/art; fi
-      - name: Upload site artifact
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: _site
-      - name: Publish to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
