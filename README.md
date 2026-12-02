@@ -14,10 +14,10 @@
 ## تنظیم GitHub Pages
 
 1. در تنظیمات مخزن، **Settings → Pages** را باز کنید.
-2. در **Build and deployment**، منبع **Deploy from a branch** را انتخاب کنید.
-3. شاخهٔ `main` و پوشهٔ `/(root)` را انتخاب و **Save** کنید.
-4. پس از افزودن فایل‌ها و انتشار، DNS دامنهٔ `atavision.ir` را در پنل ارائه‌دهندهٔ دامنه به GitHub Pages متصل کنید. این مخزن به پنل DNS دسترسی ندارد.
-5. پس از تأیید DNS و آماده‌شدن گواهی، گزینهٔ **Enforce HTTPS** را فعال کنید.
+2. در **Build and deployment**، منبع **Deploy from a branch** را انتخاب کنید؛ سپس شاخهٔ `main` و پوشهٔ `/(root)` را برگزینید و **Save** کنید.
+3. در **Custom domain** مقدار `atavision.ir` را وارد و **Save** کنید. فایل `CNAME` ریشه نیز باید دقیقاً همین دامنه را داشته باشد؛ نام‌سرورهایی مانند `beau.ns.cloudflare.com` را در `CNAME` قرار ندهید.
+4. در پنل DNS دامنه، رکوردهای موردنیاز GitHub Pages را بر اساس راهنمای رسمی GitHub تنظیم کنید. این مخزن به پنل DNS دسترسی ندارد و نباید مقادیر DNS حدس زده شوند.
+5. پس از تأیید DNS و آماده‌شدن گواهی برای `atavision.ir`، گزینهٔ **Enforce HTTPS** را فعال کنید.
 
 گردش‌کار `.github/workflows/pages.yml` فایل‌های انتشار را در Pull Request و هنگام تغییر `main` اعتبارسنجی می‌کند؛ خود انتشار را GitHub Pages با تنظیم شاخهٔ بالا انجام می‌دهد.
 
