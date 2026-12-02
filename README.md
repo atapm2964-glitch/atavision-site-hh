@@ -1,17 +1,30 @@
-# AtaVision 88.0.0.8 — GitHub Pages
+# AtaVision — atavision.ir
 
-Public static website build for AtaVision.
+مخزن وب‌سایت ایستای عطاویژن. فایل اصلی `index.html` است و به‌صورت مستقل در مرورگر اجرا می‌شود؛ وابستگی npm یا سرور برنامه ندارد.
 
-## Required structure
-- `index.html` — main entry point
-- `art/` — 88 full-resolution image data files loaded on demand
-- `CNAME` — custom domain `atavision.ir`
-- `.nojekyll` — serve all static paths without Jekyll processing
+## وضعیت آماده‌سازی انتشار
 
-Keep the `art/` folder beside `index.html`. Do not rename files or folders.
+- دامنهٔ سفارشی در فایل `CNAME` روی `atavision.ir` تنظیم شده است.
+- `.nojekyll` برای جلوگیری از پردازش Jekyll وجود دارد.
+- گردش‌کار GitHub Actions در `.github/workflows/pages.yml` فایل‌های سایت را اعتبارسنجی و پس از ادغام/ارسال به شاخهٔ `main` در GitHub Pages منتشر می‌کند.
+- پوشهٔ `art/` در نسخهٔ فعلی مخزن وجود ندارد. خود صفحه با تصاویر پیش‌نمایش داخلی کار می‌کند، اما ماژول‌های تصاویر تمام‌وضوحی که هنگام درخواست از `./art/<id>.js` بارگیری می‌شوند در دسترس نخواهند بود. برای انتشار کامل، ۸۸ ماژول جاوااسکریپت تصویر را در `art/` کنار `index.html` قرار دهید. اعتبارسنجی این کمبود را به‌صورت هشدار گزارش می‌کند.
 
-## GitHub Pages
-Configure Pages to deploy from branch `main`, folder `/ (root)`. The custom domain is `atavision.ir`. DNS must be configured separately at the authoritative DNS provider before HTTPS can be enforced.
+## راه‌اندازی GitHub Pages
 
-## Security
-Do not add private issuer tools, signing keys, API tokens, passwords, `.env` files, or other secrets to this public repository.
+1. در تنظیمات مخزن، بخش **Pages** را باز کنید و **GitHub Actions** را به‌عنوان منبع انتشار انتخاب کنید.
+2. تغییرات را به `main` ادغام/ارسال کنید. گردش‌کار ابتدا فایل‌های انتشار را بررسی می‌کند و سپس در صورت موفقیت منتشر می‌کند.
+3. در پنل DNS دامنه، تنظیمات لازم برای اتصال دامنهٔ apex یعنی `atavision.ir` به GitHub Pages را انجام دهید؛ این مخزن به DNS ارائه‌دهنده دسترسی ندارد.
+4. پس از تأیید DNS در GitHub Pages، دامنهٔ سفارشی را تأیید و HTTPS را فعال کنید.
+
+برای بررسی محلی:
+
+```bash
+python3 scripts/validate_site.py
+python3 -m http.server 8000
+```
+
+سپس `http://localhost:8000` را باز کنید. برای انتشار نهایی، پوشهٔ `art/` را هم‌سطح فایل‌های اصلی قرار دهید تا تصاویر تمام‌وضوح در دسترس باشند.
+
+## امنیت
+
+هیچ کلید امضا، رمز عبور، توکن API، فایل `.env` یا ابزار خصوصی صادرکننده‌ای را به مخزن عمومی اضافه نکنید.
