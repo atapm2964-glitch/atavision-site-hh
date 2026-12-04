@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check required GitHub Pages files and report full-resolution asset availability."""
+"""Validate the standalone static build before GitHub Pages publication."""
 from pathlib import Path
 import sys
 
@@ -19,14 +19,12 @@ html = (ROOT / "index.html").read_text(encoding="utf-8", errors="replace")
 if "<!doctype html>" not in html[:512].lower() or "</html>" not in html[-2048:].lower():
     print("index.html does not appear to be a complete HTML document.", file=sys.stderr)
     raise SystemExit(1)
+if "88.0.0.11" not in html:
+    print("index.html does not identify the expected standalone release 88.0.0.11.", file=sys.stderr)
+    raise SystemExit(1)
+if "/api/" in html:
+    print("The standalone page references a server API and is not ready for Pages-only hosting.", file=sys.stderr)
+    raise SystemExit(1)
 
-print("Static deployment checks passed: index.html, CNAME, and .nojekyll are present.")
-assets = ROOT / "art"
-if not assets.is_dir():
-    print("Notice: art/ is not present. On-demand full-resolution image assets will not be available.")
-else:
-    modules = list(assets.glob("*.js"))
-    if len(modules) != 88:
-        print(f"Notice: expected 88 art JavaScript modules; found {len(modules)}.")
-    else:
-        print("All 88 on-demand art modules are present.")
+print("Static deployment checks passed: AtaVision 88.0.0.11, CNAME, and .nojekyll.")
+print("Full-size art ZIPs are optional and are not required for the embedded preview gallery.")
