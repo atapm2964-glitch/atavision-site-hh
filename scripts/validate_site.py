@@ -13,7 +13,7 @@ EN_URL = SITE_URL + "en/"
 SITEMAP_URL = SITE_URL + "sitemap.xml"
 EXPECTED_FILES = {
     "android": "1VbUhtgcnAlP140LE-K_XW9uBvAciEKdo",
-    "iphone_pwa": "1C_GSPHH7cnHCTP4lSftDaY-RjxhZZ8Kl",
+    "iphone_pwa": "1wXgZhNMnAMqcA733nZKvxtW6_8vwB3nu",
     "iphone_native": "1vxAXTuLe93Y-PHnIBdGpev0irVzf7U3l",
     "windows": "1x2z_dZ17h6G3-vQT36Ph-XB5tWe0mLmA",
 }
@@ -167,6 +167,13 @@ releases = json.loads(config.group(1))
 file_ids = json.loads(ids.group(1))
 if file_ids != EXPECTED_FILES or set(releases) != set(EXPECTED_FILES):
     print("Device downloads do not match the authorized 88.0.0.3 release files.", file=sys.stderr)
+    raise SystemExit(1)
+pwa = releases["iphone_pwa"]
+if (
+    pwa.get("bytes") != 63907397
+    or pwa.get("sha256") != "a696bfaad78877b16d81ea8b613f709669dcfd50f0c6728f67bc10dbcf47743b"
+):
+    print("PWA download metadata must match the verified 88.0.0.3 archive.", file=sys.stderr)
     raise SystemExit(1)
 expected_keys = set(EXPECTED_FILES) | {"html"}
 if set(fa.release_links) != expected_keys:
