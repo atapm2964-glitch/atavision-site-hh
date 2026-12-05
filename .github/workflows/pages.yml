@@ -1,4 +1,4 @@
-name: Validate AtaVision deployment files
+name: Validate AtaVision Pages release
 
 on:
   pull_request:
@@ -12,10 +12,20 @@ permissions:
 
 jobs:
   validate:
-    name: Validate static site files
+    name: Build and validate static bilingual site
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-      - name: Validate deployment files
-        run: python3 scripts/validate_site.py
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web-source/package-lock.json
+      - name: Rebuild and validate deployment files
+        run: |
+          before="$(sha256sum index.html | cut -d ' ' -f 1)"
+          bash scripts/build_site.sh
+          after="$(sha256sum index.html | cut -d ' ' -f 1)"
+          test "$before" = "$after"

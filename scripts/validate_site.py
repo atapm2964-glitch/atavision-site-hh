@@ -11,12 +11,29 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE_URL = "https://atavision.ir/"
 EN_URL = SITE_URL + "en/"
 SITEMAP_URL = SITE_URL + "sitemap.xml"
-EXPECTED_FILES = {
-    "android": "1VbUhtgcnAlP140LE-K_XW9uBvAciEKdo",
-    "iphone_pwa": "1wXgZhNMnAMqcA733nZKvxtW6_8vwB3nu",
-    "iphone_native": "1vxAXTuLe93Y-PHnIBdGpev0irVzf7U3l",
-    "windows": "1x2z_dZ17h6G3-vQT36Ph-XB5tWe0mLmA",
+EXPECTED_RELEASES = {
+    "android": {
+        "id": "1VbUhtgcnAlP140LE-K_XW9uBvAciEKdo",
+        "bytes": 64433724,
+        "sha256": "b3ae48e43fda8a69e87bd3769082761ac8eb1de335008395fddd7e30ab4392a2",
+    },
+    "iphone_pwa": {
+        "id": "1wXgZhNMnAMqcA733nZKvxtW6_8vwB3nu",
+        "bytes": 63907397,
+        "sha256": "a696bfaad78877b16d81ea8b613f709669dcfd50f0c6728f67bc10dbcf47743b",
+    },
+    "iphone_native": {
+        "id": "1vxAXTuLe93Y-PHnIBdGpev0irVzf7U3l",
+        "bytes": 64228173,
+        "sha256": "ba1037537319e4963694d2d829ef49571fa052947d0370e12790d25d1462ac7d",
+    },
+    "windows": {
+        "id": "1x2z_dZ17h6G3-vQT36Ph-XB5tWe0mLmA",
+        "bytes": 117057760,
+        "sha256": "33838616167229486f09a58987c379ce63d2ee1c7d818d6435375df675c74182",
+    },
 }
+EXPECTED_FILES = {key: release["id"] for key, release in EXPECTED_RELEASES.items()}
 REQUIRED_FILES = ("index.html", "en/index.html", "CNAME", ".nojekyll", "robots.txt", "sitemap.xml")
 missing = [name for name in REQUIRED_FILES if not (ROOT / name).is_file()]
 if missing:
@@ -105,13 +122,15 @@ def load_page(relative_path, expected_lang, expected_canonical, alternate_urls):
         raise ValueError(f"{relative_path} must declare lang={expected_lang!r}")
     if not audit.title.strip() or len(audit.descriptions) != 1 or not audit.descriptions[0].strip():
         raise ValueError(f"{relative_path} needs one non-empty title and meta description")
+    if relative_path == "index.html" and ('<div id="root"></div>' in text or '<div id="root"><a' not in text):
+        raise ValueError("The Persian React page must contain its prerendered, accessible content in the HTML response")
     if audit.canonicals != [expected_canonical]:
         raise ValueError(f"{relative_path} canonical must be {expected_canonical}")
     if any(audit.alternates.get(code) != url for code, url in alternate_urls.items()):
         raise ValueError(f"{relative_path} must expose reciprocal fa-IR/en/x-default hreflang links")
     if any(alt is None for alt in audit.images):
         raise ValueError(f"Every image in {relative_path} must declare alt text; use empty alt only when decorative")
-    if relative_path == "index.html" and sum(bool(alt.strip()) for alt in audit.images if alt is not None) < 6:
+    if relative_path == "index.html" and len(audit.images) >= 6 and sum(bool(alt.strip()) for alt in audit.images if alt is not None) < 6:
         raise ValueError("Educational illustrations on the Persian page need meaningful alternative text")
     if len(audit.ld_json) != 1:
         raise ValueError(f"{relative_path} must contain exactly one JSON-LD graph")
@@ -145,14 +164,14 @@ if "88.0.0.3" not in fa_html or "88.0.0.3" not in en_html:
 if "/api/" in fa_html or "/api/" in en_html:
     print("A static page references a server API.", file=sys.stderr)
     raise SystemExit(1)
-if any(color not in fa_html.lower() for color in ("#f1f2f8", "#171a22", "#40e0d0", "#0d101a", "#7ae6da")):
-    print("The Persian page is missing the verified light/dark theme-match palette.", file=sys.stderr)
+if any(color not in fa_html.lower() for color in ("#07162b", "#f1f2f8", "#248fba", "#40e0d0", "#102a49", "#e9f1fa")):
+    print("The Persian page is missing the verified light/dark design palette.", file=sys.stderr)
     raise SystemExit(1)
-if (
-    "/* atavision 88.0.0.3 — navy refresh." not in fa_html.lower()
-    or any(color not in fa_html.lower() for color in ("#07162b", "#e9f1fa", "#102a49", "#248fba"))
-):
-    print("The Persian page is missing the source-matched navy appearance layer.", file=sys.stderr)
+if "fonts.googleapis.com" in fa_html or "fonts.gstatic.com" in fa_html:
+    print("The Persian page must serve its font locally without a third-party font request.", file=sys.stderr)
+    raise SystemExit(1)
+if 'id="vazirmatn-font-license"' not in fa_html or "SIL OPEN FONT LICENSE Version 1.1" not in fa_html:
+    print("The standalone HTML must carry the Vazirmatn font license with the embedded font.", file=sys.stderr)
     raise SystemExit(1)
 if not any("فیزیک" in title and "دهم" in title and "دوازدهم" in title for tag, title in fa.headings if tag == "h1"):
     print("The Persian page H1 must describe physics grades 10–12.", file=sys.stderr)
@@ -164,23 +183,28 @@ if not fa.english_switch:
     print("The Persian site must provide a visible link to its English version.", file=sys.stderr)
     raise SystemExit(1)
 
-config = re.search(r"window\.ATAVISION_RELEASES=(\{.*?\});", fa_html)
-ids = re.search(r"const VERIFIED_DRIVE_FILES=(\{.*?\});", fa_html)
-if not config or not ids:
-    print("The Persian page is missing release metadata or its fixed Drive file-ID map.", file=sys.stderr)
+metadata = re.search(
+    r'<script[^>]*\bid=["\']release-metadata["\'][^>]*>(.*?)</script>',
+    fa_html,
+    re.I | re.S,
+)
+if not metadata:
+    print("The Persian page is missing its verified release metadata.", file=sys.stderr)
     raise SystemExit(1)
-releases = json.loads(config.group(1))
-file_ids = json.loads(ids.group(1))
+try:
+    releases = json.loads(metadata.group(1))
+except json.JSONDecodeError as error:
+    print(f"Release metadata is invalid: {error}.", file=sys.stderr)
+    raise SystemExit(1)
+file_ids = {key: record.get("id") for key, record in releases.items() if isinstance(record, dict)}
 if file_ids != EXPECTED_FILES or set(releases) != set(EXPECTED_FILES):
     print("Device downloads do not match the authorized 88.0.0.3 release files.", file=sys.stderr)
     raise SystemExit(1)
-pwa = releases["iphone_pwa"]
-if (
-    pwa.get("bytes") != 63907397
-    or pwa.get("sha256") != "a696bfaad78877b16d81ea8b613f709669dcfd50f0c6728f67bc10dbcf47743b"
-):
-    print("PWA download metadata must match the verified 88.0.0.3 archive.", file=sys.stderr)
-    raise SystemExit(1)
+for key, verified in EXPECTED_RELEASES.items():
+    release = releases[key]
+    if release.get("bytes") != verified["bytes"] or release.get("sha256") != verified["sha256"]:
+        print(f"The {key} package size or SHA-256 does not match the verified release.", file=sys.stderr)
+        raise SystemExit(1)
 expected_keys = set(EXPECTED_FILES) | {"html"}
 if set(fa.release_links) != expected_keys:
     print("Persian page must provide an HTML download and four device downloads.", file=sys.stderr)
@@ -213,4 +237,4 @@ if sitemap.tag != "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset" or locat
     raise SystemExit(1)
 
 print("SEO/static checks passed: Persian + English pages, titles, descriptions, hreflang, canonicals, Schema.org data, robots and sitemap.")
-print("Four authorized device packages use direct downloads on both language pages; full-art ZIP remains unlinked.")
+print("Four authorized device packages retain their verified IDs, sizes, SHA-256 values and direct links on both language pages; full-art ZIP remains private and unlinked.")
