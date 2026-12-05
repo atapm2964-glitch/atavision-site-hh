@@ -1,4 +1,4 @@
-# Private Google Drive exports and archives must never be published from this repository.
+# Keep local Google Drive exports out of source control unless a release is explicitly approved.
 google_drive/
 
 # Front-end build products and installed dependencies.
