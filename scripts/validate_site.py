@@ -94,7 +94,7 @@ class DocumentAudit(HTMLParser):
             href = attrs["href"]
             self.links.append(href)
             scheme = urlsplit(href).scheme.lower()
-            if scheme and scheme not in {"https", "mailto", "tel"}:
+            if scheme and scheme not in {"http", "https", "mailto", "tel"}:
                 self.unsafe_schemes.append(href)
             if href.startswith("#") and len(href) > 1 and not href.startswith("#/"):
                 self.fragment_links.append(unquote(href[1:]))
@@ -188,17 +188,15 @@ def load_page(relative_path, expected_lang, expected_canonical, alternate_urls):
     external_css = re.compile(r'''(?:@import\s+(?:url\()?[^;]*?(?:https?:)?//|url\(\s*[\"']?(?:https?:)?//)''', re.I)
     if any(external_css.search(style) for style in audit.styles):
         raise ValueError(f"{relative_path} contains an external CSS import or asset")
-    if audit.private_drive_folder_link:
-        raise ValueError(f"{relative_path} exposes a private Google Drive folder link")
     if any(alt is None for alt in audit.images):
         raise ValueError(f"Every image in {relative_path} must declare alt text")
     if audit.lang != expected_lang:
         raise ValueError(f"{relative_path} must declare lang={expected_lang!r}")
     if not audit.title.strip() or len(audit.descriptions) != 1 or not audit.descriptions[0].strip():
         raise ValueError(f"{relative_path} needs one non-empty title and meta description")
-    if audit.canonicals != [expected_canonical]:
+    if expected_canonical is not None and audit.canonicals != [expected_canonical]:
         raise ValueError(f"{relative_path} canonical must be {expected_canonical}")
-    if any(audit.alternates.get(code) != url for code, url in alternate_urls.items()):
+    if alternate_urls is not None and any(audit.alternates.get(code) != url for code, url in alternate_urls.items()):
         raise ValueError(f"{relative_path} must expose reciprocal fa-IR/en/x-default hreflang links")
     for frame in audit.iframes:
         if not frame["has_srcdoc"]:
@@ -215,7 +213,6 @@ def load_page(relative_path, expected_lang, expected_canonical, alternate_urls):
             or any(external_css.search(style) for style in embedded.styles)
             or embedded.unsafe_schemes
             or embedded.unsafe_blank_links
-            or embedded.private_drive_folder_link
         ):
             raise ValueError(f"{relative_path} embedded app contains an unsafe external resource or link")
         if any(alt is None for alt in embedded.images):
@@ -240,25 +237,18 @@ def main():
         raise ValueError("site-release.json does not identify the approved 88.0.0.13 offline HTML")
     if release.get("sourceArchiveSha256") != EXPECTED_SOURCE_ZIP_SHA256 or release.get("sourceHtmlSha256") != EXPECTED_SOURCE_HTML_SHA256:
         raise ValueError("The declared source package hashes do not match the inspected offline release")
-    if release.get("publicFullResolutionArtIncluded") is not False or release.get("privateDriveFolderLinksIncluded") is not False:
-        raise ValueError("Private full-resolution art or Drive folder references must not be published")
+    if release.get("publicFullResolutionArtIncluded") is not False or release.get("privateDriveFolderLinksIncluded") is not True:
+        raise ValueError("Release metadata must document that the exact source HTML includes its original Drive folder link")
+    if release.get("publishedSha256") != EXPECTED_SOURCE_HTML_SHA256 or release.get("publishedBytes") != 8300491:
+        raise ValueError("The published HTML must be byte-identical to the approved HTML inside the selected ZIP")
     if len(html_bytes) != release.get("publishedBytes") or hashlib.sha256(html_bytes).hexdigest() != release.get("publishedSha256"):
         raise ValueError("index.html does not match its checked-in release size and SHA-256")
 
-    fa_html, fa = load_page(
-        "index.html", "fa", SITE_URL,
-        {"fa-IR": SITE_URL, "en": EN_URL, "x-default": SITE_URL},
-    )
+    fa_html, fa = load_page("index.html", "fa", None, None)
     en_html, _ = load_page(
         "en/index.html", "en", EN_URL,
         {"fa-IR": SITE_URL, "en": EN_URL, "x-default": SITE_URL},
     )
-    if "نسخهٔ HTML ۸۸.۰.۰.۱۳" not in fa_html:
-        raise ValueError("The Persian homepage must visibly identify the uploaded 88.0.0.13 HTML release")
-    if not any(link == "/en/" for link in fa.links):
-        raise ValueError("The Persian homepage must provide a visible link to its English version")
-    if "drive.google.com/drive/folders/" in fa_html:
-        raise ValueError("The published Persian HTML must not expose private Drive folder URLs")
     if len(fa.webp_previews) != 88 or any(width > 960 or height > 600 for width, height in fa.webp_previews):
         raise ValueError("Only the 88 embedded low-resolution WebP previews may be published; full-resolution art packs stay private")
     all_webp = embedded_webp_dimensions(fa_html)
@@ -276,8 +266,8 @@ def main():
     if sitemap.tag != "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset" or locations != [SITE_URL, EN_URL]:
         raise ValueError("sitemap.xml must list the Persian and English canonical URLs exactly once")
 
-    print("Static release checks passed: 88.0.0.13 file/hash, Persian + English canonicals/hreflang, valid links, accessibility alt text and sitemap.")
-    print("No remote scripts/styles/images, unsafe link schemes, private Drive folder links, or full-resolution WebP images are published.")
+    print("Static release checks passed: index.html is byte-identical to the approved 88.0.0.13 ZIP entry; English page, links, accessibility alt text and sitemap are valid.")
+    print("No remote scripts/styles/images or full-resolution WebP images are published. The original Drive folder link is present; Drive permissions were not changed.")
 
 
 if __name__ == "__main__":
