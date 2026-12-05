@@ -12,26 +12,23 @@ permissions:
 
 jobs:
   validate:
-    name: Build and validate static bilingual site
+    name: Validate static release and embedded app
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Node.js
+      - name: Set up Node.js for inline-script syntax checks
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: web-source/package-lock.json
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - name: Audit npm dependencies
-        run: npm --prefix web-source audit --audit-level=low
-      - name: Rebuild and validate deployment files
+      - name: Verify published files and inline JavaScript
         run: |
-          before="$(sha256sum index.html en/index.html | sha256sum | cut -d ' ' -f 1)"
-          bash scripts/build_site.sh
-          after="$(sha256sum index.html en/index.html | sha256sum | cut -d ' ' -f 1)"
+          before="$(sha256sum index.html en/index.html site-release.json | sha256sum | cut -d ' ' -f 1)"
+          python3 scripts/validate_site.py
+          python3 scripts/check_inline_js.py
+          after="$(sha256sum index.html en/index.html site-release.json | sha256sum | cut -d ' ' -f 1)"
           test "$before" = "$after"

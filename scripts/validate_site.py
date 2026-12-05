@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Validate the bilingual AtaVision static site and release downloads."""
+"""Validate the prebuilt Persian offline portal and the bilingual Pages shell."""
+from base64 import b64decode
 from html.parser import HTMLParser
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -12,41 +14,14 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE_URL = "https://atavision.ir/"
 EN_URL = SITE_URL + "en/"
 SITEMAP_URL = SITE_URL + "sitemap.xml"
-EXPECTED_RELEASES = {
-    "android": {
-        "id": "1VbUhtgcnAlP140LE-K_XW9uBvAciEKdo",
-        "bytes": 64433724,
-        "sha256": "b3ae48e43fda8a69e87bd3769082761ac8eb1de335008395fddd7e30ab4392a2",
-    },
-    "iphone_pwa": {
-        "id": "1wXgZhNMnAMqcA733nZKvxtW6_8vwB3nu",
-        "bytes": 63907397,
-        "sha256": "a696bfaad78877b16d81ea8b613f709669dcfd50f0c6728f67bc10dbcf47743b",
-    },
-    "iphone_native": {
-        "id": "1vxAXTuLe93Y-PHnIBdGpev0irVzf7U3l",
-        "bytes": 64228173,
-        "sha256": "ba1037537319e4963694d2d829ef49571fa052947d0370e12790d25d1462ac7d",
-    },
-    "windows": {
-        "id": "1x2z_dZ17h6G3-vQT36Ph-XB5tWe0mLmA",
-        "bytes": 117057760,
-        "sha256": "33838616167229486f09a58987c379ce63d2ee1c7d818d6435375df675c74182",
-    },
-}
-EXPECTED_FILES = {key: release["id"] for key, release in EXPECTED_RELEASES.items()}
-REQUIRED_FILES = ("index.html", "en/index.html", "CNAME", ".nojekyll", "robots.txt", "sitemap.xml")
-missing = [name for name in REQUIRED_FILES if not (ROOT / name).is_file()]
-if missing:
-    print("Missing required deployment files: " + ", ".join(missing), file=sys.stderr)
-    raise SystemExit(1)
-if (ROOT / "CNAME").read_text(encoding="utf-8").strip().lower() != "atavision.ir":
-    print("CNAME must contain atavision.ir.", file=sys.stderr)
-    raise SystemExit(1)
+EXPECTED_SOURCE_ZIP_SHA256 = "aa3e3a134017d448f26586dc8b914407653994abf87a57024939ecf09f667705"
+EXPECTED_SOURCE_HTML_SHA256 = "3203b801f30c36fe22c4d6f9c32d4c7252dae481efea31dd9e3fe42cdac32d5f"
+REQUIRED_FILES = ("index.html", "en/index.html", "CNAME", ".nojekyll", "robots.txt", "sitemap.xml", "site-release.json")
+
 
 class DocumentAudit(HTMLParser):
     def __init__(self):
-        super().__init__()
+        super().__init__(convert_charrefs=True)
         self.lang = None
         self.title = ""
         self.in_title = False
@@ -58,16 +33,22 @@ class DocumentAudit(HTMLParser):
         self.current_heading = None
         self.ld_json = []
         self.script_type = None
-        self.script_text = ""
-        self.release_links = {}
-        self.english_switch = False
+        self.script_text = []
+        self.script_blocks = []
+        self.styles = []
+        self.in_style = False
+        self.style_text = []
         self.ids = set()
         self.duplicate_ids = set()
         self.fragment_links = []
+        self.links = []
         self.unsafe_blank_links = []
         self.unsafe_schemes = []
-        self.tabs = []
-        self.tabpanels = []
+        self.remote_resources = []
+        self.iframes = []
+        self.srcdocs = []
+        self.webp_previews = []
+        self.private_drive_folder_link = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -76,21 +57,6 @@ class DocumentAudit(HTMLParser):
             if element_id in self.ids:
                 self.duplicate_ids.add(element_id)
             self.ids.add(element_id)
-        if attrs.get("role") == "tab":
-            self.tabs.append(attrs)
-        elif attrs.get("role") == "tabpanel":
-            self.tabpanels.append(attrs)
-        if tag == "a":
-            href = attrs.get("href", "")
-            scheme = urlsplit(href).scheme.lower()
-            if scheme and scheme not in {"http", "https", "mailto", "tel"}:
-                self.unsafe_schemes.append(href)
-            if href.startswith("#") and len(href) > 1:
-                self.fragment_links.append(unquote(href[1:]))
-            if attrs.get("target", "").lower() == "_blank":
-                rel = set((attrs.get("rel") or "").lower().split())
-                if "noopener" not in rel:
-                    self.unsafe_blank_links.append(href)
         if tag == "html":
             self.lang = attrs.get("lang")
         elif tag == "title":
@@ -103,28 +69,51 @@ class DocumentAudit(HTMLParser):
             self.alternates[attrs["hreflang"]] = attrs.get("href", "")
         elif tag == "img":
             self.images.append(attrs.get("alt"))
-        elif tag in ("h1", "h2", "h3"):
-            self.current_heading = [tag, ""]
-            self.headings.append(self.current_heading)
+            src = attrs.get("src", "")
+            if src and not src.startswith("data:"):
+                self.remote_resources.append(("img", src))
         elif tag == "script":
-            self.script_type = attrs.get("type")
-            self.script_text = ""
-        if tag == "a" and attrs.get("data-release"):
-            key = attrs["data-release"]
-            if key in self.release_links:
-                self.release_links[key] = None
-            else:
-                self.release_links[key] = attrs.get("href")
-        if tag == "a" and attrs.get("href") == "/en/":
-            self.english_switch = True
+            self.script_type = (attrs.get("type") or "text/javascript").lower()
+            self.script_text = []
+            if attrs.get("src"):
+                self.remote_resources.append(("script", attrs["src"]))
+        elif tag == "style":
+            self.in_style = True
+            self.style_text = []
+        elif tag == "iframe":
+            src = attrs.get("src", "")
+            if src not in {"", "about:blank"}:
+                self.remote_resources.append(("iframe", src))
+            self.iframes.append({"src": src, "has_srcdoc": "srcdoc" in attrs})
+            if "srcdoc" in attrs:
+                self.srcdocs.append(attrs["srcdoc"])
+        elif tag == "link" and "stylesheet" in (attrs.get("rel") or "").lower():
+            self.remote_resources.append(("stylesheet", attrs.get("href", "")))
+
+        if tag == "a" and attrs.get("href"):
+            href = attrs["href"]
+            self.links.append(href)
+            scheme = urlsplit(href).scheme.lower()
+            if scheme and scheme not in {"https", "mailto", "tel"}:
+                self.unsafe_schemes.append(href)
+            if href.startswith("#") and len(href) > 1 and not href.startswith("#/"):
+                self.fragment_links.append(unquote(href[1:]))
+            if "drive.google.com/drive/folders/" in href:
+                self.private_drive_folder_link = True
+            if attrs.get("target", "").lower() == "_blank":
+                rel = set((attrs.get("rel") or "").lower().split())
+                if "noopener" not in rel:
+                    self.unsafe_blank_links.append(href)
 
     def handle_data(self, data):
         if self.in_title:
             self.title += data
         if self.current_heading is not None:
             self.current_heading[1] += data
-        if self.script_type == "application/ld+json":
-            self.script_text += data
+        if self.script_type:
+            self.script_text.append(data)
+        if self.in_style:
+            self.style_text.append(data)
 
     def handle_endtag(self, tag):
         if tag == "title":
@@ -132,15 +121,54 @@ class DocumentAudit(HTMLParser):
         if tag in ("h1", "h2", "h3"):
             self.current_heading = None
         if tag == "script":
-            if self.script_type == "application/ld+json" and self.script_text.strip():
-                self.ld_json.append(self.script_text.strip())
+            content = "".join(self.script_text).strip()
+            self.script_blocks.append((self.script_type or "", content))
+            if self.script_type == "application/ld+json" and content:
+                self.ld_json.append(content)
+            if self.script_type == "text/plain" and content:
+                try:
+                    raw = b64decode(content, validate=True)
+                except Exception:
+                    raw = b""
+                if raw.startswith(b"RIFF") and raw[8:12] == b"WEBP":
+                    self.webp_previews.append(webp_dimensions(raw))
             self.script_type = None
-            self.script_text = ""
+            self.script_text = []
+        if tag == "style" and self.in_style:
+            self.styles.append("".join(self.style_text))
+            self.in_style = False
+            self.style_text = []
+
+
+def webp_dimensions(data):
+    """Read dimensions from the simple WebP VP8X/VP8L/VP8 chunk headers."""
+    chunk = data[12:16]
+    if chunk == b"VP8X" and len(data) >= 30:
+        return 1 + int.from_bytes(data[24:27], "little"), 1 + int.from_bytes(data[27:30], "little")
+    if chunk == b"VP8L" and len(data) >= 25:
+        b0, b1, b2, b3 = data[21:25]
+        return 1 + (((b1 & 0x3F) << 8) | b0), 1 + (((b3 & 0x0F) << 10) | (b2 << 2) | (b1 >> 6))
+    if chunk == b"VP8 " and len(data) >= 30:
+        return int.from_bytes(data[26:28], "little") & 0x3FFF, int.from_bytes(data[28:30], "little") & 0x3FFF
+    raise ValueError("Unrecognized embedded WebP image header")
+
+
+def embedded_webp_dimensions(text):
+    dimensions = []
+    for match in re.finditer(r"data:image/webp;base64,([A-Za-z0-9+/=]+)", text):
+        try:
+            raw = b64decode(match.group(1), validate=True)
+        except Exception as error:
+            raise ValueError("Malformed embedded WebP image data") from error
+        if raw[:4] != b"RIFF" or raw[8:12] != b"WEBP":
+            raise ValueError("An embedded WebP data URI is not a valid WebP file")
+        dimensions.append(webp_dimensions(raw))
+    return dimensions
 
 
 def load_page(relative_path, expected_lang, expected_canonical, alternate_urls):
     page_path = ROOT / relative_path
-    text = page_path.read_text(encoding="utf-8", errors="replace")
+    text = page_path.read_text(encoding="utf-8", errors="strict")
     if "<!doctype html>" not in text[:512].lower() or "</html>" not in text[-2048:].lower():
         raise ValueError(f"{relative_path} is not a complete HTML document")
     audit = DocumentAudit()
@@ -155,139 +183,106 @@ def load_page(relative_path, expected_lang, expected_canonical, alternate_urls):
         raise ValueError(f"{relative_path} has target=_blank links without rel=noopener: {', '.join(audit.unsafe_blank_links)}")
     if audit.unsafe_schemes:
         raise ValueError(f"{relative_path} contains unsafe link schemes: {', '.join(audit.unsafe_schemes)}")
-    tab_ids = {tab.get("id") for tab in audit.tabs if tab.get("id")}
-    panel_ids = {panel.get("id") for panel in audit.tabpanels if panel.get("id")}
-    if any(tab.get("aria-selected") not in {"true", "false"} for tab in audit.tabs):
-        raise ValueError(f"{relative_path} has a tab without aria-selected state")
-    if any(not tab.get("id") or not set((tab.get("aria-controls") or "").split()) <= panel_ids for tab in audit.tabs):
-        raise ValueError(f"{relative_path} has a tab without a valid controlled tab panel")
-    if any(panel.get("aria-labelledby") not in tab_ids for panel in audit.tabpanels):
-        raise ValueError(f"{relative_path} has a tab panel without a valid labelled tab")
+    if audit.remote_resources:
+        raise ValueError(f"{relative_path} loads external resources: {audit.remote_resources[:5]}")
+    external_css = re.compile(r'''(?:@import\s+(?:url\()?[^;]*?(?:https?:)?//|url\(\s*[\"']?(?:https?:)?//)''', re.I)
+    if any(external_css.search(style) for style in audit.styles):
+        raise ValueError(f"{relative_path} contains an external CSS import or asset")
+    if audit.private_drive_folder_link:
+        raise ValueError(f"{relative_path} exposes a private Google Drive folder link")
+    if any(alt is None for alt in audit.images):
+        raise ValueError(f"Every image in {relative_path} must declare alt text")
     if audit.lang != expected_lang:
         raise ValueError(f"{relative_path} must declare lang={expected_lang!r}")
     if not audit.title.strip() or len(audit.descriptions) != 1 or not audit.descriptions[0].strip():
         raise ValueError(f"{relative_path} needs one non-empty title and meta description")
-    if relative_path == "index.html" and ('<div id="root"></div>' in text or '<div id="root"><a' not in text):
-        raise ValueError("The Persian React page must contain its prerendered, accessible content in the HTML response")
     if audit.canonicals != [expected_canonical]:
         raise ValueError(f"{relative_path} canonical must be {expected_canonical}")
     if any(audit.alternates.get(code) != url for code, url in alternate_urls.items()):
         raise ValueError(f"{relative_path} must expose reciprocal fa-IR/en/x-default hreflang links")
-    if any(alt is None for alt in audit.images):
-        raise ValueError(f"Every image in {relative_path} must declare alt text; use empty alt only when decorative")
-    if relative_path == "index.html" and len(audit.images) >= 6 and sum(bool(alt.strip()) for alt in audit.images if alt is not None) < 6:
-        raise ValueError("Educational illustrations on the Persian page need meaningful alternative text")
-    if len(audit.ld_json) != 1:
-        raise ValueError(f"{relative_path} must contain exactly one JSON-LD graph")
-    try:
-        graph = json.loads(audit.ld_json[0])
-    except json.JSONDecodeError as error:
-        raise ValueError(f"{relative_path} JSON-LD is invalid: {error}") from error
-    if graph.get("@context") != "https://schema.org" or not isinstance(graph.get("@graph"), list):
-        raise ValueError(f"{relative_path} JSON-LD must use a Schema.org @graph")
-    types = {item.get("@type") for item in graph["@graph"] if isinstance(item, dict)}
-    if not {"WebSite", "SoftwareApplication"}.issubset(types):
-        raise ValueError(f"{relative_path} JSON-LD must describe the website and app")
+    for frame in audit.iframes:
+        if not frame["has_srcdoc"]:
+            raise ValueError(f"{relative_path} has an iframe without an inline srcdoc document")
+    for srcdoc in audit.srcdocs:
+        embedded = DocumentAudit()
+        embedded.feed(srcdoc)
+        embedded.close()
+        missing_embedded_fragments = sorted(set(embedded.fragment_links) - embedded.ids)
+        if embedded.duplicate_ids or missing_embedded_fragments:
+            raise ValueError(f"{relative_path} embedded app contains duplicate IDs or broken fragment links")
+        if (
+            embedded.remote_resources
+            or any(external_css.search(style) for style in embedded.styles)
+            or embedded.unsafe_schemes
+            or embedded.unsafe_blank_links
+            or embedded.private_drive_folder_link
+        ):
+            raise ValueError(f"{relative_path} embedded app contains an unsafe external resource or link")
+        if any(alt is None for alt in embedded.images):
+            raise ValueError(f"Every embedded app image in {relative_path} must declare alt text")
     return text, audit
 
-try:
+
+def main():
+    missing = [name for name in REQUIRED_FILES if not (ROOT / name).is_file()]
+    if missing:
+        raise ValueError("Missing required deployment files: " + ", ".join(missing))
+    if (ROOT / "CNAME").read_text(encoding="utf-8").strip().lower() != "atavision.ir":
+        raise ValueError("CNAME must contain atavision.ir")
+
+    release = json.loads((ROOT / "site-release.json").read_text(encoding="utf-8"))
+    html_bytes = (ROOT / "index.html").read_bytes()
+    if (
+        release.get("siteVersion") != "88.0.0.13"
+        or release.get("sourceArchive") != "AtaVision-88.0.0.13-Offline-Release.zip"
+        or release.get("publishedFile") != "index.html"
+    ):
+        raise ValueError("site-release.json does not identify the approved 88.0.0.13 offline HTML")
+    if release.get("sourceArchiveSha256") != EXPECTED_SOURCE_ZIP_SHA256 or release.get("sourceHtmlSha256") != EXPECTED_SOURCE_HTML_SHA256:
+        raise ValueError("The declared source package hashes do not match the inspected offline release")
+    if release.get("publicFullResolutionArtIncluded") is not False or release.get("privateDriveFolderLinksIncluded") is not False:
+        raise ValueError("Private full-resolution art or Drive folder references must not be published")
+    if len(html_bytes) != release.get("publishedBytes") or hashlib.sha256(html_bytes).hexdigest() != release.get("publishedSha256"):
+        raise ValueError("index.html does not match its checked-in release size and SHA-256")
+
     fa_html, fa = load_page(
         "index.html", "fa", SITE_URL,
         {"fa-IR": SITE_URL, "en": EN_URL, "x-default": SITE_URL},
     )
-    en_html, en = load_page(
+    en_html, _ = load_page(
         "en/index.html", "en", EN_URL,
         {"fa-IR": SITE_URL, "en": EN_URL, "x-default": SITE_URL},
     )
-except ValueError as error:
-    print(str(error), file=sys.stderr)
-    raise SystemExit(1)
+    if "نسخهٔ HTML ۸۸.۰.۰.۱۳" not in fa_html:
+        raise ValueError("The Persian homepage must visibly identify the uploaded 88.0.0.13 HTML release")
+    if not any(link == "/en/" for link in fa.links):
+        raise ValueError("The Persian homepage must provide a visible link to its English version")
+    if "drive.google.com/drive/folders/" in fa_html:
+        raise ValueError("The published Persian HTML must not expose private Drive folder URLs")
+    if len(fa.webp_previews) != 88 or any(width > 960 or height > 600 for width, height in fa.webp_previews):
+        raise ValueError("Only the 88 embedded low-resolution WebP previews may be published; full-resolution art packs stay private")
+    all_webp = embedded_webp_dimensions(fa_html)
+    for srcdoc in fa.srcdocs:
+        all_webp.extend(embedded_webp_dimensions(srcdoc))
+    if not all_webp or any(width > 2048 or height > 2048 for width, height in all_webp):
+        raise ValueError("The published site must not contain full-resolution private WebP images")
 
-if "88.0.0.3" not in fa_html or "88.0.0.3" not in en_html:
-    print("Both language pages must identify release 88.0.0.3.", file=sys.stderr)
-    raise SystemExit(1)
-if "/api/" in fa_html or "/api/" in en_html:
-    print("A static page references a server API.", file=sys.stderr)
-    raise SystemExit(1)
-if any(color not in fa_html.lower() for color in ("#060914", "#f5f7ff", "#6366f1", "#22d3ee", "#ffffff")):
-    print("The Persian page is missing the reference light/dark indigo-and-cyan design palette.", file=sys.stderr)
-    raise SystemExit(1)
-if "fonts.googleapis.com" in fa_html or "fonts.gstatic.com" in fa_html:
-    print("The Persian page must serve its font locally without a third-party font request.", file=sys.stderr)
-    raise SystemExit(1)
-if 'id="vazirmatn-font-license"' not in fa_html or "SIL OPEN FONT LICENSE Version 1.1" not in fa_html:
-    print("The standalone HTML must carry the Vazirmatn font license with the embedded font.", file=sys.stderr)
-    raise SystemExit(1)
-if (
-    any(color not in en_html.lower() for color in ("#080808", "#f1f1f1", "#fff", "#f5f5f5"))
-    or "class=\"main-nav\"" not in en_html
-    or "menu-toggle" not in en_html
-    or "100svh" not in en_html
-):
-    print("The English page must use the same monochrome, full-screen hero and responsive navigation treatment.", file=sys.stderr)
-    raise SystemExit(1)
-if not any("فیزیک" in title and "دهم" in title and "دوازدهم" in title for tag, title in fa.headings if tag == "h1"):
-    print("The Persian page H1 must describe physics grades 10–12.", file=sys.stderr)
-    raise SystemExit(1)
-if not any("physics" in title.lower() and "10" in title and "12" in title for tag, title in en.headings if tag == "h1"):
-    print("The English page H1 must describe physics grades 10–12.", file=sys.stderr)
-    raise SystemExit(1)
-if not fa.english_switch:
-    print("The Persian site must provide a visible link to its English version.", file=sys.stderr)
-    raise SystemExit(1)
-
-metadata = re.search(
-    r'<script[^>]*\bid=["\']release-metadata["\'][^>]*>(.*?)</script>',
-    fa_html,
-    re.I | re.S,
-)
-if not metadata:
-    print("The Persian page is missing its verified release metadata.", file=sys.stderr)
-    raise SystemExit(1)
-try:
-    releases = json.loads(metadata.group(1))
-except json.JSONDecodeError as error:
-    print(f"Release metadata is invalid: {error}.", file=sys.stderr)
-    raise SystemExit(1)
-file_ids = {key: record.get("id") for key, record in releases.items() if isinstance(record, dict)}
-if file_ids != EXPECTED_FILES or set(releases) != set(EXPECTED_FILES):
-    print("Device downloads do not match the authorized 88.0.0.3 release files.", file=sys.stderr)
-    raise SystemExit(1)
-for key, verified in EXPECTED_RELEASES.items():
-    release = releases[key]
-    if release.get("bytes") != verified["bytes"] or release.get("sha256") != verified["sha256"]:
-        print(f"The {key} package size or SHA-256 does not match the verified release.", file=sys.stderr)
-        raise SystemExit(1)
-expected_keys = set(EXPECTED_FILES) | {"html"}
-if set(fa.release_links) != expected_keys:
-    print("Persian page must provide an HTML download and four device downloads.", file=sys.stderr)
-    raise SystemExit(1)
-if fa.release_links["html"] != "./index.html":
-    print("The standalone HTML download must point to the current site file.", file=sys.stderr)
-    raise SystemExit(1)
-for key, file_id in EXPECTED_FILES.items():
-    direct = f"https://drive.google.com/uc?export=download&id={file_id}"
-    if fa.release_links[key] != direct or releases[key].get("href") != direct:
-        print(f"Persian {key} download must use its verified direct URL.", file=sys.stderr)
-        raise SystemExit(1)
-    if en.release_links.get(key) != direct:
-        print(f"English {key} download must use the same verified direct URL.", file=sys.stderr)
-        raise SystemExit(1)
-
-robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
-if f"Sitemap: {SITEMAP_URL}" not in robots or "User-agent: *" not in robots or "Allow: /" not in robots:
-    print(f"robots.txt must allow public crawling and point to {SITEMAP_URL}.", file=sys.stderr)
-    raise SystemExit(1)
-try:
+    robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    if f"Sitemap: {SITEMAP_URL}" not in robots or "User-agent: *" not in robots or "Allow: /" not in robots:
+        raise ValueError(f"robots.txt must allow public crawling and point to {SITEMAP_URL}")
     sitemap = ET.parse(ROOT / "sitemap.xml").getroot()
-except ET.ParseError as error:
-    print(f"sitemap.xml is not valid XML: {error}.", file=sys.stderr)
-    raise SystemExit(1)
-ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-locations = [node.text for node in sitemap.findall("sm:url/sm:loc", ns)]
-if sitemap.tag != "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset" or locations != [SITE_URL, EN_URL]:
-    print("sitemap.xml must list the Persian and English canonical URLs exactly once.", file=sys.stderr)
-    raise SystemExit(1)
+    namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    locations = [node.text for node in sitemap.findall("sm:url/sm:loc", namespace)]
+    if sitemap.tag != "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset" or locations != [SITE_URL, EN_URL]:
+        raise ValueError("sitemap.xml must list the Persian and English canonical URLs exactly once")
 
-print("SEO/static checks passed: Persian + English pages, titles, descriptions, hreflang, canonicals, Schema.org data, robots and sitemap.")
-print("Four authorized device packages retain their verified IDs, sizes, SHA-256 values and direct links on both language pages; full-art ZIP remains private and unlinked.")
+    print("Static release checks passed: 88.0.0.13 file/hash, Persian + English canonicals/hreflang, valid links, accessibility alt text and sitemap.")
+    print("No remote scripts/styles/images, unsafe link schemes, private Drive folder links, or full-resolution WebP images are published.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, json.JSONDecodeError, ET.ParseError) as error:
+        print(str(error), file=sys.stderr)
+        raise SystemExit(1)

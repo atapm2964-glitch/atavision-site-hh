@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Syntax-check shipped inline JavaScript without executing it."""
+from html.parser import HTMLParser
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+JS_MIME_TYPES = {"text/javascript", "application/javascript", "application/ecmascript", "text/ecmascript", "module"}
+FORBIDDEN_SINKS = (
+    re.compile(r"\beval\s*\("),
+    re.compile(r"\bnew\s+Function\b"),
+    re.compile(r"\bdocument\s*\.\s*write\s*\("),
+    re.compile(r"\bouterHTML\s*="),
+    re.compile(r"\binsertAdjacentHTML\s*\("),
+)
+NETWORK_APIS = (
+    re.compile(r"\bfetch\s*\("),
+    re.compile(r"\bXMLHttpRequest\b"),
+    re.compile(r"\bWebSocket\s*\("),
+    re.compile(r"\bEventSource\s*\("),
+    re.compile(r"\bnavigator\s*\.\s*sendBeacon\s*\("),
+)
+
+
+class ScriptCollector(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.scripts = []
+        self.srcdocs = []
+        self.current = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "script":
+            mime = (attrs.get("type") or "text/javascript").strip().lower()
+            self.current = [mime, []]
+        elif tag == "iframe" and attrs.get("srcdoc") is not None:
+            self.srcdocs.append(attrs["srcdoc"])
+
+    def handle_data(self, data):
+        if self.current is not None:
+            self.current[1].append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self.current is not None:
+            mime, body = self.current
+            self.scripts.append((mime, "".join(body)))
+            self.current = None
+
+
+def executable_scripts(html):
+    parser = ScriptCollector()
+    parser.feed(html)
+    parser.close()
+    result = [(mime, body) for mime, body in parser.scripts if mime in JS_MIME_TYPES]
+    for srcdoc in parser.srcdocs:
+        nested = ScriptCollector()
+        nested.feed(srcdoc)
+        nested.close()
+        result.extend((mime, body) for mime, body in nested.scripts if mime in JS_MIME_TYPES)
+        if nested.srcdocs:
+            raise ValueError("Unexpected nested srcdoc inside the embedded physics app")
+    return result
+
+
+def main():
+    scripts = []
+    for page in (ROOT / "index.html", ROOT / "en/index.html"):
+        scripts.extend((page.name, body) for _, body in executable_scripts(page.read_text(encoding="utf-8")))
+
+    if not scripts:
+        raise ValueError("No inline JavaScript was found to validate")
+    for page, source in scripts:
+        for pattern in FORBIDDEN_SINKS:
+            if pattern.search(source):
+                raise ValueError(f"{page} contains a prohibited dynamic-code or HTML sink: {pattern.pattern}")
+        for pattern in NETWORK_APIS:
+            if pattern.search(source):
+                raise ValueError(f"{page} contains an unexpected remote-network API: {pattern.pattern}")
+
+    with tempfile.TemporaryDirectory(prefix="atavision-js-") as temp_dir:
+        for index, (page, source) in enumerate(scripts):
+            path = Path(temp_dir) / f"inline-{index:03d}.js"
+            path.write_text(source, encoding="utf-8")
+            result = subprocess.run(["node", "--check", str(path)], capture_output=True, text=True)
+            if result.returncode:
+                detail = (result.stderr or result.stdout).strip()
+                raise ValueError(f"Invalid inline JavaScript ({page}, block {index}): {detail}")
+
+    print(f"JavaScript checks passed: {len(scripts)} inline scripts parse; no eval/dynamic code, document.write, or network APIs.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError) as error:
+        print(str(error), file=sys.stderr)
+        raise SystemExit(1)
