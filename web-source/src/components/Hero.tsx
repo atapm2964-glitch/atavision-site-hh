@@ -1,8 +1,36 @@
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { ArrowLeft, Check, Sparkles, WifiOff, Zap } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Counter } from "./ui";
 import { faDigits, formulas, VERSION } from "../data";
+
+const HERO_INTRO = "فیزیک را فقط نخوان؛ کشفش کن.";
+
+function useTypewriter(text: string) {
+  const [displayed, setDisplayed] = useState(text);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let interval: number | undefined;
+    let index = 0;
+    const delay = window.setTimeout(() => {
+      setDisplayed("");
+      interval = window.setInterval(() => {
+        index += 1;
+        setDisplayed(text.slice(0, index));
+        if (index >= text.length && interval !== undefined) window.clearInterval(interval);
+      }, 48);
+    }, 450);
+
+    return () => {
+      window.clearTimeout(delay);
+      if (interval !== undefined) window.clearInterval(interval);
+    };
+  }, [text]);
+
+  return displayed;
+}
 
 /* ---------- Interactive wave-interference dot field ---------- */
 function WaveField() {
@@ -241,6 +269,7 @@ function FormulaMarquee() {
 }
 
 export default function Hero() {
+  const intro = useTypewriter(HERO_INTRO);
   const container = {
     hidden: {},
     show: { transition: { staggerChildren: 0.11, delayChildren: 0.1 } },
@@ -252,7 +281,7 @@ export default function Hero() {
 
   return (
     <>
-      <section id="top" className="relative overflow-hidden pb-16 pt-32 md:pb-24 md:pt-40">
+      <section id="top" className="relative overflow-hidden pb-16 pt-32 md:flex md:min-h-svh md:items-center md:pb-16 md:pt-24">
         <WaveField />
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-[1.1fr_1fr]">
           <motion.div variants={container} initial={false} animate="show">
@@ -265,6 +294,15 @@ export default function Hero() {
               </span>
             </motion.div>
 
+            <motion.p
+              variants={item}
+              className="mb-3 min-h-6 text-sm font-bold tracking-wide text-accent-400"
+            >
+              <span className="sr-only">{HERO_INTRO}</span>
+              <span aria-hidden="true">{intro}</span>
+              <span aria-hidden="true" className="typewriter-cursor ms-1 inline-block h-4 w-[2px] align-middle bg-accent-400" />
+            </motion.p>
+
             <motion.h1 variants={item} className="text-[clamp(2.4rem,6.2vw,4.6rem)] font-black leading-[1.28] tracking-tight">
               فیزیک دهم تا دوازدهم
               <br />
@@ -276,11 +314,11 @@ export default function Hero() {
             </motion.p>
 
             <motion.div variants={item} className="mt-9 flex flex-wrap gap-3">
-              <a href="#download" className="btn-primary group inline-flex items-center gap-2 rounded-2xl px-7 py-4 font-bold">
+              <a href="#download" className="btn-primary group inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-bold">
                 دریافت نسخهٔ {faDigits(VERSION)}
                 <ArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" />
               </a>
-              <a href="#lab" className="card inline-flex items-center gap-2 rounded-2xl px-7 py-4 font-bold hover:-translate-y-0.5">
+              <a href="#lab" className="card inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-bold hover:-translate-y-0.5">
                 امتحان آزمایشگاه
               </a>
             </motion.div>
