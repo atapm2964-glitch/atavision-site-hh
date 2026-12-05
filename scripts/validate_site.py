@@ -233,47 +233,49 @@ def main():
     release = json.loads((ROOT / "site-release.json").read_text(encoding="utf-8"))
     archive_bytes = (ROOT / ARCHIVE_NAME).read_bytes()
     archive_hash = hashlib.sha256(archive_bytes).hexdigest()
+    site_bytes = (ROOT / "index.html").read_bytes()
     if (
         release.get("siteVersion") != "88.0.0.13"
         or release.get("sourceArchive") != ARCHIVE_NAME
-        or release.get("publishedFile") != ARCHIVE_NAME
-        or release.get("deliveryMode") != "zip-download-at-root"
+        or release.get("publishedFile") != "index.html"
+        or release.get("deliveryMode") != "standalone-site-from-zip"
     ):
-        raise ValueError("site-release.json does not identify the approved ZIP-at-root delivery")
+        raise ValueError("site-release.json does not identify the standalone site extracted from the selected ZIP")
     if release.get("sourceArchiveSha256") != EXPECTED_SOURCE_ZIP_SHA256 or release.get("sourceHtmlSha256") != EXPECTED_SOURCE_HTML_SHA256:
         raise ValueError("The declared source package hashes do not match the selected offline release")
-    if release.get("publishedSha256") != EXPECTED_SOURCE_ZIP_SHA256 or release.get("publicFullResolutionArtIncluded") is not False:
-        raise ValueError("Published ZIP hash or artwork metadata is incorrect")
-    if release.get("privateDriveFolderLinksIncluded") is not True:
-        raise ValueError("Metadata must disclose the original Drive folder link embedded in the ZIP")
-    if len(archive_bytes) != release.get("publishedBytes") or archive_hash != release.get("publishedSha256"):
-        raise ValueError("The public ZIP does not match its checked-in size and SHA-256")
-
-    redirect_html = (ROOT / "index.html").read_text(encoding="utf-8", errors="strict")
-    download_path = "/" + ARCHIVE_NAME
-    if download_path not in redirect_html or "http-equiv=\"refresh\"" not in redirect_html.lower():
-        raise ValueError("The root page must immediately redirect to the real ZIP filename")
-    if "drive.google.com/drive/folders/" in redirect_html:
-        raise ValueError("The redirect shell must not duplicate the source Drive folder URL")
+    if release.get("publicFullResolutionArtIncluded") is not False or release.get("privateDriveFolderLinksIncluded") is not True:
+        raise ValueError("Release metadata must disclose the original Drive link and omitted full-resolution artwork")
+    if release.get("publishedBytes") != 8300491 or release.get("publishedSha256") != EXPECTED_SOURCE_HTML_SHA256:
+        raise ValueError("The root site must match the approved standalone HTML from the ZIP")
+    if len(site_bytes) != release.get("publishedBytes") or hashlib.sha256(site_bytes).hexdigest() != release.get("publishedSha256"):
+        raise ValueError("index.html does not match its checked-in size and SHA-256")
+    if (
+        release.get("archiveDownloadFile") != ARCHIVE_NAME
+        or release.get("archiveDownloadBytes") != len(archive_bytes)
+        or release.get("archiveDownloadSha256") != EXPECTED_SOURCE_ZIP_SHA256
+        or archive_hash != EXPECTED_SOURCE_ZIP_SHA256
+    ):
+        raise ValueError("The optional direct ZIP download does not match the approved archive")
 
     try:
         with ZipFile(ROOT / ARCHIVE_NAME) as archive:
             corrupt_member = archive.testzip()
             if corrupt_member:
                 raise ValueError(f"The public ZIP contains a corrupt member: {corrupt_member}")
-            html_bytes = archive.read(ARCHIVE_HTML_NAME)
+            packaged_html = archive.read(ARCHIVE_HTML_NAME)
     except KeyError as error:
         raise ValueError(f"The public ZIP is missing its standalone HTML: {error}") from error
-    if hashlib.sha256(html_bytes).hexdigest() != EXPECTED_SOURCE_HTML_SHA256 or len(html_bytes) != 8300491:
-        raise ValueError("The standalone HTML inside the public ZIP differs from the approved release")
-    fa_html, fa = load_page("index.html", "fa", None, None, html_bytes.decode("utf-8", errors="strict"))
+    if site_bytes != packaged_html or hashlib.sha256(packaged_html).hexdigest() != EXPECTED_SOURCE_HTML_SHA256:
+        raise ValueError("The root site must be byte-identical to the standalone HTML inside the real ZIP")
+
+    fa_html, fa = load_page("index.html", "fa", None, None)
     if len(fa.webp_previews) != 88 or any(width > 960 or height > 600 for width, height in fa.webp_previews):
-        raise ValueError("The ZIP must contain the approved 88 low-resolution WebP previews")
+        raise ValueError("The standalone page must contain the approved 88 low-resolution WebP previews")
     all_webp = embedded_webp_dimensions(fa_html)
     for srcdoc in fa.srcdocs:
         all_webp.extend(embedded_webp_dimensions(srcdoc))
     if not all_webp or any(width > 2048 or height > 2048 for width, height in all_webp):
-        raise ValueError("The ZIP must not contain full-resolution private WebP images")
+        raise ValueError("The published site must not contain full-resolution private WebP images")
 
     load_page(
         "en/index.html", "en", EN_URL,
@@ -286,10 +288,10 @@ def main():
     namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locations = [node.text for node in sitemap.findall("sm:url/sm:loc", namespace)]
     if sitemap.tag != "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset" or locations != [SITE_URL, EN_URL]:
-        raise ValueError("sitemap.xml must list the root and English URLs exactly once")
+        raise ValueError("sitemap.xml must list the Persian and English URLs exactly once")
 
-    print(f"ZIP-at-root checks passed: {ARCHIVE_NAME} is public ({len(archive_bytes)} bytes, SHA-256 verified); root redirects to its exact filename.")
-    print("The ZIP integrity and embedded HTML/assets are valid. It contains the original Drive folder URL; Drive permissions were not changed.")
+    print("Static site checks passed: the Persian root is byte-identical to the standalone HTML from the approved ZIP.")
+    print(f"The original ZIP is also available as /{ARCHIVE_NAME} ({len(archive_bytes)} bytes); its Drive folder URL remains inside the package.")
 
 
 if __name__ == "__main__":

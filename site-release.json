@@ -3,10 +3,13 @@
   "sourceArchive": "AtaVision-88.0.0.13-Offline-Release.zip",
   "sourceArchiveSha256": "aa3e3a134017d448f26586dc8b914407653994abf87a57024939ecf09f667705",
   "sourceHtmlSha256": "3203b801f30c36fe22c4d6f9c32d4c7252dae481efea31dd9e3fe42cdac32d5f",
-  "publishedFile": "AtaVision-88.0.0.13-Offline-Release.zip",
-  "publishedBytes": 3158057,
-  "publishedSha256": "aa3e3a134017d448f26586dc8b914407653994abf87a57024939ecf09f667705",
+  "publishedFile": "index.html",
+  "publishedBytes": 8300491,
+  "publishedSha256": "3203b801f30c36fe22c4d6f9c32d4c7252dae481efea31dd9e3fe42cdac32d5f",
   "publicFullResolutionArtIncluded": false,
   "privateDriveFolderLinksIncluded": true,
-  "deliveryMode": "zip-download-at-root"
+  "deliveryMode": "standalone-site-from-zip",
+  "archiveDownloadFile": "AtaVision-88.0.0.13-Offline-Release.zip",
+  "archiveDownloadBytes": 3158057,
+  "archiveDownloadSha256": "aa3e3a134017d448f26586dc8b914407653994abf87a57024939ecf09f667705"
 }
