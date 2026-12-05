@@ -1,0 +1,6 @@
+# Private Google Drive exports and archives must never be published from this repository.
+google_drive/
+
+# Front-end build products and installed dependencies.
+web-source/node_modules/
+web-source/dist/
