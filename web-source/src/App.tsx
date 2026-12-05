@@ -31,7 +31,7 @@ export default function App() {
     } catch {
       /* storage unavailable */
     }
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#07162b" : "#f1f2f8");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#080808" : "#f1f1f1");
   }, [dark, themeReady]);
 
   return (
@@ -39,7 +39,7 @@ export default function App() {
       <>
       <a
         href="#main"
-        className="sr-only z-[60] rounded-xl bg-brand-600 px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:right-4 focus:top-4"
+        className="sr-only z-[60] rounded-full bg-[var(--mainframe-accent)] px-4 py-2 font-bold text-[var(--mainframe-contrast)] focus:not-sr-only focus:fixed focus:right-4 focus:top-4"
       >
         پرش به محتوای اصلی
       </a>

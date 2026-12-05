@@ -40,4 +40,9 @@ if count < 4:
 path.write_text(html, encoding="utf-8")
 PY
 
+# Make the local Vite preview mirror the bilingual GitHub Pages root.
+mkdir -p dist/en
+cp "$ROOT/en/index.html" dist/en/index.html
+cp "$ROOT/CNAME" "$ROOT/.nojekyll" "$ROOT/robots.txt" "$ROOT/sitemap.xml" dist/
+
 python3 "$ROOT/scripts/validate_site.py"
