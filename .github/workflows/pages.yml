@@ -1,4 +1,4 @@
-name: Validate AtaVision Pages release
+name: Validate AtaVision ZIP release
 
 on:
   pull_request:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   validate:
-    name: Validate static release and embedded app
+    name: Validate ZIP download and embedded app
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -27,8 +27,8 @@ jobs:
           python-version: '3.12'
       - name: Verify published files and inline JavaScript
         run: |
-          before="$(sha256sum index.html en/index.html site-release.json | sha256sum | cut -d ' ' -f 1)"
+          before="$(sha256sum AtaVision-88.0.0.13-Offline-Release.zip index.html en/index.html site-release.json | sha256sum | cut -d ' ' -f 1)"
           python3 scripts/validate_site.py
           python3 scripts/check_inline_js.py
-          after="$(sha256sum index.html en/index.html site-release.json | sha256sum | cut -d ' ' -f 1)"
+          after="$(sha256sum AtaVision-88.0.0.13-Offline-Release.zip index.html en/index.html site-release.json | sha256sum | cut -d ' ' -f 1)"
           test "$before" = "$after"
