@@ -3,136 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="description" content="AtaVision (عطاویژن) is a Persian physics app for grades 10–12, with practice and quizzes. Lessons work offline after downloads; textbook lookup requires internet.">
+  <meta name="description" content="AtaVision 88.0.0.11 is a self-contained Persian interactive physics studio with chapters, science guides, tools and an offline physics app.">
+  <meta name="atavision-release" content="88.0.0.11">
+  <meta name="theme-color" content="#07172e">
+  <title>AtaVision 88.0.0.11 — Interactive Physics Studio</title>
   <link rel="canonical" href="https://atavision.ir/en/">
   <link rel="alternate" hreflang="fa-IR" href="https://atavision.ir/">
   <link rel="alternate" hreflang="en" href="https://atavision.ir/en/">
   <link rel="alternate" hreflang="x-default" href="https://atavision.ir/">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:site_name" content="AtaVision | عطاویژن">
-  <meta property="og:title" content="AtaVision | Physics Learning for Grades 10–12">
-  <meta property="og:description" content="AtaVision (عطاویژن) is a Persian physics learning app for grades 10–12, with practice and quizzes.">
-  <meta property="og:url" content="https://atavision.ir/en/">
-  <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#080808" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f1f1f1" media="(prefers-color-scheme: light)">
-  <title>AtaVision | Physics Learning for Grades 10–12</title>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://atavision.ir/en/#website",
-        "url": "https://atavision.ir/en/",
-        "name": "AtaVision",
-        "inLanguage": "en",
-        "description": "English introduction to AtaVision, a Persian physics learning app for grades 10–12."
-      },
-      {
-        "@type": "SoftwareApplication",
-        "@id": "https://atavision.ir/#app",
-        "name": "AtaVision",
-        "alternateName": "عطاویژن",
-        "url": "https://atavision.ir/",
-        "applicationCategory": "EducationalApplication",
-        "operatingSystem": "Android, iOS, Windows, Web",
-        "softwareVersion": "88.0.0.3",
-        "inLanguage": "fa-IR",
-        "description": "A Persian physics learning app for grades 10–12 with chapter examples, practice, quizzes and study tools. Lessons work offline after required files are downloaded; textbook lookup requires internet.",
-        "author": {
-          "@type": "Person",
-          "name": "عطا حسین پور معتمد"
-        }
-      }
-    ]
-  }
-  </script>
   <style>
-    :root{color-scheme:dark;--page:#080808;--surface:#141414;--ink:#f5f5f5;--muted:#bdbdbd;--line:rgba(255,255,255,.17);--accent:#fff;--accent-soft:#242424;--button-text:#080808;--shadow:#000}
-    @media(prefers-color-scheme:light){:root{color-scheme:light;--page:#f1f1f1;--surface:#fff;--ink:#080808;--muted:#575757;--line:rgba(8,8,8,.16);--accent:#080808;--accent-soft:#ededed;--button-text:#fff;--shadow:#888}}
-    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:5rem}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
-    a{color:var(--accent);font-weight:700}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.skip{position:absolute;left:1rem;top:-5rem;background:var(--surface);padding:.5rem 1rem;z-index:30}.skip:focus{top:1rem}
-    .wrap{width:min(1080px,calc(100% - 2rem));margin-inline:auto}.site-header{position:fixed;inset:0 0 auto;z-index:20;background:linear-gradient(to bottom,color-mix(in srgb,var(--page) 82%,transparent),transparent);backdrop-filter:blur(10px)}.bar{position:relative;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{color:var(--ink);text-decoration:none;font-size:1.35rem;font-weight:700;letter-spacing:-.03em}.brand span{color:var(--accent)}.main-nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:.15rem;align-items:center;white-space:nowrap}.main-nav a{padding:.2rem .15rem;text-decoration:none;transition:opacity .2s}.main-nav a:hover,.header-cta:hover{opacity:.6}.nav-separator{color:var(--muted);padding-inline:.45rem}.header-actions{display:flex;align-items:center;gap:1rem}.header-cta{text-decoration:underline;text-underline-offset:4px}.menu-toggle{display:none;width:42px;height:42px;border:0;background:none;color:var(--ink);cursor:pointer;z-index:22}.menu-toggle span{display:block;width:24px;height:2px;margin:5px auto;background:currentColor;transition:transform .25s,opacity .25s}.menu-toggle[aria-expanded=true] span:first-child{transform:translateY(7px) rotate(45deg)}.menu-toggle[aria-expanded=true] span:nth-child(2){opacity:0}.menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-7px) rotate(-45deg)}
-    main{padding:0 0 4rem}.hero{position:relative;isolation:isolate;width:100vw;min-height:100svh;margin-inline:calc(50% - 50vw);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:8rem max(1rem,calc((100vw - 1080px)/2)) 3rem;background:var(--page);border:0;border-radius:0;box-shadow:none}.hero:before{position:absolute;inset:0;z-index:-1;content:"";pointer-events:none;background:radial-gradient(ellipse 48% 58% at 76% 40%,rgba(255,255,255,.12),transparent 76%),linear-gradient(90deg,rgba(0,0,0,.2),transparent 75%)}@media(prefers-color-scheme:light){.hero:before{background:radial-gradient(ellipse 48% 58% at 76% 40%,rgba(0,0,0,.08),transparent 76%),linear-gradient(90deg,rgba(255,255,255,.28),transparent 75%)}}
-    .eyebrow{text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-size:.78rem;font-weight:800}.typewriter-line{width:fit-content;max-width:100%;margin:1.2rem 0 .6rem;font-size:1rem;font-weight:700;color:var(--muted)}.typewriter-line span{display:inline-block;overflow:hidden;max-width:0;white-space:nowrap;vertical-align:bottom;border-right:2px solid var(--accent);animation:type-in 2.2s steps(34,end) .25s forwards,caret-blink .9s step-end infinite}.hero h1{font-size:clamp(2.7rem,7.5vw,6rem);line-height:1.02;max-width:15ch;margin:.8rem 0 1rem;letter-spacing:-.045em}.lead{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--muted);max-width:70ch}.actions{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:1.5rem}.button{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--button-text);padding:.7rem 1.2rem;border:1px solid var(--accent);border-radius:999px;text-decoration:none;transition:opacity .2s,background .2s,color .2s}.button:hover{opacity:.7}.button.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
-    section:not(.hero){margin-top:clamp(4rem,9vw,7rem)}h2{font-size:clamp(1.6rem,3.3vw,2.4rem);line-height:1.12;letter-spacing:-.03em;max-width:24ch}h3{margin:.25rem 0 .4rem;font-size:1.1rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.75rem}.card{background:color-mix(in srgb,var(--surface) 62%,transparent);border:1px solid var(--line);border-radius:24px;padding:1.25rem;backdrop-filter:blur(14px)}.card p{color:var(--muted);margin:.4rem 0 1rem}.card a{display:inline-block;margin-top:.25rem}.note{border-left:2px solid var(--accent);padding:.8rem 1rem;background:color-mix(in srgb,var(--accent-soft) 46%,transparent);border-radius:0 14px 14px 0;color:var(--ink)}.small{font-size:.9rem;color:var(--muted)}footer{border-top:1px solid var(--line);padding:1.5rem 0;color:var(--muted)}
-    @keyframes type-in{to{max-width:100%}}@keyframes caret-blink{50%{border-color:transparent}}
-    @media(min-width:760px){.hero{justify-content:center;padding-top:7rem;padding-bottom:5rem}}
-    @media(max-width:760px){.main-nav{position:fixed;inset:0;z-index:21;display:none;transform:none;left:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:1.1rem;padding:5rem 2rem;background:color-mix(in srgb,var(--page) 96%,transparent);backdrop-filter:blur(20px)}.main-nav.open{display:flex}.main-nav a{font-size:clamp(1.8rem,8vw,2.5rem);font-weight:500}.nav-separator{display:none}.menu-toggle{display:block}.header-cta{font-size:.9rem}.hero{padding-top:9rem;padding-bottom:2.5rem}.hero h1{font-size:clamp(2.5rem,12vw,4.2rem)}.actions .button{width:100%}.card{border-radius:20px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.typewriter-line span{max-width:100%;border-right:0}}
+    :root{color-scheme:dark;--bg:#07111f;--panel:#102541;--line:#24415e;--ink:#f2f6fb;--muted:#bdcde0;--cyan:#63d5e9;--green:#a1d8c5}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 0%,#153858 0,transparent 48%),var(--bg);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{width:min(920px,100% - 32px);margin:0 auto;padding:clamp(56px,12vh,120px) 0 48px}.eyebrow{color:var(--cyan);font-size:.82rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}h1{max-width:760px;margin:.55em 0;font-size:clamp(2.2rem,7vw,4.8rem);line-height:1.08;letter-spacing:-.045em}h1 span{color:var(--green)}p{max-width:720px;color:var(--muted)}.lead{font-size:clamp(1.1rem,2.5vw,1.35rem)}.card{margin-top:34px;padding:24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(16,37,65,.94),rgba(10,24,42,.92));box-shadow:0 24px 70px #02081255}.button{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:13px 20px;border-radius:999px;background:linear-gradient(110deg,#2d91a9,#2e9279);color:white;font-weight:800;text-decoration:none}.button:hover{filter:brightness(1.12)}a:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}.note{font-size:.92rem}footer{margin-top:48px;color:var(--muted);font-size:.85rem}
   </style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header"><div class="wrap bar">
-    <a class="brand" href="/" aria-label="AtaVision home">Ata<span>Vision</span></a>
-    <nav id="site-navigation" class="main-nav" aria-label="Language and page navigation">
-      <span><a href="#features">Features</a><span class="nav-separator" aria-hidden="true">,</span></span>
-      <span><a href="#downloads">Downloads</a><span class="nav-separator" aria-hidden="true">,</span></span>
-      <a href="/" hreflang="fa-IR" lang="fa">فارسی</a>
-    </nav>
-    <div class="header-actions">
-      <a class="header-cta" href="#downloads">Download AtaVision</a>
-      <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div></header>
-  <main id="main" class="wrap">
-    <section class="hero" aria-labelledby="page-title">
-      <span class="eyebrow">Persian physics learning · Version 88.0.0.3</span>
-      <p class="typewriter-line"><span>Experiment. Explore. Understand.</span></p>
-      <h1 id="page-title">Physics practice for grades 10–12</h1>
-      <p class="lead">AtaVision (عطاویژن) is a Persian-language physics learning app for high-school students. Explore chapter examples, practice and quizzes, and use study tools for grade 10, grade 11 and grade 12 physics.</p>
-      <div class="actions"><a class="button" href="#downloads">Choose a platform</a><a class="button secondary" href="/" hreflang="fa-IR" lang="fa">Open the Persian website</a></div>
+  <main>
+    <div class="eyebrow">AtaVision · Release 88.0.0.11</div>
+    <h1>Physics, explored in <span>the real world.</span></h1>
+    <p class="lead">AtaVision is an interactive Persian physics studio for grades 10–12, with 26 chapter experiences, 51 science guides, 18 tools and an illustrated atlas.</p>
+    <section class="card" aria-labelledby="open-title">
+      <h2 id="open-title">Open the Persian application</h2>
+      <p>The complete app is delivered as one self-contained HTML page. Core learning features work offline after the page is loaded; selected reference links may need an internet connection.</p>
+      <a class="button" href="/" lang="fa" hreflang="fa-IR">Open AtaVision <span aria-hidden="true">↗</span></a>
     </section>
-    <section id="features" aria-labelledby="features-title">
-      <h2 id="features-title">Learn physics with practical study tools</h2>
-      <div class="grid">
-        <article class="card"><h3>Chapter examples</h3><p>Browse selected physics topics from the experimental-science and mathematics tracks.</p></article>
-        <article class="card"><h3>Practice and quizzes</h3><p>Review concepts, answer questions and follow your study progress.</p></article>
-        <article class="card"><h3>Study tools</h3><p>Use the force-comparison calculator and search/filter tools to explore topics.</p></article>
-        <article class="card"><h3>Textbook lookup</h3><p>Find official physics textbooks by their catalogue codes. The catalogue requires an internet connection.</p></article>
-      </div>
-      <p class="note">The app’s learning content is primarily in Persian. After the required files are downloaded, core learning features can be used offline; textbook lookup needs internet.</p>
+    <section class="card" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Your progress stays on your device</h2>
+      <p class="note">This edition stores study progress in your browser. It does not provide accounts, cloud synchronisation, or a server-side API. Clearing browser data may remove local progress.</p>
     </section>
-    <section id="downloads" aria-labelledby="downloads-title">
-      <h2 id="downloads-title">AtaVision 88.0.0.3 downloads</h2>
-      <div class="grid">
-        <article class="card"><h3>Android</h3><p>APK update package. This existing build is debug-signed and was not rebuilt for the website theme update.</p><a data-release="android" href="https://drive.google.com/uc?export=download&id=1VbUhtgcnAlP140LE-K_XW9uBvAciEKdo">Download Android APK</a></article>
-        <article class="card"><h3>iPhone and iPad · PWA</h3><p>Web app package for installation from a website served over HTTPS.</p><a data-release="iphone_pwa" href="https://drive.google.com/uc?export=download&id=1wXgZhNMnAMqcA733nZKvxtW6_8vwB3nu">Download PWA ZIP</a></article>
-        <article class="card"><h3>iOS · Xcode source</h3><p>Project source for building on a Mac. This ZIP is not a signed IPA ready to install.</p><a data-release="iphone_native" href="https://drive.google.com/uc?export=download&id=1vxAXTuLe93Y-PHnIBdGpev0irVzf7U3l">Download Xcode source</a></article>
-        <article class="card"><h3>Windows</h3><p>Portable 64-bit application. It requires the WebView2 Runtime; this existing build was not rebuilt for the website theme update.</p><a data-release="windows" href="https://drive.google.com/uc?export=download&id=1x2z_dZ17h6G3-vQT36Ph-XB5tWe0mLmA">Download Windows EXE</a></article>
-      </div>
-      <p class="small">Downloads require an internet connection. No physical-device installation test is claimed here. The separate full-resolution 16K HTML/art ZIP is not linked publicly.</p>
-    </section>
-    <section aria-labelledby="about-title"><h2 id="about-title">About AtaVision</h2><p>AtaVision is designed and developed by عطا حسین پور معتمد. This page is an English introduction; the Persian website contains the full site experience.</p><p><a href="/" hreflang="fa-IR" lang="fa">Visit عطاویژن in Persian</a></p></section>
+    <footer>AtaVision 88.0.0.11 · <a href="/" lang="fa" hreflang="fa-IR" style="color:var(--cyan)">نسخهٔ فارسی</a></footer>
   </main>
-  <footer><div class="wrap"><p>AtaVision 88.0.0.3 · <a href="/">Persian</a> · <a href="/en/" aria-current="page">English</a></p></div></footer>
-  <script>
-    (() => {
-      const button = document.querySelector('.menu-toggle');
-      const nav = document.querySelector('#site-navigation');
-      if (!button || !nav) return;
-      const mobile = window.matchMedia('(max-width: 760px)');
-      const setOpen = (open) => {
-        button.setAttribute('aria-expanded', String(open));
-        button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-        nav.classList.toggle('open', open && mobile.matches);
-        document.body.style.overflow = open && mobile.matches ? 'hidden' : '';
-      };
-      button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
-      nav.addEventListener('click', (event) => {
-        if (event.target.closest('a')) setOpen(false);
-      });
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') setOpen(false);
-      });
-      mobile.addEventListener('change', () => setOpen(false));
-    })();
-  </script>
 </body>
 </html>
