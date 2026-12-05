@@ -1,7 +1,7 @@
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
-import { Container, handleTabKeyDown, SectionHeading, Spot } from "./ui";
+import { Container, SectionHeading, Spot } from "./ui";
 import { chapters, fa, type Track } from "../data";
 import { cn } from "../utils/cn";
 
@@ -28,17 +28,12 @@ export default function Chapters() {
       />
 
       <LayoutGroup id="chapter-filter">
-        <div className="mx-auto mb-10 flex w-fit gap-1.5 rounded-2xl border p-1.5 hairline" style={{ background: "var(--card)" }} role="tablist" aria-label="رشتهٔ تحصیلی" aria-orientation="horizontal">
+        <div className="mx-auto mb-10 flex w-fit gap-1.5 rounded-2xl border p-1.5 hairline" style={{ background: "var(--card)" }} role="tablist">
           {filters.map((x) => (
             <button
               key={x.id}
-              id={`chapter-tab-${x.id}`}
-              type="button"
               role="tab"
-              aria-controls="chapter-panel"
               aria-selected={f === x.id}
-              tabIndex={f === x.id ? 0 : -1}
-              onKeyDown={(event) => handleTabKeyDown(event, f, filters.map((filter) => filter.id), setF)}
               onClick={() => setF(x.id)}
               className={cn("relative rounded-xl px-5 py-2.5 text-sm font-bold transition-colors", f === x.id ? "text-white" : "muted hover:text-current")}
             >
@@ -51,14 +46,7 @@ export default function Chapters() {
         </div>
       </LayoutGroup>
 
-      <motion.div
-        id="chapter-panel"
-        role="tabpanel"
-        aria-labelledby={`chapter-tab-${f}`}
-        tabIndex={0}
-        layout
-        className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
-      >
+      <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {list.map((c) => {
             const Icon = c.icon;

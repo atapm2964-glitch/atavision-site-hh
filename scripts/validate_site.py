@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the prebuilt Persian offline portal and the bilingual Pages shell."""
+"""Validate the built Persian design site and its bilingual Pages shell."""
 from base64 import b64decode
 from html.parser import HTMLParser
 import hashlib
@@ -15,10 +15,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE_URL = "https://atavision.ir/"
 EN_URL = SITE_URL + "en/"
 SITEMAP_URL = SITE_URL + "sitemap.xml"
-EXPECTED_SOURCE_ZIP_SHA256 = "aa3e3a134017d448f26586dc8b914407653994abf87a57024939ecf09f667705"
-EXPECTED_SOURCE_HTML_SHA256 = "3203b801f30c36fe22c4d6f9c32d4c7252dae481efea31dd9e3fe42cdac32d5f"
+EXPECTED_SOURCE_ZIP_SHA256 = "e27c3627bdf8f97662d1a3cb8183d7fbe1bc1ca41d5d426e5e8048520bda2edc"
+EXPECTED_SOURCE_HTML_SHA256 = "80bc6b2a4273ad7bba19b97765ac615a9be33472055fceef2ad5972c49ac07c2"
+EXPECTED_DOWNLOAD_ZIP_SHA256 = "aa3e3a134017d448f26586dc8b914407653994abf87a57024939ecf09f667705"
+SOURCE_ARCHIVE_NAME = "واقعي"
 ARCHIVE_NAME = "AtaVision-88.0.0.13-Offline-Release.zip"
-ARCHIVE_HTML_NAME = "AtaVision-88.0.0.13-Compact-Offline-Under25MB.html"
 REQUIRED_FILES = ("index.html", ARCHIVE_NAME, "en/index.html", "CNAME", ".nojekyll", "robots.txt", "sitemap.xml", "site-release.json")
 
 
@@ -186,8 +187,12 @@ def load_page(relative_path, expected_lang, expected_canonical, alternate_urls, 
         raise ValueError(f"{relative_path} has target=_blank links without rel=noopener: {', '.join(audit.unsafe_blank_links)}")
     if audit.unsafe_schemes:
         raise ValueError(f"{relative_path} contains unsafe link schemes: {', '.join(audit.unsafe_schemes)}")
-    if audit.remote_resources:
-        raise ValueError(f"{relative_path} loads external resources: {audit.remote_resources[:5]}")
+    unapproved_resources = [
+        resource for resource in audit.remote_resources
+        if not (resource[0] == "stylesheet" and resource[1].startswith("https://fonts.googleapis.com/css2?family=Vazirmatn"))
+    ]
+    if unapproved_resources:
+        raise ValueError(f"{relative_path} loads unexpected external resources: {unapproved_resources[:5]}")
     external_css = re.compile(r'''(?:@import\s+(?:url\()?[^;]*?(?:https?:)?//|url\(\s*[\"']?(?:https?:)?//)''', re.I)
     if any(external_css.search(style) for style in audit.styles):
         raise ValueError(f"{relative_path} contains an external CSS import or asset")
@@ -231,51 +236,42 @@ def main():
         raise ValueError("CNAME must contain atavision.ir")
 
     release = json.loads((ROOT / "site-release.json").read_text(encoding="utf-8"))
-    archive_bytes = (ROOT / ARCHIVE_NAME).read_bytes()
-    archive_hash = hashlib.sha256(archive_bytes).hexdigest()
     site_bytes = (ROOT / "index.html").read_bytes()
+    source_index = (ROOT / "web-source/index.html").read_bytes()
+    built_index = (ROOT / "web-source/dist/index.html").read_bytes()
+    old_download = (ROOT / ARCHIVE_NAME).read_bytes()
     if (
-        release.get("siteVersion") != "88.0.0.13"
-        or release.get("sourceArchive") != ARCHIVE_NAME
+        release.get("siteVersion") != "88.0.0.3"
+        or release.get("sourceArchive") != SOURCE_ARCHIVE_NAME
         or release.get("publishedFile") != "index.html"
-        or release.get("deliveryMode") != "standalone-site-from-zip"
+        or release.get("deliveryMode") != "react-vite-build-from-drive-source"
     ):
-        raise ValueError("site-release.json does not identify the standalone site extracted from the selected ZIP")
+        raise ValueError("site-release.json does not identify the supplied Drive source website build")
     if release.get("sourceArchiveSha256") != EXPECTED_SOURCE_ZIP_SHA256 or release.get("sourceHtmlSha256") != EXPECTED_SOURCE_HTML_SHA256:
-        raise ValueError("The declared source package hashes do not match the selected offline release")
-    if release.get("publicFullResolutionArtIncluded") is not False or release.get("privateDriveFolderLinksIncluded") is not True:
-        raise ValueError("Release metadata must disclose the original Drive link and omitted full-resolution artwork")
-    if release.get("publishedBytes") != 8300491 or release.get("publishedSha256") != EXPECTED_SOURCE_HTML_SHA256:
-        raise ValueError("The root site must match the approved standalone HTML from the ZIP")
-    if len(site_bytes) != release.get("publishedBytes") or hashlib.sha256(site_bytes).hexdigest() != release.get("publishedSha256"):
+        raise ValueError("The declared source archive and HTML hashes do not match the supplied design package")
+    if hashlib.sha256(source_index).hexdigest() != EXPECTED_SOURCE_HTML_SHA256:
+        raise ValueError("web-source/index.html no longer matches the index entry from the supplied ZIP")
+    if release.get("publishedBytes") != len(site_bytes) or hashlib.sha256(site_bytes).hexdigest() != release.get("publishedSha256"):
         raise ValueError("index.html does not match its checked-in size and SHA-256")
+    if site_bytes != built_index:
+        raise ValueError("Published index.html differs from the reproducible Vite build")
+    if release.get("publicFullResolutionArtIncluded") is not False or release.get("privateDriveFolderLinksIncluded") is not False:
+        raise ValueError("The new website should not publish private Drive folder links or full-resolution art")
     if (
         release.get("archiveDownloadFile") != ARCHIVE_NAME
-        or release.get("archiveDownloadBytes") != len(archive_bytes)
-        or release.get("archiveDownloadSha256") != EXPECTED_SOURCE_ZIP_SHA256
-        or archive_hash != EXPECTED_SOURCE_ZIP_SHA256
+        or release.get("archiveDownloadBytes") != len(old_download)
+        or release.get("archiveDownloadSha256") != EXPECTED_DOWNLOAD_ZIP_SHA256
+        or hashlib.sha256(old_download).hexdigest() != EXPECTED_DOWNLOAD_ZIP_SHA256
     ):
-        raise ValueError("The optional direct ZIP download does not match the approved archive")
+        raise ValueError("The existing direct 88.0.0.13 ZIP download does not match its approved hash")
 
-    try:
-        with ZipFile(ROOT / ARCHIVE_NAME) as archive:
-            corrupt_member = archive.testzip()
-            if corrupt_member:
-                raise ValueError(f"The public ZIP contains a corrupt member: {corrupt_member}")
-            packaged_html = archive.read(ARCHIVE_HTML_NAME)
-    except KeyError as error:
-        raise ValueError(f"The public ZIP is missing its standalone HTML: {error}") from error
-    if site_bytes != packaged_html or hashlib.sha256(packaged_html).hexdigest() != EXPECTED_SOURCE_HTML_SHA256:
-        raise ValueError("The root site must be byte-identical to the standalone HTML inside the real ZIP")
-
-    fa_html, fa = load_page("index.html", "fa", None, None)
-    if len(fa.webp_previews) != 88 or any(width > 960 or height > 600 for width, height in fa.webp_previews):
-        raise ValueError("The standalone page must contain the approved 88 low-resolution WebP previews")
-    all_webp = embedded_webp_dimensions(fa_html)
-    for srcdoc in fa.srcdocs:
-        all_webp.extend(embedded_webp_dimensions(srcdoc))
-    if not all_webp or any(width > 2048 or height > 2048 for width, height in all_webp):
-        raise ValueError("The published site must not contain full-resolution private WebP images")
+    fa_html, fa = load_page("index.html", "fa", SITE_URL, None)
+    if fa.private_drive_folder_link:
+        raise ValueError("The rebuilt website must not contain a private Drive folder link")
+    source_data = (ROOT / "web-source/src/data.ts").read_text(encoding="utf-8")
+    version_match = re.search(r'export const VERSION = "([^"]+)"', source_data)
+    if not version_match or version_match.group(1) != release.get("siteVersion"):
+        raise ValueError("The site version in the manifest must match the imported React source")
 
     load_page(
         "en/index.html", "en", EN_URL,
@@ -290,8 +286,8 @@ def main():
     if sitemap.tag != "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset" or locations != [SITE_URL, EN_URL]:
         raise ValueError("sitemap.xml must list the Persian and English URLs exactly once")
 
-    print("Static site checks passed: the Persian root is byte-identical to the standalone HTML from the approved ZIP.")
-    print(f"The original ZIP is also available as /{ARCHIVE_NAME} ({len(archive_bytes)} bytes); its Drive folder URL remains inside the package.")
+    print("Site checks passed: index.html matches the Vite build from the supplied 'واقعي' source ZIP; static metadata, links and source hashes are valid.")
+    print(f"The earlier 88.0.0.13 offline ZIP remains available at /{ARCHIVE_NAME}; the rebuilt app source itself is 88.0.0.3.")
 
 
 if __name__ == "__main__":

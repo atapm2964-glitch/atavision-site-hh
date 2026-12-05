@@ -10,20 +10,11 @@ const __dirname = path.dirname(__filename);
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: "/",
-  plugins: [react(), tailwindcss(), viteSingleFile()],
-  build: {
-    outDir: "dist",
-    emptyOutDir: true,
-    assetsInlineLimit: 10_000_000,
-  },
   server: {
     host: "0.0.0.0",
     allowedHosts: [".e2b.app"],
   },
-  preview: {
-    allowedHosts: [".e2b.app"],
-  },
+  plugins: [react(), tailwindcss(), viteSingleFile()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),
