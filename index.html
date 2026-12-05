@@ -4,7 +4,7 @@
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
  <meta name="color-scheme" content="dark light">
- <meta name="theme-color" content="#f1f2f8">
+ <meta name="theme-color" content="#e9f1fa">
  <meta name="description" content="عطاویژن (AtaVision)، برنامهٔ فارسی فیزیک دهم تا دوازدهم با تمرین و آزمون. درس‌ها پس از دریافت فایل‌ها آفلاین‌اند؛ فهرست کتاب‌ها به اینترنت نیاز دارد.">
   <link rel="canonical" href="https://atavision.ir/">
   <link rel="alternate" hreflang="fa-IR" href="https://atavision.ir/">
@@ -404,6 +404,92 @@ html[data-theme=dark] .pill-button.pink{background:var(--accent);color:#0d2034}
 /* END: AtaVision 88.0.0.03 app-theme parity layer */
 
 .single-file-note{margin:22px 0 0;padding:16px 20px;border:2px solid var(--border);border-radius:16px;background:var(--panel);color:var(--ink);font-size:13px;line-height:2;box-shadow:3px 4px 0 var(--shadow)}.single-file-note a{display:inline-block;margin-inline-start:6px;color:var(--ink);font-weight:900;text-decoration:underline;text-decoration-color:var(--cyan);text-decoration-thickness:2px;text-underline-offset:4px}
+
+
+/* AtaVision 88.0.0.3 — navy refresh.
+   Site artwork is hue-shifted in CSS only; source images remain unchanged. */
+:root,html[data-theme=dark]{
+ color-scheme:dark;
+ --page:#07162b;--ink:#f3f7ff;--sub:#d2deef;--muted:#b3c5dd;
+ --panel:#102a49;--panel-alt:#173755;--border:#315273;
+ --field:#142f50;--field-text:#f4f8ff;--field-placeholder:#b9cbe0;
+ --yellow:#9be4ff;--pink:#195780;--cyan:#63c7f0;
+ --accent:#54bbed;--accent-strong:#91dcff;--accent-soft:#173e60;
+ --accent-hover-bg:#1d6690;--accent-hover-text:#fff;
+ --focus:#c8edff;--footer:#041226;--pattern:rgba(185,217,255,.035);--shadow:#020918;
+ --tint-rgb:72,162,213;--radius:24px;
+ --content-shadow:0 2px 5px rgba(0,0,0,.14),0 16px 42px rgba(1,11,24,.36);
+ --chrome-fill:rgba(9,28,50,.86);--chrome-border:rgba(145,191,231,.31);
+ --chrome-shadow:0 14px 40px rgba(0,7,20,.42);--glass-rim:rgba(214,236,255,.38)
+}
+html[data-theme=light]{
+ color-scheme:light;
+ --page:#e9f1fa;--ink:#142b47;--sub:#294663;--muted:#4e6683;
+ --panel:#f8fbff;--panel-alt:#e3edf8;--border:#9bb1ca;
+ --field:#fff;--field-text:#142b47;--field-placeholder:#526b88;
+ --yellow:#d8f2ff;--pink:#174d78;--cyan:#0d6b91;
+ --accent:#248fba;--accent-strong:#0e557b;--accent-soft:#dceef8;
+ --accent-hover-bg:#0e557b;--accent-hover-text:#fff;
+ --focus:#075caf;--footer:#06172d;--pattern:rgba(12,42,73,.05);--shadow:#98abc1;
+ --tint-rgb:45,138,186;--radius:24px;
+ --content-shadow:0 2px 5px rgba(18,42,70,.04),0 14px 36px rgba(18,42,70,.11);
+ --chrome-fill:rgba(249,252,255,.91);--chrome-border:rgba(60,93,132,.27);
+ --chrome-shadow:0 10px 30px rgba(9,33,61,.14);--glass-rim:rgba(255,255,255,.88)
+}
+body{
+ background-color:var(--page)!important;
+ background-image:radial-gradient(ellipse 55% 32% at 88% 0%,rgba(73,137,198,.16),transparent 84%),radial-gradient(ellipse 48% 39% at 1% 50%,rgba(44,104,159,.12),transparent 82%),linear-gradient(160deg,#07162b,#091d36 58%,#07162b)!important;
+ background-attachment:fixed!important;color:var(--ink)!important
+}
+html[data-theme=light] body{
+ background-color:var(--page)!important;
+ background-image:radial-gradient(ellipse 60% 35% at 90% 0%,rgba(78,151,210,.13),transparent 82%),radial-gradient(ellipse 54% 44% at 4% 93%,rgba(105,165,211,.10),transparent 82%),linear-gradient(160deg,#f2f7fc,#e5eef8 58%,#eef4fa)!important
+}
+::selection{background:#83d9fa;color:#06172b}
+:focus-visible{outline-color:var(--focus)}
+.outlined{border-color:var(--border)!important;box-shadow:var(--content-shadow)!important}
+.site-header,.nav-pill,.round-control{
+ background:var(--chrome-fill);border-color:var(--chrome-border);box-shadow:var(--chrome-shadow);
+ backdrop-filter:blur(24px) saturate(130%);-webkit-backdrop-filter:blur(24px) saturate(130%)
+}
+.site-header{border-bottom:1px solid var(--chrome-border)}
+.brand img,.footer-brand img{border-color:var(--chrome-border);box-shadow:0 6px 16px rgba(2,18,38,.3)}
+.brand strong{color:var(--accent-strong);text-shadow:none}
+.nav-pill a.nav-current{background:var(--accent-soft);color:var(--accent-strong);border:1px solid var(--chrome-border);padding:7px 14px}
+.search-trigger{background:#67c9ee;color:#06172b}
+.account-cta{background:#48b6dc;color:#06172b;border-color:#84d7f2;box-shadow:0 8px 22px rgba(2,23,43,.35)}
+html[data-theme=light] .account-cta{background:#174f79;color:#fff;border-color:#527da5}
+.hero-panel{
+ background-color:#0b2341!important;
+ background-image:radial-gradient(circle at 14% 18%,rgba(102,199,238,.23),transparent 42%),radial-gradient(ellipse at 84% 90%,rgba(46,117,177,.17),transparent 44%),linear-gradient(135deg,#0b2341,#103b60)!important;
+ color:#f4f8ff;border-color:rgba(161,205,244,.42)!important;
+ box-shadow:0 22px 60px rgba(3,15,34,.34),inset 0 1px rgba(255,255,255,.12)!important
+}
+.hero-panel:after{background:radial-gradient(ellipse at 72% 0%,rgba(91,193,232,.15),transparent 58%)}
+.hero-eyebrow{color:#b9ebff}
+.hero h1{color:#f4f8ff;text-shadow:0 3px 18px rgba(0,12,31,.36)}
+.hero-highlight{background:#91e2ff;color:#071a32;border-color:rgba(231,249,255,.75);box-shadow:0 8px 23px rgba(0,12,31,.28)}
+.hero-subtitle{color:#d9e9f8}
+.hero-search{background:#071a33;border-color:#315d83;box-shadow:0 9px 28px rgba(0,8,23,.34)}
+.hero-search select,.hero-search input{background:#122f50;color:#f4f8ff;border-color:#416487}
+.hero-search input::placeholder{color:#c0d0e2}
+.hero-search button{background:#54bfe2;color:#06172b;border-color:#9ce6ff}
+.hero-search button:hover{background:#85daf2;color:#06172b}
+.hero-designer{background:#10385e;color:#eaf7ff;border-color:#477da8;box-shadow:0 7px 20px rgba(1,14,31,.3)}
+.hero-designer strong{color:#fff}
+.hero-note{color:#c5e7f4}
+.tab.is-selected{background:#1a5b88;color:#fff;border-color:#78bde1}
+.topic-card img,.learning-sidebar>a img,.hero-illustration,.compare-decoration img,.feature-art img{
+ filter:hue-rotate(-41deg) saturate(1.12) brightness(.88) contrast(1.04)
+}
+.topic-card a{border-color:var(--accent);}
+.platform-download,.platform-extra{background:#154f7c;color:#fff;border-color:#69afd5}
+.platform-download:hover,.platform-extra:hover{background:#1c6999;color:#fff}
+.site-footer{background:var(--footer);color:#e8f2ff}
+.footer-inner p,.footer-bottom{color:#c1d0e2}
+@media(prefers-reduced-motion:reduce){.topic-card img,.learning-sidebar>a img,.hero-illustration,.compare-decoration img,.feature-art img{filter:hue-rotate(-41deg) saturate(1.12) brightness(.88) contrast(1.04)}}
+
+.single-file-note{margin:22px 0 0;padding:16px 20px;border:2px solid var(--border);border-radius:16px;background:var(--panel);color:var(--ink);font-size:13px;line-height:2;box-shadow:3px 4px 0 var(--shadow)}.single-file-note a{display:inline-block;margin-inline-start:6px;color:var(--ink);font-weight:900;text-decoration:underline;text-decoration-color:var(--cyan);text-decoration-thickness:2px;text-underline-offset:4px}
 </style>
 
 
@@ -498,7 +584,7 @@ window.ATAVISION_RELEASES={"android":{"href":"https://drive.google.com/uc?export
  const root=document.documentElement;
  const themeButton=$('#theme-trigger');
  const themeMeta=$('meta[name="theme-color"]');
- const applyTheme=theme=>{root.dataset.theme=theme;themeMeta?.setAttribute('content',theme==='dark'?'#0d101a':'#f1f2f8')};
+ const applyTheme=theme=>{root.dataset.theme=theme;themeMeta?.setAttribute('content',theme==='dark'?'#07162b':'#e9f1fa')};
  try{applyTheme(localStorage.getItem('atavision-site-theme')==='dark'?'dark':'light')}catch{applyTheme('light')}
  function announce(message){const target=$('#toast');target.textContent=message;target.hidden=false;clearTimeout(announce.timer);announce.timer=setTimeout(()=>target.hidden=true,3600)}
  themeButton?.addEventListener('click',()=>{applyTheme(root.dataset.theme==='dark'?'light':'dark');try{localStorage.setItem('atavision-site-theme',root.dataset.theme)}catch{};announce(root.dataset.theme==='light'?'حالت روشن فعال شد.':'حالت تیره فعال شد.')});

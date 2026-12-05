@@ -148,6 +148,12 @@ if "/api/" in fa_html or "/api/" in en_html:
 if any(color not in fa_html.lower() for color in ("#f1f2f8", "#171a22", "#40e0d0", "#0d101a", "#7ae6da")):
     print("The Persian page is missing the verified light/dark theme-match palette.", file=sys.stderr)
     raise SystemExit(1)
+if (
+    "/* atavision 88.0.0.3 — navy refresh." not in fa_html.lower()
+    or any(color not in fa_html.lower() for color in ("#07162b", "#e9f1fa", "#102a49", "#248fba"))
+):
+    print("The Persian page is missing the source-matched navy appearance layer.", file=sys.stderr)
+    raise SystemExit(1)
 if not any("فیزیک" in title and "دهم" in title and "دوازدهم" in title for tag, title in fa.headings if tag == "h1"):
     print("The Persian page H1 must describe physics grades 10–12.", file=sys.stderr)
     raise SystemExit(1)
