@@ -35,10 +35,10 @@ export default function Chapters() {
               role="tab"
               aria-selected={f === x.id}
               onClick={() => setF(x.id)}
-              className={cn("relative rounded-xl px-5 py-2.5 text-sm font-bold transition-colors", f === x.id ? "text-white" : "muted hover:text-current")}
+              className={cn("relative rounded-full px-5 py-2.5 text-sm font-bold transition-colors", f === x.id ? "text-[var(--mainframe-contrast)]" : "muted hover:text-current")}
             >
               {f === x.id && (
-                <motion.span layoutId="chapter-pill" className="absolute inset-0 rounded-xl bg-gradient-to-l from-brand-600 to-accent-500 shadow-lg shadow-brand-500/30" transition={{ type: "spring", stiffness: 380, damping: 30 }} />
+                <motion.span layoutId="chapter-pill" className="absolute inset-0 rounded-full bg-[var(--mainframe-accent)] shadow-lg shadow-black/20" transition={{ type: "spring", stiffness: 380, damping: 30 }} />
               )}
               <span className="relative">{x.label}</span>
             </button>

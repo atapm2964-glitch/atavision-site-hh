@@ -70,8 +70,8 @@ function WaveField() {
           const boost = mouse.on ? Math.max(0, 1 - Math.hypot(x - mouse.x, y - mouse.y) / 170) : 0;
           const r = 1 + (a + 1) * 0.95 + boost * 2.6;
           const alpha = 0.1 + (a + 1) * 0.24 + boost * 0.55;
-          const hue = 240 - (x / w) * 62;
-          ctx.fillStyle = `hsla(${hue},${dark ? 88 : 72}%,${dark ? 70 : 46}%,${Math.min(alpha, 0.95)})`;
+          const shade = dark ? 255 : 24;
+          ctx.fillStyle = `rgba(${shade},${shade},${shade},${Math.min(alpha, 0.95)})`;
           ctx.beginPath();
           ctx.arc(x, y, r, 0, 6.2832);
           ctx.fill();
@@ -165,7 +165,7 @@ function Phone() {
             dir="rtl"
           >
             <div className="absolute left-1/2 top-3.5 z-10 h-5 w-20 -translate-x-1/2 rounded-full bg-black/80" />
-            <div className="relative flex h-full flex-col overflow-hidden rounded-[2.1rem] bg-gradient-to-b from-[#12183a] to-[#0a0e24] p-4 pt-10 text-white">
+            <div className="relative flex h-full flex-col overflow-hidden rounded-[2.1rem] bg-gradient-to-b from-[#171717] to-[#080808] p-4 pt-10 text-white">
               <div className="flex items-center justify-between text-[10px] text-white/60">
                 <span>فیزیک (۱) · تجربی</span>
                 <span dir="ltr">v{VERSION}</span>
@@ -174,12 +174,12 @@ function Phone() {
 
               {/* mini sim */}
               <div className="relative mt-3 h-40 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
-                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-cyan-400/35 to-indigo-500/35">
+                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-white/20 to-white/5">
                   <svg className="absolute -top-2 left-0 w-full" height="10" viewBox="0 0 120 10" preserveAspectRatio="none">
-                    <path d="M0 5 Q 10 0 20 5 T 40 5 T 60 5 T 80 5 T 100 5 T 120 5" fill="none" stroke="rgba(103,232,249,.9)" strokeWidth="1.6" strokeDasharray="60 60" className="animate-wave-move" />
+                    <path d="M0 5 Q 10 0 20 5 T 40 5 T 60 5 T 80 5 T 100 5 T 120 5" fill="none" stroke="rgba(255,255,255,.82)" strokeWidth="1.6" strokeDasharray="60 60" className="animate-wave-move" />
                   </svg>
                 </div>
-                <div className="animate-bob absolute left-1/2 top-[52px] h-12 w-12 -translate-x-1/2 rounded-lg bg-gradient-to-br from-violet-400 to-indigo-600 shadow-xl">
+                <div className="animate-bob absolute left-1/2 top-[52px] h-12 w-12 -translate-x-1/2 rounded-lg bg-gradient-to-br from-neutral-500 to-neutral-800 shadow-xl">
                   <span className="flex h-full items-center justify-center text-[11px] font-bold">۰٫۸</span>
                 </div>
               </div>
@@ -187,24 +187,24 @@ function Phone() {
               <div className="mt-3 grid grid-cols-2 gap-2 text-center">
                 <div className="rounded-xl bg-white/[0.06] p-2">
                   <div className="text-[9px] text-white/50">چگالی</div>
-                  <div className="text-base font-extrabold text-cyan-300">۰٫۸</div>
+                  <div className="text-base font-extrabold text-white">۰٫۸</div>
                 </div>
                 <div className="rounded-xl bg-white/[0.06] p-2">
                   <div className="text-[9px] text-white/50">وضعیت</div>
-                  <div className="text-base font-extrabold text-indigo-300">شناور</div>
+                  <div className="text-base font-extrabold text-white/75">شناور</div>
                 </div>
               </div>
 
               <div className="mt-3 space-y-2.5">
                 {[62, 38].map((p, i) => (
                   <div key={i} className="h-1.5 rounded-full bg-white/10" dir="ltr">
-                    <div className={i ? "h-full rounded-full bg-cyan-400" : "h-full rounded-full bg-indigo-400"} style={{ width: `${p}%` }} />
+                    <div className={i ? "h-full rounded-full bg-white/80" : "h-full rounded-full bg-white/45"} style={{ width: `${p}%` }} />
                   </div>
                 ))}
               </div>
 
               <div className="mt-auto flex justify-around rounded-2xl bg-white/[0.06] py-2.5 text-[10px] text-white/60">
-                <span className="font-bold text-cyan-300">فصل‌ها</span>
+                <span className="font-bold text-white">فصل‌ها</span>
                 <span>تمرین</span>
                 <span>آزمون</span>
               </div>
@@ -219,7 +219,7 @@ function Phone() {
           transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
           className={chip + " -right-12 top-16"}
         >
-          <Zap className="h-4 w-4 text-amber-400" />
+          <Zap className="h-4 w-4 text-white" />
           <span dir="ltr">F = m · a</span>
         </motion.div>
         <motion.div
@@ -237,7 +237,7 @@ function Phone() {
           transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
           className={chip + " -right-10 bottom-20"}
         >
-          <Check className="h-4 w-4 text-emerald-400" />
+          <Check className="h-4 w-4 text-white" />
           تمرین حل شد
         </motion.div>
       </motion.div>
