@@ -164,8 +164,8 @@ if "88.0.0.3" not in fa_html or "88.0.0.3" not in en_html:
 if "/api/" in fa_html or "/api/" in en_html:
     print("A static page references a server API.", file=sys.stderr)
     raise SystemExit(1)
-if any(color not in fa_html.lower() for color in ("#080808", "#f1f1f1", "#ffffff", "#171717", "#f5f5f5")):
-    print("The Persian page is missing the verified monochrome light/dark design palette.", file=sys.stderr)
+if any(color not in fa_html.lower() for color in ("#060914", "#f5f7ff", "#6366f1", "#22d3ee", "#ffffff")):
+    print("The Persian page is missing the reference light/dark indigo-and-cyan design palette.", file=sys.stderr)
     raise SystemExit(1)
 if "fonts.googleapis.com" in fa_html or "fonts.gstatic.com" in fa_html:
     print("The Persian page must serve its font locally without a third-party font request.", file=sys.stderr)

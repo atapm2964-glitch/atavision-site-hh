@@ -21,7 +21,7 @@ export function About() {
                 عطاویژن برنامه‌ای تعاملی برای مرور فیزیک پایه‌های دهم تا دوازدهم است. بخش‌های آموزشی پس از دریافت فایل‌های لازم آفلاین اجرا می‌شوند؛ فهرست کتاب‌ها به اینترنت نیاز دارد.
               </p>
               <div className="mt-8 flex items-center gap-4">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--mainframe-accent)] text-xl font-black text-[var(--mainframe-contrast)] shadow-lg shadow-black/20">ع</div>
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-accent-500 text-xl font-black text-white shadow-lg shadow-brand-500/30">ع</div>
                 <div>
                   <div className="muted text-xs">طراح و توسعه‌دهنده</div>
                   <div className="gradient-text text-xl font-black">عطا حسین پور معتمد</div>
@@ -33,9 +33,9 @@ export function About() {
               transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
               className="mx-auto flex h-40 w-40 items-center justify-center rounded-full border-2 border-dashed border-brand-400/40 md:h-48 md:w-48"
             >
-              <div className="flex h-28 w-28 items-center justify-center rounded-full bg-[var(--mainframe-accent)] shadow-2xl shadow-black/30 md:h-32 md:w-32">
+              <div className="flex h-28 w-28 items-center justify-center rounded-3xl bg-gradient-to-br from-brand-500 to-accent-500 shadow-2xl shadow-brand-500/40 md:h-32 md:w-32">
                 <motion.div animate={{ rotate: -360 }} transition={{ duration: 30, repeat: Infinity, ease: "linear" }}>
-                  <Atom className="h-14 w-14 text-[var(--mainframe-contrast)]" strokeWidth={1.5} />
+                  <Atom className="h-14 w-14 text-white" strokeWidth={1.5} />
                 </motion.div>
               </div>
             </motion.div>
@@ -65,7 +65,7 @@ export function Faq() {
                     className="flex w-full items-center justify-between gap-4 p-5 text-start text-base font-bold md:text-lg"
                   >
                     {f.q}
-                    <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-brand-500 transition-transform duration-300", isOpen && "rotate-45 bg-[var(--mainframe-accent)] text-[var(--mainframe-contrast)]")}>
+                    <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-brand-500 transition-transform duration-300", isOpen && "rotate-45 bg-brand-500 text-white")}>
                       <Plus className="h-5 w-5" />
                     </span>
                   </button>
