@@ -62,12 +62,10 @@ export default function Download() {
                       <a
                         key={a.label}
                         href={a.href}
-                        data-release={a.release}
-                        download={a.download}
-                        target={a.external ? "_blank" : undefined}
-                        rel={a.external ? "noreferrer noopener" : undefined}
+                        target="_blank"
+                        rel="noreferrer noopener"
                         className={cn(
-                          "inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold",
+                          "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold",
                           idx === 0 ? "btn-primary" : "card hover:-translate-y-0.5"
                         )}
                       >

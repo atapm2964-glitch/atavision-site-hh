@@ -9,7 +9,6 @@ const nav = [
   { href: "#download", label: "دریافت" },
   { href: "#books", label: "کتاب‌ها" },
   { href: "#faq", label: "پرسش‌ها" },
-  { href: "/en/", label: "English", lang: "en" },
 ];
 
 export function Logo({ className }: { className?: string }) {
@@ -57,8 +56,6 @@ export default function Header({ dark, toggle }: { dark: boolean; toggle: () => 
               <a
                 key={n.href}
                 href={n.href}
-                lang={n.lang}
-                hrefLang={n.lang}
                 className="muted rounded-lg px-3.5 py-2 text-sm font-semibold transition hover:bg-brand-500/10 hover:text-brand-500"
               >
                 {n.label}
@@ -110,8 +107,6 @@ export default function Header({ dark, toggle }: { dark: boolean; toggle: () => 
                   <a
                     key={n.href}
                     href={n.href}
-                    lang={n.lang}
-                    hrefLang={n.lang}
                     onClick={() => setOpen(false)}
                     className="rounded-xl px-4 py-3 font-semibold transition hover:bg-brand-500/10"
                   >

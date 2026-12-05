@@ -1,43 +1,7 @@
 import { animate, motion, useInView } from "motion/react";
-import { useEffect, useRef, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
 import { cn } from "../utils/cn";
 import { fa } from "../data";
-
-export function handleTabKeyDown<T extends string>(
-  event: ReactKeyboardEvent<HTMLButtonElement>,
-  current: T,
-  values: readonly T[],
-  select: (value: T) => void
-) {
-  const currentIndex = values.indexOf(current);
-  if (currentIndex < 0 || values.length === 0) return;
-
-  const rtl = window.getComputedStyle(event.currentTarget).direction === "rtl";
-  let nextIndex: number;
-  switch (event.key) {
-    case "ArrowRight":
-      nextIndex = (currentIndex + (rtl ? -1 : 1) + values.length) % values.length;
-      break;
-    case "ArrowLeft":
-      nextIndex = (currentIndex + (rtl ? 1 : -1) + values.length) % values.length;
-      break;
-    case "Home":
-      nextIndex = 0;
-      break;
-    case "End":
-      nextIndex = values.length - 1;
-      break;
-    default:
-      return;
-  }
-
-  event.preventDefault();
-  select(values[nextIndex]);
-  event.currentTarget
-    .closest('[role="tablist"]')
-    ?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[nextIndex]
-    ?.focus();
-}
 
 export function Reveal({
   children,

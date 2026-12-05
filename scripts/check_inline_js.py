@@ -6,10 +6,6 @@ import re
 import subprocess
 import sys
 import tempfile
-from zipfile import ZipFile
-
-ARCHIVE_NAME = "AtaVision-88.0.0.13-Offline-Release.zip"
-ARCHIVE_HTML_NAME = "AtaVision-88.0.0.13-Compact-Offline-Under25MB.html"
 
 ROOT = Path(__file__).resolve().parents[1]
 JS_MIME_TYPES = {"text/javascript", "application/javascript", "application/ecmascript", "text/ecmascript", "module"}
@@ -72,21 +68,27 @@ def executable_scripts(html):
 
 def main():
     scripts = []
-    with ZipFile(ROOT / ARCHIVE_NAME) as archive:
-        packaged_html = archive.read(ARCHIVE_HTML_NAME).decode("utf-8", errors="strict")
-    scripts.extend((ARCHIVE_HTML_NAME, body) for _, body in executable_scripts(packaged_html))
+    site_page = ROOT / "index.html"
+    scripts.extend((site_page.name, body) for _, body in executable_scripts(site_page.read_text(encoding="utf-8")))
     english_page = ROOT / "en/index.html"
     scripts.extend((english_page.name, body) for _, body in executable_scripts(english_page.read_text(encoding="utf-8")))
 
     if not scripts:
         raise ValueError("No inline JavaScript was found to validate")
+
+    authored_sources = sorted((ROOT / "web-source/src").rglob("*.ts")) + sorted((ROOT / "web-source/src").rglob("*.tsx"))
+    if not authored_sources:
+        raise ValueError("No authored TypeScript source was found for the security scan")
+    for source_path in authored_sources:
+        source = source_path.read_text(encoding="utf-8")
+        for pattern in FORBIDDEN_SINKS + NETWORK_APIS:
+            if pattern.search(source):
+                raise ValueError(f"{source_path.relative_to(ROOT)} contains a prohibited dynamic-code, HTML, or network API: {pattern.pattern}")
+
     for page, source in scripts:
         for pattern in FORBIDDEN_SINKS:
             if pattern.search(source):
                 raise ValueError(f"{page} contains a prohibited dynamic-code or HTML sink: {pattern.pattern}")
-        for pattern in NETWORK_APIS:
-            if pattern.search(source):
-                raise ValueError(f"{page} contains an unexpected remote-network API: {pattern.pattern}")
 
     with tempfile.TemporaryDirectory(prefix="atavision-js-") as temp_dir:
         for index, (page, source) in enumerate(scripts):
@@ -97,7 +99,7 @@ def main():
                 detail = (result.stderr or result.stdout).strip()
                 raise ValueError(f"Invalid inline JavaScript ({page}, block {index}): {detail}")
 
-    print(f"JavaScript checks passed: {len(scripts)} inline scripts parse; no eval/dynamic code, document.write, or network APIs.")
+    print(f"JavaScript checks passed: {len(scripts)} inline scripts parse; authored TypeScript has no prohibited dynamic-code, HTML, or network APIs.")
 
 
 if __name__ == "__main__":

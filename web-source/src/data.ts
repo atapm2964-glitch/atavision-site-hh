@@ -98,16 +98,6 @@ export const books = [
   { grade: "دوازدهم · ریاضی", name: "فیزیک (۳)", code: "112209" },
 ];
 
-export type ReleaseKey = "html" | "android" | "iphone_pwa" | "iphone_native" | "windows";
-
-export interface PlatformAction {
-  label: string;
-  href: string;
-  release: ReleaseKey;
-  download?: string;
-  external?: boolean;
-}
-
 export interface Platform {
   key: "web" | "android" | "ios" | "windows";
   no: string;
@@ -115,41 +105,11 @@ export interface Platform {
   tag: string;
   icon: LucideIcon;
   desc: string;
-  actions: PlatformAction[];
+  actions: { label: string; href: string }[];
 }
 
-const driveDownload = (id: string) => `https://drive.google.com/uc?export=download&id=${id}`;
-
-export const RELEASES = {
-  android: {
-    id: "1VbUhtgcnAlP140LE-K_XW9uBvAciEKdo",
-    href: driveDownload("1VbUhtgcnAlP140LE-K_XW9uBvAciEKdo"),
-    bytes: 64433724,
-    sha256: "b3ae48e43fda8a69e87bd3769082761ac8eb1de335008395fddd7e30ab4392a2",
-    label: "APK اندروید",
-  },
-  iphone_pwa: {
-    id: "1wXgZhNMnAMqcA733nZKvxtW6_8vwB3nu",
-    href: driveDownload("1wXgZhNMnAMqcA733nZKvxtW6_8vwB3nu"),
-    bytes: 63907397,
-    sha256: "a696bfaad78877b16d81ea8b613f709669dcfd50f0c6728f67bc10dbcf47743b",
-    label: "بستهٔ PWA آیفون",
-  },
-  iphone_native: {
-    id: "1vxAXTuLe93Y-PHnIBdGpev0irVzf7U3l",
-    href: driveDownload("1vxAXTuLe93Y-PHnIBdGpev0irVzf7U3l"),
-    bytes: 64228173,
-    sha256: "ba1037537319e4963694d2d829ef49571fa052947d0370e12790d25d1462ac7d",
-    label: "منبع Xcode آیفون",
-  },
-  windows: {
-    id: "1x2z_dZ17h6G3-vQT36Ph-XB5tWe0mLmA",
-    href: driveDownload("1x2z_dZ17h6G3-vQT36Ph-XB5tWe0mLmA"),
-    bytes: 117057760,
-    sha256: "33838616167229486f09a58987c379ce63d2ee1c7d818d6435375df675c74182",
-    label: "EXE قابل‌حمل Windows",
-  },
-} as const;
+/** لینک‌های واقعی دانلود را اینجا جایگزین کنید */
+const DL = SITE_URL + "/#download";
 
 export const platforms: Platform[] = [
   {
@@ -158,8 +118,8 @@ export const platforms: Platform[] = [
     title: "نسخهٔ وب",
     tag: "HTML",
     icon: Globe,
-    desc: "همین صفحهٔ مستقل را به‌صورت یک فایل HTML ذخیره کن. فایل کامل برنامه و آرشیو ۸۸ تصویر اصلی در ZIP جداگانه‌اند.",
-    actions: [{ label: "دانلود HTML مستقل", href: "./index.html", release: "html", download: "AtaVision-88.0.0.3-Website-Standalone.html" }],
+    desc: "همین سایت مستقل را به‌صورت یک فایل HTML ذخیره کن. این فایل شامل بستهٔ کامل برنامه و آرشیو ۸۸ تصویر اصلی نیست.",
+    actions: [{ label: "دانلود HTML مستقل", href: DL }],
   },
   {
     key: "android",
@@ -168,7 +128,7 @@ export const platforms: Platform[] = [
     tag: "APK",
     icon: Smartphone,
     desc: "APK برای ارتقا از نسخهٔ مرجع 8.8.8.8 ساخته شده است. امضای آن Debug است؛ نصب روی دستگاه واقعی در این بررسی آزموده نشده.",
-    actions: [{ label: "دریافت APK", href: RELEASES.android.href, release: "android", external: true }],
+    actions: [{ label: "دریافت APK", href: DL }],
   },
   {
     key: "ios",
@@ -178,8 +138,8 @@ export const platforms: Platform[] = [
     icon: TabletSmartphone,
     desc: "بستهٔ PWA برای میزبانی روی HTTPS است. ZIP منبع Xcode است، نه IPA آمادهٔ نصب.",
     actions: [
-      { label: "دریافت بستهٔ PWA", href: RELEASES.iphone_pwa.href, release: "iphone_pwa", external: true },
-      { label: "دریافت منبع Xcode", href: RELEASES.iphone_native.href, release: "iphone_native", external: true },
+      { label: "دریافت بستهٔ PWA", href: DL },
+      { label: "دریافت منبع Xcode", href: DL },
     ],
   },
   {
@@ -189,7 +149,7 @@ export const platforms: Platform[] = [
     tag: "EXE",
     icon: Monitor,
     desc: "EXE قابل‌حمل ۶۴بیتی است و به WebView2 Runtime نصب‌شده نیاز دارد.",
-    actions: [{ label: "دریافت EXE", href: RELEASES.windows.href, release: "windows", external: true }],
+    actions: [{ label: "دریافت EXE", href: DL }],
   },
 ];
 

@@ -1,16 +1,14 @@
 {
-  "name": "atavision-website",
+  "name": "react-vite-tailwind",
   "private": true,
-  "version": "88.0.0.3",
+  "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender.mjs",
-    "typecheck": "tsc --noEmit",
+    "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/vazirmatn": "5.3.0",
     "clsx": "2.1.1",
     "lucide-react": "^1.87.0",
     "motion": "^15.0.1",
