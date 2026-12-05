@@ -17,6 +17,10 @@ export default defineConfig({
     emptyOutDir: true,
     assetsInlineLimit: 10_000_000,
   },
+  server: {
+    host: "0.0.0.0",
+    allowedHosts: [".e2b.app"],
+  },
   preview: {
     allowedHosts: [".e2b.app"],
   },

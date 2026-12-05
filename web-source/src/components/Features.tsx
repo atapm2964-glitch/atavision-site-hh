@@ -5,7 +5,7 @@ import { cn } from "../utils/cn";
 
 function IconBox({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--mainframe-accent)] text-[var(--mainframe-contrast)] shadow-lg shadow-black/20">
+    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-accent-500 text-white shadow-lg shadow-brand-500/30">
       {children}
     </div>
   );
@@ -16,8 +16,8 @@ function MiniWave() {
     <svg viewBox="0 0 400 90" className="mt-6 w-full" aria-hidden>
       <defs>
         <linearGradient id="fw" x1="0" x2="1">
-          <stop offset="0" stopColor="#ffffff" />
-          <stop offset="1" stopColor="#9ca3af" />
+          <stop offset="0" stopColor="#6366f1" />
+          <stop offset="1" stopColor="#22d3ee" />
         </linearGradient>
       </defs>
       {[0, 1, 2].map((i) => (
@@ -140,7 +140,7 @@ export default function Features() {
                   key={i}
                   className={cn(
                     "flex h-14 w-14 items-center justify-center rounded-2xl border hairline",
-                    i === 0 ? "bg-[var(--mainframe-accent)] text-[var(--mainframe-contrast)]" : "bg-[var(--card)] text-[var(--text)]"
+                    i === 0 ? "bg-amber-100 text-amber-600" : "bg-slate-900 text-indigo-300"
                   )}
                 >
                   <I className="h-6 w-6" />

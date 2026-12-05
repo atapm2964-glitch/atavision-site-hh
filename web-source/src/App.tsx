@@ -31,35 +31,35 @@ export default function App() {
     } catch {
       /* storage unavailable */
     }
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#080808" : "#f1f1f1");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#060914" : "#f5f7ff");
   }, [dark, themeReady]);
 
   return (
     <MotionConfig reducedMotion="user">
       <>
-      <a
-        href="#main"
-        className="sr-only z-[60] rounded-full bg-[var(--mainframe-accent)] px-4 py-2 font-bold text-[var(--mainframe-contrast)] focus:not-sr-only focus:fixed focus:right-4 focus:top-4"
-      >
-        پرش به محتوای اصلی
-      </a>
-      <div className="aurora" aria-hidden>
-        <span />
-        <span />
-        <span />
-      </div>
-      <div className="noise" aria-hidden />
+        <a
+          href="#main"
+          className="sr-only z-[60] rounded-xl bg-brand-600 px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:right-4 focus:top-4"
+        >
+          پرش به محتوای اصلی
+        </a>
+        <div className="aurora" aria-hidden>
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="noise" aria-hidden />
 
-      <Header dark={dark} toggle={() => setDark((d) => !d)} />
-      <main id="main">
-        <Hero />
-        <Features />
-        <Container id="lab">
-          <SectionHeading
-            eyebrow="INTERACTIVE LAB"
-            title={
-              <>
-                آزمایشگاهی که <span className="gradient-text">توی جیبته</span>
+        <Header dark={dark} toggle={() => setDark((d) => !d)} />
+        <main id="main">
+          <Hero />
+          <Features />
+          <Container id="lab">
+            <SectionHeading
+              eyebrow="INTERACTIVE LAB"
+              title={
+                <>
+                  آزمایشگاهی که <span className="gradient-text">توی جیبته</span>
               </>
             }
             desc="چند نمونه از مدل‌های برنامه را همین‌جا امتحان کن؛ کمیت‌ها را تغییر بده و نتیجه را همان لحظه ببین."
