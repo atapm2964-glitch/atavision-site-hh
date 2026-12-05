@@ -1,35 +1,48 @@
 import { AnimatePresence, motion } from "motion/react";
-import { Check, Copy, ExternalLink } from "lucide-react";
-import { useState } from "react";
+import { Check, Copy, ExternalLink, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { Container, Reveal, SectionHeading, Spot } from "./ui";
 import { books, faDigits } from "../data";
 
 function CodeCopy({ code }: { code: string }) {
-  const [done, setDone] = useState(false);
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (resetTimer.current) clearTimeout(resetTimer.current);
+  }, []);
+
   const copy = async () => {
+    let nextStatus: "copied" | "failed" = "failed";
     try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
       await navigator.clipboard.writeText(code);
+      nextStatus = "copied";
     } catch {
-      /* clipboard unavailable */
+      /* The live status below reports that copying was unavailable. */
     }
-    setDone(true);
-    setTimeout(() => setDone(false), 1600);
+    setStatus(nextStatus);
+    if (resetTimer.current) clearTimeout(resetTimer.current);
+    resetTimer.current = setTimeout(() => setStatus("idle"), 1600);
   };
+
+  const announcement = status === "copied" ? `کد کتاب ${code} کپی شد` : status === "failed" ? `کپی کد کتاب ${code} ناموفق بود` : "";
   return (
     <button
       onClick={copy}
-      aria-label={`کپی کد کتاب ${code}`}
+      aria-label={announcement || `کپی کد کتاب ${code}`}
       className="group flex items-center gap-2.5 rounded-xl border px-3.5 py-2 transition hover:border-brand-400 hairline"
       dir="ltr"
     >
       <span className="font-mono text-lg font-black tracking-wider text-brand-600 dark:text-accent-400">{code}</span>
       <span className="relative h-4 w-4">
         <AnimatePresence mode="wait" initial={false}>
-          <motion.span key={done ? "c" : "x"} initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} className="absolute inset-0">
-            {done ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="muted h-4 w-4 transition group-hover:text-brand-500" />}
+          <motion.span key={status} initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} className="absolute inset-0">
+            {status === "copied" ? <Check className="h-4 w-4 text-emerald-500" /> : status === "failed" ? <X className="h-4 w-4 text-rose-500" /> : <Copy className="muted h-4 w-4 transition group-hover:text-brand-500" />}
           </motion.span>
         </AnimatePresence>
       </span>
+      <span className="sr-only" role="status" aria-live="polite">{announcement}</span>
     </button>
   );
 }

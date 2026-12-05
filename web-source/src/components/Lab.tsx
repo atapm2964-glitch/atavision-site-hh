@@ -2,6 +2,7 @@ import { LayoutGroup, motion, AnimatePresence } from "motion/react";
 import { Scale, Zap, Gauge, Waves } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { cn } from "../utils/cn";
+import { handleTabKeyDown } from "./ui";
 import { fa } from "../data";
 
 /* ---------- shared bits ---------- */
@@ -411,12 +412,17 @@ export default function Lab() {
       </div>
       <div className="p-5 md:p-9">
         <LayoutGroup>
-          <div role="tablist" aria-label="انتخاب مدل" className="mx-auto mb-10 flex w-fit max-w-full flex-wrap justify-center gap-1.5 rounded-2xl border p-1.5 hairline" style={{ background: "var(--card)" }}>
+          <div role="tablist" aria-label="انتخاب مدل" aria-orientation="horizontal" className="mx-auto mb-10 flex w-fit max-w-full flex-wrap justify-center gap-1.5 rounded-2xl border p-1.5 hairline" style={{ background: "var(--card)" }}>
             {tabs.map(({ id, label, Icon }) => (
               <button
                 key={id}
+                id={`lab-tab-${id}`}
+                type="button"
                 role="tab"
+                aria-controls="lab-panel"
                 aria-selected={tab === id}
+                tabIndex={tab === id ? 0 : -1}
+                onKeyDown={(event) => handleTabKeyDown(event, tab, tabs.map((item) => item.id), setTab)}
                 onClick={() => setTab(id)}
                 className={cn("relative flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-colors", tab === id ? "text-white" : "muted hover:text-current")}
               >
@@ -430,7 +436,17 @@ export default function Lab() {
           </div>
         </LayoutGroup>
         <AnimatePresence mode="wait">
-          <motion.div key={tab} role="tabpanel" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.25 }}>
+          <motion.div
+            id="lab-panel"
+            key={tab}
+            role="tabpanel"
+            aria-labelledby={`lab-tab-${tab}`}
+            tabIndex={0}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.25 }}
+          >
             <Active />
           </motion.div>
         </AnimatePresence>

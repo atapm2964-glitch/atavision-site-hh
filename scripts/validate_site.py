@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import sys
+from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,9 +61,36 @@ class DocumentAudit(HTMLParser):
         self.script_text = ""
         self.release_links = {}
         self.english_switch = False
+        self.ids = set()
+        self.duplicate_ids = set()
+        self.fragment_links = []
+        self.unsafe_blank_links = []
+        self.unsafe_schemes = []
+        self.tabs = []
+        self.tabpanels = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        element_id = attrs.get("id")
+        if element_id:
+            if element_id in self.ids:
+                self.duplicate_ids.add(element_id)
+            self.ids.add(element_id)
+        if attrs.get("role") == "tab":
+            self.tabs.append(attrs)
+        elif attrs.get("role") == "tabpanel":
+            self.tabpanels.append(attrs)
+        if tag == "a":
+            href = attrs.get("href", "")
+            scheme = urlsplit(href).scheme.lower()
+            if scheme and scheme not in {"http", "https", "mailto", "tel"}:
+                self.unsafe_schemes.append(href)
+            if href.startswith("#") and len(href) > 1:
+                self.fragment_links.append(unquote(href[1:]))
+            if attrs.get("target", "").lower() == "_blank":
+                rel = set((attrs.get("rel") or "").lower().split())
+                if "noopener" not in rel:
+                    self.unsafe_blank_links.append(href)
         if tag == "html":
             self.lang = attrs.get("lang")
         elif tag == "title":
@@ -118,6 +146,23 @@ def load_page(relative_path, expected_lang, expected_canonical, alternate_urls):
     audit = DocumentAudit()
     audit.feed(text)
     audit.close()
+    if audit.duplicate_ids:
+        raise ValueError(f"{relative_path} contains duplicate IDs: {', '.join(sorted(audit.duplicate_ids))}")
+    missing_fragments = sorted(set(audit.fragment_links) - audit.ids)
+    if missing_fragments:
+        raise ValueError(f"{relative_path} contains broken in-page links: {', '.join('#' + item for item in missing_fragments)}")
+    if audit.unsafe_blank_links:
+        raise ValueError(f"{relative_path} has target=_blank links without rel=noopener: {', '.join(audit.unsafe_blank_links)}")
+    if audit.unsafe_schemes:
+        raise ValueError(f"{relative_path} contains unsafe link schemes: {', '.join(audit.unsafe_schemes)}")
+    tab_ids = {tab.get("id") for tab in audit.tabs if tab.get("id")}
+    panel_ids = {panel.get("id") for panel in audit.tabpanels if panel.get("id")}
+    if any(tab.get("aria-selected") not in {"true", "false"} for tab in audit.tabs):
+        raise ValueError(f"{relative_path} has a tab without aria-selected state")
+    if any(not tab.get("id") or not set((tab.get("aria-controls") or "").split()) <= panel_ids for tab in audit.tabs):
+        raise ValueError(f"{relative_path} has a tab without a valid controlled tab panel")
+    if any(panel.get("aria-labelledby") not in tab_ids for panel in audit.tabpanels):
+        raise ValueError(f"{relative_path} has a tab panel without a valid labelled tab")
     if audit.lang != expected_lang:
         raise ValueError(f"{relative_path} must declare lang={expected_lang!r}")
     if not audit.title.strip() or len(audit.descriptions) != 1 or not audit.descriptions[0].strip():
