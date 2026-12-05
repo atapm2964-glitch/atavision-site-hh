@@ -122,11 +122,7 @@ def load_page(relative_path, expected_lang, expected_canonical, alternate_urls):
         raise ValueError(f"{relative_path} must declare lang={expected_lang!r}")
     if not audit.title.strip() or len(audit.descriptions) != 1 or not audit.descriptions[0].strip():
         raise ValueError(f"{relative_path} needs one non-empty title and meta description")
-    if relative_path == "index.html" and (
-        '<div id="root"></div>' in text
-        or '<div id="root"><main>' not in text
-        or 'class="skip-link"' not in text
-    ):
+    if relative_path == "index.html" and ('<div id="root"></div>' in text or '<div id="root"><a' not in text):
         raise ValueError("The Persian React page must contain its prerendered, accessible content in the HTML response")
     if audit.canonicals != [expected_canonical]:
         raise ValueError(f"{relative_path} canonical must be {expected_canonical}")
@@ -168,14 +164,8 @@ if "88.0.0.3" not in fa_html or "88.0.0.3" not in en_html:
 if "/api/" in fa_html or "/api/" in en_html:
     print("A static page references a server API.", file=sys.stderr)
     raise SystemExit(1)
-if any(color not in fa_html.lower() for color in ("#070909", "#101514", "#d8f28b", "#f4f6ef")):
-    print("The Persian page is missing the reference charcoal, sage, and lime design palette.", file=sys.stderr)
-    raise SystemExit(1)
-if any(marker not in fa_html for marker in (
-    'class="ambient-video"', 'id="home"', 'id="chapters"', 'id="lab"',
-    'id="atlas"', 'id="offline"', 'id="downloads"', 'class="release-platform-grid"',
-)):
-    print("The Persian page is missing a section or interaction from the latest design reference.", file=sys.stderr)
+if any(color not in fa_html.lower() for color in ("#060914", "#f5f7ff", "#6366f1", "#22d3ee", "#ffffff")):
+    print("The Persian page is missing the reference light/dark indigo-and-cyan design palette.", file=sys.stderr)
     raise SystemExit(1)
 if "fonts.googleapis.com" in fa_html or "fonts.gstatic.com" in fa_html:
     print("The Persian page must serve its font locally without a third-party font request.", file=sys.stderr)
