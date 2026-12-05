@@ -12,15 +12,17 @@ permissions:
 
 jobs:
   validate:
-    name: Build and validate the static 88.0.0.11 site
+    name: Build and validate static bilingual site
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          python-version: "3.11"
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web-source/package-lock.json
       - name: Rebuild and validate deployment files
         run: |
           before="$(sha256sum index.html | cut -d ' ' -f 1)"
