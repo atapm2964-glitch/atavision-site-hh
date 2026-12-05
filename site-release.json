@@ -4,8 +4,8 @@
   "sourceArchiveSha256": "aa3e3a134017d448f26586dc8b914407653994abf87a57024939ecf09f667705",
   "sourceHtmlSha256": "3203b801f30c36fe22c4d6f9c32d4c7252dae481efea31dd9e3fe42cdac32d5f",
   "publishedFile": "index.html",
-  "publishedBytes": 8301234,
-  "publishedSha256": "5e0d4cf78b79d1e0ec264c1941a03f3254bff20589dd6f890338fdffc61a7db6",
+  "publishedBytes": 8300491,
+  "publishedSha256": "3203b801f30c36fe22c4d6f9c32d4c7252dae481efea31dd9e3fe42cdac32d5f",
   "publicFullResolutionArtIncluded": false,
-  "privateDriveFolderLinksIncluded": false
+  "privateDriveFolderLinksIncluded": true
 }
