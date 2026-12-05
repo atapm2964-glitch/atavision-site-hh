@@ -9,6 +9,7 @@ import re
 import sys
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE_URL = "https://atavision.ir/"
@@ -16,7 +17,9 @@ EN_URL = SITE_URL + "en/"
 SITEMAP_URL = SITE_URL + "sitemap.xml"
 EXPECTED_SOURCE_ZIP_SHA256 = "aa3e3a134017d448f26586dc8b914407653994abf87a57024939ecf09f667705"
 EXPECTED_SOURCE_HTML_SHA256 = "3203b801f30c36fe22c4d6f9c32d4c7252dae481efea31dd9e3fe42cdac32d5f"
-REQUIRED_FILES = ("index.html", "en/index.html", "CNAME", ".nojekyll", "robots.txt", "sitemap.xml", "site-release.json")
+ARCHIVE_NAME = "AtaVision-88.0.0.13-Offline-Release.zip"
+ARCHIVE_HTML_NAME = "AtaVision-88.0.0.13-Compact-Offline-Under25MB.html"
+REQUIRED_FILES = ("index.html", ARCHIVE_NAME, "en/index.html", "CNAME", ".nojekyll", "robots.txt", "sitemap.xml", "site-release.json")
 
 
 class DocumentAudit(HTMLParser):
@@ -166,9 +169,9 @@ def embedded_webp_dimensions(text):
     return dimensions
 
 
-def load_page(relative_path, expected_lang, expected_canonical, alternate_urls):
+def load_page(relative_path, expected_lang, expected_canonical, alternate_urls, source_text=None):
     page_path = ROOT / relative_path
-    text = page_path.read_text(encoding="utf-8", errors="strict")
+    text = source_text if source_text is not None else page_path.read_text(encoding="utf-8", errors="strict")
     if "<!doctype html>" not in text[:512].lower() or "</html>" not in text[-2048:].lower():
         raise ValueError(f"{relative_path} is not a complete HTML document")
     audit = DocumentAudit()
@@ -228,35 +231,54 @@ def main():
         raise ValueError("CNAME must contain atavision.ir")
 
     release = json.loads((ROOT / "site-release.json").read_text(encoding="utf-8"))
-    html_bytes = (ROOT / "index.html").read_bytes()
+    archive_bytes = (ROOT / ARCHIVE_NAME).read_bytes()
+    archive_hash = hashlib.sha256(archive_bytes).hexdigest()
     if (
         release.get("siteVersion") != "88.0.0.13"
-        or release.get("sourceArchive") != "AtaVision-88.0.0.13-Offline-Release.zip"
-        or release.get("publishedFile") != "index.html"
+        or release.get("sourceArchive") != ARCHIVE_NAME
+        or release.get("publishedFile") != ARCHIVE_NAME
+        or release.get("deliveryMode") != "zip-download-at-root"
     ):
-        raise ValueError("site-release.json does not identify the approved 88.0.0.13 offline HTML")
+        raise ValueError("site-release.json does not identify the approved ZIP-at-root delivery")
     if release.get("sourceArchiveSha256") != EXPECTED_SOURCE_ZIP_SHA256 or release.get("sourceHtmlSha256") != EXPECTED_SOURCE_HTML_SHA256:
-        raise ValueError("The declared source package hashes do not match the inspected offline release")
-    if release.get("publicFullResolutionArtIncluded") is not False or release.get("privateDriveFolderLinksIncluded") is not True:
-        raise ValueError("Release metadata must document that the exact source HTML includes its original Drive folder link")
-    if release.get("publishedSha256") != EXPECTED_SOURCE_HTML_SHA256 or release.get("publishedBytes") != 8300491:
-        raise ValueError("The published HTML must be byte-identical to the approved HTML inside the selected ZIP")
-    if len(html_bytes) != release.get("publishedBytes") or hashlib.sha256(html_bytes).hexdigest() != release.get("publishedSha256"):
-        raise ValueError("index.html does not match its checked-in release size and SHA-256")
+        raise ValueError("The declared source package hashes do not match the selected offline release")
+    if release.get("publishedSha256") != EXPECTED_SOURCE_ZIP_SHA256 or release.get("publicFullResolutionArtIncluded") is not False:
+        raise ValueError("Published ZIP hash or artwork metadata is incorrect")
+    if release.get("privateDriveFolderLinksIncluded") is not True:
+        raise ValueError("Metadata must disclose the original Drive folder link embedded in the ZIP")
+    if len(archive_bytes) != release.get("publishedBytes") or archive_hash != release.get("publishedSha256"):
+        raise ValueError("The public ZIP does not match its checked-in size and SHA-256")
 
-    fa_html, fa = load_page("index.html", "fa", None, None)
-    en_html, _ = load_page(
-        "en/index.html", "en", EN_URL,
-        {"fa-IR": SITE_URL, "en": EN_URL, "x-default": SITE_URL},
-    )
+    redirect_html = (ROOT / "index.html").read_text(encoding="utf-8", errors="strict")
+    download_path = "/" + ARCHIVE_NAME
+    if download_path not in redirect_html or "http-equiv=\"refresh\"" not in redirect_html.lower():
+        raise ValueError("The root page must immediately redirect to the real ZIP filename")
+    if "drive.google.com/drive/folders/" in redirect_html:
+        raise ValueError("The redirect shell must not duplicate the source Drive folder URL")
+
+    try:
+        with ZipFile(ROOT / ARCHIVE_NAME) as archive:
+            corrupt_member = archive.testzip()
+            if corrupt_member:
+                raise ValueError(f"The public ZIP contains a corrupt member: {corrupt_member}")
+            html_bytes = archive.read(ARCHIVE_HTML_NAME)
+    except KeyError as error:
+        raise ValueError(f"The public ZIP is missing its standalone HTML: {error}") from error
+    if hashlib.sha256(html_bytes).hexdigest() != EXPECTED_SOURCE_HTML_SHA256 or len(html_bytes) != 8300491:
+        raise ValueError("The standalone HTML inside the public ZIP differs from the approved release")
+    fa_html, fa = load_page("index.html", "fa", None, None, html_bytes.decode("utf-8", errors="strict"))
     if len(fa.webp_previews) != 88 or any(width > 960 or height > 600 for width, height in fa.webp_previews):
-        raise ValueError("Only the 88 embedded low-resolution WebP previews may be published; full-resolution art packs stay private")
+        raise ValueError("The ZIP must contain the approved 88 low-resolution WebP previews")
     all_webp = embedded_webp_dimensions(fa_html)
     for srcdoc in fa.srcdocs:
         all_webp.extend(embedded_webp_dimensions(srcdoc))
     if not all_webp or any(width > 2048 or height > 2048 for width, height in all_webp):
-        raise ValueError("The published site must not contain full-resolution private WebP images")
+        raise ValueError("The ZIP must not contain full-resolution private WebP images")
 
+    load_page(
+        "en/index.html", "en", EN_URL,
+        {"fa-IR": SITE_URL, "en": EN_URL, "x-default": SITE_URL},
+    )
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     if f"Sitemap: {SITEMAP_URL}" not in robots or "User-agent: *" not in robots or "Allow: /" not in robots:
         raise ValueError(f"robots.txt must allow public crawling and point to {SITEMAP_URL}")
@@ -264,10 +286,10 @@ def main():
     namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locations = [node.text for node in sitemap.findall("sm:url/sm:loc", namespace)]
     if sitemap.tag != "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset" or locations != [SITE_URL, EN_URL]:
-        raise ValueError("sitemap.xml must list the Persian and English canonical URLs exactly once")
+        raise ValueError("sitemap.xml must list the root and English URLs exactly once")
 
-    print("Static release checks passed: index.html is byte-identical to the approved 88.0.0.13 ZIP entry; English page, links, accessibility alt text and sitemap are valid.")
-    print("No remote scripts/styles/images or full-resolution WebP images are published. The original Drive folder link is present; Drive permissions were not changed.")
+    print(f"ZIP-at-root checks passed: {ARCHIVE_NAME} is public ({len(archive_bytes)} bytes, SHA-256 verified); root redirects to its exact filename.")
+    print("The ZIP integrity and embedded HTML/assets are valid. It contains the original Drive folder URL; Drive permissions were not changed.")
 
 
 if __name__ == "__main__":

@@ -6,6 +6,10 @@ import re
 import subprocess
 import sys
 import tempfile
+from zipfile import ZipFile
+
+ARCHIVE_NAME = "AtaVision-88.0.0.13-Offline-Release.zip"
+ARCHIVE_HTML_NAME = "AtaVision-88.0.0.13-Compact-Offline-Under25MB.html"
 
 ROOT = Path(__file__).resolve().parents[1]
 JS_MIME_TYPES = {"text/javascript", "application/javascript", "application/ecmascript", "text/ecmascript", "module"}
@@ -68,8 +72,11 @@ def executable_scripts(html):
 
 def main():
     scripts = []
-    for page in (ROOT / "index.html", ROOT / "en/index.html"):
-        scripts.extend((page.name, body) for _, body in executable_scripts(page.read_text(encoding="utf-8")))
+    with ZipFile(ROOT / ARCHIVE_NAME) as archive:
+        packaged_html = archive.read(ARCHIVE_HTML_NAME).decode("utf-8", errors="strict")
+    scripts.extend((ARCHIVE_HTML_NAME, body) for _, body in executable_scripts(packaged_html))
+    english_page = ROOT / "en/index.html"
+    scripts.extend((english_page.name, body) for _, body in executable_scripts(english_page.read_text(encoding="utf-8")))
 
     if not scripts:
         raise ValueError("No inline JavaScript was found to validate")
