@@ -388,4 +388,6 @@ input[type="range"]::-moz-range-thumb {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+  .hero-type-reveal { animation: none !important; clip-path: none !important; }
+  .hero-type-cursor { animation: none !important; opacity: 0.55; }
 }
