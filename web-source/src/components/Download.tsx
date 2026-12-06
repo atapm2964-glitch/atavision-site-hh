@@ -31,7 +31,7 @@ export default function Download() {
               {tr("دریافت نسخهٔ ", "Download version ")}<span className="gradient-text">{faDigits(VERSION)}</span>
             </>
           }
-          desc={tr("در این انتشار، فقط بستهٔ آفلاین ZIP موجود است. فایل‌های نصب اندروید، آیفون و ویندوز منتشر نشده‌اند.", "This release offers only the offline ZIP. Separate Android, iPhone, and Windows installers are not available.")}
+          desc={tr("ZIP رسمی 88.0.0.13 همچنان انتشار تأییدشدهٔ سایت است. فایل‌های جداگانهٔ 88.0.0.3 در Google Drive هم در دسترس‌اند؛ آن‌ها انتشار کاملِ تأییدشده محسوب نمی‌شوند و محدودیت هر پلتفرم در کارت همان بخش آمده است.", "The official 88.0.0.13 ZIP remains the verified site release. Separate 88.0.0.3 files are also available on Google Drive; they are not a fully verified release, and platform-specific limitations are listed on each card.")}
         />
 
         <div className="grid gap-5 md:grid-cols-2">
@@ -62,21 +62,26 @@ export default function Download() {
                   </div>
                   <p className="muted flex-1 text-sm leading-8">{p.desc}</p>
                   <div className="mt-6 flex flex-wrap gap-3">
-                    {p.available ? p.actions.map((a, idx) => (
-                      <a
-                        key={a.label}
-                        href={a.href}
-                        download
-                        aria-label={tr(`${a.label} نسخهٔ ${VERSION}`, `${a.label} version ${VERSION}`)}
-                        className={cn(
-                          "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold",
-                          idx === 0 ? "btn-primary" : "card hover:-translate-y-0.5"
-                        )}
-                      >
-                        {a.label}
-                        <DlIcon className="h-4 w-4" />
-                      </a>
-                    )) : (
+                    {p.available ? p.actions.map((a, idx) => {
+                      const external = a.href.startsWith("https://drive.google.com/");
+                      return (
+                        <a
+                          key={a.label}
+                          href={a.href}
+                          target={external ? "_blank" : undefined}
+                          rel={external ? "noopener noreferrer" : undefined}
+                          download={external ? undefined : true}
+                          aria-label={a.label}
+                          className={cn(
+                            "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold",
+                            idx === 0 ? "btn-primary" : "card hover:-translate-y-0.5"
+                          )}
+                        >
+                          {a.label}
+                          <DlIcon className="h-4 w-4" />
+                        </a>
+                      );
+                    }) : (
                       <span className="inline-flex cursor-not-allowed items-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold opacity-70 hairline" aria-label={tr(`${p.title}: فایل منتشر نشده`, `${p.title}: not released`)}>
                         {tr("فایل منتشر نشده", "Not available")}
                       </span>
@@ -110,7 +115,7 @@ export default function Download() {
           <div className="flex items-start gap-4 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5 text-sm leading-8">
             <TriangleAlert className="mt-1 h-5 w-5 shrink-0 text-amber-500" />
             <p>
-              {tr("فایل قابل دریافت این انتشار فقط ZIP آفلاین است. APK، PWA و EXE در این صفحه ارائه نشده‌اند؛ از نصب‌کننده‌های ناشناس یا پیوندهای تأییدنشده استفاده نکن.", "Only the offline ZIP is offered in this release. No APK, separate PWA, or EXE is provided here; avoid unverified installers and download links.")}
+              {tr("مهم: ZIP رسمی 88.0.0.13 تنها بستهٔ تأییدشدهٔ این سایت است. فایل‌های 88.0.0.3 از Drive انتشار جزئی‌اند: APK و EXE با بازسازی وب به‌روز نشده‌اند، EXE روی Windows اجرا/آزمایش نشده و بستهٔ آیفون PWA است نه IPA. پیوندها صفحهٔ فایل را در Drive باز می‌کنند؛ پیش از نصب، ناشر و فایل را جداگانه بررسی کن.", "Important: the official 88.0.0.13 ZIP is the only fully verified release on this site. The 88.0.0.3 Drive files are a partial release: the APK and EXE were not updated with the website refresh, the EXE was not run/tested on Windows, and the iPhone package is a PWA, not an IPA. Links open Drive file pages; verify the publisher and files independently before installing.")}
             </p>
           </div>
         </Reveal>

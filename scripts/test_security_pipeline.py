@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from check_inline_js import validate_authored_source, validate_inline_script
 from finalize_site import finalize_document
-from validate_site import DocumentAudit, composite_rgba_over_hex, validate_bilingual_app, validate_csp, validate_english_focus_contrast, validate_displayed_download_facts, validate_lab_controls, validate_no_external_css, validate_no_remote_resources, validate_referrer_policy, validate_react_skip_link, validate_no_inline_handlers, validate_reduced_motion, validate_safe_url_attributes, validate_skip_link, validate_smooth_motion, validate_theme_contrast, validate_theme_modes, validate_theme_system
+from validate_site import DocumentAudit, composite_rgba_over_hex, validate_bilingual_app, validate_csp, validate_english_focus_contrast, validate_displayed_download_facts, validate_lab_controls, validate_no_external_css, validate_no_remote_resources, validate_referrer_policy, validate_react_skip_link, validate_no_inline_handlers, validate_reduced_motion, validate_safe_url_attributes, validate_skip_link, validate_smooth_motion, validate_theme_contrast, validate_theme_modes, validate_theme_system, validate_drive_platform_links
 
 
 class SecurityPipelineTests(unittest.TestCase):
@@ -38,6 +38,20 @@ class SecurityPipelineTests(unittest.TestCase):
         self.assertNotIn("animate(0, to", source)
         self.assertIn("[26, tr(\"فصل آموزشی\", \"chapters\")]", (ROOT / "web-source/src/components/Hero.tsx").read_text(encoding="utf-8"))
         self.assertIn("<Counter to={26} />", (ROOT / "web-source/src/components/Features.tsx").read_text(encoding="utf-8"))
+
+    def test_only_reviewed_drive_file_links_are_allowed(self):
+        ids = (
+            "1fejz3PRP8r2ERaA7ARCoy5jZtmhJpLHl",
+            "1VbUhtgcnAlP140LE-K_XW9uBvAciEKdo",
+            "1C_GSPHH7cnHCTP4lSftDaY-RjxhZZ8Kl",
+            "1x2z_dZ17h6G3-vQT36Ph-XB5tWe0mLmA",
+        )
+        links = " ".join(f"https://drive.google.com/file/d/{file_id}/view?usp=drivesdk" for file_id in ids)
+        validate_drive_platform_links(links, links)
+        with self.assertRaisesRegex(ValueError, "four reviewed Google Drive file links"):
+            validate_drive_platform_links(links.replace(ids[0], "unreviewed-id"), links)
+        with self.assertRaisesRegex(ValueError, "unreviewed Google Drive folder"):
+            validate_drive_platform_links(links + " https://drive.google.com/drive/folders/unreviewed", links)
 
     def test_finalization_is_idempotent_and_hash_validates(self):
         first, _ = finalize_document(self.path)
@@ -154,7 +168,7 @@ Dark theme; activate for System
     def test_english_and_persian_pages_share_the_same_app_bundle(self):
         persian = self.audit('<script>window.app = true;</script>')
         english = self.audit('<script>window.app = true;</script>')
-        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Offline access Download official ZIP Skip to main content Search chapters No matching topics Verify a downloaded ZIP on this device the file is never uploaded or sent Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law"
+        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Offline access Download official ZIP Open HTML package 88.0.0.3 in Google Drive Open APK in Google Drive Open PWA package in Google Drive Open EXE in Google Drive not a fully verified release not an IPA was not run/tested on Windows Skip to main content Search chapters No matching topics Verify a downloaded ZIP on this device the file is never uploaded or sent Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law"
         validate_bilingual_app(persian, english, markers)
 
     def test_english_page_rejects_different_or_incomplete_app(self):
