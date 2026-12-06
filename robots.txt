@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://atavision.ir/sitemap.xml
