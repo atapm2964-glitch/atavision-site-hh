@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
-import { Atom, Menu, Moon, Sun, X } from "lucide-react";
+import { Atom, Menu, Monitor, Moon, Sun, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../utils/cn";
 import { isEnglish, tr } from "../utils/i18n";
@@ -25,7 +25,12 @@ export function Logo({ className }: { className?: string }) {
   );
 }
 
-export default function Header({ dark, toggle }: { dark: boolean; toggle: () => void }) {
+export default function Header({ themeMode, toggle }: { themeMode: "system" | "light" | "dark"; toggle: () => void }) {
+  const themeAction = themeMode === "system"
+    ? tr("تم سیستم؛ برای تغییر به روشن فعال کن", "System theme; activate for Light")
+    : themeMode === "light"
+      ? tr("تم روشن؛ برای تغییر به تیره فعال کن", "Light theme; activate for Dark")
+      : tr("تم تیره؛ برای بازگشت به سیستم فعال کن", "Dark theme; activate for System");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
@@ -120,18 +125,19 @@ export default function Header({ dark, toggle }: { dark: boolean; toggle: () => 
             <button
               type="button"
               onClick={toggle}
-              aria-label={dark ? tr("فعال‌سازی تم روشن", "Switch to light theme") : tr("فعال‌سازی تم تیره", "Switch to dark theme")}
+              aria-label={themeAction}
+              title={themeAction}
               className="card flex h-10 w-10 items-center justify-center rounded-xl transition hover:scale-105"
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
-                  key={dark ? "s" : "m"}
+                  key={themeMode}
                   initial={{ rotate: -90, opacity: 0, scale: 0.5 }}
                   animate={{ rotate: 0, opacity: 1, scale: 1 }}
                   exit={{ rotate: 90, opacity: 0, scale: 0.5 }}
                   transition={{ duration: 0.2 }}
                 >
-                  {dark ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
+                  {themeMode === "system" ? <Monitor className="h-[18px] w-[18px]" /> : themeMode === "dark" ? <Moon className="h-[18px] w-[18px]" /> : <Sun className="h-[18px] w-[18px]" />}
                 </motion.span>
               </AnimatePresence>
             </button>

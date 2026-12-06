@@ -1,36 +1,41 @@
 import { LayoutGroup, motion, AnimatePresence } from "motion/react";
-import { Scale, Zap, Gauge, Waves, CircleHelp, RotateCcw } from "lucide-react";
+import { Scale, Zap, Gauge, Waves, CircleHelp, RotateCcw, Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "../utils/cn";
 import { fa } from "../data";
 import { isEnglish, tr } from "../utils/i18n";
 
 /* ---------- shared bits ---------- */
-function useTime() {
+function useTime(speed = 1) {
   const [t, setT] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [systemReducedMotion, setSystemReducedMotion] = useState(() => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
+  const elapsedRef = useRef(0);
   const stageRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     let reducedMotion = motionPreference?.matches ?? false;
-    if (reducedMotion) setT(0.8);
+    if (reducedMotion) {
+      elapsedRef.current = 0.8;
+      setT(0.8);
+    }
 
     let raf = 0;
-    let elapsed = 0;
     let lastFrame = 0;
     let lastCommit = 0;
     let pageVisible = !document.hidden;
     let stageVisible = typeof IntersectionObserver === "undefined";
     const frame = (now: number) => {
-      if (lastFrame) elapsed += now - lastFrame;
+      if (lastFrame) elapsedRef.current += (now - lastFrame) * speed;
       lastFrame = now;
-      if (now - lastCommit >= 1000 / 30) {
-        setT(elapsed / 1000);
+      if (now - lastCommit >= 1000 / 60) {
+        setT(elapsedRef.current / 1000);
         lastCommit = now;
       }
       raf = window.requestAnimationFrame(frame);
     };
     const start = () => {
-      if (!raf && !reducedMotion && pageVisible && stageVisible) {
+      if (!raf && !reducedMotion && !paused && pageVisible && stageVisible) {
         lastFrame = 0;
         raf = window.requestAnimationFrame(frame);
       }
@@ -53,8 +58,10 @@ function useTime() {
     };
     const onMotionPreferenceChange = (event: MediaQueryListEvent) => {
       reducedMotion = event.matches;
+      setSystemReducedMotion(event.matches);
       if (reducedMotion) {
         stop();
+        elapsedRef.current = 0.8;
         setT(0.8);
       } else {
         start();
@@ -70,8 +77,58 @@ function useTime() {
       document.removeEventListener("visibilitychange", onVisibilityChange);
       motionPreference?.removeEventListener?.("change", onMotionPreferenceChange);
     };
-  }, []);
-  return { t, stageRef };
+  }, [paused, speed]);
+  return { t, stageRef, paused, setPaused, systemReducedMotion };
+}
+
+function AnimationControls({
+  paused,
+  speed,
+  onPausedChange,
+  onSpeedChange,
+}: {
+  paused: boolean;
+  speed: number;
+  onPausedChange: (paused: boolean) => void;
+  onSpeedChange: (speed: number) => void;
+}) {
+  const speeds = [
+    { value: 0.5, label: tr("۰٫۵×", "0.5×") },
+    { value: 1, label: tr("۱×", "1×") },
+    { value: 1.5, label: tr("۱٫۵×", "1.5×") },
+  ];
+
+  return (
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="muted text-xs font-semibold">{tr("سرعت نمایش", "Playback speed")}</span>
+        <div role="group" aria-label={tr("سرعت پویانمایی", "Animation speed")} className="card flex items-center gap-1 rounded-xl p-1" dir="ltr">
+          {speeds.map((option) => (
+            <button
+              key={option.value}
+              type="button"
+              aria-pressed={speed === option.value}
+              onClick={() => onSpeedChange(option.value)}
+              className={cn("rounded-lg px-2.5 py-1.5 text-xs font-bold transition", speed === option.value ? "bg-brand-600 text-white shadow-sm" : "muted hover:bg-brand-500/10 hover:text-brand-600 dark:hover:text-brand-300")}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <button
+        type="button"
+        onClick={() => onPausedChange(!paused)}
+        aria-pressed={paused}
+        aria-label={paused ? tr("ادامهٔ پویانمایی", "Resume animation") : tr("توقف پویانمایی", "Pause animation")}
+        className="card inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold transition hover:-translate-y-0.5 hover:text-brand-600 dark:hover:text-brand-300"
+      >
+        {paused ? <Play aria-hidden="true" className="h-3.5 w-3.5" /> : <Pause aria-hidden="true" className="h-3.5 w-3.5" />}
+        {paused ? tr("ادامهٔ حرکت", "Resume motion") : tr("توقف حرکت", "Pause motion")}
+      </button>
+      <p className="muted basis-full text-[11px]">{tr("سرعت پخش فقط حرکت نمودار را تغییر می‌دهد، نه مقدارهای فیزیکی.", "Playback speed affects only the animation, not the physics values.")}</p>
+    </div>
+  );
 }
 
 function Slider({
@@ -318,43 +375,84 @@ function Coulomb() {
 }
 
 /* ---------- 3. Newton ---------- */
+function NewtonLane({ name, mass, acceleration, force, relativeForce, position, grad }: {
+  name: string;
+  mass: number;
+  acceleration: number;
+  force: number;
+  relativeForce: number;
+  position: number;
+  grad: string;
+}) {
+  return (
+    <div>
+      <div className="mb-1.5 flex justify-between text-xs">
+        <span className="font-bold">{name}</span>
+        <span className="muted" dir="ltr">
+          {fa(mass, 0)}kg · {fa(acceleration, 0)}m/s² → <b className="text-current">{fa(force, 0)} N</b>
+        </span>
+      </div>
+      <div className="relative h-14 rounded-xl border hairline" dir="ltr" style={{ background: "var(--card)" }}>
+        <div className="absolute inset-x-3 bottom-2 h-px bg-current opacity-20" />
+        <div className="absolute bottom-[9px] top-2 ps-3" style={{ left: `calc(${position}% * 0.82)` }}>
+          <div className={cn("flex h-full items-center justify-center rounded-md bg-gradient-to-br px-2 text-[10px] font-black text-white shadow-lg", grad)} style={{ minWidth: 22 + mass * 1.2 }}>
+            {fa(mass, 0)}
+          </div>
+        </div>
+      </div>
+      <div className="mt-2 h-2.5 overflow-hidden rounded-full" style={{ background: "var(--border)" }} dir="ltr">
+        <motion.div className={cn("h-full rounded-full bg-gradient-to-r", grad)} animate={{ width: `${relativeForce * 100}%` }} transition={{ type: "spring", stiffness: 100, damping: 18 }} />
+      </div>
+    </div>
+  );
+}
+
+// Keep the frame clock inside the visualization so physics controls stay idle between input changes.
+function NewtonVisualization({ mA, aA, mB, aB, fA, fB, max, winner }: {
+  mA: number;
+  aA: number;
+  mB: number;
+  aB: number;
+  fA: number;
+  fB: number;
+  max: number;
+  winner: string;
+}) {
+  const [speed, setSpeed] = useState(1);
+  const { t, stageRef, paused, setPaused, systemReducedMotion } = useTime(speed);
+  const tau = t % 4.5;
+  const pos = (a: number) => Math.min(100, ((0.5 * a * tau * tau) / (0.5 * 20 * 4.5 * 4.5)) * 100 * 1.15);
+
+
+
+  return (
+    <div ref={stageRef}>
+      <Stage className="space-y-5">
+        {!systemReducedMotion && <AnimationControls paused={paused} speed={speed} onPausedChange={setPaused} onSpeedChange={setSpeed} />}
+        <div className="text-center">
+          <div className="muted text-sm font-medium">{tr("کدام نیرو بیشتر است؟", "Which force is greater?")}</div>
+          <div className="gradient-text mt-1 text-4xl font-black">{winner}</div>
+          <div className="muted mt-1 font-mono text-xs" dir="ltr">F = m · a</div>
+        </div>
+        <NewtonLane name={tr("سامانهٔ A", "System A")} mass={mA} acceleration={aA} force={fA} relativeForce={fA / max} position={pos(aA)} grad="from-brand-600 to-brand-300" />
+        <NewtonLane name={tr("سامانهٔ B", "System B")} mass={mB} acceleration={aB} force={fB} relativeForce={fB / max} position={pos(aB)} grad="from-accent-600 to-accent-300" />
+      </Stage>
+    </div>
+  );
+}
+
 function Newton() {
   const [mA, setMA] = useState(12);
   const [aA, setAA] = useState(3);
   const [mB, setMB] = useState(5);
   const [aB, setAB] = useState(8);
-  const { t, stageRef } = useTime();
   const fA = mA * aA;
   const fB = mB * aB;
   const max = Math.max(fA, fB, 1);
   const winner = fA === fB ? tr("برابر", "Equal") : fA > fB ? tr("سامانهٔ A", "System A") : tr("سامانهٔ B", "System B");
-  const tau = t % 4.5;
-  const pos = (a: number) => Math.min(100, ((0.5 * a * tau * tau) / (0.5 * 20 * 4.5 * 4.5)) * 100 * 1.15);
-
-  const Lane = ({ name, m, a, f, grad }: { name: string; m: number; a: number; f: number; grad: string }) => (
-    <div>
-      <div className="mb-1.5 flex justify-between text-xs">
-        <span className="font-bold">{name}</span>
-        <span className="muted" dir="ltr">
-          {fa(m, 0)}kg · {fa(a, 0)}m/s² → <b className="text-current">{fa(f, 0)} N</b>
-        </span>
-      </div>
-      <div className="relative h-14 rounded-xl border hairline" dir="ltr" style={{ background: "var(--card)" }}>
-        <div className="absolute inset-x-3 bottom-2 h-px bg-current opacity-20" />
-        <div className="absolute bottom-[9px] top-2 ps-3" style={{ left: `calc(${pos(a)}% * 0.82)` }}>
-          <div className={cn("flex h-full items-center justify-center rounded-md bg-gradient-to-br px-2 text-[10px] font-black text-white shadow-lg", grad)} style={{ minWidth: 22 + m * 1.2 }}>
-            {fa(m, 0)}
-          </div>
-        </div>
-      </div>
-      <div className="mt-2 h-2.5 overflow-hidden rounded-full" style={{ background: "var(--border)" }} dir="ltr">
-        <motion.div className={cn("h-full rounded-full bg-gradient-to-r", grad)} animate={{ width: `${(f / max) * 100}%` }} transition={{ type: "spring", stiffness: 100, damping: 18 }} />
-      </div>
-    </div>
-  );
 
   return (
-    <div ref={stageRef} className="grid items-center gap-8 md:grid-cols-2">
+    <div className="grid items-center gap-8 md:grid-cols-2">
       <div className="space-y-4">
         <div className="card space-y-4 rounded-2xl p-4">
           <div className="text-sm font-black text-brand-600 dark:text-brand-300">{tr("سامانهٔ A", "System A")}</div>
@@ -367,50 +465,29 @@ function Newton() {
           <Slider label={tr("شتاب", "Acceleration")} unit="m/s²" value={aB} min={1} max={20} digits={0} onChange={setAB} />
         </div>
       </div>
-      <Stage className="space-y-5">
-        <div className="text-center">
-          <div className="muted text-sm font-medium">{tr("کدام نیرو بیشتر است؟", "Which force is greater?")}</div>
-          <div className="gradient-text mt-1 text-4xl font-black">{winner}</div>
-          <div className="muted mt-1 font-mono text-xs" dir="ltr">F = m · a</div>
-        </div>
-        <Lane name={tr("سامانهٔ A", "System A")} m={mA} a={aA} f={fA} grad="from-brand-600 to-brand-300" />
-        <Lane name={tr("سامانهٔ B", "System B")} m={mB} a={aB} f={fB} grad="from-accent-600 to-accent-300" />
-      </Stage>
+      <NewtonVisualization mA={mA} aA={aA} mB={mB} aB={aB} fA={fA} fB={fB} max={max} winner={winner} />
     </div>
   );
 }
 
 /* ---------- 4. Wave ---------- */
-function Wave() {
-  const [A, setA] = useState(5);
-  const [lambda, setLambda] = useState(30);
-  const [f, setF] = useState(1);
-  const { t, stageRef } = useTime();
-  const W = 600;
-  const mid = 120;
-  const px = 6; // px per cm
-  const pts: string[] = [];
-  for (let x = 0; x <= W; x += 4) {
-    const y = mid - A * 10 * Math.sin(2 * Math.PI * (x / (lambda * px) - f * t));
-    pts.push(`${x === 0 ? "M" : "L"}${x} ${y.toFixed(1)}`);
+function WaveGraph({ amplitude, wavelength, frequency }: { amplitude: number; wavelength: number; frequency: number }) {
+  const [speed, setSpeed] = useState(1);
+  const { t, stageRef, paused, setPaused, systemReducedMotion } = useTime(speed);
+  const middle = 120;
+  const pixelsPerCm = 6;
+  const points: string[] = [];
+  for (let x = 0; x <= 600; x += 4) {
+    const y = middle - amplitude * 10 * Math.sin(2 * Math.PI * (x / (wavelength * pixelsPerCm) - frequency * t));
+    points.push(`${x === 0 ? "M" : "L"}${x} ${y.toFixed(1)}`);
   }
-  const d = pts.join(" ");
-  const buoyY = mid - A * 10 * Math.sin(2 * Math.PI * (300 / (lambda * px) - f * t));
-  const v = lambda * f;
+  const path = points.join(" ");
+  const buoyY = middle - amplitude * 10 * Math.sin(2 * Math.PI * (300 / (wavelength * pixelsPerCm) - frequency * t));
 
   return (
-    <div ref={stageRef} className="grid items-center gap-8 md:grid-cols-2">
-      <div className="space-y-6">
-        <Slider label={tr("دامنه (A)", "Amplitude (A)")} unit="cm" value={A} min={1} max={10} step={0.5} onChange={setA} />
-        <Slider label={tr("طول موج (λ)", "Wavelength (λ)")} unit="cm" value={lambda} min={10} max={60} digits={0} onChange={setLambda} />
-        <Slider label={tr("بسامد (f)", "Frequency (f)")} unit="Hz" value={f} min={0.25} max={3} step={0.25} digits={2} onChange={setF} />
-        <div className="grid grid-cols-2 gap-3">
-          <Stat label={tr("تندی موج", "Wave speed")} value={fa(v, 1)} unit="cm/s" />
-          <Stat label={tr("دوره (T)", "Period (T)")} value={fa(1 / f, 2)} unit="s" tone="accent" />
-        </div>
-        <Formula>v = λ · f = {fa(lambda, 0)} × {fa(f, 2)} = {fa(v, 1)}</Formula>
-      </div>
+    <div ref={stageRef}>
       <Stage>
+        {!systemReducedMotion && <AnimationControls paused={paused} speed={speed} onPausedChange={setPaused} onSpeedChange={setSpeed} />}
         <svg viewBox="0 0 600 240" className="w-full" role="img" aria-label={tr("موج سینوسی", "Sine wave")}>
           <defs>
             <linearGradient id="wg" x1="0" x2="1">
@@ -419,21 +496,43 @@ function Wave() {
               <stop offset="1" stopColor="#a78bfa" />
             </linearGradient>
           </defs>
-          <line x1="0" x2="600" y1={mid} y2={mid} stroke="currentColor" strokeOpacity=".25" strokeDasharray="4 6" />
-          <path d={d} fill="none" stroke="url(#wg)" strokeWidth="10" strokeOpacity=".2" strokeLinecap="round" />
-          <path d={d} fill="none" stroke="url(#wg)" strokeWidth="4" strokeLinecap="round" />
-          <line x1="300" x2="300" y1={mid} y2={buoyY} stroke="#fbbf24" strokeWidth="2" strokeDasharray="3 3" />
+          <line x1="0" x2="600" y1={middle} y2={middle} stroke="currentColor" strokeOpacity=".25" strokeDasharray="4 6" />
+          <path d={path} fill="none" stroke="url(#wg)" strokeWidth="10" strokeOpacity=".2" strokeLinecap="round" />
+          <path d={path} fill="none" stroke="url(#wg)" strokeWidth="4" strokeLinecap="round" />
+          <line x1="300" x2="300" y1={middle} y2={buoyY} stroke="#fbbf24" strokeWidth="2" strokeDasharray="3 3" />
           <circle cx="300" cy={buoyY} r="10" fill="#fbbf24" />
           <circle cx="300" cy={buoyY} r="16" fill="none" stroke="#fbbf24" strokeOpacity=".4" />
-          {/* wavelength marker */}
-          <g transform={`translate(40 ${mid + 105})`} className="text-brand-500">
-            <line x1="0" x2={lambda * px} y1="0" y2="0" stroke="currentColor" strokeWidth="2" />
+          <g transform={`translate(40 ${middle + 105})`} className="text-brand-500">
+            <line x1="0" x2={wavelength * pixelsPerCm} y1="0" y2="0" stroke="currentColor" strokeWidth="2" />
             <line x1="0" x2="0" y1="-6" y2="6" stroke="currentColor" strokeWidth="2" />
-            <line x1={lambda * px} x2={lambda * px} y1="-6" y2="6" stroke="currentColor" strokeWidth="2" />
-            <text x={(lambda * px) / 2} y="-10" textAnchor="middle" className="fill-current text-[13px] font-bold">λ</text>
+            <line x1={wavelength * pixelsPerCm} x2={wavelength * pixelsPerCm} y1="-6" y2="6" stroke="currentColor" strokeWidth="2" />
+            <text x={(wavelength * pixelsPerCm) / 2} y="-10" textAnchor="middle" className="fill-current text-[13px] font-bold">λ</text>
           </g>
         </svg>
       </Stage>
+    </div>
+  );
+}
+
+function Wave() {
+  const [amplitude, setAmplitude] = useState(5);
+  const [wavelength, setWavelength] = useState(30);
+  const [frequency, setFrequency] = useState(1);
+  const speed = wavelength * frequency;
+
+  return (
+    <div className="grid items-center gap-8 md:grid-cols-2">
+      <div className="space-y-6">
+        <Slider label={tr("دامنه (A)", "Amplitude (A)")} unit="cm" value={amplitude} min={1} max={10} step={0.5} onChange={setAmplitude} />
+        <Slider label={tr("طول موج (λ)", "Wavelength (λ)")} unit="cm" value={wavelength} min={10} max={60} digits={0} onChange={setWavelength} />
+        <Slider label={tr("بسامد (f)", "Frequency (f)")} unit="Hz" value={frequency} min={0.25} max={3} step={0.25} digits={2} onChange={setFrequency} />
+        <div className="grid grid-cols-2 gap-3">
+          <Stat label={tr("تندی موج", "Wave speed")} value={fa(speed, 1)} unit="cm/s" />
+          <Stat label={tr("دوره (T)", "Period (T)")} value={fa(1 / frequency, 2)} unit="s" tone="accent" />
+        </div>
+        <Formula>v = λ · f = {fa(wavelength, 0)} × {fa(frequency, 2)} = {fa(speed, 1)}</Formula>
+      </div>
+      <WaveGraph amplitude={amplitude} wavelength={wavelength} frequency={frequency} />
     </div>
   );
 }
