@@ -35,7 +35,8 @@ export default function App() {
     document.documentElement.classList.toggle("dark", dark);
     document.documentElement.lang = isEnglish() ? "en" : "fa";
     document.documentElement.dir = isEnglish() ? "ltr" : "rtl";
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#060914" : "#f5f7ff");
+    const themeColor = getComputedStyle(document.documentElement).getPropertyValue("--theme-color").trim();
+    if (themeColor) document.querySelector('meta[name="theme-color"]')?.setAttribute("content", themeColor);
   }, [dark]);
 
   useEffect(() => {

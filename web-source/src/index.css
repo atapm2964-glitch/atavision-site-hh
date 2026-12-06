@@ -30,6 +30,12 @@
   --glow-a: rgba(99, 102, 241, 0.22);
   --glow-b: rgba(34, 211, 238, 0.2);
   --glow-c: rgba(167, 139, 250, 0.18);
+  --theme-color: #f5f7ff;
+  --gradient-action: linear-gradient(100deg, var(--color-brand-600), var(--color-brand-500) 45%, var(--color-accent-500));
+  --gradient-heading: linear-gradient(95deg, var(--color-brand-400) 0%, var(--color-accent-400) 55%, var(--color-violet-glow) 100%);
+  --gradient-border: linear-gradient(140deg, color-mix(in srgb, var(--color-brand-400) 70%, transparent), transparent 40%, transparent 60%, color-mix(in srgb, var(--color-accent-400) 60%, transparent));
+  --shadow-action: 0 10px 30px -8px rgba(99, 102, 241, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  --shadow-action-hover: 0 16px 40px -8px rgba(99, 102, 241, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.3);
   color-scheme: light;
 }
 .dark {
@@ -45,6 +51,9 @@
   --glow-a: rgba(99, 102, 241, 0.28);
   --glow-b: rgba(34, 211, 238, 0.16);
   --glow-c: rgba(167, 139, 250, 0.2);
+  --theme-color: #060914;
+  --shadow-action: 0 10px 30px -8px rgba(99, 102, 241, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  --shadow-action-hover: 0 16px 40px -8px rgba(99, 102, 241, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   color-scheme: dark;
 }
 
@@ -63,7 +72,7 @@ body {
   transition: background 0.4s, color 0.4s;
 }
 ::selection {
-  background: #6366f1;
+  background: var(--color-brand-500);
   color: #fff;
 }
 :focus-visible {
@@ -123,7 +132,7 @@ body {
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(140deg, rgba(129, 140, 248, 0.7), transparent 40%, transparent 60%, rgba(34, 211, 238, 0.6));
+  background: var(--gradient-border);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -131,7 +140,7 @@ body {
 }
 
 .gradient-text {
-  background: linear-gradient(95deg, #818cf8 0%, #22d3ee 55%, #a78bfa 100%);
+  background: var(--gradient-heading);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -182,9 +191,9 @@ body {
 .btn-primary {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(100deg, #4f46e5, #6366f1 45%, #06b6d4);
+  background: var(--gradient-action);
   color: #fff;
-  box-shadow: 0 10px 30px -8px rgba(99, 102, 241, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow: var(--shadow-action);
   transition: transform 0.35s var(--ease-expo), box-shadow 0.35s;
 }
 .btn-primary::after {
@@ -197,7 +206,7 @@ body {
 }
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 40px -8px rgba(99, 102, 241, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  box-shadow: var(--shadow-action-hover);
 }
 .btn-primary:hover::after {
   transform: translateX(-120%);
@@ -210,7 +219,7 @@ input[type="range"] {
   appearance: none;
   height: 6px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #6366f1 var(--p, 50%), var(--border) var(--p, 50%));
+  background: linear-gradient(90deg, var(--color-brand-500) var(--p, 50%), var(--border) var(--p, 50%));
   outline: none;
   width: 100%;
   direction: ltr;
