@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from check_inline_js import validate_authored_source, validate_inline_script
 from finalize_site import finalize_document
-from validate_site import DocumentAudit, composite_rgba_over_hex, validate_bilingual_app, validate_csp, validate_english_focus_contrast, validate_displayed_download_facts, validate_lab_controls, validate_no_external_css, validate_no_remote_resources, validate_referrer_policy, validate_react_skip_link, validate_no_inline_handlers, validate_reduced_motion, validate_safe_url_attributes, validate_skip_link, validate_theme_contrast, validate_theme_system
+from validate_site import DocumentAudit, composite_rgba_over_hex, validate_bilingual_app, validate_csp, validate_english_focus_contrast, validate_displayed_download_facts, validate_lab_controls, validate_no_external_css, validate_no_remote_resources, validate_referrer_policy, validate_react_skip_link, validate_no_inline_handlers, validate_reduced_motion, validate_safe_url_attributes, validate_skip_link, validate_smooth_motion, validate_theme_contrast, validate_theme_system
 
 
 class SecurityPipelineTests(unittest.TestCase):
@@ -67,6 +67,18 @@ class SecurityPipelineTests(unittest.TestCase):
         audit = self.audit('<div style="background-image:url(https://example.invalid/pixel)"></div>')
         with self.assertRaisesRegex(ValueError, "external CSS import or asset"):
             validate_no_external_css(audit, "sample.html")
+
+    def test_motion_uses_compositor_friendly_effects_and_touch_fallbacks(self):
+        ui = '<motion.div initial={{opacity: 0, y: 20}} whileInView={{opacity: 1, y: 0}} transition={{duration: 0.58}} />'
+        app = '<MotionConfig reducedMotion="user">'
+        css = '.gradient-text { background: var(--gradient-heading); } @media (pointer: coarse) { .spot::before { display: none; } } @media (max-width: 640px) { .aurora span { filter: blur(54px); } }'
+        validate_smooth_motion(ui, app, css)
+        with self.assertRaisesRegex(ValueError, "blur filters"):
+            validate_smooth_motion(ui.replace("opacity: 1", 'filter: "blur(0px)", opacity: 1'), app, css)
+        with self.assertRaisesRegex(ValueError, "static theme gradient"):
+            validate_smooth_motion(ui, app, css.replace("background: var(--gradient-heading);", "animation: shimmer 8s infinite;"))
+        with self.assertRaisesRegex(ValueError, "touch devices"):
+            validate_smooth_motion(ui, '<MotionConfig>', css.replace("display: none;", "opacity: 0;"))
 
     def test_shared_visual_tokens_drive_components_and_browser_chrome(self):
         css = (

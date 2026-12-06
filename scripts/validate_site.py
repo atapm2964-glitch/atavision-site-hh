@@ -148,6 +148,21 @@ def validate_theme_contrast(css_source):
         raise ValueError("Keyboard focus must use the contrast-checked focus token")
 
 
+def validate_smooth_motion(ui_source, app_source, css_source):
+    reveal = re.search(r"<motion\.div\b.*?whileInView=\{\{([^}]*)\}\}.*?transition=\{\{([^}]*)\}\}", ui_source, re.S)
+    if not reveal or "filter:" in reveal.group(0) or not re.search(r"duration:\s*0\.58", reveal.group(2)):
+        raise ValueError("Scroll reveals must use short transform/opacity animation without per-frame blur filters")
+    gradient = re.search(r"\.gradient-text\s*\{([^}]*)\}", css_source)
+    if not gradient or "animation:" in gradient.group(1):
+        raise ValueError("Headings must use the static theme gradient to avoid perpetual repaint animations")
+    touch_spotlight = r"@media\s*\(pointer:\s*coarse\)\s*\{[^}]*\.spot::before\s*\{\s*display:\s*none"
+    if "reducedMotion=\"user\"" not in app_source or not re.search(touch_spotlight, css_source, re.S):
+        raise ValueError("Motion settings must honor user preferences and avoid pointer-follow effects on touch devices")
+    mobile_aurora = r"@media\s*\(max-width:\s*640px\)\s*\{[^}]*\.aurora span\s*\{\s*filter:\s*blur\(54px\)"
+    if not re.search(mobile_aurora, css_source, re.S):
+        raise ValueError("Mobile ambient effects must use the lighter theme treatment")
+
+
 def validate_theme_system(css_source, app_source, html_template):
     blocks = {}
     for selector in (":root", ".dark"):
@@ -704,8 +719,10 @@ def main():
     css_source = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
     lab_source = (ROOT / "web-source/src/components/Lab.tsx").read_text(encoding="utf-8")
     app_source = (ROOT / "web-source/src/App.tsx").read_text(encoding="utf-8")
+    ui_source = (ROOT / "web-source/src/components/ui.tsx").read_text(encoding="utf-8")
     html_template = (ROOT / "web-source/index.html").read_text(encoding="utf-8")
     validate_lab_controls(lab_source, css_source)
+    validate_smooth_motion(ui_source, app_source, css_source)
     validate_theme_system(css_source, app_source, html_template)
     validate_theme_contrast(css_source)
     validate_reduced_motion(css_source, "web-source/src/index.css")
