@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from check_inline_js import validate_authored_source, validate_inline_script
 from finalize_site import finalize_document
-from validate_site import DocumentAudit, composite_rgba_over_hex, validate_bilingual_app, validate_csp, validate_english_focus_contrast, validate_displayed_download_facts, validate_lab_controls, validate_no_external_css, validate_no_remote_resources, validate_referrer_policy, validate_react_skip_link, validate_no_inline_handlers, validate_reduced_motion, validate_safe_url_attributes, validate_skip_link, validate_smooth_motion, validate_theme_contrast, validate_theme_system
+from validate_site import DocumentAudit, composite_rgba_over_hex, validate_bilingual_app, validate_csp, validate_english_focus_contrast, validate_displayed_download_facts, validate_lab_controls, validate_no_external_css, validate_no_remote_resources, validate_referrer_policy, validate_react_skip_link, validate_no_inline_handlers, validate_reduced_motion, validate_safe_url_attributes, validate_skip_link, validate_smooth_motion, validate_theme_contrast, validate_theme_modes, validate_theme_system
 
 
 class SecurityPipelineTests(unittest.TestCase):
@@ -72,13 +72,51 @@ class SecurityPipelineTests(unittest.TestCase):
         ui = '<motion.div initial={{opacity: 0, y: 20}} whileInView={{opacity: 1, y: 0}} transition={{duration: 0.58}} />'
         app = '<MotionConfig reducedMotion="user">'
         css = '.gradient-text { background: var(--gradient-heading); } @media (pointer: coarse) { .spot::before { display: none; } } @media (max-width: 640px) { .aurora span { filter: blur(54px); } }'
-        validate_smooth_motion(ui, app, css)
+        lab = '''function useTime() { if (now - lastCommit >= 1000 / 60) {} }
+function NewtonVisualization() { useTime(); }
+function Newton() {
+  return null;
+}
+function WaveGraph() { useTime(); }
+function Wave() {
+  return null;
+}
+tr("توقف پویانمایی", "Pause animation"); tr("ادامهٔ پویانمایی", "Resume animation");
+elapsedRef.current += (now - lastFrame) * speed;
+tr("سرعت پویانمایی", "Animation speed");
+"Playback speed affects only the animation, not the physics values."'''
+        validate_smooth_motion(ui, app, css, lab)
         with self.assertRaisesRegex(ValueError, "blur filters"):
-            validate_smooth_motion(ui.replace("opacity: 1", 'filter: "blur(0px)", opacity: 1'), app, css)
+            validate_smooth_motion(ui.replace("opacity: 1", 'filter: "blur(0px)", opacity: 1'), app, css, lab)
         with self.assertRaisesRegex(ValueError, "static theme gradient"):
-            validate_smooth_motion(ui, app, css.replace("background: var(--gradient-heading);", "animation: shimmer 8s infinite;"))
+            validate_smooth_motion(ui, app, css.replace("background: var(--gradient-heading);", "animation: shimmer 8s infinite;"), lab)
         with self.assertRaisesRegex(ValueError, "touch devices"):
-            validate_smooth_motion(ui, '<MotionConfig>', css.replace("display: none;", "opacity: 0;"))
+            validate_smooth_motion(ui, '<MotionConfig>', css.replace("display: none;", "opacity: 0;"), lab)
+        with self.assertRaisesRegex(ValueError, "display-friendly"):
+            validate_smooth_motion(ui, app, css, lab.replace("1000 / 60", "1000 / 30"))
+        with self.assertRaisesRegex(ValueError, "pause and resume"):
+            validate_smooth_motion(ui, app, css, lab.replace("Pause animation", "Play animation"))
+        with self.assertRaisesRegex(ValueError, "playback-speed"):
+            validate_smooth_motion(ui, app, css, lab.replace(" * speed", ""))
+
+    def test_theme_cycle_exposes_system_light_and_dark_accessibly(self):
+        app = '''export type ThemeMode = "system" | "light" | "dark";
+themeMode === "system" ? "light" : themeMode === "light" ? "dark" : "system"
+window.localStorage.setItem("theme", next)
+setSystemDark(event.matches)
+event.key !== "theme"'''
+        header = '''aria-label={themeAction}
+System theme; activate for Light
+Light theme; activate for Dark
+Dark theme; activate for System
+<Monitor className=
+<Moon className=
+<Sun className='''
+        validate_theme_modes(app, header)
+        with self.assertRaisesRegex(ValueError, "system, light, and dark"):
+            validate_theme_modes(app.replace('"system"', '"dark"'), header)
+        with self.assertRaisesRegex(ValueError, "bilingual header"):
+            validate_theme_modes(app, header.replace("System theme; activate for Light", "Theme"))
 
     def test_shared_visual_tokens_drive_components_and_browser_chrome(self):
         css = (

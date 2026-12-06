@@ -11,25 +11,26 @@ import Footer, { About, BackToTop, Faq } from "./components/Footer";
 import { Container, SectionHeading } from "./components/ui";
 import { isEnglish, tr } from "./utils/i18n";
 
-function readSavedTheme(): "dark" | "light" | null {
+export type ThemeMode = "system" | "light" | "dark";
+
+function readSavedTheme(): ThemeMode {
   try {
     const saved = window.localStorage.getItem("theme");
-    return saved === "dark" || saved === "light" ? saved : null;
+    return saved === "dark" || saved === "light" || saved === "system" ? saved : "system";
   } catch {
     // Storage may be unavailable in private browsing or restricted contexts.
-    return null;
+    return "system";
   }
 }
 
-function readInitialTheme() {
-  const saved = readSavedTheme();
-  if (saved === "dark") return true;
-  if (saved === "light") return false;
-  return document.documentElement.classList.contains("dark");
+function readSystemTheme() {
+  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? true;
 }
 
 export default function App() {
-  const [dark, setDark] = useState(readInitialTheme);
+  const [themeMode, setThemeMode] = useState<ThemeMode>(readSavedTheme);
+  const [systemDark, setSystemDark] = useState(readSystemTheme);
+  const dark = themeMode === "dark" || (themeMode === "system" && systemDark);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
@@ -41,15 +42,10 @@ export default function App() {
 
   useEffect(() => {
     const systemTheme = window.matchMedia?.("(prefers-color-scheme: dark)");
-    const followSystem = () => setDark(systemTheme?.matches ?? true);
-    const onSystemChange = (event: MediaQueryListEvent) => {
-      if (readSavedTheme() === null) setDark(event.matches);
-    };
+    const onSystemChange = (event: MediaQueryListEvent) => setSystemDark(event.matches);
     const onStorage = (event: StorageEvent) => {
       if (event.key !== "theme") return;
-      if (event.newValue === "dark") setDark(true);
-      else if (event.newValue === "light") setDark(false);
-      else followSystem();
+      setThemeMode(event.newValue === "dark" || event.newValue === "light" || event.newValue === "system" ? event.newValue : "system");
     };
 
     systemTheme?.addEventListener?.("change", onSystemChange);
@@ -60,11 +56,11 @@ export default function App() {
     };
   }, []);
 
-  const toggleTheme = () => {
-    const next = !dark;
-    setDark(next);
+  const cycleTheme = () => {
+    const next: ThemeMode = themeMode === "system" ? "light" : themeMode === "light" ? "dark" : "system";
+    setThemeMode(next);
     try {
-      window.localStorage.setItem("theme", next ? "dark" : "light");
+      window.localStorage.setItem("theme", next);
     } catch {
       // The current tab still changes theme even when storage is unavailable.
     }
@@ -73,43 +69,43 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <>
-      <a
-        href="#main"
-        className="sr-only z-[60] rounded-xl bg-brand-600 px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:right-4 focus:top-4"
-      >
-        {tr("پرش به محتوای اصلی", "Skip to main content")}
-      </a>
-      <div className="aurora" aria-hidden>
-        <span />
-        <span />
-        <span />
-      </div>
-      <div className="noise" aria-hidden />
+        <a
+          href="#main"
+          className="sr-only z-[60] rounded-xl bg-brand-600 px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:right-4 focus:top-4"
+        >
+          {tr("پرش به محتوای اصلی", "Skip to main content")}
+        </a>
+        <div className="aurora" aria-hidden>
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="noise" aria-hidden />
 
-      <Header dark={dark} toggle={toggleTheme} />
-      <main id="main" tabIndex={-1}>
-        <Hero />
-        <Features />
-        <Container id="lab">
-          <SectionHeading
-            eyebrow="INTERACTIVE LAB"
-            title={
-              <>
-                {isEnglish() ? <>Physics you can <span className="gradient-text">explore</span></> : <>آزمایشگاهی که <span className="gradient-text">توی جیبته</span></>}
-              </>
-            }
-            desc={tr("چند نمونه از مدل‌های برنامه را همین‌جا امتحان کن؛ کمیت‌ها را تغییر بده و نتیجه را همان لحظه ببین.", "Try interactive physics models: adjust the variables and see the results update instantly.")}
-          />
-          <Lab />
-        </Container>
-        <Chapters />
-        <Download />
-        <Books />
-        <About />
-        <Faq />
-      </main>
-      <Footer />
-      <BackToTop />
+        <Header themeMode={themeMode} toggle={cycleTheme} />
+        <main id="main" tabIndex={-1}>
+          <Hero />
+          <Features />
+          <Container id="lab">
+            <SectionHeading
+              eyebrow="INTERACTIVE LAB"
+              title={
+                <>
+                  {isEnglish() ? <>Physics you can <span className="gradient-text">explore</span></> : <>آزمایشگاهی که <span className="gradient-text">توی جیبته</span></>}
+                </>
+              }
+              desc={tr("چند نمونه از مدل‌های برنامه را همین‌جا امتحان کن؛ کمیت‌ها را تغییر بده و نتیجه را همان لحظه ببین.", "Try interactive physics models: adjust the variables and see the results update instantly.")}
+            />
+            <Lab />
+          </Container>
+          <Chapters />
+          <Download />
+          <Books />
+          <About />
+          <Faq />
+        </main>
+        <Footer />
+        <BackToTop />
       </>
     </MotionConfig>
   );

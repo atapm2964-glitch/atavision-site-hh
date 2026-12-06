@@ -148,7 +148,7 @@ def validate_theme_contrast(css_source):
         raise ValueError("Keyboard focus must use the contrast-checked focus token")
 
 
-def validate_smooth_motion(ui_source, app_source, css_source):
+def validate_smooth_motion(ui_source, app_source, css_source, lab_source):
     reveal = re.search(r"<motion\.div\b.*?whileInView=\{\{([^}]*)\}\}.*?transition=\{\{([^}]*)\}\}", ui_source, re.S)
     if not reveal or "filter:" in reveal.group(0) or not re.search(r"duration:\s*0\.58", reveal.group(2)):
         raise ValueError("Scroll reveals must use short transform/opacity animation without per-frame blur filters")
@@ -161,6 +161,24 @@ def validate_smooth_motion(ui_source, app_source, css_source):
     mobile_aurora = r"@media\s*\(max-width:\s*640px\)\s*\{[^}]*\.aurora span\s*\{\s*filter:\s*blur\(54px\)"
     if not re.search(mobile_aurora, css_source, re.S):
         raise ValueError("Mobile ambient effects must use the lighter theme treatment")
+    if "now - lastCommit >= 1000 / 60" not in lab_source:
+        raise ValueError("Visible physics animations should update at display-friendly frame intervals")
+    if 'tr("توقف پویانمایی", "Pause animation")' not in lab_source or 'tr("ادامهٔ پویانمایی", "Resume animation")' not in lab_source:
+        raise ValueError("Animated physics models must provide bilingual pause and resume controls")
+    if "(now - lastFrame) * speed" not in lab_source or 'tr("سرعت پویانمایی", "Animation speed")' not in lab_source:
+        raise ValueError("Animated physics models must provide bilingual playback-speed controls")
+    if 'Playback speed affects only the animation, not the physics values.' not in lab_source:
+        raise ValueError("Playback-speed controls must explain that the physical values remain unchanged")
+    wave_parent = re.search(r"function Wave\(\)\s*\{(.*?)\n\}", lab_source, re.S)
+    newton_parent = re.search(r"function Newton\(\)\s*\{(.*?)\n\}", lab_source, re.S)
+    has_clock = lambda source: re.search(r"\buseTime\s*\(", source) is not None
+    if not wave_parent or not newton_parent or has_clock(wave_parent.group(1)) or has_clock(newton_parent.group(1)):
+        raise ValueError("Animation clocks must stay isolated from interactive physics controls")
+    for component, next_marker in (("NewtonVisualization", "function Newton()"), ("WaveGraph", "function Wave()")):
+        start = lab_source.find(f"function {component}")
+        end = lab_source.find(next_marker, start)
+        if start < 0 or end < 0 or not has_clock(lab_source[start:end]):
+            raise ValueError(f"The {component} animation clock must be isolated in its visualization")
 
 
 def validate_theme_system(css_source, app_source, html_template):
@@ -189,6 +207,29 @@ def validate_theme_system(css_source, app_source, html_template):
         raise ValueError("The site is not using its shared visual theme tokens: " + ", ".join(missing))
     if 'getPropertyValue("--theme-color")' not in app_source or 'darkTheme ? "#060914" : "#f5f7ff"' not in html_template:
         raise ValueError("Initial and live browser chrome colors must follow the selected theme")
+
+
+def validate_theme_modes(app_source, header_source):
+    app_requirements = (
+        'export type ThemeMode = "system" | "light" | "dark"',
+        'themeMode === "system" ? "light" : themeMode === "light" ? "dark" : "system"',
+        'window.localStorage.setItem("theme", next)',
+        'setSystemDark(event.matches)',
+        'event.key !== "theme"',
+    )
+    header_requirements = (
+        'aria-label={themeAction}',
+        'System theme; activate for Light',
+        'Light theme; activate for Dark',
+        'Dark theme; activate for System',
+        '<Monitor className=',
+        '<Moon className=',
+        '<Sun className=',
+    )
+    if any(fragment not in app_source for fragment in app_requirements):
+        raise ValueError("Theme cycling must preserve system, light, and dark preferences across tabs")
+    if any(fragment not in header_source for fragment in header_requirements):
+        raise ValueError("The theme cycle must expose its current mode and next action in the bilingual header")
 
 
 def is_remote_resource_url(value):
@@ -719,11 +760,13 @@ def main():
     css_source = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
     lab_source = (ROOT / "web-source/src/components/Lab.tsx").read_text(encoding="utf-8")
     app_source = (ROOT / "web-source/src/App.tsx").read_text(encoding="utf-8")
+    header_source = (ROOT / "web-source/src/components/Header.tsx").read_text(encoding="utf-8")
     ui_source = (ROOT / "web-source/src/components/ui.tsx").read_text(encoding="utf-8")
     html_template = (ROOT / "web-source/index.html").read_text(encoding="utf-8")
     validate_lab_controls(lab_source, css_source)
-    validate_smooth_motion(ui_source, app_source, css_source)
+    validate_smooth_motion(ui_source, app_source, css_source, lab_source)
     validate_theme_system(css_source, app_source, html_template)
+    validate_theme_modes(app_source, header_source)
     validate_theme_contrast(css_source)
     validate_reduced_motion(css_source, "web-source/src/index.css")
 
