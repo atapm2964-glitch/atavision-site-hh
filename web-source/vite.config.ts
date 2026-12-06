@@ -15,6 +15,10 @@ export default defineConfig({
     allowedHosts: [".e2b.app"],
   },
   plugins: [react(), tailwindcss(), viteSingleFile()],
+  build: {
+    assetsInlineLimit: 256 * 1024,
+    modulePreload: { polyfill: false },
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),

@@ -1,24 +1,25 @@
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { Atom, Menu, Moon, Sun, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "../utils/cn";
+import { isEnglish, tr } from "../utils/i18n";
 
 const nav = [
-  { href: "#lab", label: "آزمایشگاه" },
-  { href: "#chapters", label: "فصل‌ها" },
-  { href: "#download", label: "دریافت" },
-  { href: "#books", label: "کتاب‌ها" },
-  { href: "#faq", label: "پرسش‌ها" },
+  { href: "#lab", label: tr("آزمایشگاه", "Lab") },
+  { href: "#chapters", label: tr("فصل‌ها", "Chapters") },
+  { href: "#download", label: tr("دریافت", "Download") },
+  { href: "#books", label: tr("کتاب‌ها", "Textbooks") },
+  { href: "#faq", label: tr("پرسش‌ها", "FAQ") },
 ];
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <a href="#top" className={cn("group flex items-center gap-2.5", className)} aria-label="عطاویژن - صفحهٔ اصلی">
+    <a href="#top" className={cn("group flex items-center gap-2.5", className)} aria-label={tr("عطاویژن - صفحهٔ اصلی", "AtaVision home")}>
       <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 shadow-lg shadow-brand-500/40 transition-transform duration-500 group-hover:rotate-[20deg]">
         <Atom className="h-6 w-6 text-white" strokeWidth={1.8} />
       </span>
       <span className="text-xl font-black tracking-tight">
-        عطا<span className="gradient-text">ویژن</span>
+        {isEnglish() ? <>Ata<span className="gradient-text">Vision</span></> : <>عطا<span className="gradient-text">ویژن</span></>}
       </span>
     </a>
   );
@@ -27,8 +28,26 @@ export function Logo({ className }: { className?: string }) {
 export default function Header({ dark, toggle }: { dark: boolean; toggle: () => void }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
+  const languageHref = `${isEnglish() ? "/" : "/en/"}${window.location.hash}`;
+  const headerRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 24, restDelta: 0.001 });
+
+  useEffect(() => {
+    const sections = nav.map((item) => document.getElementById(item.href.slice(1))).filter((node): node is HTMLElement => node instanceof HTMLElement);
+    if (window.location.hash && nav.some((item) => item.href === window.location.hash)) setActiveSection(window.location.hash);
+    if (typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver((entries) => {
+      const current = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (current) setActiveSection(`#${current.target.id}`);
+    }, { rootMargin: "-22% 0px -62% 0px", threshold: [0, 0.15, 0.35, 0.6] });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 12);
@@ -37,8 +56,38 @@ export default function Header({ dark, toggle }: { dark: boolean; toggle: () => 
     return () => window.removeEventListener("scroll", on);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOnOutsidePointer);
+    return () => document.removeEventListener("pointerdown", closeOnOutsidePointer);
+  }, [open]);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    desktop.addEventListener?.("change", closeOnDesktop);
+    return () => desktop.removeEventListener?.("change", closeOnDesktop);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        document.getElementById("mobile-menu-toggle")?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
+    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
       <div
         className={cn(
           "mx-auto max-w-6xl rounded-2xl border transition-all duration-500",
@@ -51,21 +100,27 @@ export default function Header({ dark, toggle }: { dark: boolean; toggle: () => 
       >
         <div className="flex h-14 items-center justify-between px-3 md:px-4">
           <Logo />
-          <nav className="hidden items-center gap-1 md:flex" aria-label="ناوبری اصلی">
+          <nav className="hidden items-center gap-1 md:flex" aria-label={tr("ناوبری اصلی", "Main navigation")}>
             {nav.map((n) => (
               <a
                 key={n.href}
                 href={n.href}
-                className="muted rounded-lg px-3.5 py-2 text-sm font-semibold transition hover:bg-brand-500/10 hover:text-brand-500"
+                aria-current={activeSection === n.href ? "location" : undefined}
+                onClick={() => setActiveSection(n.href)}
+                className={cn("muted rounded-lg px-3.5 py-2 text-sm font-semibold transition hover:bg-brand-500/10 hover:text-brand-500", activeSection === n.href && "bg-brand-500/10 text-brand-600 dark:text-brand-300")}
               >
                 {n.label}
               </a>
             ))}
           </nav>
           <div className="flex items-center gap-2">
+            <a href={languageHref} lang={isEnglish() ? "fa" : "en"} dir="ltr" className="muted rounded-lg px-2 py-2 text-xs font-bold hover:text-brand-500">
+              {isEnglish() ? "فارسی" : "English"}
+            </a>
             <button
+              type="button"
               onClick={toggle}
-              aria-label={dark ? "فعال‌سازی تم روشن" : "فعال‌سازی تم تیره"}
+              aria-label={dark ? tr("فعال‌سازی تم روشن", "Switch to light theme") : tr("فعال‌سازی تم تیره", "Switch to dark theme")}
               className="card flex h-10 w-10 items-center justify-center rounded-xl transition hover:scale-105"
             >
               <AnimatePresence mode="wait" initial={false}>
@@ -81,11 +136,14 @@ export default function Header({ dark, toggle }: { dark: boolean; toggle: () => 
               </AnimatePresence>
             </button>
             <a href="#download" className="btn-primary hidden rounded-xl px-5 py-2.5 text-sm font-bold sm:block">
-              دریافت برنامه
+              {tr("دریافت برنامه", "Get the app")}
             </a>
             <button
-              onClick={() => setOpen(!open)}
-              aria-label="منو"
+              id="mobile-menu-toggle"
+              type="button"
+              onClick={() => setOpen((current) => !current)}
+              aria-label={open ? tr("بستن منو", "Close menu") : tr("بازکردن منو", "Open menu")}
+              aria-controls="mobile-navigation"
               aria-expanded={open}
               className="card flex h-10 w-10 items-center justify-center rounded-xl md:hidden"
             >
@@ -93,37 +151,38 @@ export default function Header({ dark, toggle }: { dark: boolean; toggle: () => 
             </button>
           </div>
         </div>
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden md:hidden"
-            >
-              <div className="flex flex-col gap-1 px-3 pb-4">
-                {nav.map((n) => (
-                  <a
-                    key={n.href}
-                    href={n.href}
-                    onClick={() => setOpen(false)}
-                    className="rounded-xl px-4 py-3 font-semibold transition hover:bg-brand-500/10"
-                  >
-                    {n.label}
-                  </a>
-                ))}
-                <a href="#download" onClick={() => setOpen(false)} className="btn-primary mt-2 rounded-xl px-5 py-3 text-center font-bold">
-                  دریافت برنامه
-                </a>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <motion.div
+          id="mobile-navigation"
+          role="navigation"
+          aria-label={tr("ناوبری همراه", "Mobile navigation")}
+          aria-hidden={!open}
+          inert={!open}
+          initial={false}
+          animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="overflow-hidden md:hidden"
+        >
+          <div className="flex flex-col gap-1 px-3 pb-4">
+            {nav.map((n) => (
+              <a
+                key={n.href}
+                href={n.href}
+                aria-current={activeSection === n.href ? "location" : undefined}
+                onClick={() => { setActiveSection(n.href); setOpen(false); }}
+                className={cn("rounded-xl px-4 py-3 font-semibold transition hover:bg-brand-500/10", activeSection === n.href && "bg-brand-500/10 text-brand-600 dark:text-brand-300")}
+              >
+                {n.label}
+              </a>
+            ))}
+            <a href="#download" onClick={() => setOpen(false)} className="btn-primary mt-2 rounded-xl px-5 py-3 text-center font-bold">
+              {tr("دریافت برنامه", "Get the app")}
+            </a>
+          </div>
+        </motion.div>
       </div>
       <motion.div
-        style={{ scaleX, transformOrigin: "100% 50%" }}
-        className="pointer-events-none fixed inset-x-0 top-0 h-[3px] bg-gradient-to-l from-brand-500 via-accent-400 to-violet-glow"
+        style={{ scaleX, transformOrigin: isEnglish() ? "0% 50%" : "100% 50%" }}
+        className={cn("pointer-events-none fixed inset-x-0 top-0 h-[3px] bg-gradient-to-r from-brand-500 via-accent-400 to-violet-glow", !isEnglish() && "bg-gradient-to-l")}
       />
     </header>
   );

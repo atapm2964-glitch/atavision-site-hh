@@ -1,39 +1,75 @@
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import { ArrowLeft } from "lucide-react";
-import { useState } from "react";
+import { ArrowLeft, Search, X } from "lucide-react";
+import { useMemo, useState } from "react";
 import { Container, SectionHeading, Spot } from "./ui";
 import { chapters, fa, type Track } from "../data";
 import { cn } from "../utils/cn";
+import { isEnglish, tr } from "../utils/i18n";
+
+const normalizeSearch = (value: string) => value
+  .normalize("NFKC")
+  .replace(/[يى]/g, "ی")
+  .replace(/ك/g, "ک")
+  .replace(/[\u064B-\u065F\u0670]/g, "")
+  .toLocaleLowerCase()
+  .trim();
 
 const filters: { id: "all" | Track; label: string }[] = [
-  { id: "all", label: "همه" },
-  { id: "tajrobi", label: "علوم تجربی" },
-  { id: "riazi", label: "ریاضی‌فیزیک" },
+  { id: "all", label: tr("همه", "All") },
+  { id: "tajrobi", label: tr("علوم تجربی", "Experimental sciences") },
+  { id: "riazi", label: tr("ریاضی‌فیزیک", "Mathematics") },
 ];
 
 export default function Chapters() {
   const [f, setF] = useState<"all" | Track>("all");
-  const list = chapters.filter((c) => f === "all" || c.track === f);
+  const [query, setQuery] = useState("");
+  const activeFilter = filters.find((filter) => filter.id === f)?.label ?? tr("همه", "All");
+  const list = useMemo(() => {
+    const term = normalizeSearch(query);
+    return chapters.filter((chapter) =>
+      (f === "all" || chapter.track === f)
+      && (!term || [chapter.grade, chapter.title, chapter.desc, chapter.formula].some((field) => normalizeSearch(field).includes(term)))
+    );
+  }, [f, query]);
 
   return (
     <Container id="chapters">
       <SectionHeading
-        eyebrow="PHYSICS · GRADES 10–12"
+        eyebrow={tr("فیزیک · پایه‌های دهم تا دوازدهم", "PHYSICS · GRADES 10–12")}
         title={
           <>
-            نمونه‌هایی از <span className="gradient-text">فصل‌ها</span>
+            {tr("نمونه‌هایی از ", "Explore selected ")}<span className="gradient-text">{tr("فصل‌ها", "chapters")}</span>
           </>
         }
-        desc="فصل‌های علوم تجربی و ریاضی‌فیزیک پایه‌های دهم تا دوازدهم."
+        desc={tr("فصل‌های علوم تجربی و ریاضی‌فیزیک پایه‌های دهم تا دوازدهم.", "A selection of physics topics from grades 10–12, across experimental-science and mathematics tracks.")}
       />
 
+      <div className="mx-auto mb-5 w-full max-w-xl">
+        <label htmlFor="chapter-search" className="sr-only">{tr("جست‌وجو در فصل‌ها", "Search chapters")}</label>
+        <div className="card flex items-center gap-3 rounded-2xl px-4 py-3 focus-within:ring-2 focus-within:ring-brand-500/60">
+          <Search aria-hidden="true" className="muted h-5 w-5 shrink-0" />
+          <input
+            id="chapter-search"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder={tr("جست‌وجوی عنوان، مبحث یا فرمول…", "Search topics, titles, or formulas…")}
+            dir={tr("rtl", "ltr")}
+            autoComplete="off"
+            className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:opacity-70"
+          />
+          {query && <button type="button" onClick={() => setQuery("")} aria-label={tr("پاک‌کردن جست‌وجو", "Clear search")} className="muted rounded-lg p-1 transition hover:text-current"><X aria-hidden="true" className="h-4 w-4" /></button>}
+        </div>
+      </div>
+
       <LayoutGroup id="chapter-filter">
-        <div className="mx-auto mb-10 flex w-fit gap-1.5 rounded-2xl border p-1.5 hairline" style={{ background: "var(--card)" }} role="tablist">
+        <div className="mx-auto mb-5 flex w-fit max-w-full gap-1.5 overflow-x-auto rounded-2xl border p-1.5 hairline" style={{ background: "var(--card)" }} role="group" aria-label={tr("فیلتر فصل‌ها بر اساس رشته", "Filter chapters by study track")}>
           {filters.map((x) => (
             <button
               key={x.id}
-              role="tab"
-              aria-selected={f === x.id}
+              type="button"
+              aria-pressed={f === x.id}
+              aria-controls="chapter-list"
               onClick={() => setF(x.id)}
               className={cn("relative rounded-xl px-5 py-2.5 text-sm font-bold transition-colors", f === x.id ? "text-white" : "muted hover:text-current")}
             >
@@ -45,10 +81,21 @@ export default function Chapters() {
           ))}
         </div>
       </LayoutGroup>
+      <p className="muted mb-5 text-center text-sm" role="status" aria-live="polite" aria-atomic="true">
+        {tr("فیلتر", "Filter")} {activeFilter}: {fa(list.length, 0)} {tr("فصل نمایش داده می‌شود", "chapters shown")}
+      </p>
 
-      <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.div id="chapter-list" layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
-          {list.map((c) => {
+          {list.length === 0 ? (
+            <motion.div key="no-results" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="card col-span-full rounded-3xl px-6 py-10 text-center">
+              <p className="text-lg font-bold">{tr("موردی پیدا نشد", "No matching topics")}</p>
+              <p className="muted mt-2 text-sm">{tr("عبارت دیگری را امتحان کن یا جست‌وجو را پاک کن.", "Try another term or clear your search.")}</p>
+              <button type="button" onClick={() => { setQuery(""); setF("all"); }} className="mt-4 rounded-xl px-4 py-2 font-bold text-brand-600 hover:bg-brand-500/10 dark:text-accent-300">
+                {tr("پاک‌کردن فیلترها", "Clear filters")}
+              </button>
+            </motion.div>
+          ) : list.map((c) => {
             const Icon = c.icon;
             return (
               <motion.div
@@ -72,8 +119,8 @@ export default function Chapters() {
                   <div className="mt-5 flex items-center justify-between border-t pt-4 hairline">
                     <code className="muted font-mono text-xs" dir="ltr">{c.formula}</code>
                     <a href="#download" className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 transition-all group-hover:gap-2.5 dark:text-accent-400">
-                      انتخاب نسخهٔ برنامه
-                      <ArrowLeft className="h-4 w-4" />
+                      {tr("انتخاب نسخهٔ برنامه", "Choose a version")}
+                      <ArrowLeft className={cn("h-4 w-4", isEnglish() && "rotate-180")} />
                     </a>
                   </div>
                 </Spot>

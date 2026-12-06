@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { ClipboardCheck, DatabaseBackup, FlaskConical, Image as ImageIcon, Moon, Sun, WifiOff, BookOpen } from "lucide-react";
 import { Container, Counter, Reveal, SectionHeading, Spot } from "./ui";
 import { cn } from "../utils/cn";
+import { tr } from "../utils/i18n";
 
 function IconBox({ children }: { children: React.ReactNode }) {
   return (
@@ -44,10 +45,10 @@ export default function Features() {
         eyebrow="INSIDE THE APPLICATION"
         title={
           <>
-            هرچه برای مرور فیزیک لازم داری، <span className="gradient-text">در یک برنامه</span>
+            {tr("هرچه برای مرور فیزیک لازم داری، ", "Everything you need to study physics, ")}<span className="gradient-text">{tr("در یک برنامه", "in one app")}</span>
           </>
         }
-        desc="برنامه شامل فصل‌ها، تمرین‌ها، آزمون‌ها و ابزار مطالعه است. داده‌های برنامه روی دستگاه ذخیره می‌شوند."
+        desc={tr("برنامه شامل فصل‌ها، تمرین‌ها، آزمون‌ها و ابزار مطالعه است. داده‌های برنامه روی دستگاه ذخیره می‌شوند.", "Explore chapters, practice, quizzes, and study tools. Your app data stays on your device.")}
       />
 
       <div className="grid auto-rows-[minmax(190px,auto)] gap-4 md:grid-cols-6">
@@ -56,9 +57,9 @@ export default function Features() {
             <IconBox>
               <FlaskConical className="h-6 w-6" />
             </IconBox>
-            <h3 className="mt-5 text-xl font-black">مدل‌های تعاملی</h3>
+            <h3 className="mt-5 text-xl font-black">{tr("مدل‌های تعاملی", "Interactive models")}</h3>
             <p className="muted mt-2 max-w-md text-sm leading-8">
-              جرم، حجم، بار، فاصله و شتاب را تغییر بده و اثرش را همان لحظه روی نمودار و مدل ببین؛ نه فقط فرمول، بلکه شهود.
+              {tr("جرم، حجم، بار، فاصله و شتاب را تغییر بده و اثرش را همان لحظه روی نمودار و مدل ببین؛ نه فقط فرمول، بلکه شهود.", "Adjust mass, volume, charge, distance, and acceleration; see how each change affects the model and graph in real time.")}
             </p>
             <MiniWave />
           </Spot>
@@ -73,8 +74,8 @@ export default function Features() {
               <div className="gradient-text text-6xl font-black leading-none">
                 <Counter to={26} />
               </div>
-              <div className="mt-2 font-bold">فصل آموزشی</div>
-              <div className="muted mt-1 text-xs leading-6">۱۱ فصل علوم تجربی و ۱۵ فصل ریاضی‌فیزیک</div>
+              <div className="mt-2 font-bold">{tr("فصل آموزشی", "chapters")}</div>
+              <div className="muted mt-1 text-xs leading-6">{tr("۱۱ فصل علوم تجربی و ۱۵ فصل ریاضی‌فیزیک", "11 experimental-science and 15 mathematics-track chapters")}</div>
             </div>
           </Spot>
         </Reveal>
@@ -84,8 +85,8 @@ export default function Features() {
             <IconBox>
               <ClipboardCheck className="h-6 w-6" />
             </IconBox>
-            <h3 className="mt-5 text-lg font-black">تمرین و آزمون</h3>
-            <p className="muted mt-2 text-sm leading-8">پس از مرور هر فصل، خودت را بسنج.</p>
+            <h3 className="mt-5 text-lg font-black">{tr("تمرین و آزمون", "Practice and quizzes")}</h3>
+            <p className="muted mt-2 text-sm leading-8">{tr("پس از مرور هر فصل، خودت را بسنج.", "Check your understanding after each chapter.")}</p>
           </Spot>
         </Reveal>
 
@@ -94,8 +95,8 @@ export default function Features() {
             <IconBox>
               <WifiOff className="h-6 w-6" />
             </IconBox>
-            <h3 className="mt-5 text-lg font-black">اجرای آفلاین</h3>
-            <p className="muted mt-2 text-sm leading-8">بخش‌های آموزشی پس از دریافت فایل‌های لازم، بدون اینترنت اجرا می‌شوند.</p>
+            <h3 className="mt-5 text-lg font-black">{tr("اجرای آفلاین", "Offline access")}</h3>
+            <p className="muted mt-2 text-sm leading-8">{tr("بخش‌های آموزشی پس از دریافت فایل‌های لازم، بدون اینترنت اجرا می‌شوند.", "The learning experience works offline after the required files are downloaded.")}</p>
           </Spot>
         </Reveal>
 
@@ -104,8 +105,8 @@ export default function Features() {
             <IconBox>
               <DatabaseBackup className="h-6 w-6" />
             </IconBox>
-            <h3 className="mt-5 text-lg font-black">پشتیبان JSON</h3>
-            <p className="muted mt-2 text-sm leading-8">داده‌هایت را به‌سادگی بین دستگاه‌ها منتقل کن.</p>
+            <h3 className="mt-5 text-lg font-black">{tr("پشتیبان JSON", "JSON backup")}</h3>
+            <p className="muted mt-2 text-sm leading-8">{tr("داده‌هایت را به‌سادگی بین دستگاه‌ها منتقل کن.", "Move your saved data between devices with a simple export.")}</p>
           </Spot>
         </Reveal>
 
@@ -119,10 +120,10 @@ export default function Features() {
                 <span className="gradient-text text-4xl font-black">
                   <Counter to={88} />
                 </span>
-                <span className="font-bold">تصویر اصلی</span>
+                  <span className="font-bold">{tr("پیش‌نمایش تصویری", "image previews")}</span>
               </div>
               <p className="muted mt-1 text-sm leading-7">
-                با ابعاد <span dir="ltr" className="font-mono">۱۵۳۶۰ × ۹۶۰۰</span> در بسته‌های کامل
+                {tr("۸۸ تصویر WebP با ابعاد ", "88 WebP images at ")}<span dir="ltr" className="font-mono">{tr("۹۶۰ × ۶۰۰", "960 × 600")}</span>{tr(". نسخهٔ اصلی ۱۶K در بسته نیست.", ". Full-resolution 16K originals are not included.")}
               </p>
             </div>
           </Spot>
@@ -131,8 +132,8 @@ export default function Features() {
         <Reveal delay={0.08} className="md:col-span-3">
           <Spot className="flex h-full items-center justify-between gap-5 rounded-3xl p-7">
             <div>
-              <h3 className="text-lg font-black">تم روشن و تیره</h3>
-              <p className="muted mt-2 text-sm leading-7">ظاهر سایت با برنامه همسان است.</p>
+              <h3 className="text-lg font-black">{tr("تم روشن و تیره", "Light and dark themes")}</h3>
+              <p className="muted mt-2 text-sm leading-7">{tr("ظاهر سایت با برنامه همسان است.", "The website and app share the same visual style.")}</p>
             </div>
             <div className="flex shrink-0 gap-2">
               {[Sun, Moon].map((I, i) => (

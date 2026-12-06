@@ -3,7 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-sans: "Vazirmatn Variable", ui-sans-serif, system-ui, "Segoe UI", Tahoma, sans-serif;
   --color-brand-300: #a5b4fc;
   --color-brand-400: #818cf8;
   --color-brand-500: #6366f1;
@@ -25,6 +25,7 @@
   --border: rgba(40, 52, 120, 0.12);
   --border-strong: rgba(79, 70, 229, 0.35);
   --text: #0b1020;
+  --focus: #4338ca;
   --muted: #4b5578;
   --glow-a: rgba(99, 102, 241, 0.22);
   --glow-b: rgba(34, 211, 238, 0.2);
@@ -39,6 +40,7 @@
   --border: rgba(148, 163, 255, 0.15);
   --border-strong: rgba(129, 140, 248, 0.5);
   --text: #eaeeff;
+  --focus: #a5b4fc;
   --muted: #98a3cf;
   --glow-a: rgba(99, 102, 241, 0.28);
   --glow-b: rgba(34, 211, 238, 0.16);
@@ -65,7 +67,7 @@ body {
   color: #fff;
 }
 :focus-visible {
-  outline: 2px solid var(--color-accent-400);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
   border-radius: 8px;
 }
@@ -213,6 +215,11 @@ input[type="range"] {
   width: 100%;
   direction: ltr;
   cursor: pointer;
+}
+input[type="range"]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 8px;
+  border-radius: 999px;
 }
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
