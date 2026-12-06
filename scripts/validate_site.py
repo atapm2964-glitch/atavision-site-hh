@@ -148,6 +148,34 @@ def validate_theme_contrast(css_source):
         raise ValueError("Keyboard focus must use the contrast-checked focus token")
 
 
+def validate_theme_system(css_source, app_source, html_template):
+    blocks = {}
+    for selector in (":root", ".dark"):
+        match = re.search(rf"{re.escape(selector)}\s*\{{([^}}]*)\}}", css_source)
+        if not match:
+            raise ValueError(f"Missing theme system block for {selector}")
+        blocks[selector] = match.group(1)
+
+    expected_colors = {":root": "#f5f7ff", ".dark": "#060914"}
+    for selector, color in expected_colors.items():
+        if not re.search(rf"--theme-color:\s*{re.escape(color)}\b", blocks[selector], re.I):
+            raise ValueError(f"{selector} browser chrome color must match its page background")
+    for token in ("--gradient-action", "--gradient-heading", "--gradient-border", "--shadow-action"):
+        if not re.search(rf"{re.escape(token)}\s*:", blocks[":root"]):
+            raise ValueError(f"Missing shared visual theme token {token}")
+
+    required_rules = (
+        (r"\.btn-primary\s*\{[^}]*background:\s*var\(--gradient-action\)", "primary action gradient"),
+        (r"\.gradient-text\s*\{[^}]*background:\s*var\(--gradient-heading\)", "display typography gradient"),
+        (r"\.gborder::after\s*\{[^}]*background:\s*var\(--gradient-border\)", "glass border gradient"),
+    )
+    missing = [label for pattern, label in required_rules if not re.search(pattern, css_source, re.S)]
+    if missing:
+        raise ValueError("The site is not using its shared visual theme tokens: " + ", ".join(missing))
+    if 'getPropertyValue("--theme-color")' not in app_source or 'darkTheme ? "#060914" : "#f5f7ff"' not in html_template:
+        raise ValueError("Initial and live browser chrome colors must follow the selected theme")
+
+
 def is_remote_resource_url(value):
     normalized_url = re.sub(r"[\x00-\x20]+", "", value).lower()
     return normalized_url.startswith("//") or bool(re.match(r"^(?:https?|ftp|file|ws|wss):", normalized_url))
@@ -675,12 +703,14 @@ def main():
 
     css_source = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
     lab_source = (ROOT / "web-source/src/components/Lab.tsx").read_text(encoding="utf-8")
+    app_source = (ROOT / "web-source/src/App.tsx").read_text(encoding="utf-8")
+    html_template = (ROOT / "web-source/index.html").read_text(encoding="utf-8")
     validate_lab_controls(lab_source, css_source)
+    validate_theme_system(css_source, app_source, html_template)
     validate_theme_contrast(css_source)
     validate_reduced_motion(css_source, "web-source/src/index.css")
 
     validate_csp(fa, "index.html")
-    app_source = (ROOT / "web-source/src/App.tsx").read_text(encoding="utf-8")
     validate_react_skip_link(app_source, "web-source/src/App.tsx")
 
     english_bytes = (ROOT / "en/index.html").read_bytes()

@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from check_inline_js import validate_authored_source, validate_inline_script
 from finalize_site import finalize_document
-from validate_site import DocumentAudit, composite_rgba_over_hex, validate_bilingual_app, validate_csp, validate_english_focus_contrast, validate_displayed_download_facts, validate_lab_controls, validate_no_external_css, validate_no_remote_resources, validate_referrer_policy, validate_react_skip_link, validate_no_inline_handlers, validate_reduced_motion, validate_safe_url_attributes, validate_skip_link, validate_theme_contrast
+from validate_site import DocumentAudit, composite_rgba_over_hex, validate_bilingual_app, validate_csp, validate_english_focus_contrast, validate_displayed_download_facts, validate_lab_controls, validate_no_external_css, validate_no_remote_resources, validate_referrer_policy, validate_react_skip_link, validate_no_inline_handlers, validate_reduced_motion, validate_safe_url_attributes, validate_skip_link, validate_theme_contrast, validate_theme_system
 
 
 class SecurityPipelineTests(unittest.TestCase):
@@ -67,6 +67,23 @@ class SecurityPipelineTests(unittest.TestCase):
         audit = self.audit('<div style="background-image:url(https://example.invalid/pixel)"></div>')
         with self.assertRaisesRegex(ValueError, "external CSS import or asset"):
             validate_no_external_css(audit, "sample.html")
+
+    def test_shared_visual_tokens_drive_components_and_browser_chrome(self):
+        css = (
+            ":root { --theme-color: #f5f7ff; --gradient-action: linear-gradient(red, blue); "
+            "--gradient-heading: linear-gradient(red, blue); --gradient-border: linear-gradient(red, blue); --shadow-action: none; } "
+            ".dark { --theme-color: #060914; } "
+            ".btn-primary { background: var(--gradient-action); } "
+            ".gradient-text { background: var(--gradient-heading); } "
+            ".gborder::after { background: var(--gradient-border); }"
+        )
+        app = 'getPropertyValue("--theme-color")'
+        template = 'darkTheme ? "#060914" : "#f5f7ff"'
+        validate_theme_system(css, app, template)
+        with self.assertRaisesRegex(ValueError, "browser chrome color"):
+            validate_theme_system(css.replace("#060914", "#000000"), app, template)
+        with self.assertRaisesRegex(ValueError, "shared visual theme tokens"):
+            validate_theme_system(css.replace("background: var(--gradient-heading)", "background: red"), app, template)
 
     def test_physics_sliders_have_spoken_values_and_keyboard_focus(self):
         source = 'aria-valuetext={`${fa(value, digits)} ${unit}`}'
