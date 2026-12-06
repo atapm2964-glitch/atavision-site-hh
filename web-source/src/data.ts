@@ -131,75 +131,86 @@ export const ARCHIVE_FILE = "AtaVision-88.0.0.13-Offline-Release.zip";
 export const ARCHIVE_BYTES = 3158057;
 export const ARCHIVE_SHA256 = "aa3e3a134017d448f26586dc8b914407653994abf87a57024939ecf09f667705";
 const OFFLINE_ZIP = `${SITE_URL}/${ARCHIVE_FILE}`;
-const unavailable = isEnglish()
-  ? "An installer for this platform is not offered in this release. Avoid installers from unverified sources."
-  : "فایل نصب این پلتفرم در انتشار فعلی ارائه نشده است. از دریافت فایل‌های نصب از منابع نامعتبر خودداری کن.";
+const DRIVE_FILES = {
+  html: "https://drive.google.com/file/d/1fejz3PRP8r2ERaA7ARCoy5jZtmhJpLHl/view?usp=drivesdk",
+  android: "https://drive.google.com/file/d/1VbUhtgcnAlP140LE-K_XW9uBvAciEKdo/view?usp=drivesdk",
+  iphonePwa: "https://drive.google.com/file/d/1C_GSPHH7cnHCTP4lSftDaY-RjxhZZ8Kl/view?usp=drivesdk",
+  windows: "https://drive.google.com/file/d/1x2z_dZ17h6G3-vQT36Ph-XB5tWe0mLmA/view?usp=drivesdk",
+};
 
 export const platforms: Platform[] = !isEnglish() ? [
   {
     key: "web",
     no: "۰۱",
-    title: "نسخهٔ آفلاین",
-    tag: "ZIP",
+    title: "وب و نسخهٔ آفلاین",
+    tag: "ZIP · HTML",
     icon: Globe,
-    desc: "بستهٔ رسمی 88.0.0.13 شامل HTML مستقل و ۸۸ پیش‌نمایش تصویری است. فایل ZIP را دریافت و HTML را در مرورگر باز کن؛ فایل‌های هنری ۱۶K همراه بسته نیستند.",
+    desc: "بستهٔ رسمی 88.0.0.13 با HTML مستقل و ۸۸ پیش‌نمایش تصویری همچنان نسخهٔ تأییدشدهٔ سایت است. بستهٔ جداگانهٔ HTML نسخهٔ 88.0.0.3 شامل تصاویر اصلی 16K است و از Google Drive باز می‌شود.",
     available: true,
-    actions: [{ label: "دریافت ZIP رسمی", href: OFFLINE_ZIP }],
+    actions: [
+      { label: "دریافت ZIP رسمی 88.0.0.13", href: OFFLINE_ZIP },
+      { label: "بازکردن بستهٔ HTML 88.0.0.3 در Google Drive", href: DRIVE_FILES.html },
+    ],
   },
   {
     key: "android",
     no: "۰۲",
     title: "اندروید",
-    tag: "APK",
+    tag: "APK · 88.0.0.3",
     icon: Smartphone,
-    desc: unavailable,
-    available: false,
-    actions: [],
+    desc: "APK موجود در Drive یک بستهٔ به‌روزرسانی از نسخهٔ قبلی است و طبق گزارش همان Drive همراه بازسازی وب دوباره ساخته نشده است. پیش از نصب، از داده‌ها پشتیبان بگیر؛ نصب روی دستگاه در این بررسی انجام نشده است.",
+    available: true,
+    actions: [{ label: "بازکردن APK در Google Drive", href: DRIVE_FILES.android }],
   },
   {
     key: "ios",
     no: "۰۳",
     title: "آیفون",
-    tag: "PWA",
+    tag: "PWA · 88.0.0.3",
     icon: TabletSmartphone,
-    desc: unavailable,
-    available: false,
-    actions: [],
+    desc: "این فایل بستهٔ وب PWA است، نه IPA یا برنامهٔ بومی App Store. راه‌اندازی به میزبانی HTTPS و Safari نیاز دارد و سهمیهٔ ذخیره‌سازی مرورگر می‌تواند محتوای آفلاین را محدود کند.",
+    available: true,
+    actions: [{ label: "بازکردن بستهٔ PWA در Google Drive", href: DRIVE_FILES.iphonePwa }],
   },
   {
     key: "windows",
     no: "۰۴",
     title: "ویندوز",
-    tag: "EXE",
+    tag: "EXE · 88.0.0.3",
     icon: Monitor,
-    desc: unavailable,
-    available: false,
-    actions: [],
+    desc: "نسخهٔ Portable x64 موجود است؛ طبق گزارش Drive این فایل در بازسازی وب به‌روزرسانی نشده و روی Windows اجرا/آزمایش نشده است. تنها در صورتی اجرا کن که به منبع اعتماد داری و فایل را با ابزار امنیتی خودت بررسی کرده‌ای.",
+    available: true,
+    actions: [{ label: "بازکردن EXE در Google Drive", href: DRIVE_FILES.windows }],
   },
 ] : [
-  { key: "web", no: "01", title: "Offline version", tag: "ZIP", icon: Globe, desc: "The official 88.0.0.13 package contains a standalone HTML app and 88 image previews. Download the ZIP and open its HTML file in a browser; full-resolution 16K artwork is not included.", available: true, actions: [{ label: "Download official ZIP", href: OFFLINE_ZIP }] },
-  { key: "android", no: "02", title: "Android", tag: "APK", icon: Smartphone, desc: unavailable, available: false, actions: [] },
-  { key: "ios", no: "03", title: "iPhone", tag: "PWA", icon: TabletSmartphone, desc: unavailable, available: false, actions: [] },
-  { key: "windows", no: "04", title: "Windows", tag: "EXE", icon: Monitor, desc: unavailable, available: false, actions: [] },
+  { key: "web", no: "01", title: "Web and offline version", tag: "ZIP · HTML", icon: Globe, desc: "The official 88.0.0.13 ZIP with a standalone HTML app and 88 previews remains the verified site release. A separate 88.0.0.3 full-resolution HTML package opens from Google Drive.", available: true, actions: [{ label: "Download official ZIP 88.0.0.13", href: OFFLINE_ZIP }, { label: "Open HTML package 88.0.0.3 in Google Drive", href: DRIVE_FILES.html }] },
+  { key: "android", no: "02", title: "Android", tag: "APK · 88.0.0.3", icon: Smartphone, desc: "The Drive APK is an update package from a previous version. According to its Drive release notes, it was not rebuilt with the website refresh; back up app data before installing. Installation on a device was not performed in this review.", available: true, actions: [{ label: "Open APK in Google Drive", href: DRIVE_FILES.android }] },
+  { key: "ios", no: "03", title: "iPhone", tag: "PWA · 88.0.0.3", icon: TabletSmartphone, desc: "This is a PWA web package, not an IPA or native App Store app. Setup requires HTTPS hosting and Safari; browser storage quotas may limit offline content.", available: true, actions: [{ label: "Open PWA package in Google Drive", href: DRIVE_FILES.iphonePwa }] },
+  { key: "windows", no: "04", title: "Windows", tag: "EXE · 88.0.0.3", icon: Monitor, desc: "A portable x64 EXE is available. According to its Drive release notes it was not rebuilt with the website refresh and was not run/tested on Windows. Only run it if you trust the source and have checked it with your security tools.", available: true, actions: [{ label: "Open EXE in Google Drive", href: DRIVE_FILES.windows }] },
 ];
 
 export const faqs = isEnglish() ? [
-  { q: "Can I download an Android APK here?", a: "No. This release does not offer an APK. To avoid tampered installers, only download apps from an official, verified source." },
-  { q: "Is an iPhone IPA or separate PWA package available?", a: "No. This release does not provide an IPA or a separate PWA package." },
-  { q: "What is included in the offline package?", a: "The official ZIP contains a standalone HTML app and 88 WebP previews. It does not include the original 16K artwork archive." },
+  { q: "Can I download an Android APK here?", a: "A separate 88.0.0.3 APK is linked from Google Drive. Its release notes say it was retained from an earlier build and was not rebuilt with the website refresh; back up your app data and verify the file before installing." },
+  { q: "Is an iPhone IPA or separate PWA package available?", a: "An 88.0.0.3 PWA ZIP is linked from Google Drive. It is not a native IPA; hosting/setup requires HTTPS and Safari, and browser storage quotas may limit offline content." },
+  { q: "What is included in the official offline package?", a: "The verified 88.0.0.13 ZIP contains a standalone HTML app and 88 WebP previews; the Drive-linked 88.0.0.3 full-resolution HTML ZIP is a separate package." },
+  { q: "Is the 88.0.0.3 platform set a fully verified release?", a: "No. Drive's release verification marks it partial: the Android APK and Windows EXE were not rebuilt with the web refresh, and the EXE was not run on Windows. The official 88.0.0.13 ZIP remains the verified site release." },
   { q: "Does the HTML app need an account or API?", a: "No. The standalone HTML app does not require an AtaVision account or server API. Manage app data with your browser and device settings." },
 ] : [
   {
     q: "آیا APK اندروید در این صفحه قابل دریافت است؟",
-    a: "خیر. در حال حاضر APK در انتشار فعلی این صفحه ارائه نشده است. برای جلوگیری از نصب فایل دستکاری‌شده، APK را فقط از یک منبع رسمی و تأییدشده دریافت کن.",
+    a: "پیوند APK جداگانهٔ 88.0.0.3 در Google Drive قرار دارد. طبق گزارش انتشار، این فایل از نسخهٔ قبلی باقی مانده و همراه بازسازی وب دوباره ساخته نشده است؛ پیش از نصب از داده‌ها پشتیبان بگیر و فایل را بررسی کن.",
   },
   {
     q: "آیا فایل آیفون IPA یا بستهٔ PWA ارائه شده؟",
-    a: "خیر. در انتشار فعلی این صفحه فایل IPA یا بستهٔ PWA جداگانه‌ای ارائه نشده است.",
+    a: "بستهٔ PWA نسخهٔ 88.0.0.3 در Google Drive قرار دارد، اما IPA یا برنامهٔ بومی نیست؛ راه‌اندازی به HTTPS و Safari نیاز دارد و سهمیهٔ مرورگر ممکن است محتوای آفلاین را محدود کند.",
   },
   {
-    q: "بستهٔ آفلاین چه چیزهایی دارد؟",
-    a: "ZIP رسمی شامل یک HTML مستقل و ۸۸ پیش‌نمایش WebP است. بسته، آرشیو تصاویر اصلی ۱۶K را شامل نمی‌شود.",
+    q: "بستهٔ رسمی آفلاین چه چیزهایی دارد؟",
+    a: "ZIP تأییدشدهٔ 88.0.0.13 شامل HTML مستقل و ۸۸ پیش‌نمایش WebP است؛ بستهٔ HTML کامل 16K نسخهٔ 88.0.0.3 در Drive فایل جداگانه‌ای است.",
+  },
+  {
+    q: "آیا مجموعهٔ پلتفرمی 88.0.0.3 کاملاً تأیید شده است؟",
+    a: "خیر. گزارش انتشار Drive وضعیت را جزئی اعلام می‌کند: APK اندروید و EXE ویندوز همراه بازسازی وب دوباره ساخته نشده‌اند و EXE روی Windows اجرا نشده است. ZIP رسمی 88.0.0.13 همچنان انتشار تأییدشدهٔ سایت است.",
   },
   {
     q: "آیا برای اجرای نسخهٔ HTML به حساب یا API نیاز است؟",
