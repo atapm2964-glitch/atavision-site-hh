@@ -1,3 +1,4 @@
+import { isEnglish } from "./utils/i18n";
 import {
   Globe,
   Magnet,
@@ -13,12 +14,12 @@ import {
 } from "lucide-react";
 
 export const SITE_URL = "https://atavision.ir";
-export const VERSION = "88.0.0.3";
+export const VERSION = "88.0.0.13";
 
-export const faNum = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 2 });
+export const faNum = new Intl.NumberFormat(isEnglish() ? "en-US" : "fa-IR", { maximumFractionDigits: 2 });
 export const fa = (n: number, digits = 2) =>
-  new Intl.NumberFormat("fa-IR", { maximumFractionDigits: digits }).format(n);
-export const faDigits = (s: string) => s.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
+  new Intl.NumberFormat(isEnglish() ? "en-US" : "fa-IR", { maximumFractionDigits: digits }).format(n);
+export const faDigits = (s: string) => isEnglish() ? s : s.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
 
 export type Track = "tajrobi" | "riazi";
 
@@ -32,7 +33,7 @@ export interface Chapter {
   formula: string;
 }
 
-export const chapters: Chapter[] = [
+const persianChapters: Chapter[] = [
   {
     grade: "پایهٔ دهم · تجربی",
     gradeNo: 10,
@@ -89,7 +90,24 @@ export const chapters: Chapter[] = [
   },
 ];
 
-export const books = [
+const englishChapters: Chapter[] = [
+  { grade: "Grade 10 · Experimental sciences", gradeNo: 10, track: "tajrobi", title: "Measuring density", desc: "Adjust mass and volume, then explore density as their ratio.", icon: Scale, formula: "ρ = m / V" },
+  { grade: "Grade 11 · Experimental sciences", gradeNo: 11, track: "tajrobi", title: "Electric charge & Coulomb force", desc: "Change the charges and distance to see how electric force responds.", icon: Zap, formula: "F = k·|q₁q₂| / r²" },
+  { grade: "Grade 12 · Experimental sciences", gradeNo: 12, track: "tajrobi", title: "Motion and acceleration", desc: "Explore motion by adjusting quantities and reading the chapter graphs.", icon: Gauge, formula: "Δx = ½at²" },
+  { grade: "Grade 10 · Mathematics", gradeNo: 10, track: "riazi", title: "Measurements in physics", desc: "Review physical quantities, units, and measurement tools.", icon: Ruler, formula: "SI" },
+  { grade: "Grade 11 · Mathematics", gradeNo: 11, track: "riazi", title: "Electrostatics", desc: "Change the model and compare how charges affect force.", icon: Magnet, formula: "E = F / q" },
+  { grade: "Grade 12 · Mathematics", gradeNo: 12, track: "riazi", title: "Oscillations and waves", desc: "Explore selected senior-year physics concepts in the app.", icon: Waves, formula: "v = λ·f" },
+];
+export const chapters = isEnglish() ? englishChapters : persianChapters;
+
+export const books = isEnglish() ? [
+  { grade: "Grade 10 · Experimental sciences", name: "Physics (1)", code: "110214" },
+  { grade: "Grade 10 · Mathematics", name: "Physics (1)", code: "110209" },
+  { grade: "Grade 11 · Experimental sciences", name: "Physics (2)", code: "111244" },
+  { grade: "Grade 11 · Mathematics", name: "Physics (2)", code: "111209" },
+  { grade: "Grade 12 · Experimental sciences", name: "Physics (3)", code: "112244" },
+  { grade: "Grade 12 · Mathematics", name: "Physics (3)", code: "112209" },
+] : [
   { grade: "دهم · تجربی", name: "فیزیک (۱)", code: "110214" },
   { grade: "دهم · ریاضی", name: "فیزیک (۱)", code: "110209" },
   { grade: "یازدهم · تجربی", name: "فیزیک (۲)", code: "111244" },
@@ -105,21 +123,28 @@ export interface Platform {
   tag: string;
   icon: LucideIcon;
   desc: string;
+  available: boolean;
   actions: { label: string; href: string }[];
 }
 
-/** لینک‌های واقعی دانلود را اینجا جایگزین کنید */
-const DL = SITE_URL + "/#download";
+export const ARCHIVE_FILE = "AtaVision-88.0.0.13-Offline-Release.zip";
+export const ARCHIVE_BYTES = 3158057;
+export const ARCHIVE_SHA256 = "aa3e3a134017d448f26586dc8b914407653994abf87a57024939ecf09f667705";
+const OFFLINE_ZIP = `${SITE_URL}/${ARCHIVE_FILE}`;
+const unavailable = isEnglish()
+  ? "An installer for this platform is not offered in this release. Avoid installers from unverified sources."
+  : "فایل نصب این پلتفرم در انتشار فعلی ارائه نشده است. از دریافت فایل‌های نصب از منابع نامعتبر خودداری کن.";
 
-export const platforms: Platform[] = [
+export const platforms: Platform[] = !isEnglish() ? [
   {
     key: "web",
     no: "۰۱",
-    title: "نسخهٔ وب",
-    tag: "HTML",
+    title: "نسخهٔ آفلاین",
+    tag: "ZIP",
     icon: Globe,
-    desc: "همین سایت مستقل را به‌صورت یک فایل HTML ذخیره کن. این فایل شامل بستهٔ کامل برنامه و آرشیو ۸۸ تصویر اصلی نیست.",
-    actions: [{ label: "دانلود HTML مستقل", href: DL }],
+    desc: "بستهٔ رسمی 88.0.0.13 شامل HTML مستقل و ۸۸ پیش‌نمایش تصویری است. فایل ZIP را دریافت و HTML را در مرورگر باز کن؛ فایل‌های هنری ۱۶K همراه بسته نیستند.",
+    available: true,
+    actions: [{ label: "دریافت ZIP رسمی", href: OFFLINE_ZIP }],
   },
   {
     key: "android",
@@ -127,8 +152,9 @@ export const platforms: Platform[] = [
     title: "اندروید",
     tag: "APK",
     icon: Smartphone,
-    desc: "APK برای ارتقا از نسخهٔ مرجع 8.8.8.8 ساخته شده است. امضای آن Debug است؛ نصب روی دستگاه واقعی در این بررسی آزموده نشده.",
-    actions: [{ label: "دریافت APK", href: DL }],
+    desc: unavailable,
+    available: false,
+    actions: [],
   },
   {
     key: "ios",
@@ -136,11 +162,9 @@ export const platforms: Platform[] = [
     title: "آیفون",
     tag: "PWA",
     icon: TabletSmartphone,
-    desc: "بستهٔ PWA برای میزبانی روی HTTPS است. ZIP منبع Xcode است، نه IPA آمادهٔ نصب.",
-    actions: [
-      { label: "دریافت بستهٔ PWA", href: DL },
-      { label: "دریافت منبع Xcode", href: DL },
-    ],
+    desc: unavailable,
+    available: false,
+    actions: [],
   },
   {
     key: "windows",
@@ -148,27 +172,38 @@ export const platforms: Platform[] = [
     title: "ویندوز",
     tag: "EXE",
     icon: Monitor,
-    desc: "EXE قابل‌حمل ۶۴بیتی است و به WebView2 Runtime نصب‌شده نیاز دارد.",
-    actions: [{ label: "دریافت EXE", href: DL }],
+    desc: unavailable,
+    available: false,
+    actions: [],
   },
+] : [
+  { key: "web", no: "01", title: "Offline version", tag: "ZIP", icon: Globe, desc: "The official 88.0.0.13 package contains a standalone HTML app and 88 image previews. Download the ZIP and open its HTML file in a browser; full-resolution 16K artwork is not included.", available: true, actions: [{ label: "Download official ZIP", href: OFFLINE_ZIP }] },
+  { key: "android", no: "02", title: "Android", tag: "APK", icon: Smartphone, desc: unavailable, available: false, actions: [] },
+  { key: "ios", no: "03", title: "iPhone", tag: "PWA", icon: TabletSmartphone, desc: unavailable, available: false, actions: [] },
+  { key: "windows", no: "04", title: "Windows", tag: "EXE", icon: Monitor, desc: unavailable, available: false, actions: [] },
 ];
 
-export const faqs = [
+export const faqs = isEnglish() ? [
+  { q: "Can I download an Android APK here?", a: "No. This release does not offer an APK. To avoid tampered installers, only download apps from an official, verified source." },
+  { q: "Is an iPhone IPA or separate PWA package available?", a: "No. This release does not provide an IPA or a separate PWA package." },
+  { q: "What is included in the offline package?", a: "The official ZIP contains a standalone HTML app and 88 WebP previews. It does not include the original 16K artwork archive." },
+  { q: "Does the HTML app need an account or API?", a: "No. The standalone HTML app does not require an AtaVision account or server API. Manage app data with your browser and device settings." },
+] : [
   {
-    q: "شرایط به‌روزرسانی نسخهٔ اندروید چیست؟",
-    a: "APK نسخهٔ 88.0.0.3 برای نصب‌هایی با همان شناسه و گواهی نسخهٔ مرجع 8.8.8.8 ساخته شده است. این مورد از روی پیکربندی بررسی شده، اما نصب روی دستگاه واقعی آزموده نشده؛ پیش از نصب پشتیبان JSON بگیر.",
+    q: "آیا APK اندروید در این صفحه قابل دریافت است؟",
+    a: "خیر. در حال حاضر APK در انتشار فعلی این صفحه ارائه نشده است. برای جلوگیری از نصب فایل دستکاری‌شده، APK را فقط از یک منبع رسمی و تأییدشده دریافت کن.",
   },
   {
-    q: "آیا فایل آیفون IPA است؟",
-    a: "خیر. بستهٔ PWA وب‌اپ است، نه IPA. آن را با همهٔ فایل‌های همراه روی HTTPS میزبانی کن؛ سپس در Safari می‌توانی آن را به صفحهٔ اصلی اضافه کنی. ZIP منبع Xcode هم IPA نیست؛ ساخت و امضای IPA به Mac، Xcode و حساب توسعه‌دهندهٔ Apple نیاز دارد.",
+    q: "آیا فایل آیفون IPA یا بستهٔ PWA ارائه شده؟",
+    a: "خیر. در انتشار فعلی این صفحه فایل IPA یا بستهٔ PWA جداگانه‌ای ارائه نشده است.",
   },
   {
-    q: "آیا همهٔ ۸۸ تصویر آفلاین می‌شوند؟",
-    a: "بسته‌های کامل HTML و PWA فایل‌های art را همراه دارند. سهمیهٔ ذخیره‌سازی Safari ممکن است مانع cache شدن همهٔ ۸۸ تصویر در PWA شود؛ ZIP کامل همچنان فایل‌های تصویر را دارد.",
+    q: "بستهٔ آفلاین چه چیزهایی دارد؟",
+    a: "ZIP رسمی شامل یک HTML مستقل و ۸۸ پیش‌نمایش WebP است. بسته، آرشیو تصاویر اصلی ۱۶K را شامل نمی‌شود.",
   },
   {
-    q: "آیا صفحهٔ معرفی و برنامه آفلاین‌اند؟",
-    a: "صفحهٔ معرفی روی میزبان وب باز می‌شود. برنامهٔ HTML پس از استخراج کامل ZIP و نگه‌داشتن پوشهٔ art کنار فایل آفلاین اجرا می‌شود. نصب اولیهٔ PWA به HTTPS نیاز دارد؛ فهرست کتاب‌ها و دریافت فایل‌ها به اینترنت نیاز دارند.",
+    q: "آیا برای اجرای نسخهٔ HTML به حساب یا API نیاز است؟",
+    a: "خیر. فایل HTML مستقل است و به حساب کاربری یا API سروری عطاویژن نیاز ندارد. داده‌های شخصی برنامه را با مرورگر و تنظیمات همان دستگاه مدیریت کن.",
   },
 ];
 

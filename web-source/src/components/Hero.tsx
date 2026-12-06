@@ -3,22 +3,27 @@ import { ArrowLeft, Check, Sparkles, WifiOff, Zap } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Counter } from "./ui";
 import { faDigits, formulas, VERSION } from "../data";
+import { isEnglish, tr } from "../utils/i18n";
 
 /* ---------- Interactive wave-interference dot field ---------- */
 function WaveField() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const canvas = ref.current!;
-    const ctx = canvas.getContext("2d")!;
+    const canvas = ref.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    let reduce = motionPreference?.matches ?? false;
     const gap = 30;
     const mouse = { x: -9999, y: -9999, on: false };
     let w = 0,
       h = 0,
       raf = 0,
-      visible = true;
+      pageVisible = !document.hidden,
+      canvasVisible = typeof IntersectionObserver === "undefined";
 
     const resize = () => {
       const r = canvas.getBoundingClientRect();
@@ -49,23 +54,49 @@ function WaveField() {
           ctx.fill();
         }
       }
-      if (!reduce && visible) raf = requestAnimationFrame(draw);
+      if (!reduce && pageVisible && canvasVisible) raf = requestAnimationFrame(draw);
     };
 
     const start = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(draw);
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = 0;
+      if (!reduce && pageVisible && canvasVisible) raf = window.requestAnimationFrame(draw);
+    };
+    const onMotionPreferenceChange = (event: MediaQueryListEvent) => {
+      reduce = event.matches;
+      if (reduce) {
+        if (raf) window.cancelAnimationFrame(raf);
+        raf = 0;
+        draw(900);
+      } else {
+        start();
+      }
     };
 
     resize();
-    if (!reduce) start();
-    const ro = new ResizeObserver(resize);
-    ro.observe(canvas);
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      if (visible && !reduce) start();
+    start();
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(resize);
+    ro?.observe(canvas);
+    const io = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(([entry]) => {
+      canvasVisible = entry.isIntersecting;
+      if (canvasVisible) start();
+      else if (raf) {
+        window.cancelAnimationFrame(raf);
+        raf = 0;
+      }
     });
-    io.observe(canvas);
+    io?.observe(canvas);
+    window.addEventListener("resize", resize, { passive: true });
+    const onVisibilityChange = () => {
+      pageVisible = !document.hidden;
+      if (pageVisible) start();
+      else if (raf) {
+        window.cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    motionPreference?.addEventListener?.("change", onMotionPreferenceChange);
 
     const move = (e: PointerEvent) => {
       const r = canvas.getBoundingClientRect();
@@ -75,10 +106,13 @@ function WaveField() {
     };
     window.addEventListener("pointermove", move, { passive: true });
     return () => {
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-      io.disconnect();
+      if (raf) window.cancelAnimationFrame(raf);
+      ro?.disconnect();
+      io?.disconnect();
+      window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", move);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      motionPreference?.removeEventListener?.("change", onMotionPreferenceChange);
     };
   }, []);
 
@@ -134,15 +168,15 @@ function Phone() {
           <div
             className="gborder relative h-[500px] w-[250px] rounded-[2.6rem] border p-2.5 shadow-2xl shadow-brand-500/30"
             style={{ background: "var(--card-solid)", borderColor: "var(--border)" }}
-            dir="rtl"
+            dir={isEnglish() ? "ltr" : "rtl"}
           >
             <div className="absolute left-1/2 top-3.5 z-10 h-5 w-20 -translate-x-1/2 rounded-full bg-black/80" />
             <div className="relative flex h-full flex-col overflow-hidden rounded-[2.1rem] bg-gradient-to-b from-[#12183a] to-[#0a0e24] p-4 pt-10 text-white">
               <div className="flex items-center justify-between text-[10px] text-white/60">
-                <span>فیزیک (۱) · تجربی</span>
+                <span>{tr("فیزیک (۱) · تجربی", "Physics (1) · Experimental")}</span>
                 <span dir="ltr">v{VERSION}</span>
               </div>
-              <div className="mt-3 text-lg font-extrabold">مدل چگالی</div>
+              <div className="mt-3 text-lg font-extrabold">{tr("مدل چگالی", "Density model")}</div>
 
               {/* mini sim */}
               <div className="relative mt-3 h-40 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
@@ -152,18 +186,18 @@ function Phone() {
                   </svg>
                 </div>
                 <div className="animate-bob absolute left-1/2 top-[52px] h-12 w-12 -translate-x-1/2 rounded-lg bg-gradient-to-br from-violet-400 to-indigo-600 shadow-xl">
-                  <span className="flex h-full items-center justify-center text-[11px] font-bold">۰٫۸</span>
+                  <span className="flex h-full items-center justify-center text-[11px] font-bold">{tr("۰٫۸", "0.8")}</span>
                 </div>
               </div>
 
               <div className="mt-3 grid grid-cols-2 gap-2 text-center">
                 <div className="rounded-xl bg-white/[0.06] p-2">
-                  <div className="text-[9px] text-white/50">چگالی</div>
-                  <div className="text-base font-extrabold text-cyan-300">۰٫۸</div>
+                  <div className="text-[9px] text-white/50">{tr("چگالی", "Density")}</div>
+                  <div className="text-base font-extrabold text-cyan-300">{tr("۰٫۸", "0.8")}</div>
                 </div>
                 <div className="rounded-xl bg-white/[0.06] p-2">
-                  <div className="text-[9px] text-white/50">وضعیت</div>
-                  <div className="text-base font-extrabold text-indigo-300">شناور</div>
+                  <div className="text-[9px] text-white/50">{tr("وضعیت", "Status")}</div>
+                  <div className="text-base font-extrabold text-indigo-300">{tr("شناور", "Floating")}</div>
                 </div>
               </div>
 
@@ -176,9 +210,9 @@ function Phone() {
               </div>
 
               <div className="mt-auto flex justify-around rounded-2xl bg-white/[0.06] py-2.5 text-[10px] text-white/60">
-                <span className="font-bold text-cyan-300">فصل‌ها</span>
-                <span>تمرین</span>
-                <span>آزمون</span>
+                <span className="font-bold text-cyan-300">{tr("فصل‌ها", "Chapters")}</span>
+                <span>{tr("تمرین", "Practice")}</span>
+                <span>{tr("آزمون", "Quiz")}</span>
               </div>
             </div>
           </div>
@@ -201,7 +235,7 @@ function Phone() {
           className={chip + " -left-14 top-48"}
         >
           <WifiOff className="h-4 w-4 text-accent-400" />
-          آفلاین
+          {tr("آفلاین", "Offline")}
         </motion.div>
         <motion.div
           style={{ translateZ: 60 }}
@@ -210,7 +244,7 @@ function Phone() {
           className={chip + " -right-10 bottom-20"}
         >
           <Check className="h-4 w-4 text-emerald-400" />
-          تمرین حل شد
+          {tr("تمرین حل شد", "Practice complete")}
         </motion.div>
       </motion.div>
     </div>
@@ -258,38 +292,38 @@ export default function Hero() {
           <motion.div variants={container} initial="hidden" animate="show">
             <motion.div variants={item} className="card gborder mb-7 inline-flex items-center gap-2.5 rounded-full py-1.5 pe-4 ps-2 text-xs font-semibold">
               <span className="flex items-center gap-1 rounded-full bg-gradient-to-l from-brand-600 to-accent-500 px-2.5 py-1 text-[11px] font-bold text-white">
-                <Sparkles className="h-3 w-3" /> جدید
+                <Sparkles className="h-3 w-3" /> {tr("جدید", "NEW")}
               </span>
               <span>
-                نسخهٔ <span dir="ltr">{faDigits(VERSION)}</span> · حساب کاربری لازم نیست
+                {tr("نسخهٔ ", "Version ")}<span dir="ltr">{faDigits(VERSION)}</span> · {tr("حساب کاربری لازم نیست", "No account required")}
               </span>
             </motion.div>
 
             <motion.h1 variants={item} className="text-[clamp(2.4rem,6.2vw,4.6rem)] font-black leading-[1.28] tracking-tight">
-              فیزیک دهم تا دوازدهم
+              {tr("فیزیک دهم تا دوازدهم", "Physics for grades 10–12")}
               <br />
-              <span className="gradient-text">با تمرین و آزمون</span>
+              <span className="gradient-text">{tr("با تمرین و آزمون", "with practice and quizzes")}</span>
             </motion.h1>
 
             <motion.p variants={item} className="muted mt-7 max-w-xl text-lg leading-9">
-              فصل‌های علوم تجربی و ریاضی‌فیزیک، تمرین‌ها و ابزار مطالعه در یک برنامهٔ تعاملی. بخش‌های آموزشی پس از دریافت فایل‌های لازم آفلاین اجرا می‌شوند.
+              {tr("فصل‌های علوم تجربی و ریاضی‌فیزیک، تمرین‌ها و ابزار مطالعه در یک برنامهٔ تعاملی. بخش‌های آموزشی پس از دریافت فایل‌های لازم آفلاین اجرا می‌شوند.", "Explore physics topics, practice, and study tools in one interactive experience. Learning content works offline after you download the required files.")}
             </motion.p>
 
             <motion.div variants={item} className="mt-9 flex flex-wrap gap-3">
               <a href="#download" className="btn-primary group inline-flex items-center gap-2 rounded-2xl px-7 py-4 font-bold">
-                دریافت نسخهٔ {faDigits(VERSION)}
-                <ArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" />
+                {tr("دریافت نسخهٔ ", "Download version ")}{faDigits(VERSION)}
+                <ArrowLeft className={`h-5 w-5 transition-transform group-hover:-translate-x-1 ${isEnglish() ? "rotate-180" : ""}`} />
               </a>
               <a href="#lab" className="card inline-flex items-center gap-2 rounded-2xl px-7 py-4 font-bold hover:-translate-y-0.5">
-                امتحان آزمایشگاه
+                {tr("امتحان آزمایشگاه", "Try the lab")}
               </a>
             </motion.div>
 
             <motion.dl variants={item} className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t pt-8 hairline">
               {[
-                [26, "فصل آموزشی"],
-                [88, "تصویر اصلی"],
-                [4, "پلتفرم"],
+                [26, tr("فصل آموزشی", "chapters")],
+                [88, tr("پیش‌نمایش تصویری", "image previews")],
+                [4, tr("پلتفرم", "platforms")],
               ].map(([n, l]) => (
                 <div key={l}>
                   <dt className="gradient-text text-4xl font-black">

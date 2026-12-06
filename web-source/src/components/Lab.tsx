@@ -1,27 +1,77 @@
 import { LayoutGroup, motion, AnimatePresence } from "motion/react";
-import { Scale, Zap, Gauge, Waves } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { Scale, Zap, Gauge, Waves, CircleHelp, RotateCcw } from "lucide-react";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "../utils/cn";
 import { fa } from "../data";
+import { isEnglish, tr } from "../utils/i18n";
 
 /* ---------- shared bits ---------- */
 function useTime() {
   const [t, setT] = useState(0);
+  const stageRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setT(0.8);
-      return;
-    }
+    const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    let reducedMotion = motionPreference?.matches ?? false;
+    if (reducedMotion) setT(0.8);
+
     let raf = 0;
-    const s = performance.now();
-    const loop = (n: number) => {
-      setT((n - s) / 1000);
-      raf = requestAnimationFrame(loop);
+    let elapsed = 0;
+    let lastFrame = 0;
+    let lastCommit = 0;
+    let pageVisible = !document.hidden;
+    let stageVisible = typeof IntersectionObserver === "undefined";
+    const frame = (now: number) => {
+      if (lastFrame) elapsed += now - lastFrame;
+      lastFrame = now;
+      if (now - lastCommit >= 1000 / 30) {
+        setT(elapsed / 1000);
+        lastCommit = now;
+      }
+      raf = window.requestAnimationFrame(frame);
     };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
+    const start = () => {
+      if (!raf && !reducedMotion && pageVisible && stageVisible) {
+        lastFrame = 0;
+        raf = window.requestAnimationFrame(frame);
+      }
+    };
+    const stop = () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = 0;
+      lastFrame = 0;
+    };
+    const observer = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(([entry]) => {
+      stageVisible = entry.isIntersecting;
+      if (stageVisible) start();
+      else stop();
+    }, { rootMargin: "80px" });
+    if (stageRef.current) observer?.observe(stageRef.current);
+    const onVisibilityChange = () => {
+      pageVisible = !document.hidden;
+      if (pageVisible) start();
+      else stop();
+    };
+    const onMotionPreferenceChange = (event: MediaQueryListEvent) => {
+      reducedMotion = event.matches;
+      if (reducedMotion) {
+        stop();
+        setT(0.8);
+      } else {
+        start();
+      }
+    };
+
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    motionPreference?.addEventListener?.("change", onMotionPreferenceChange);
+    start();
+    return () => {
+      stop();
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      motionPreference?.removeEventListener?.("change", onMotionPreferenceChange);
+    };
   }, []);
-  return t;
+  return { t, stageRef };
 }
 
 function Slider({
@@ -61,6 +111,7 @@ function Slider({
         style={{ ["--p" as string]: `${p}%` }}
         onChange={(e) => onChange(Number(e.target.value))}
         aria-label={label}
+        aria-valuetext={`${fa(value, digits)} ${unit}`}
       />
     </label>
   );
@@ -133,11 +184,11 @@ function Density() {
   return (
     <div className="grid items-center gap-8 md:grid-cols-2">
       <div className="space-y-6">
-        <Slider label="جرم" unit="g" value={m} min={10} max={500} step={5} digits={0} onChange={setM} />
-        <Slider label="حجم" unit="cm³" value={v} min={10} max={500} step={5} digits={0} onChange={setV} />
+        <Slider label={tr("جرم", "Mass")} unit="g" value={m} min={10} max={500} step={5} digits={0} onChange={setM} />
+        <Slider label={tr("حجم", "Volume")} unit="cm³" value={v} min={10} max={500} step={5} digits={0} onChange={setV} />
         <div className="grid grid-cols-2 gap-3">
-          <Stat label="چگالی" value={fa(rho, 2)} unit="g/cm³" />
-          <Stat label="در آب" value={floats ? "شناور" : "غوطه‌ور"} unit={floats ? "ρ < ρ آب" : "ρ ≥ ρ آب"} tone="accent" />
+          <Stat label={tr("چگالی", "Density")} value={fa(rho, 2)} unit="g/cm³" />
+          <Stat label={tr("در آب", "In water")} value={floats ? tr("شناور", "Floating") : tr("غوطه‌ور", "Sinking")} unit={floats ? "ρ < ρ water" : "ρ ≥ ρ water"} tone="accent" />
         </div>
         <Formula>ρ = m / V = {fa(m, 0)} / {fa(v, 0)} = {fa(rho, 2)}</Formula>
       </div>
@@ -202,16 +253,16 @@ function Coulomb() {
   return (
     <div className="grid items-center gap-8 md:grid-cols-2">
       <div className="space-y-6">
-        <Slider label="بار اول (q₁)" unit="μC" value={q1} min={-10} max={10} digits={0} onChange={setQ1} />
-        <Slider label="بار دوم (q₂)" unit="μC" value={q2} min={-10} max={10} digits={0} onChange={setQ2} />
-        <Slider label="فاصله (r)" unit="cm" value={r} min={5} max={50} digits={0} onChange={setR} />
+        <Slider label={tr("بار اول (q₁)", "Charge 1 (q₁)")} unit="μC" value={q1} min={-10} max={10} digits={0} onChange={setQ1} />
+        <Slider label={tr("بار دوم (q₂)", "Charge 2 (q₂)")} unit="μC" value={q2} min={-10} max={10} digits={0} onChange={setQ2} />
+        <Slider label={tr("فاصله (r)", "Distance (r)")} unit="cm" value={r} min={5} max={50} digits={0} onChange={setR} />
         <div className="grid grid-cols-2 gap-3">
-          <Stat label="اندازهٔ نیرو" value={neutral ? "۰" : fTxt} unit={F >= 1000 ? "kN" : "N"} />
-          <Stat label="نوع نیرو" value={neutral ? "—" : attract ? "جاذبه" : "دافعه"} unit="F = k|q₁q₂| / r²" tone="accent" />
+          <Stat label={tr("اندازهٔ نیرو", "Force magnitude")} value={neutral ? fa(0, 0) : fTxt} unit={F >= 1000 ? "kN" : "N"} />
+          <Stat label={tr("نوع نیرو", "Force type")} value={neutral ? "—" : attract ? tr("جاذبه", "Attraction") : tr("دافعه", "Repulsion")} unit="F = k|q₁q₂| / r²" tone="accent" />
         </div>
       </div>
       <Stage>
-        <svg viewBox="0 0 600 240" className="w-full" role="img" aria-label="نمودار نیروی کولن بین دو بار">
+        <svg viewBox="0 0 600 240" className="w-full" role="img" aria-label={tr("نمودار نیروی کولن بین دو بار", "Coulomb force diagram between two charges")}>
           <defs>
             {[0, 1, 2].map((i) => {
               const c = i === 0 ? color(1) : i === 1 ? color(-1) : color(0);
@@ -272,11 +323,11 @@ function Newton() {
   const [aA, setAA] = useState(3);
   const [mB, setMB] = useState(5);
   const [aB, setAB] = useState(8);
-  const t = useTime();
+  const { t, stageRef } = useTime();
   const fA = mA * aA;
   const fB = mB * aB;
   const max = Math.max(fA, fB, 1);
-  const winner = fA === fB ? "برابر" : fA > fB ? "سامانهٔ A" : "سامانهٔ B";
+  const winner = fA === fB ? tr("برابر", "Equal") : fA > fB ? tr("سامانهٔ A", "System A") : tr("سامانهٔ B", "System B");
   const tau = t % 4.5;
   const pos = (a: number) => Math.min(100, ((0.5 * a * tau * tau) / (0.5 * 20 * 4.5 * 4.5)) * 100 * 1.15);
 
@@ -303,27 +354,27 @@ function Newton() {
   );
 
   return (
-    <div className="grid items-center gap-8 md:grid-cols-2">
+    <div ref={stageRef} className="grid items-center gap-8 md:grid-cols-2">
       <div className="space-y-4">
         <div className="card space-y-4 rounded-2xl p-4">
-          <div className="text-sm font-black text-brand-600 dark:text-brand-300">سامانهٔ A</div>
-          <Slider label="جرم" unit="kg" value={mA} min={1} max={30} digits={0} onChange={setMA} />
-          <Slider label="شتاب" unit="m/s²" value={aA} min={1} max={20} digits={0} onChange={setAA} />
+          <div className="text-sm font-black text-brand-600 dark:text-brand-300">{tr("سامانهٔ A", "System A")}</div>
+          <Slider label={tr("جرم", "Mass")} unit="kg" value={mA} min={1} max={30} digits={0} onChange={setMA} />
+          <Slider label={tr("شتاب", "Acceleration")} unit="m/s²" value={aA} min={1} max={20} digits={0} onChange={setAA} />
         </div>
         <div className="card space-y-4 rounded-2xl p-4">
-          <div className="text-sm font-black text-accent-600 dark:text-accent-400">سامانهٔ B</div>
-          <Slider label="جرم" unit="kg" value={mB} min={1} max={30} digits={0} onChange={setMB} />
-          <Slider label="شتاب" unit="m/s²" value={aB} min={1} max={20} digits={0} onChange={setAB} />
+          <div className="text-sm font-black text-accent-600 dark:text-accent-400">{tr("سامانهٔ B", "System B")}</div>
+          <Slider label={tr("جرم", "Mass")} unit="kg" value={mB} min={1} max={30} digits={0} onChange={setMB} />
+          <Slider label={tr("شتاب", "Acceleration")} unit="m/s²" value={aB} min={1} max={20} digits={0} onChange={setAB} />
         </div>
       </div>
       <Stage className="space-y-5">
         <div className="text-center">
-          <div className="muted text-sm font-medium">کدام نیرو بیشتر است؟</div>
+          <div className="muted text-sm font-medium">{tr("کدام نیرو بیشتر است؟", "Which force is greater?")}</div>
           <div className="gradient-text mt-1 text-4xl font-black">{winner}</div>
           <div className="muted mt-1 font-mono text-xs" dir="ltr">F = m · a</div>
         </div>
-        <Lane name="سامانهٔ A" m={mA} a={aA} f={fA} grad="from-brand-600 to-brand-300" />
-        <Lane name="سامانهٔ B" m={mB} a={aB} f={fB} grad="from-accent-600 to-accent-300" />
+        <Lane name={tr("سامانهٔ A", "System A")} m={mA} a={aA} f={fA} grad="from-brand-600 to-brand-300" />
+        <Lane name={tr("سامانهٔ B", "System B")} m={mB} a={aB} f={fB} grad="from-accent-600 to-accent-300" />
       </Stage>
     </div>
   );
@@ -334,7 +385,7 @@ function Wave() {
   const [A, setA] = useState(5);
   const [lambda, setLambda] = useState(30);
   const [f, setF] = useState(1);
-  const t = useTime();
+  const { t, stageRef } = useTime();
   const W = 600;
   const mid = 120;
   const px = 6; // px per cm
@@ -348,19 +399,19 @@ function Wave() {
   const v = lambda * f;
 
   return (
-    <div className="grid items-center gap-8 md:grid-cols-2">
+    <div ref={stageRef} className="grid items-center gap-8 md:grid-cols-2">
       <div className="space-y-6">
-        <Slider label="دامنه (A)" unit="cm" value={A} min={1} max={10} step={0.5} onChange={setA} />
-        <Slider label="طول موج (λ)" unit="cm" value={lambda} min={10} max={60} digits={0} onChange={setLambda} />
-        <Slider label="بسامد (f)" unit="Hz" value={f} min={0.25} max={3} step={0.25} digits={2} onChange={setF} />
+        <Slider label={tr("دامنه (A)", "Amplitude (A)")} unit="cm" value={A} min={1} max={10} step={0.5} onChange={setA} />
+        <Slider label={tr("طول موج (λ)", "Wavelength (λ)")} unit="cm" value={lambda} min={10} max={60} digits={0} onChange={setLambda} />
+        <Slider label={tr("بسامد (f)", "Frequency (f)")} unit="Hz" value={f} min={0.25} max={3} step={0.25} digits={2} onChange={setF} />
         <div className="grid grid-cols-2 gap-3">
-          <Stat label="تندی موج" value={fa(v, 1)} unit="cm/s" />
-          <Stat label="دوره (T)" value={fa(1 / f, 2)} unit="s" tone="accent" />
+          <Stat label={tr("تندی موج", "Wave speed")} value={fa(v, 1)} unit="cm/s" />
+          <Stat label={tr("دوره (T)", "Period (T)")} value={fa(1 / f, 2)} unit="s" tone="accent" />
         </div>
         <Formula>v = λ · f = {fa(lambda, 0)} × {fa(f, 2)} = {fa(v, 1)}</Formula>
       </div>
       <Stage>
-        <svg viewBox="0 0 600 240" className="w-full" role="img" aria-label="موج سینوسی">
+        <svg viewBox="0 0 600 240" className="w-full" role="img" aria-label={tr("موج سینوسی", "Sine wave")}>
           <defs>
             <linearGradient id="wg" x1="0" x2="1">
               <stop offset="0" stopColor="#6366f1" />
@@ -387,16 +438,151 @@ function Wave() {
   );
 }
 
+function Ohm() {
+  const [voltage, setVoltage] = useState(12);
+  const [resistance, setResistance] = useState(6);
+  const current = voltage / resistance;
+  const power = voltage * current;
+
+  return (
+    <div className="grid items-center gap-8 md:grid-cols-2">
+      <div className="space-y-6">
+        <Slider label={tr("ولتاژ", "Voltage")} unit="V" value={voltage} min={1} max={24} step={1} digits={0} onChange={setVoltage} />
+        <Slider label={tr("مقاومت", "Resistance")} unit="Ω" value={resistance} min={2} max={48} step={2} digits={0} onChange={setResistance} />
+        <div className="grid grid-cols-2 gap-3">
+          <Stat label={tr("جریان", "Current")} value={fa(current, 2)} unit="A" />
+          <Stat label={tr("توان", "Power")} value={fa(power, 2)} unit="W" tone="accent" />
+        </div>
+        <Formula>V = I · R　　P = V · I</Formula>
+      </div>
+      <Stage className="p-5">
+        <svg viewBox="0 0 600 240" className="w-full" role="img" aria-label={tr("مدار ساده با باتری و مقاومت؛ ولتاژ و مقاومت قابل تنظیم‌اند", "Simple battery-and-resistor circuit; voltage and resistance are adjustable")}>
+          <path d="M90 55H235 M365 55H510V185H90V145 M90 95V55" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" className="text-slate-400 dark:text-slate-500" />
+          <path d="M235 55l12-15 15 30 15-30 15 30 15-30 15 30 15-15" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" className="text-brand-600 dark:text-accent-400" />
+          <line x1="90" y1="95" x2="90" y2="145" stroke="currentColor" strokeWidth="5" className="text-accent-500" />
+          <line x1="72" y1="107" x2="108" y2="107" stroke="currentColor" strokeWidth="5" className="text-accent-500" />
+          <line x1="80" y1="132" x2="100" y2="132" stroke="currentColor" strokeWidth="5" className="text-accent-500" />
+          <text x="300" y="28" textAnchor="middle" className="fill-current text-lg font-bold">R = {fa(resistance, 0)} Ω</text>
+          <text x="40" y="126" textAnchor="middle" className="fill-current text-lg font-bold">{fa(voltage, 0)} V</text>
+          <text x="485" y="125" textAnchor="middle" className="fill-current text-base font-bold">I = {fa(current, 2)} A</text>
+          <path d="M425 55h44m-10-10 10 10-10 10" fill="none" stroke="currentColor" strokeWidth="3" className="text-brand-600 dark:text-accent-400" />
+        </svg>
+      </Stage>
+      <p className="muted text-sm leading-7 md:col-span-2">{tr("با ثابت‌بودن مقاومت، افزایش ولتاژ جریان را بیشتر می‌کند؛ با ثابت‌بودن ولتاژ، افزایش مقاومت جریان را کاهش می‌دهد.", "At fixed resistance, raising voltage increases current; at fixed voltage, raising resistance reduces current.")}</p>
+    </div>
+  );
+}
+
+type QuizQuestion = { prompt: string; options: [string, string, string]; answer: number; explanation: string };
+
+const quizQuestions: QuizQuestion[] = isEnglish() ? [
+  { prompt: "A 200 g object has a volume of 100 cm³. What is its density?", options: ["0.5 g/cm³", "2 g/cm³", "20 g/cm³"], answer: 1, explanation: "Density = mass ÷ volume = 200 ÷ 100 = 2 g/cm³." },
+  { prompt: "A 12 V source is connected across a 6 Ω resistor. What current flows?", options: ["0.5 A", "2 A", "72 A"], answer: 1, explanation: "Ohm's law gives I = V ÷ R = 12 ÷ 6 = 2 A." },
+  { prompt: "If the distance between two point charges doubles, how does the Coulomb force change?", options: ["It doubles", "It becomes half", "It becomes one quarter"], answer: 2, explanation: "Coulomb force follows the inverse-square law: doubling distance makes the force one quarter as large." },
+  { prompt: "A wave has a wavelength of 2 m and a frequency of 3 Hz. What is its speed?", options: ["1.5 m/s", "5 m/s", "6 m/s"], answer: 2, explanation: "Wave speed = wavelength × frequency = 2 × 3 = 6 m/s." },
+] : [
+  { prompt: "جرم جسمی ۲۰۰ گرم و حجم آن ۱۰۰ سانتی‌متر مکعب است. چگالی چقدر است؟", options: ["۰٫۵ گرم بر سانتی‌متر مکعب", "۲ گرم بر سانتی‌متر مکعب", "۲۰ گرم بر سانتی‌متر مکعب"], answer: 1, explanation: "چگالی = جرم ÷ حجم = ۲۰۰ ÷ ۱۰۰ = ۲ گرم بر سانتی‌متر مکعب." },
+  { prompt: "منبع ۱۲ ولتی به مقاومت ۶ اهم وصل است. جریان مدار چقدر است؟", options: ["۰٫۵ آمپر", "۲ آمپر", "۷۲ آمپر"], answer: 1, explanation: "طبق قانون اهم، جریان = ولتاژ ÷ مقاومت = ۱۲ ÷ ۶ = ۲ آمپر." },
+  { prompt: "اگر فاصلهٔ دو بار نقطه‌ای دو برابر شود، نیروی کولن چه تغییری می‌کند؟", options: ["دو برابر می‌شود", "نصف می‌شود", "یک‌چهارم می‌شود"], answer: 2, explanation: "نیروی کولن با مجذور فاصله نسبت وارون دارد؛ دو برابرشدن فاصله، نیرو را به یک‌چهارم می‌رساند." },
+  { prompt: "طول موجی ۲ متر و بسامدی ۳ هرتز است. تندی موج چقدر است؟", options: ["۱٫۵ متر بر ثانیه", "۵ متر بر ثانیه", "۶ متر بر ثانیه"], answer: 2, explanation: "تندی موج = طول موج × بسامد = ۲ × ۳ = ۶ متر بر ثانیه." },
+];
+
+function QuickQuiz() {
+  const [index, setIndex] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [score, setScore] = useState(0);
+  const [complete, setComplete] = useState(false);
+  const question = quizQuestions[index];
+
+  const answer = (choice: number) => {
+    if (selected !== null || complete) return;
+    setSelected(choice);
+    if (choice === question.answer) setScore((value) => value + 1);
+  };
+  const next = () => {
+    if (index === quizQuestions.length - 1) setComplete(true);
+    else {
+      setIndex((value) => value + 1);
+      setSelected(null);
+    }
+  };
+  const restart = () => {
+    setIndex(0);
+    setSelected(null);
+    setScore(0);
+    setComplete(false);
+  };
+
+  return (
+    <div className="gborder card rounded-[2rem] p-6 md:p-9">
+      <div className="mb-6 flex items-center gap-3">
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-300"><CircleHelp aria-hidden="true" className="h-5 w-5" /></span>
+        <div><h3 className="font-black">{tr("آزمون کوتاه فیزیک", "Quick physics quiz")}</h3><p className="muted mt-1 text-xs">{tr("چهار پرسش کوتاه؛ امتیاز فقط در همین صفحه نگه داشته می‌شود.", "Four quick questions; your score stays on this page only.")}</p></div>
+      </div>
+      {complete ? (
+        <div className="py-5 text-center">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300"><CircleHelp aria-hidden="true" className="h-7 w-7" /></div>
+          <h3 className="text-2xl font-black">{tr("آفرین!", "Nice work!")}</h3>
+          <p className="muted mt-2" role="status" aria-live="polite">{tr("امتیاز تو: ", "Your score: ")}<b className="text-current">{fa(score, 0)} / {fa(quizQuestions.length, 0)}</b></p>
+          <button type="button" onClick={restart} className="btn-primary mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold"><RotateCcw aria-hidden="true" className="h-4 w-4" />{tr("شروع دوباره", "Try again")}</button>
+        </div>
+      ) : (
+        <>
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <span className="rounded-full bg-brand-500/10 px-3 py-1.5 text-xs font-bold text-brand-700 dark:text-brand-200">{tr("پرسش", "Question")} {fa(index + 1, 0)} / {fa(quizQuestions.length, 0)}</span>
+            <span className="muted text-sm">{tr("امتیاز", "Score")}: <b className="text-current">{fa(score, 0)}</b></span>
+          </div>
+          <div className="mb-7 h-2 overflow-hidden rounded-full bg-brand-500/10" role="progressbar" aria-label={tr("پیشرفت آزمون", "Quiz progress")} aria-valuemin={1} aria-valuemax={quizQuestions.length} aria-valuenow={index + 1}>
+            <div className="h-full rounded-full bg-gradient-to-r from-brand-600 to-accent-400 transition-[width] duration-300" style={{ width: `${((index + 1) / quizQuestions.length) * 100}%` }} />
+          </div>
+          <h3 id="quiz-question" className="text-xl font-black leading-9 md:text-2xl">{question.prompt}</h3>
+          <div className="mt-5 grid gap-3" role="group" aria-labelledby="quiz-question">
+            {question.options.map((option, choice) => {
+              const isChosen = selected === choice;
+              const isCorrect = selected !== null && question.answer === choice;
+              return <button key={option} type="button" aria-pressed={isChosen} onClick={() => answer(choice)} className={cn("w-full rounded-2xl border p-4 text-start text-sm font-semibold transition hover:border-brand-400 hover:bg-brand-500/5", isCorrect && "border-emerald-500 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200", isChosen && !isCorrect && "border-rose-500 bg-rose-500/10 text-rose-800 dark:text-rose-200")}>
+                <span dir={tr("rtl", "ltr")}>{option}</span>
+              </button>;
+            })}
+          </div>
+          <p className="mt-4 min-h-14 text-sm leading-7" role="status" aria-live="polite" aria-atomic="true">
+            {selected !== null && <><b>{selected === question.answer ? tr("درست! ", "Correct! ") : tr(`نه؛ پاسخ درست «${question.options[question.answer]}» است. `, `Not quite—the correct answer is “${question.options[question.answer]}”. `)}</b><span className="muted">{question.explanation}</span><span className="sr-only"> {tr("امتیاز فعلی", "Current score")}: {fa(score, 0)}</span></>}
+          </p>
+          {selected !== null && <button type="button" onClick={next} className="btn-primary mt-2 rounded-xl px-5 py-3 text-sm font-bold">{index === quizQuestions.length - 1 ? tr("دیدن نتیجه", "See results") : tr("پرسش بعدی", "Next question")}</button>}
+        </>
+      )}
+    </div>
+  );
+}
+
 const tabs = [
-  { id: "density", label: "چگالی", Icon: Scale, C: Density },
-  { id: "coulomb", label: "نیروی کولن", Icon: Zap, C: Coulomb },
-  { id: "newton", label: "قانون دوم نیوتن", Icon: Gauge, C: Newton },
-  { id: "wave", label: "موج", Icon: Waves, C: Wave },
+  { id: "density", label: tr("چگالی", "Density"), Icon: Scale, C: Density },
+  { id: "coulomb", label: tr("نیروی کولن", "Coulomb's law"), Icon: Zap, C: Coulomb },
+  { id: "newton", label: tr("قانون دوم نیوتن", "Newton's second law"), Icon: Gauge, C: Newton },
+  { id: "wave", label: tr("موج", "Wave"), Icon: Waves, C: Wave },
+  { id: "ohm", label: tr("قانون اهم", "Ohm's law"), Icon: Zap, C: Ohm },
+  { id: "quiz", label: tr("آزمون کوتاه", "Quick quiz"), Icon: CircleHelp, C: QuickQuiz },
 ] as const;
 
 export default function Lab() {
   const [tab, setTab] = useState<(typeof tabs)[number]["id"]>("density");
-  const Active = tabs.find((t) => t.id === tab)!.C;
+  const Active = tabs.find((t) => t.id === tab)?.C ?? Density;
+
+  const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
+    const rtl = document.documentElement.dir === "rtl";
+    let nextIndex = currentIndex;
+    if (event.key === "Home") nextIndex = 0;
+    else if (event.key === "End") nextIndex = tabs.length - 1;
+    else if (event.key === "ArrowRight") nextIndex = (currentIndex + (rtl ? -1 : 1) + tabs.length) % tabs.length;
+    else if (event.key === "ArrowLeft") nextIndex = (currentIndex + (rtl ? 1 : -1) + tabs.length) % tabs.length;
+    else return;
+
+    event.preventDefault();
+    const nextTab = tabs[nextIndex];
+    setTab(nextTab.id);
+    document.getElementById(`lab-tab-${nextTab.id}`)?.focus();
+  };
+
   return (
     <div className="gborder card relative rounded-[2rem] shadow-2xl shadow-brand-500/10">
       {/* window chrome */}
@@ -411,12 +597,17 @@ export default function Lab() {
       </div>
       <div className="p-5 md:p-9">
         <LayoutGroup>
-          <div role="tablist" aria-label="انتخاب مدل" className="mx-auto mb-10 flex w-fit max-w-full flex-wrap justify-center gap-1.5 rounded-2xl border p-1.5 hairline" style={{ background: "var(--card)" }}>
-            {tabs.map(({ id, label, Icon }) => (
+          <div role="tablist" aria-label={tr("انتخاب فعالیت آزمایشگاه", "Choose a lab activity")} className="mx-auto mb-10 flex w-fit max-w-full flex-wrap justify-center gap-1.5 rounded-2xl border p-1.5 hairline" style={{ background: "var(--card)" }}>
+            {tabs.map(({ id, label, Icon }, index) => (
               <button
                 key={id}
+                id={`lab-tab-${id}`}
+                type="button"
                 role="tab"
                 aria-selected={tab === id}
+                aria-controls="lab-panel"
+                tabIndex={tab === id ? 0 : -1}
+                onKeyDown={(event) => onTabKeyDown(event, index)}
                 onClick={() => setTab(id)}
                 className={cn("relative flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-colors", tab === id ? "text-white" : "muted hover:text-current")}
               >
@@ -430,7 +621,7 @@ export default function Lab() {
           </div>
         </LayoutGroup>
         <AnimatePresence mode="wait">
-          <motion.div key={tab} role="tabpanel" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.25 }}>
+          <motion.div key={tab} id="lab-panel" role="tabpanel" aria-labelledby={`lab-tab-${tab}`} tabIndex={0} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.25 }}>
             <Active />
           </motion.div>
         </AnimatePresence>

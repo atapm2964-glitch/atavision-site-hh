@@ -6,8 +6,11 @@ import re
 import subprocess
 import sys
 import tempfile
+from zipfile import BadZipFile, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
+ARCHIVE_NAME = "AtaVision-88.0.0.13-Offline-Release.zip"
+ARCHIVE_HTML_NAME = "AtaVision-88.0.0.13-Compact-Offline-Under25MB.html"
 JS_MIME_TYPES = {"text/javascript", "application/javascript", "application/ecmascript", "text/ecmascript", "module"}
 FORBIDDEN_SINKS = (
     re.compile(r"\beval\s*\("),
@@ -22,6 +25,17 @@ NETWORK_APIS = (
     re.compile(r"\bWebSocket\s*\("),
     re.compile(r"\bEventSource\s*\("),
     re.compile(r"\bnavigator\s*\.\s*sendBeacon\s*\("),
+)
+DYNAMIC_LOAD_APIS = (
+    re.compile(r"\bnew\s+(?:Shared)?Worker\s*\("),
+    re.compile(r"\bimportScripts\s*\("),
+    re.compile(r"\b(?:navigator\s*\.\s*)?serviceWorker\s*\.\s*register\s*\("),
+    re.compile(r"\bimport\s*\("),
+)
+AUTHORED_HTML_SINKS = (
+    re.compile(r"\binnerHTML\s*="),
+    re.compile(r"\bdangerouslySetInnerHTML\b"),
+    re.compile(r"\bcreateContextualFragment\s*\("),
 )
 
 
@@ -66,12 +80,30 @@ def executable_scripts(html):
     return result
 
 
+def validate_inline_script(source, page):
+    for pattern in FORBIDDEN_SINKS + NETWORK_APIS + DYNAMIC_LOAD_APIS:
+        if pattern.search(source):
+            raise ValueError(f"{page} contains a prohibited dynamic-code, HTML, or network API: {pattern.pattern}")
+
+
+def validate_authored_source(source, page):
+    for pattern in FORBIDDEN_SINKS + NETWORK_APIS + DYNAMIC_LOAD_APIS + AUTHORED_HTML_SINKS:
+        if pattern.search(source):
+            raise ValueError(f"{page} contains a prohibited dynamic-code, HTML, or network API: {pattern.pattern}")
+
+
 def main():
     scripts = []
     site_page = ROOT / "index.html"
     scripts.extend((site_page.name, body) for _, body in executable_scripts(site_page.read_text(encoding="utf-8")))
     english_page = ROOT / "en/index.html"
     scripts.extend((english_page.name, body) for _, body in executable_scripts(english_page.read_text(encoding="utf-8")))
+    try:
+        with ZipFile(ROOT / ARCHIVE_NAME) as archive:
+            offline_html = archive.read(ARCHIVE_HTML_NAME).decode("utf-8", errors="strict")
+    except (BadZipFile, KeyError) as error:
+        raise ValueError("The official offline ZIP does not contain its declared HTML application") from error
+    scripts.extend((f"{ARCHIVE_NAME}:{ARCHIVE_HTML_NAME}", body) for _, body in executable_scripts(offline_html))
 
     if not scripts:
         raise ValueError("No inline JavaScript was found to validate")
@@ -81,14 +113,10 @@ def main():
         raise ValueError("No authored TypeScript source was found for the security scan")
     for source_path in authored_sources:
         source = source_path.read_text(encoding="utf-8")
-        for pattern in FORBIDDEN_SINKS + NETWORK_APIS:
-            if pattern.search(source):
-                raise ValueError(f"{source_path.relative_to(ROOT)} contains a prohibited dynamic-code, HTML, or network API: {pattern.pattern}")
+        validate_authored_source(source, str(source_path.relative_to(ROOT)))
 
     for page, source in scripts:
-        for pattern in FORBIDDEN_SINKS:
-            if pattern.search(source):
-                raise ValueError(f"{page} contains a prohibited dynamic-code or HTML sink: {pattern.pattern}")
+        validate_inline_script(source, page)
 
     with tempfile.TemporaryDirectory(prefix="atavision-js-") as temp_dir:
         for index, (page, source) in enumerate(scripts):
@@ -99,7 +127,7 @@ def main():
                 detail = (result.stderr or result.stdout).strip()
                 raise ValueError(f"Invalid inline JavaScript ({page}, block {index}): {detail}")
 
-    print(f"JavaScript checks passed: {len(scripts)} inline scripts parse; authored TypeScript has no prohibited dynamic-code, HTML, or network APIs.")
+    print(f"JavaScript checks passed: {len(scripts)} inline scripts parse and contain no prohibited dynamic-code, HTML, or network APIs; authored TypeScript also rejects direct HTML injection sinks.")
 
 
 if __name__ == "__main__":

@@ -5,6 +5,7 @@ import { Container, Reveal, SectionHeading } from "./ui";
 import { Logo } from "./Header";
 import { faqs, SITE_URL, VERSION } from "../data";
 import { cn } from "../utils/cn";
+import { tr } from "../utils/i18n";
 
 export function About() {
   return (
@@ -16,15 +17,15 @@ export function About() {
           <div className="relative grid items-center gap-10 md:grid-cols-[1fr_auto]">
             <div>
               <div className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-brand-600 dark:text-brand-300" dir="ltr">ABOUT / ATAVISION</div>
-              <h2 className="mb-5 text-[clamp(1.8rem,4vw,2.6rem)] font-black">دربارهٔ عطاویژن</h2>
+              <h2 className="mb-5 text-[clamp(1.8rem,4vw,2.6rem)] font-black">{tr("دربارهٔ عطاویژن", "About AtaVision")}</h2>
               <p className="muted max-w-2xl text-lg leading-9">
-                عطاویژن برنامه‌ای تعاملی برای مرور فیزیک پایه‌های دهم تا دوازدهم است. بخش‌های آموزشی پس از دریافت فایل‌های لازم آفلاین اجرا می‌شوند؛ فهرست کتاب‌ها به اینترنت نیاز دارد.
+                {tr("عطاویژن برنامه‌ای تعاملی برای مرور فیزیک پایه‌های دهم تا دوازدهم است. پس از دریافت ZIP رسمی، فایل HTML مستقل و پیش‌نمایش‌های همراه آن بدون اینترنت باز می‌شوند؛ دریافت ZIP و بازکردن پیوند پایگاه کتاب‌ها به اینترنت نیاز دارد.", "AtaVision is an interactive physics learning experience for grades 10–12. After downloading the official ZIP, the standalone HTML app and its previews work offline; downloading the ZIP and opening the textbook portal require internet access.")}
               </p>
               <div className="mt-8 flex items-center gap-4">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-accent-500 text-xl font-black text-white shadow-lg shadow-brand-500/30">ع</div>
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-accent-500 text-xl font-black text-white shadow-lg shadow-brand-500/30">{tr("ع", "A")}</div>
                 <div>
-                  <div className="muted text-xs">طراح و توسعه‌دهنده</div>
-                  <div className="gradient-text text-xl font-black">عطا حسین پور معتمد</div>
+                  <div className="muted text-xs">{tr("طراح و توسعه‌دهنده", "Designed and developed by")}</div>
+                  <div className="gradient-text text-xl font-black">{tr("عطا حسین پور معتمد", "Ata Hosseinpour Motamed")}</div>
                 </div>
               </div>
             </div>
@@ -50,7 +51,7 @@ export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section id="faq" className="mx-auto max-w-3xl px-5 py-20 md:py-28">
-      <SectionHeading eyebrow="GOOD TO KNOW" title={<>پیش از دریافت، <span className="gradient-text">این نکته‌ها</span> را بررسی کن</>} />
+      <SectionHeading eyebrow={tr("پیش از دریافت", "GOOD TO KNOW")} title={tr("پیش از دریافت، این نکته‌ها را بررسی کن", "Before downloading, review these notes")} />
       <div className="space-y-3">
         {faqs.map((f, i) => {
           const isOpen = open === i;
@@ -60,6 +61,8 @@ export function Faq() {
                 <h3>
                   <button
                     onClick={() => setOpen(isOpen ? null : i)}
+                    id={`faq-button-${i}`}
+                    type="button"
                     aria-expanded={isOpen}
                     aria-controls={`faq-${i}`}
                     className="flex w-full items-center justify-between gap-4 p-5 text-start text-base font-bold md:text-lg"
@@ -70,21 +73,19 @@ export function Faq() {
                     </span>
                   </button>
                 </h3>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={`faq-${i}`}
-                      role="region"
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <p className="muted px-5 pb-6 leading-9">{f.a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <motion.div
+                  id={`faq-${i}`}
+                  role="region"
+                  aria-labelledby={`faq-button-${i}`}
+                  aria-hidden={!isOpen}
+                  inert={!isOpen}
+                  initial={false}
+                  animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="overflow-hidden"
+                >
+                  <p className="muted px-5 pb-6 leading-9">{f.a}</p>
+                </motion.div>
               </div>
             </Reveal>
           );
@@ -98,6 +99,7 @@ export function BackToTop() {
   const [show, setShow] = useState(false);
   useEffect(() => {
     const on = () => setShow(window.scrollY > 900);
+    on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
@@ -106,7 +108,7 @@ export function BackToTop() {
       {show && (
         <motion.a
           href="#top"
-          aria-label="بازگشت به بالا"
+          aria-label={tr("بازگشت به بالا", "Back to top")}
           initial={{ opacity: 0, scale: 0.6, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.6, y: 20 }}
@@ -141,7 +143,7 @@ export default function Footer() {
       <div className="relative mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-5 py-10 md:flex-row">
         <Logo />
         <p className="muted text-center text-sm leading-8">
-          طراح و توسعه‌دهنده: <b className="text-current">عطا حسین پور معتمد</b> ·{" "}
+          {tr("طراح و توسعه‌دهنده: ", "Designed by ")}<b className="text-current">{tr("عطا حسین پور معتمد", "Ata Hosseinpour Motamed")}</b> ·{" "}
           <a href={SITE_URL} className="transition hover:text-brand-500" dir="ltr">atavision.ir</a>
         </p>
         <p className="muted font-mono text-xs" dir="ltr">AtaVision · v{VERSION}</p>
