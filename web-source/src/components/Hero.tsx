@@ -14,7 +14,7 @@ function WaveField() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = 1;
     const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     let reduce = motionPreference?.matches ?? false;
     const gap = 30;
@@ -29,6 +29,7 @@ function WaveField() {
       const r = canvas.getBoundingClientRect();
       w = r.width;
       h = r.height;
+      dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 640 ? 1.5 : 2);
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

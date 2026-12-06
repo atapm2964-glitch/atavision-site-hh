@@ -31,6 +31,9 @@
   --glow-b: rgba(34, 211, 238, 0.2);
   --glow-c: rgba(167, 139, 250, 0.18);
   --theme-color: #f5f7ff;
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-standard: 320ms;
   --gradient-action: linear-gradient(100deg, var(--color-brand-600), var(--color-brand-500) 45%, var(--color-accent-500));
   --gradient-heading: linear-gradient(95deg, var(--color-brand-400) 0%, var(--color-accent-400) 55%, var(--color-violet-glow) 100%);
   --gradient-border: linear-gradient(140deg, color-mix(in srgb, var(--color-brand-400) 70%, transparent), transparent 40%, transparent 60%, color-mix(in srgb, var(--color-accent-400) 60%, transparent));
@@ -87,7 +90,7 @@ body {
   border: 1px solid var(--border);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  transition: border-color 0.3s, transform 0.4s var(--ease-expo), background 0.3s;
+  transition: border-color var(--duration-standard) var(--ease-ui), transform var(--duration-standard) var(--ease-ui), background var(--duration-standard) var(--ease-ui);
 }
 .card:hover {
   border-color: var(--border-strong);
@@ -141,11 +144,10 @@ body {
 
 .gradient-text {
   background: var(--gradient-heading);
-  background-size: 200% auto;
+  background-size: 100% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: shimmer 8s linear infinite;
 }
 
 /* Background aurora + noise */
@@ -159,7 +161,7 @@ body {
 .aurora span {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(110px);
+  filter: blur(82px);
   will-change: transform;
 }
 .aurora span:nth-child(1) {
@@ -194,7 +196,7 @@ body {
   background: var(--gradient-action);
   color: #fff;
   box-shadow: var(--shadow-action);
-  transition: transform 0.35s var(--ease-expo), box-shadow 0.35s;
+  transition: transform var(--duration-standard) var(--ease-ui), box-shadow var(--duration-standard) var(--ease-ui);
 }
 .btn-primary::after {
   content: "";
@@ -202,7 +204,7 @@ body {
   inset: 0;
   background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
   transform: translateX(120%);
-  transition: transform 0.8s var(--ease-expo);
+  transition: transform 700ms var(--ease-ui);
 }
 .btn-primary:hover {
   transform: translateY(-2px);
@@ -258,7 +260,6 @@ input[type="range"]::-moz-range-thumb {
 .marquee:hover { animation-play-state: paused; }
 
 /* Keyframes */
-@keyframes shimmer { to { background-position: 200% center; } }
 @keyframes drift {
   from { transform: translate3d(0, 0, 0) scale(1); }
   to { transform: translate3d(6vw, 5vh, 0) scale(1.15); }
@@ -276,6 +277,15 @@ input[type="range"]::-moz-range-thumb {
 }
 .animate-bob { animation: bob 3s ease-in-out infinite; }
 .animate-wave-move { animation: wave-move 3s linear infinite; }
+
+@media (max-width: 640px) {
+  .aurora span { filter: blur(54px); }
+  .card { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+}
+
+@media (pointer: coarse) {
+  .spot::before { display: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
