@@ -1,5 +1,5 @@
-import { animate, motion, useInView } from "motion/react";
-import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
+import { motion } from "motion/react";
+import { type MouseEvent, type ReactNode } from "react";
 import { cn } from "../utils/cn";
 import { fa } from "../data";
 
@@ -50,20 +50,7 @@ export function Spot({
 }
 
 export function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true });
-  useEffect(() => {
-    if (!inView) return;
-    const c = animate(0, to, {
-      duration: 2,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (v) => {
-        if (ref.current) ref.current.textContent = fa(Math.round(v), 0) + suffix;
-      },
-    });
-    return () => c.stop();
-  }, [inView, to, suffix]);
-  return <span ref={ref}>{fa(0, 0) + suffix}</span>;
+  return <span>{fa(to, 0) + suffix}</span>;
 }
 
 export function SectionHeading({

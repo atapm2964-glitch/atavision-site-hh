@@ -32,6 +32,13 @@ class SecurityPipelineTests(unittest.TestCase):
         parser.close()
         return parser
 
+    def test_displayed_statistics_are_stable_on_both_locales(self):
+        source = (ROOT / "web-source/src/components/ui.tsx").read_text(encoding="utf-8")
+        self.assertIn("return <span>{fa(to, 0) + suffix}</span>;", source)
+        self.assertNotIn("animate(0, to", source)
+        self.assertIn("[26, tr(\"فصل آموزشی\", \"chapters\")]", (ROOT / "web-source/src/components/Hero.tsx").read_text(encoding="utf-8"))
+        self.assertIn("<Counter to={26} />", (ROOT / "web-source/src/components/Features.tsx").read_text(encoding="utf-8"))
+
     def test_finalization_is_idempotent_and_hash_validates(self):
         first, _ = finalize_document(self.path)
         self.path.write_bytes(first)
