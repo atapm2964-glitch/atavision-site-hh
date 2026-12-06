@@ -34,6 +34,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const transparentHeader = !scrolled && !open;
   const languageHref = `${isEnglish() ? "/" : "/en/"}${window.location.hash}`;
   const headerRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll();
@@ -112,14 +113,18 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
                 href={n.href}
                 aria-current={activeSection === n.href ? "location" : undefined}
                 onClick={() => setActiveSection(n.href)}
-                className={cn("muted rounded-lg px-3.5 py-2 text-sm font-semibold transition hover:bg-brand-500/10 hover:text-brand-500", activeSection === n.href && "bg-brand-500/10 text-brand-600 dark:text-brand-300")}
+                className={cn(
+                  "rounded-lg px-3.5 py-2 text-sm font-semibold transition",
+                  transparentHeader ? "text-white/75 hover:bg-white/10 hover:text-white" : "muted hover:bg-brand-500/10 hover:text-brand-500",
+                  activeSection === n.href && (transparentHeader ? "bg-white/10 text-white" : "bg-brand-500/10 text-brand-600 dark:text-brand-300"),
+                )}
               >
                 {n.label}
               </a>
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <a href={languageHref} lang={isEnglish() ? "fa" : "en"} dir="ltr" className="muted rounded-lg px-2 py-2 text-xs font-bold hover:text-brand-500">
+            <a href={languageHref} lang={isEnglish() ? "fa" : "en"} dir="ltr" className={cn("rounded-lg px-2 py-2 text-xs font-bold", transparentHeader ? "text-white/75 hover:text-white" : "muted hover:text-brand-500")}>
               {isEnglish() ? "فارسی" : "English"}
             </a>
             <button
@@ -128,6 +133,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
               aria-label={themeAction}
               title={themeAction}
               className="card flex h-10 w-10 items-center justify-center rounded-xl transition hover:scale-105"
+              style={transparentHeader ? { background: "rgba(255,255,255,0.09)", borderColor: "rgba(255,255,255,0.2)", color: "#fff" } : undefined}
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
@@ -152,6 +158,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
               aria-controls="mobile-navigation"
               aria-expanded={open}
               className="card flex h-10 w-10 items-center justify-center rounded-xl md:hidden"
+              style={transparentHeader ? { background: "rgba(255,255,255,0.09)", borderColor: "rgba(255,255,255,0.2)", color: "#fff" } : undefined}
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>

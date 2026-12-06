@@ -303,6 +303,18 @@ Dark theme; activate for System
         with self.assertRaisesRegex(ValueError, "non-smooth scrolling"):
             validate_reduced_motion(css, "sample.css")
 
+    def test_reduced_motion_shows_full_hero_copy_and_stops_cursor(self):
+        css = """
+        @media (prefers-reduced-motion: reduce) {
+          *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+          .hero-type-reveal { animation: none !important; clip-path: none !important; }
+          .hero-type-cursor { animation: none !important; opacity: 0.55; }
+        }
+        """
+        validate_reduced_motion(css, "hero.css")
+        with self.assertRaisesRegex(ValueError, "complete hero copy"):
+            validate_reduced_motion(css.replace("animation: none !important; clip-path: none !important;", "clip-path: none !important;"), "hero.css")
+
     def test_translucent_card_contrast_uses_composited_background(self):
         css = """
         :root { --bg:#ffffff; --bg-2:#ffffff; --card-solid:#ffffff; --card:rgba(0, 0, 0, 1); --text:#000000; --muted:#000000; --focus:#000000; }

@@ -2,7 +2,7 @@ import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { ArrowLeft, Check, Sparkles, WifiOff, Zap } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Counter } from "./ui";
-import { faDigits, formulas, VERSION } from "../data";
+import { formulas, VERSION } from "../data";
 import { isEnglish, tr } from "../utils/i18n";
 
 /* ---------- Interactive wave-interference dot field ---------- */
@@ -287,56 +287,78 @@ export default function Hero() {
 
   return (
     <>
-      <section id="top" className="relative overflow-hidden pb-16 pt-32 md:pb-24 md:pt-40">
+      <section id="top" className="hero-cinematic relative isolate min-h-[100svh] overflow-hidden">
+        <div aria-hidden className="hero-cinematic-glow pointer-events-none absolute inset-0" />
         <WaveField />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-[1.1fr_1fr]">
-          <motion.div variants={container} initial="hidden" animate="show">
-            <motion.div variants={item} className="card gborder mb-7 inline-flex items-center gap-2.5 rounded-full py-1.5 pe-4 ps-2 text-xs font-semibold">
-              <span className="flex items-center gap-1 rounded-full bg-gradient-to-l from-brand-600 to-accent-500 px-2.5 py-1 text-[11px] font-bold text-white">
-                <Sparkles className="h-3 w-3" /> {tr("جدید", "NEW")}
+        <div aria-hidden className="hero-equation hero-equation-one" dir="ltr">F = ma</div>
+        <div aria-hidden className="hero-equation hero-equation-two" dir="ltr">ρ = m / V</div>
+
+        <div className="relative mx-auto grid min-h-[100svh] max-w-6xl items-end gap-8 px-5 pb-12 pt-32 sm:px-8 md:items-center md:pb-16 lg:grid-cols-[1.08fr_0.92fr] lg:px-10 lg:py-28">
+          <motion.div variants={container} initial="hidden" animate="show" className="relative z-10 max-w-2xl">
+            <motion.div variants={item} className="hero-version-chip mb-7 inline-flex items-center gap-2.5 rounded-full border px-4 py-2 text-xs font-semibold">
+              <span className="flex items-center gap-1.5">
+                <Sparkles className="h-3.5 w-3.5 text-cyan-200" />
+                <span dir="ltr">ATAVISION</span>
               </span>
-              <span>
-                {tr("نسخهٔ ", "Version ")}<span dir="ltr">{faDigits(VERSION)}</span> · {tr("حساب کاربری لازم نیست", "No account required")}
-              </span>
+              <span aria-hidden className="text-white/35">·</span>
+              <span>{tr("پایه‌های دهم تا دوازدهم", "Grades 10–12")}</span>
+              <span aria-hidden className="text-white/35">·</span>
+              <span dir="ltr">v{VERSION}</span>
             </motion.div>
 
-            <motion.h1 variants={item} className="text-[clamp(2.4rem,6.2vw,4.6rem)] font-black leading-[1.28] tracking-tight">
-              {tr("فیزیک دهم تا دوازدهم", "Physics for grades 10–12")}
-              <br />
-              <span className="gradient-text">{tr("با تمرین و آزمون", "with practice and quizzes")}</span>
-            </motion.h1>
-
-            <motion.p variants={item} className="muted mt-7 max-w-xl text-lg leading-9">
-              {tr("فصل‌های علوم تجربی و ریاضی‌فیزیک، تمرین‌ها و ابزار مطالعه در یک برنامهٔ تعاملی. بخش‌های آموزشی پس از دریافت فایل‌های لازم آفلاین اجرا می‌شوند.", "Explore physics topics, practice, and study tools in one interactive experience. Learning content works offline after you download the required files.")}
+            <motion.p variants={item} className="hero-blurred-intro mb-4" aria-hidden="true">
+              {tr("فیزیک تعاملی؛ ببین و تجربه کن", "Interactive physics; see it and explore it")}
             </motion.p>
 
-            <motion.div variants={item} className="mt-9 flex flex-wrap gap-3">
-              <a href="#download" className="btn-primary group inline-flex items-center gap-2 rounded-2xl px-7 py-4 font-bold">
-                {tr("دریافت نسخهٔ ", "Download version ")}{faDigits(VERSION)}
-                <ArrowLeft className={`h-5 w-5 transition-transform group-hover:-translate-x-1 ${isEnglish() ? "rotate-180" : ""}`} />
+            <motion.h1 variants={item} className={`max-w-3xl text-[clamp(2.5rem,7.5vw,6.2rem)] font-medium leading-[1.03] text-white ${isEnglish() ? "tracking-[-0.055em]" : "tracking-normal"}`}>
+              {tr("فیزیک دهم تا دوازدهم،", "Physics for grades 10–12,")}
+              <br />
+              <span className="text-white/65">{tr("تعاملی و قابل لمس.", "made interactive.")}</span>
+            </motion.h1>
+
+            <motion.p variants={item} className="hero-type-line mt-6 max-w-2xl text-[clamp(1.15rem,3.2vw,1.8rem)] leading-relaxed text-white/90">
+              <span className="hero-type-reveal" dir={isEnglish() ? "ltr" : "rtl"}>
+                {tr("فرمول‌ها را فقط نخوان؛ تجربه‌شان کن.", "Don't just read the formula. Explore it.")}
+              </span>
+              <span className="hero-type-cursor ms-1" aria-hidden="true" />
+            </motion.p>
+
+            <motion.p variants={item} className="mt-5 max-w-xl text-sm leading-7 text-white/60 sm:text-base sm:leading-8">
+              {tr("مدل‌های فیزیک، فصل‌ها و آزمون‌های کوتاه در یک تجربهٔ تعاملی؛ بدون نیاز به حساب کاربری.", "Interactive physics models, chapters, and quick quizzes—without an account.")}
+            </motion.p>
+
+            <motion.div variants={item} className="mt-8 flex max-w-2xl flex-wrap gap-2.5">
+              <a href="#lab" className="hero-pill hero-pill-primary">
+                {tr("آزمایشگاه را ببین", "Explore the lab")}
+                <ArrowLeft className={`h-4 w-4 ${isEnglish() ? "rotate-180" : ""}`} />
               </a>
-              <a href="#lab" className="card inline-flex items-center gap-2 rounded-2xl px-7 py-4 font-bold hover:-translate-y-0.5">
-                {tr("امتحان آزمایشگاه", "Try the lab")}
+              <a href="#chapters" className="hero-pill hero-pill-outline">
+                {tr("مرور فصل‌ها", "Browse chapters")}
+              </a>
+              <a href="#download" className="hero-pill hero-pill-outline">
+                {tr("دریافت برنامهٔ آفلاین", "Get the offline app")}
               </a>
             </motion.div>
 
-            <motion.dl variants={item} className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t pt-8 hairline">
+            <motion.dl variants={item} className="mt-10 grid max-w-lg grid-cols-3 gap-5 border-t border-white/20 pt-6 sm:mt-12 sm:gap-8 sm:pt-7">
               {[
                 [26, tr("فصل آموزشی", "chapters")],
                 [88, tr("پیش‌نمایش تصویری", "image previews")],
                 [4, tr("پلتفرم", "platforms")],
-              ].map(([n, l]) => (
-                <div key={l}>
-                  <dt className="gradient-text text-4xl font-black">
+              ].map(([n, label]) => (
+                <div key={label}>
+                  <dt className="text-3xl font-medium tracking-tight text-white sm:text-4xl">
                     <Counter to={n as number} />
                   </dt>
-                  <dd className="muted mt-1 text-xs font-medium">{l}</dd>
+                  <dd className="mt-1 text-xs font-medium leading-5 text-white/55 sm:text-sm">{label}</dd>
                 </div>
               ))}
             </motion.dl>
           </motion.div>
 
-          <Phone />
+          <div className="relative z-[1] hidden lg:block">
+            <Phone />
+          </div>
         </div>
       </section>
       <FormulaMarquee />

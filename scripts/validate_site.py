@@ -124,6 +124,13 @@ def validate_reduced_motion(css_source, relative_path):
     missing = [label for pattern, label in requirements if not re.search(pattern, block, re.I)]
     if missing:
         raise ValueError(f"{relative_path} reduced-motion rules are missing: {', '.join(missing)}")
+    if ".hero-type-reveal" in css_source:
+        reveal = re.search(r"\.hero-type-reveal\s*\{([^}]*)\}", block, re.I)
+        cursor = re.search(r"\.hero-type-cursor\s*\{([^}]*)\}", block, re.I)
+        if not reveal or not re.search(r"animation\s*:\s*none", reveal.group(1), re.I) or not re.search(r"clip-path\s*:\s*none", reveal.group(1), re.I):
+            raise ValueError(f"{relative_path} must reveal the complete hero copy without animation for reduced-motion users")
+        if not cursor or not re.search(r"animation\s*:\s*none", cursor.group(1), re.I):
+            raise ValueError(f"{relative_path} must stop the decorative hero cursor for reduced-motion users")
 
 
 def validate_theme_contrast(css_source):
