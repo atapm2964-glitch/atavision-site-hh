@@ -78,6 +78,89 @@ body {
   background: var(--color-brand-500);
   color: #fff;
 }
+
+/* Full-bleed, media-free hero inspired by the supplied standalone reference. */
+.hero-cinematic {
+  min-height: 100svh;
+  color: #fff;
+  background: #030303;
+  background-image:
+    radial-gradient(ellipse 65% 60% at 82% 42%, rgba(40, 42, 75, 0.42), transparent 72%),
+    linear-gradient(115deg, #030303 8%, #090a10 57%, #06070a 100%);
+}
+.hero-cinematic-glow {
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 45% 45% at 18% 83%, rgba(99, 102, 241, 0.17), transparent 78%),
+    radial-gradient(ellipse 38% 42% at 78% 30%, rgba(34, 211, 238, 0.11), transparent 78%);
+}
+.hero-equation {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+  font: 500 clamp(5rem, 15vw, 14rem)/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: -0.09em;
+  opacity: 0.36;
+  user-select: none;
+}
+.hero-equation-one { top: 12%; right: -0.08em; }
+.hero-equation-two { bottom: 8%; left: -0.12em; font-size: clamp(4rem, 12vw, 11rem); }
+.hero-version-chip {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.055);
+  color: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.hero-blurred-intro {
+  color: rgba(255, 255, 255, 0.64);
+  filter: blur(1.6px);
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  line-height: 1.35;
+  letter-spacing: 0.015em;
+}
+.hero-type-reveal {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: normal;
+  animation: hero-type-reveal 2.7s steps(40, end) 0.25s both;
+}
+.hero-type-reveal[dir="rtl"] { animation-name: hero-type-reveal-rtl; }
+.hero-type-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: hero-cursor 0.9s steps(1, end) infinite;
+}
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 999px;
+  padding: 0.55rem 1.15rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.hero-pill:hover { transform: translateY(-2px); }
+.hero-pill-primary {
+  border-color: #fff;
+  background: #fff;
+  color: #080808;
+}
+.hero-pill-primary:hover { border-color: #dbeafe; background: #dbeafe; }
+.hero-pill-outline { background: rgba(255, 255, 255, 0.035); color: #fff; }
+.hero-pill-outline:hover { background: #fff; color: #080808; }
+
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
@@ -260,6 +343,17 @@ input[type="range"]::-moz-range-thumb {
 .marquee:hover { animation-play-state: paused; }
 
 /* Keyframes */
+@keyframes hero-type-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes hero-type-reveal-rtl {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0); }
+}
+@keyframes hero-cursor {
+  50% { opacity: 0; }
+}
 @keyframes drift {
   from { transform: translate3d(0, 0, 0) scale(1); }
   to { transform: translate3d(6vw, 5vh, 0) scale(1.15); }
