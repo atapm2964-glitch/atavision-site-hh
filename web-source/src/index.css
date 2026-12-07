@@ -1122,3 +1122,58 @@ input[type="range"]::-moz-range-thumb {
 @media (prefers-reduced-motion: reduce) {
   .site-search-results a { transition: none; }
 }
+
+/* ---------- Formula reference library ---------- */
+.formula-library-section { scroll-margin-top: 6rem; }
+.formula-library-tools { display: grid; gap: 1rem; margin: 0 auto 1.25rem; max-width: 70rem; }
+.formula-library-search {
+  display: flex;
+  min-height: 3.25rem;
+  align-items: center;
+  gap: 0.7rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  color: var(--muted);
+  background: var(--card-solid);
+}
+.formula-library-search:focus-within { border-color: var(--border-strong); outline: 3px solid color-mix(in srgb, var(--focus) 24%, transparent); }
+.formula-library-search input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--text); background: transparent; font: inherit; font-size: 0.9rem; }
+.formula-library-search input::placeholder { color: var(--muted); opacity: 0.8; }
+.formula-library-filters { display: flex; gap: 0.45rem; overflow-x: auto; padding: 0.1rem 0 0.35rem; scrollbar-width: thin; }
+.formula-filter {
+  display: inline-flex;
+  min-height: 2.5rem;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  background: var(--card);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.formula-filter:hover { border-color: var(--border-strong); color: var(--text); }
+.formula-filter.is-active { border-color: transparent; color: white; background: var(--gradient-action); box-shadow: var(--shadow-action); }
+.formula-saved-count { font-size: 0.7rem; opacity: 0.78; }
+.formula-library-grid { display: grid; gap: 1rem; }
+.formula-card { display: flex; flex-direction: column; border-radius: 1.4rem; }
+.formula-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; }
+.formula-topic { color: var(--color-brand-600); font-size: 0.7rem; font-weight: 900; }
+.dark .formula-topic { color: var(--color-accent-300); }
+.formula-save { display: grid; width: 2.25rem; height: 2.25rem; flex: 0 0 auto; place-items: center; border: 1px solid var(--border); border-radius: 0.75rem; color: var(--muted); background: var(--card-solid); }
+.formula-save:hover,
+.formula-save.is-saved { border-color: var(--border-strong); color: var(--color-brand-600); background: color-mix(in srgb, var(--color-brand-500) 10%, var(--card-solid)); }
+.dark .formula-save:hover,
+.dark .formula-save.is-saved { color: var(--color-accent-300); }
+.formula-expression { display: block; margin-top: 0.8rem; padding: 0.8rem 0.7rem; overflow-x: auto; border: 1px solid var(--border); border-radius: 0.85rem; color: var(--color-brand-600); background: color-mix(in srgb, var(--bg) 70%, transparent); font-size: clamp(0.9rem, 2.2vw, 1.15rem); font-weight: 900; text-align: center; white-space: nowrap; }
+.dark .formula-expression { color: var(--color-accent-300); }
+.formula-card-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: auto; padding-top: 0.8rem; }
+.formula-copy,
+.formula-lab-link { display: inline-flex; min-height: 2.45rem; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 0.75rem; color: var(--text); background: var(--card-solid); font-size: 0.75rem; font-weight: 800; }
+.formula-copy:hover,
+.formula-lab-link:hover { border-color: var(--border-strong); background: color-mix(in srgb, var(--color-brand-500) 6%, var(--card-solid)); }
+@media (min-width: 640px) { .formula-library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .formula-library-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
