@@ -45,6 +45,16 @@ class SecurityPipelineTests(unittest.TestCase):
             for action in actions:
                 self.assertRegex(action, r"^[\w.-]+(?:/[\w.-]+)+@[0-9a-f]{40}$", f"{path}: {action}")
 
+    def test_secret_scanning_is_read_only_and_suppresses_comment_artifacts(self):
+        workflow = (ROOT / ".github/workflows/secrets.yml").read_text(encoding="utf-8")
+        self.assertIn("fetch-depth: 0", workflow)
+        self.assertIn("contents: read", workflow)
+        self.assertIn("pull-requests: read", workflow)
+        self.assertIn("GITLEAKS_ENABLE_COMMENTS: 'false'", workflow)
+        self.assertIn("GITLEAKS_ENABLE_UPLOAD_ARTIFACT: 'false'", workflow)
+        self.assertNotIn("pull-requests: write", workflow)
+        self.assertIn("gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e", workflow)
+
     def test_new_tab_links_require_noopener_and_noreferrer(self):
         safe = self.audit('<a href="https://example.invalid" target="_blank" rel="noopener noreferrer">out</a>')
         validate_blank_target_rel(safe, "safe.html")
