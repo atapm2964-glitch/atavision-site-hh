@@ -1,8 +1,9 @@
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
-import { Atom, Menu, Monitor, Moon, Sun, X } from "lucide-react";
+import { Atom, Menu, Monitor, Moon, Search, Sun, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../utils/cn";
 import { isEnglish, tr } from "../utils/i18n";
+import CommandSearch from "./CommandSearch";
 
 const nav = [
   { href: "#lab", label: tr("آزمایشگاه", "Lab") },
@@ -32,6 +33,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
       ? tr("تم روشن؛ برای تغییر به تیره فعال کن", "Light theme; activate for Dark")
       : tr("تم تیره؛ برای بازگشت به سیستم فعال کن", "Dark theme; activate for System");
   const [open, setOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const languageHref = `${isEnglish() ? "/" : "/en/"}${window.location.hash}`;
@@ -114,6 +116,15 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
               </a>
             ))}
           </nav>
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            aria-label={tr("جست‌وجو در سایت", "Search this site")}
+            title={tr("جست‌وجو · Ctrl+K", "Search · Ctrl+K")}
+            className="card hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl transition hover:-translate-y-0.5 hover:text-brand-600 lg:inline-flex dark:hover:text-accent-300"
+          >
+            <Search aria-hidden="true" className="h-[18px] w-[18px]" />
+          </button>
           <div className="flex items-center gap-2">
             <a href={languageHref} lang={isEnglish() ? "fa" : "en"} dir="ltr" className="muted rounded-lg px-1.5 py-2 text-[11px] font-bold hover:text-brand-500 sm:px-2 sm:text-xs">
               {isEnglish() ? "فارسی" : "English"}
@@ -165,6 +176,15 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
           className="overflow-hidden lg:hidden"
         >
           <div className="flex flex-col gap-1 px-3 pb-4">
+            <button
+              type="button"
+              onClick={() => { setOpen(false); setSearchOpen(true); }}
+              className="card flex items-center gap-3 rounded-xl px-4 py-3 text-start font-semibold"
+            >
+              <Search aria-hidden="true" className="h-4 w-4" />
+              <span className="flex-1">{tr("جست‌وجو در سایت", "Search the site")}</span>
+              <kbd className="muted rounded-md border px-1.5 py-0.5 text-[10px] font-mono hairline" dir="ltr">Ctrl K</kbd>
+            </button>
             {nav.map((n) => (
               <a
                 key={n.href}
@@ -186,6 +206,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
         style={{ scaleX, transformOrigin: isEnglish() ? "0% 50%" : "100% 50%" }}
         className={cn("pointer-events-none fixed inset-x-0 top-0 h-[3px] bg-gradient-to-r from-brand-500 via-accent-400 to-accent-glow", !isEnglish() && "bg-gradient-to-l")}
       />
+      <CommandSearch open={searchOpen} onOpenChange={setSearchOpen} />
     </header>
   );
 }

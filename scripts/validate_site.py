@@ -293,6 +293,8 @@ def validate_bilingual_app(persian_audit, english_audit, english_html):
         "Open PWA package in Google Drive", "Open EXE in Google Drive",
         "not a fully verified release", "not an IPA", "was not run/tested on Windows",
         "Find your chapter", "Explore the models", "Take it offline", "A SIMPLE WAY TO START",
+        "Where would you like to go?", "Quick physics quiz", "Search stays on this page; nothing is sent anywhere.",
+        "Use arrow keys to move through results", "QUICK FIND",
     )
     missing = [phrase for phrase in required_copy if phrase not in english_html]
     if missing:

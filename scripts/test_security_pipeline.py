@@ -170,6 +170,17 @@ Dark theme; activate for System
         with self.assertRaisesRegex(ValueError, "shared visual theme tokens"):
             validate_theme_system(css.replace("background: var(--gradient-heading)", "background: red"), app, template)
 
+    def test_command_search_is_local_accessible_and_deep_links_to_topics(self):
+        source = (ROOT / "web-source/src/components/CommandSearch.tsx").read_text(encoding="utf-8")
+        for required in (
+            "<dialog", "aria-labelledby=", "aria-describedby=", "dialog.showModal()",
+            "Ctrl K", "Search stays on this page; nothing is sent anywhere.",
+            "atavision:open-lab", "atavision:search-chapter", "ArrowDown", "ArrowUp",
+        ):
+            self.assertIn(required, source)
+        for forbidden in ("fetch(", "XMLHttpRequest", "WebSocket("):
+            self.assertNotIn(forbidden, source)
+
     def test_physics_sliders_have_spoken_values_and_keyboard_focus(self):
         source = 'aria-valuetext={`${fa(value, digits)} ${unit}`}'
         css = 'input[type="range"]:focus-visible { outline: 3px solid var(--focus); outline-offset: 8px; }'
@@ -182,7 +193,7 @@ Dark theme; activate for System
     def test_english_and_persian_pages_share_the_same_app_bundle(self):
         persian = self.audit('<script>window.app = true;</script>')
         english = self.audit('<script>window.app = true;</script>')
-        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Offline access Download official ZIP Open HTML package 88.0.0.3 in Google Drive Open APK in Google Drive Open PWA package in Google Drive Open EXE in Google Drive not a fully verified release not an IPA was not run/tested on Windows Skip to main content Search chapters No matching topics Verify a downloaded ZIP on this device the file is never uploaded or sent Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law Find your chapter Explore the models Take it offline A SIMPLE WAY TO START"
+        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Offline access Download official ZIP Open HTML package 88.0.0.3 in Google Drive Open APK in Google Drive Open PWA package in Google Drive Open EXE in Google Drive not a fully verified release not an IPA was not run/tested on Windows Skip to main content Search chapters No matching topics Verify a downloaded ZIP on this device the file is never uploaded or sent Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law Find your chapter Explore the models Take it offline A SIMPLE WAY TO START Where would you like to go? Search stays on this page; nothing is sent anywhere. Use arrow keys to move through results QUICK FIND"
         validate_bilingual_app(persian, english, markers)
 
     def test_english_page_rejects_different_or_incomplete_app(self):
