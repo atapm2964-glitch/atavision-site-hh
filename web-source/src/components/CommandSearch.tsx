@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import {
+  Activity,
   ArrowLeft,
   BookOpen,
   BookOpenCheck,
@@ -49,6 +50,7 @@ const labResults: SearchResult[] = [
 
 const sectionResults: SearchResult[] = [
   { id: "start", title: tr("شروع سریع", "Quick start"), detail: tr("مسیر مطالعه در سه گام", "A three-step study path"), href: "#start", terms: "start guide how to شروع راهنما مسیر", icon: BookOpenCheck },
+  { id: "progress", title: tr("برنامه و پیشرفت مطالعه", "Study plan and progress"), detail: tr("هدف روزانه و پیگیری محلی", "Daily goals and private progress tracking"), href: "#progress", terms: "progress study plan streak goals برنامه پیشرفت مطالعه هدف", icon: Activity },
   { id: "features", title: tr("امکانات عطاویژن", "What AtaVision includes"), detail: tr("آفلاین، تعاملی و بدون حساب کاربری", "Offline, interactive, and no account required"), href: "#features", terms: "features offline account امکانات آفلاین حساب", icon: Layers3 },
   { id: "chapters", title: tr("فصل‌ها و مباحث", "Chapters and topics"), detail: tr("نمونه‌فصل‌های پایه‌های دهم تا دوازدهم", "Sample topics for grades 10–12"), href: "#chapters", terms: "chapters topics grade فصل مبحث پایه", icon: BookOpen },
   { id: "formulas", title: tr("کتابخانهٔ فرمول‌ها", "Formula library"), detail: tr("جست‌وجو، توضیح نمادها و نشان‌کردن رابطه‌ها", "Search, symbol notes, and saved expressions"), href: "#formulas", terms: "formulas library formula فرمول رابطه", icon: Zap },

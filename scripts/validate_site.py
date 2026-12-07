@@ -33,7 +33,8 @@ APPROVED_DRIVE_FILE_IDS = {
 }
 MAX_ARCHIVE_UNCOMPRESSED = 25 * 1024 * 1024
 MAX_SITE_BYTES = 1024 * 1024
-MAX_GZIP_BYTES = 300 * 1024
+# A small allowance for the new private, local-only study progress tools.
+MAX_GZIP_BYTES = 304 * 1024
 REQUIRED_FILES = ("index.html", ARCHIVE_NAME, "en/index.html", "CNAME", ".nojekyll", "robots.txt", "sitemap.xml", "site-release.json")
 EXTERNAL_CSS_RESOURCE = re.compile(r'''(?:@import\s+(?:url\()?[^;]*?(?:https?:)?//|url\(\s*[\"']?(?:https?:)?//)''', re.I)
 FILE_CSS_RESOURCE = re.compile(r"url\(\s*[\"']?file:", re.I)
@@ -297,6 +298,7 @@ def validate_bilingual_app(persian_audit, english_audit, english_html):
         "Use arrow keys to move through results", "QUICK FIND", "YOUR PHYSICS REFERENCE", "Copy expression",
         "formulas shown", "Saved formulas stay on this device only.",
         "Projectile motion", "Launch speed", "air resistance is ignored",
+        "YOUR LEARNING CHECK-IN", "Today's plan", "This progress is stored on this device and is never sent to a server.",
     )
     missing = [phrase for phrase in required_copy if phrase not in english_html]
     if missing:
