@@ -32,6 +32,23 @@ class SecurityPipelineTests(unittest.TestCase):
         parser.close()
         return parser
 
+    def test_codeql_and_dependabot_security_automation_is_pinned_and_least_privilege(self):
+        workflow = (ROOT / ".github/workflows/codeql.yml").read_text(encoding="utf-8")
+        dependabot = (ROOT / ".github/dependabot.yml").read_text(encoding="utf-8")
+        self.assertIn("security-events: write", workflow)
+        self.assertIn("contents: read", workflow)
+        self.assertIn("queries: security-extended", workflow)
+        self.assertIn("languages: javascript-typescript", workflow)
+        self.assertIn("head.repo.full_name == github.repository", workflow)
+        self.assertIn("github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934", workflow)
+        self.assertIn("github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934", workflow)
+        for action in ("actions/checkout", "github/codeql-action/init", "github/codeql-action/analyze"):
+            self.assertRegex(workflow, rf"{action}@[0-9a-f]{{40}}")
+        self.assertIn("package-ecosystem: npm", dependabot)
+        self.assertIn("directory: /web-source", dependabot)
+        self.assertIn("package-ecosystem: github-actions", dependabot)
+        self.assertGreaterEqual(dependabot.count("interval: weekly"), 2)
+
     def test_displayed_statistics_are_stable_on_both_locales(self):
         source = (ROOT / "web-source/src/components/ui.tsx").read_text(encoding="utf-8")
         self.assertIn("return <span>{fa(to, 0) + suffix}</span>;", source)
