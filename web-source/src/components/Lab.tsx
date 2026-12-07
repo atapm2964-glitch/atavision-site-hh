@@ -688,6 +688,64 @@ function UnitConverter() {
   );
 }
 
+const gravities = [
+  { id: "moon", label: tr("ماه", "Moon"), value: 1.62 },
+  { id: "earth", label: tr("زمین", "Earth"), value: 9.81 },
+  { id: "jupiter", label: tr("مشتری", "Jupiter"), value: 24.79 },
+];
+
+function Pendulum() {
+  const [length, setLength] = useState(1);
+  const [mass, setMass] = useState(0.5);
+  const [angle, setAngle] = useState(12);
+  const [gravityId, setGravityId] = useState("earth");
+  const [speed, setSpeed] = useState(1);
+  const { t, stageRef, paused, setPaused, systemReducedMotion } = useTime(speed);
+  const gravity = gravities.find((item) => item.id === gravityId)?.value ?? 9.81;
+  const period = 2 * Math.PI * Math.sqrt(length / gravity);
+  const maxSpeed = angle * Math.PI / 180 * Math.sqrt(gravity * length);
+  const swing = systemReducedMotion ? 0 : angle * Math.cos(2 * Math.PI * t / period);
+  const displayLength = 55 + length * 52;
+  const arc = angle * Math.PI / 180;
+  const arcStartX = 300 - Math.sin(arc) * displayLength;
+  const arcStartY = 42 + Math.cos(arc) * displayLength;
+  const arcEndX = 300 + Math.sin(arc) * displayLength;
+  const arcEndY = arcStartY;
+
+  return (
+    <div className="grid items-center gap-8 md:grid-cols-2">
+      <div className="space-y-5">
+        <Slider label={tr("طول نخ", "String length")} unit="m" value={length} min={0.2} max={2} step={0.05} digits={2} onChange={setLength} />
+        <Slider label={tr("جرم آونگ", "Bob mass")} unit="kg" value={mass} min={0.1} max={2} step={0.1} onChange={setMass} />
+        <Slider label={tr("زاویهٔ آغازین", "Initial angle")} unit="°" value={angle} min={3} max={15} digits={0} onChange={setAngle} />
+        <label className="block space-y-2 text-sm font-semibold"><span className="muted">{tr("میدان گرانش", "Gravity")}</span><select className="card min-h-12 w-full rounded-xl border px-3 text-sm font-semibold hairline" value={gravityId} onChange={(event) => setGravityId(event.target.value)} aria-label={tr("انتخاب گرانش سیاره", "Choose planetary gravity")}>{gravities.map((item) => <option key={item.id} value={item.id}>{item.label} · {fa(item.value, 2)} m/s²</option>)}</select></label>
+        <div className="grid grid-cols-2 gap-3">
+          <Stat label={tr("دورهٔ نوسان", "Period")} value={fa(period, 2)} unit="s" />
+          <Stat label={tr("تندی بیشینه", "Maximum speed")} value={fa(maxSpeed, 2)} unit="m/s" tone="accent" />
+        </div>
+        <Formula>T ≈ 2π√(L / g)　 ·　 vₘₐₓ ≈ θ₀(rad)√(gL)</Formula>
+        <p className="muted text-xs leading-6">{tr("مدل آونگ ساده با زاویهٔ کوچک و بدون اتلاف انرژی است. جرم آونگ دوره را تغییر نمی‌دهد.", "Small-angle ideal model with no energy loss. The bob mass does not change the period.")}</p>
+      </div>
+      <div ref={stageRef}>
+        <AnimationControls paused={paused} speed={speed} onPausedChange={setPaused} onSpeedChange={setSpeed} />
+        <Stage>
+          <svg viewBox="0 0 600 270" className="w-full" role="img" aria-label={tr(`آونگ با طول ${fa(length, 2)} متر در گرانش ${fa(gravity, 2)} متر بر مجذور ثانیه؛ دوره ${fa(period, 2)} ثانیه`, `Pendulum of length ${fa(length, 2)} metres at ${fa(gravity, 2)} metres per second squared; period ${fa(period, 2)} seconds`)}>
+            <path d={`M${arcStartX} ${arcStartY} A${displayLength} ${displayLength} 0 0 1 ${arcEndX} ${arcEndY}`} fill="none" stroke="currentColor" strokeOpacity=".25" strokeWidth="2" strokeDasharray="4 6" />
+            <circle cx="300" cy="42" r="8" fill="#e5c9a5" />
+            <g transform={`rotate(${swing} 300 42)`}>
+              <line x1="300" y1="42" x2="300" y2={42 + displayLength} stroke="currentColor" strokeWidth="4" strokeLinecap="round" className="muted" />
+              <circle cx="300" cy={42 + displayLength} r="22" fill="url(#pendulum-bob)" stroke="#e5c9a5" strokeWidth="2" />
+            </g>
+            <defs><radialGradient id="pendulum-bob" cx="35%" cy="30%"><stop offset="0" stopColor="#e5c9a5" /><stop offset="1" stopColor="#8d2929" /></radialGradient></defs>
+            <text x="300" y="250" textAnchor="middle" className="fill-current text-sm font-bold">{tr("جرم", "Mass")} = {fa(mass, 1)} kg　·　θ = {fa(swing, 1)}°</text>
+          </svg>
+          <div className="mt-2 flex justify-center"><span className="rounded-full bg-brand-500/10 px-3 py-1 text-xs font-bold">{tr("طول نخ", "Length")}: {fa(length, 2)} m　·　g: {fa(gravity, 2)} m/s²</span></div>
+        </Stage>
+      </div>
+    </div>
+  );
+}
+
 type QuizQuestion = { prompt: string; options: [string, string, string]; answer: number; explanation: string };
 
 const quizQuestions: QuizQuestion[] = isEnglish() ? [
@@ -778,6 +836,7 @@ const tabs = [
   { id: "wave", label: tr("موج", "Wave"), Icon: Waves, C: Wave },
   { id: "ohm", label: tr("قانون اهم", "Ohm's law"), Icon: Zap, C: Ohm },
   { id: "converter", label: tr("تبدیل یکا", "Unit converter"), Icon: Ruler, C: UnitConverter },
+  { id: "pendulum", label: tr("آونگ", "Pendulum"), Icon: Waves, C: Pendulum },
   { id: "quiz", label: tr("آزمون کوتاه", "Quick quiz"), Icon: CircleHelp, C: QuickQuiz },
 ] as const;
 
