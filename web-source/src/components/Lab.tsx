@@ -1,5 +1,5 @@
 import { LayoutGroup, motion, AnimatePresence } from "motion/react";
-import { Scale, Zap, Gauge, Waves, CircleHelp, RotateCcw, Pause, Play } from "lucide-react";
+import { Scale, Zap, Gauge, Waves, CircleHelp, RotateCcw, Pause, Play, Rocket } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "../utils/cn";
 import { fa } from "../data";
@@ -470,7 +470,67 @@ function Newton() {
   );
 }
 
-/* ---------- 4. Wave ---------- */
+/* ---------- 4. Projectile motion ---------- */
+function Projectile() {
+  const [speed, setSpeed] = useState(25);
+  const [angle, setAngle] = useState(45);
+  const radians = angle * Math.PI / 180;
+  const gravity = 9.81;
+  const flightTime = 2 * speed * Math.sin(radians) / gravity;
+  const range = speed ** 2 * Math.sin(2 * radians) / gravity;
+  const peak = (speed * Math.sin(radians)) ** 2 / (2 * gravity);
+  const chartMaxRange = 170;
+  const chartMaxHeight = 85;
+  const landingX = 60 + range / chartMaxRange * 480;
+  const peakX = (60 + landingX) / 2;
+  const peakY = 210 - peak / chartMaxHeight * 160;
+  const trajectory = Array.from({ length: 41 }, (_, index) => {
+    const progress = index / 40;
+    const x = 60 + range * progress / chartMaxRange * 480;
+    const height = 4 * peak * progress * (1 - progress);
+    const y = 210 - height / chartMaxHeight * 160;
+    return `${index === 0 ? "M" : "L"}${x} ${y}`;
+  }).join(" ");
+
+  return (
+    <div className="grid items-center gap-8 md:grid-cols-2">
+      <div className="space-y-6">
+        <Slider label={tr("تندی آغازین", "Launch speed")} unit="m/s" value={speed} min={5} max={40} digits={0} onChange={setSpeed} />
+        <Slider label={tr("زاویهٔ پرتاب", "Launch angle")} unit="°" value={angle} min={15} max={75} digits={0} onChange={setAngle} />
+        <div className="grid grid-cols-3 gap-2">
+          <Stat label={tr("برد افقی", "Range")} value={fa(range, 1)} unit="m" />
+          <Stat label={tr("اوج مسیر", "Peak height")} value={fa(peak, 1)} unit="m" tone="accent" />
+          <Stat label={tr("زمان پرواز", "Flight time")} value={fa(flightTime, 2)} unit="s" />
+        </div>
+        <Formula>R = v₀² sin(2θ) / g　 ·　 H = v₀² sin²(θ) / 2g</Formula>
+        <p className="muted text-xs leading-6">{tr("مدل ایده‌آل است: مقاومت هوا نادیده گرفته شده و پرتابه در همان ارتفاع آغازین فرود می‌آید.", "Idealized model: air resistance is ignored and the projectile lands at its launch height.")}</p>
+      </div>
+      <Stage>
+        <svg viewBox="0 0 600 250" className="w-full" role="img" aria-label={tr(`مسیر پرتابه با زاویهٔ ${fa(angle, 0)} درجه؛ برد ${fa(range, 1)} متر و بیشینه‌ارتفاع ${fa(peak, 1)} متر`, `Projectile path at ${fa(angle, 0)} degrees; range ${fa(range, 1)} metres and peak height ${fa(peak, 1)} metres`)}>
+          <defs>
+            <linearGradient id="projectile-gradient" x1="0" x2="1">
+              <stop offset="0" stopColor="#8d2929" />
+              <stop offset="1" stopColor="#e5c9a5" />
+            </linearGradient>
+          </defs>
+          <line x1="45" x2="560" y1="210" y2="210" stroke="currentColor" strokeOpacity=".28" strokeWidth="2" />
+          <line x1="60" x2="60" y1="30" y2="215" stroke="currentColor" strokeOpacity=".2" strokeDasharray="4 6" />
+          <path d={trajectory} fill="none" stroke="url(#projectile-gradient)" strokeWidth="14" strokeOpacity=".16" strokeLinecap="round" />
+          <path d={trajectory} fill="none" stroke="url(#projectile-gradient)" strokeWidth="4" strokeLinecap="round" />
+          <line x1={peakX} x2={peakX} y1={peakY} y2="210" stroke="#e5c9a5" strokeOpacity=".7" strokeDasharray="5 5" />
+          <circle cx={peakX} cy={peakY} r="7" fill="#e5c9a5" />
+          <circle cx="60" cy="210" r="6" fill="#8d2929" />
+          <circle cx={landingX} cy="210" r="6" fill="#c99f79" />
+          <text x={peakX} y={Math.max(24, peakY - 16)} textAnchor="middle" className="fill-current text-sm font-bold">H = {fa(peak, 1)} m</text>
+          <text x={(60 + landingX) / 2} y="238" textAnchor="middle" className="fill-current text-sm font-bold">R = {fa(range, 1)} m</text>
+          <text x="60" y="236" textAnchor="middle" className="fill-current text-xs">0</text>
+        </svg>
+      </Stage>
+    </div>
+  );
+}
+
+/* ---------- 5. Wave ---------- */
 function WaveGraph({ amplitude, wavelength, frequency }: { amplitude: number; wavelength: number; frequency: number }) {
   const [speed, setSpeed] = useState(1);
   const { t, stageRef, paused, setPaused, systemReducedMotion } = useTime(speed);
@@ -658,6 +718,7 @@ const tabs = [
   { id: "density", label: tr("چگالی", "Density"), Icon: Scale, C: Density },
   { id: "coulomb", label: tr("نیروی کولن", "Coulomb's law"), Icon: Zap, C: Coulomb },
   { id: "newton", label: tr("قانون دوم نیوتن", "Newton's second law"), Icon: Gauge, C: Newton },
+  { id: "projectile", label: tr("پرتابه", "Projectile"), Icon: Rocket, C: Projectile },
   { id: "wave", label: tr("موج", "Wave"), Icon: Waves, C: Wave },
   { id: "ohm", label: tr("قانون اهم", "Ohm's law"), Icon: Zap, C: Ohm },
   { id: "quiz", label: tr("آزمون کوتاه", "Quick quiz"), Icon: CircleHelp, C: QuickQuiz },

@@ -296,6 +296,7 @@ def validate_bilingual_app(persian_audit, english_audit, english_html):
         "Where would you like to go?", "Quick physics quiz", "Search stays on this page; nothing is sent anywhere.",
         "Use arrow keys to move through results", "QUICK FIND", "YOUR PHYSICS REFERENCE", "Copy expression",
         "formulas shown", "Saved formulas stay on this device only.",
+        "Projectile motion", "Launch speed", "air resistance is ignored",
     )
     missing = [phrase for phrase in required_copy if phrase not in english_html]
     if missing:
