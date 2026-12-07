@@ -1,7 +1,8 @@
 import { LayoutGroup, motion, AnimatePresence } from "motion/react";
-import { Scale, Zap, Gauge, Waves, CircleHelp, RotateCcw, Pause, Play, Rocket } from "lucide-react";
+import { Scale, Zap, Gauge, Waves, CircleHelp, RotateCcw, Pause, Play, Rocket, Ruler, ArrowLeftRight } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "../utils/cn";
+import CopyButton from "./CopyButton";
 import { fa } from "../data";
 import { isEnglish, tr } from "../utils/i18n";
 
@@ -632,6 +633,61 @@ function Ohm() {
   );
 }
 
+type QuantityUnit = { id: string; label: string; symbol: string; factor: number };
+type Quantity = { id: string; label: string; units: QuantityUnit[] };
+const quantities: Quantity[] = [
+  { id: "length", label: tr("طول", "Length"), units: [{ id: "m", label: tr("متر", "metre"), symbol: "m", factor: 1 }, { id: "km", label: tr("کیلومتر", "kilometre"), symbol: "km", factor: 1000 }, { id: "cm", label: tr("سانتی‌متر", "centimetre"), symbol: "cm", factor: .01 }, { id: "mm", label: tr("میلی‌متر", "millimetre"), symbol: "mm", factor: .001 }] },
+  { id: "mass", label: tr("جرم", "Mass"), units: [{ id: "kg", label: tr("کیلوگرم", "kilogram"), symbol: "kg", factor: 1 }, { id: "g", label: tr("گرم", "gram"), symbol: "g", factor: .001 }, { id: "mg", label: tr("میلی‌گرم", "milligram"), symbol: "mg", factor: .000001 }] },
+  { id: "time", label: tr("زمان", "Time"), units: [{ id: "s", label: tr("ثانیه", "second"), symbol: "s", factor: 1 }, { id: "min", label: tr("دقیقه", "minute"), symbol: "min", factor: 60 }, { id: "h", label: tr("ساعت", "hour"), symbol: "h", factor: 3600 }] },
+  { id: "speed", label: tr("تندی", "Speed"), units: [{ id: "ms", label: tr("متر بر ثانیه", "metres per second"), symbol: "m/s", factor: 1 }, { id: "kmh", label: tr("کیلومتر بر ساعت", "kilometres per hour"), symbol: "km/h", factor: 1 / 3.6 }] },
+  { id: "volume", label: tr("حجم", "Volume"), units: [{ id: "m3", label: tr("متر مکعب", "cubic metre"), symbol: "m³", factor: 1 }, { id: "l", label: tr("لیتر", "litre"), symbol: "L", factor: .001 }, { id: "ml", label: tr("میلی‌لیتر", "millilitre"), symbol: "mL", factor: .000001 }] },
+  { id: "energy", label: tr("انرژی", "Energy"), units: [{ id: "j", label: tr("ژول", "joule"), symbol: "J", factor: 1 }, { id: "kj", label: tr("کیلوژول", "kilojoule"), symbol: "kJ", factor: 1000 }, { id: "cal", label: tr("کالری کوچک", "small calorie"), symbol: "cal", factor: 4.184 }] },
+  { id: "pressure", label: tr("فشار", "Pressure"), units: [{ id: "pa", label: tr("پاسکال", "pascal"), symbol: "Pa", factor: 1 }, { id: "kpa", label: tr("کیلوپاسکال", "kilopascal"), symbol: "kPa", factor: 1000 }, { id: "bar", label: tr("بار", "bar"), symbol: "bar", factor: 100000 }] },
+];
+
+function UnitConverter() {
+  const [quantityId, setQuantityId] = useState("length");
+  const [fromId, setFromId] = useState("m");
+  const [toId, setToId] = useState("km");
+  const [value, setValue] = useState(1);
+  const quantity = quantities.find((item) => item.id === quantityId) ?? quantities[0];
+  const from = quantity.units.find((unit) => unit.id === fromId) ?? quantity.units[0];
+  const to = quantity.units.find((unit) => unit.id === toId) ?? quantity.units[1] ?? quantity.units[0];
+  const result = value * from.factor / to.factor;
+  const selectClass = "card min-h-12 w-full rounded-xl border px-3 text-sm font-semibold hairline";
+
+  const changeQuantity = (id: string) => {
+    const next = quantities.find((item) => item.id === id) ?? quantities[0];
+    setQuantityId(id);
+    setFromId(next.units[0].id);
+    setToId(next.units[1]?.id ?? next.units[0].id);
+  };
+  const swap = () => { setFromId(to.id); setToId(from.id); };
+
+  return (
+    <div className="grid items-center gap-8 md:grid-cols-2">
+      <div className="space-y-5">
+        <label className="block space-y-2 text-sm font-semibold"><span className="muted">{tr("کمیت فیزیکی", "Physical quantity")}</span><select className={selectClass} value={quantityId} onChange={(event) => changeQuantity(event.target.value)} aria-label={tr("انتخاب کمیت فیزیکی", "Choose a quantity")}>{quantities.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
+        <label className="block space-y-2 text-sm font-semibold"><span className="muted">{tr("مقدار", "Amount")}</span><input className={selectClass} type="number" inputMode="decimal" step="any" value={value} onChange={(event) => setValue(Number(event.target.value))} aria-label={tr("مقدار برای تبدیل", "Amount to convert")} /></label>
+        <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
+          <label className="block min-w-0 space-y-2 text-xs font-semibold"><span className="muted">{tr("از یکا", "From unit")}</span><select className={selectClass} value={from.id} onChange={(event) => setFromId(event.target.value)} aria-label={tr("یکای مبدأ", "Source unit")}>{quantity.units.map((unit) => <option key={unit.id} value={unit.id}>{unit.label} ({unit.symbol})</option>)}</select></label>
+          <button type="button" onClick={swap} aria-label={tr("جابه‌جایی یکاهای مبدأ و مقصد", "Swap source and target units")} className="card mb-0.5 flex h-11 w-11 items-center justify-center rounded-xl transition hover:text-brand-600 dark:hover:text-accent-300"><ArrowLeftRight aria-hidden="true" className="h-4 w-4" /></button>
+          <label className="block min-w-0 space-y-2 text-xs font-semibold"><span className="muted">{tr("به یکا", "To unit")}</span><select className={selectClass} value={to.id} onChange={(event) => setToId(event.target.value)} aria-label={tr("یکای مقصد", "Target unit")}>{quantity.units.map((unit) => <option key={unit.id} value={unit.id}>{unit.label} ({unit.symbol})</option>)}</select></label>
+        </div>
+        <p className="muted rounded-xl border border-dashed p-3 text-center text-xs leading-6 hairline">{tr("تبدیل بر پایهٔ یکاهای SI و ضریب تبدیل استاندارد انجام می‌شود.", "Conversions use SI base units and standard conversion factors.")}</p>
+      </div>
+      <Stage className="p-6 md:p-8">
+        <div className="text-center">
+          <p className="muted text-sm">{tr("مقدار تبدیل‌شده", "Converted amount")}</p>
+          <output className="mt-3 block break-words text-3xl font-black text-brand-600 dark:text-brand-300" aria-live="polite" dir="ltr">{fa(result, 6)} <span className="text-xl">{to.symbol}</span></output>
+          <p className="muted mt-5 rounded-xl bg-brand-500/5 p-3 font-mono text-xs leading-6" dir="ltr">{fa(value, 6)} {from.symbol} × {fa(from.factor / to.factor, 8)} = {fa(result, 6)} {to.symbol}</p>
+          <CopyButton value={`${result} ${to.symbol}`} label={tr("نتیجه", "result")} className="card mt-4 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold">{tr("کپی نتیجه", "Copy result")}</CopyButton>
+        </div>
+      </Stage>
+    </div>
+  );
+}
+
 type QuizQuestion = { prompt: string; options: [string, string, string]; answer: number; explanation: string };
 
 const quizQuestions: QuizQuestion[] = isEnglish() ? [
@@ -721,6 +777,7 @@ const tabs = [
   { id: "projectile", label: tr("پرتابه", "Projectile"), Icon: Rocket, C: Projectile },
   { id: "wave", label: tr("موج", "Wave"), Icon: Waves, C: Wave },
   { id: "ohm", label: tr("قانون اهم", "Ohm's law"), Icon: Zap, C: Ohm },
+  { id: "converter", label: tr("تبدیل یکا", "Unit converter"), Icon: Ruler, C: UnitConverter },
   { id: "quiz", label: tr("آزمون کوتاه", "Quick quiz"), Icon: CircleHelp, C: QuickQuiz },
 ] as const;
 
