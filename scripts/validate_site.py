@@ -215,6 +215,24 @@ def validate_theme_system(css_source, app_source, html_template):
         raise ValueError("Initial and live browser chrome colors must follow the selected theme")
 
 
+def validate_responsive_layout(css_source, header_source, download_source, html_template):
+    if not re.search(r'<meta\s+name="viewport"\s+content="width=device-width,\s*initial-scale=1(?:\.0)?"', html_template, re.I):
+        raise ValueError("The app template must declare a device-width viewport for mobile layout")
+    requirements = (
+        ("@media (max-width: 700px)", "a phone/tablet hero breakpoint"),
+        ("height: clamp(300px, 84vw, 390px)", "a mobile-scaled hero illustration"),
+        ("@media (max-width: 420px)", "a narrow-phone breakpoint"),
+        (".philosophy-stats div { min-width: 0; flex: 1 1 0; }", "mobile-safe hero statistics"),
+    )
+    missing = [label for fragment, label in requirements if fragment not in css_source]
+    if missing:
+        raise ValueError("The site is missing responsive layout rules: " + ", ".join(missing))
+    if "md:hidden" not in header_source or "md:inline-flex" not in header_source or "min-w-0" not in header_source:
+        raise ValueError("The header must switch between compact mobile controls and the desktop navigation without overflow")
+    if "flex-col gap-3 sm:flex-row" not in download_source:
+        raise ValueError("Download card headings must stack on narrow screens and return to columns on wider screens")
+
+
 def validate_theme_modes(app_source, header_source):
     app_requirements = (
         'export type ThemeMode = "system" | "light" | "dark"',
@@ -789,6 +807,11 @@ def main():
     validate_smooth_motion(ui_source, app_source, css_source, lab_source)
     validate_theme_system(css_source, app_source, html_template)
     validate_theme_modes(app_source, header_source)
+    validate_responsive_layout(
+        css_source, header_source,
+        (ROOT / "web-source/src/components/Download.tsx").read_text(encoding="utf-8"),
+        html_template,
+    )
     validate_theme_contrast(css_source)
     validate_reduced_motion(css_source, "web-source/src/index.css")
 

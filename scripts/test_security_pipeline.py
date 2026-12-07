@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from check_inline_js import validate_authored_source, validate_inline_script
 from finalize_site import finalize_document
-from validate_site import DocumentAudit, composite_rgba_over_hex, validate_bilingual_app, validate_csp, validate_english_focus_contrast, validate_displayed_download_facts, validate_lab_controls, validate_no_external_css, validate_no_remote_resources, validate_referrer_policy, validate_react_skip_link, validate_no_inline_handlers, validate_reduced_motion, validate_safe_url_attributes, validate_skip_link, validate_smooth_motion, validate_theme_contrast, validate_theme_modes, validate_theme_system, validate_drive_platform_links
+from validate_site import DocumentAudit, composite_rgba_over_hex, validate_bilingual_app, validate_csp, validate_english_focus_contrast, validate_displayed_download_facts, validate_lab_controls, validate_no_external_css, validate_no_remote_resources, validate_referrer_policy, validate_react_skip_link, validate_no_inline_handlers, validate_reduced_motion, validate_responsive_layout, validate_safe_url_attributes, validate_skip_link, validate_smooth_motion, validate_theme_contrast, validate_theme_modes, validate_theme_system, validate_drive_platform_links
 
 
 class SecurityPipelineTests(unittest.TestCase):
@@ -119,6 +119,20 @@ tr("سرعت پویانمایی", "Animation speed");
             validate_smooth_motion(ui, app, css, lab.replace("Pause animation", "Play animation"))
         with self.assertRaisesRegex(ValueError, "playback-speed"):
             validate_smooth_motion(ui, app, css, lab.replace(" * speed", ""))
+
+    def test_responsive_layout_requires_mobile_hero_and_stacked_download_cards(self):
+        css = """
+        @media (max-width: 700px) { .philosophy-art { height: clamp(300px, 84vw, 390px); } }
+        @media (max-width: 420px) { .philosophy-stats div { min-width: 0; flex: 1 1 0; } }
+        """
+        header = 'className="md:hidden" className="md:inline-flex min-w-0"'
+        download = 'className="mb-5 flex flex-col gap-3 sm:flex-row"'
+        template = '<meta name="viewport" content="width=device-width, initial-scale=1.0" />'
+        validate_responsive_layout(css, header, download, template)
+        with self.assertRaisesRegex(ValueError, "device-width viewport"):
+            validate_responsive_layout(css, header, download, '<meta name="viewport" content="initial-scale=1" />')
+        with self.assertRaisesRegex(ValueError, "Download card headings"):
+            validate_responsive_layout(css, header, "flex-col", template)
 
     def test_theme_cycle_exposes_system_light_and_dark_accessibly(self):
         app = '''export type ThemeMode = "system" | "light" | "dark";

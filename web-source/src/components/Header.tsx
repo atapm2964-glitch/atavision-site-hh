@@ -14,11 +14,11 @@ const nav = [
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <a href="#top" className={cn("group flex items-center gap-2.5", className)} aria-label={tr("عطاویژن - صفحهٔ اصلی", "AtaVision home")}>
-      <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 shadow-lg shadow-brand-500/40 transition-transform duration-500 group-hover:rotate-[20deg]">
-        <Atom className="h-6 w-6 text-white" strokeWidth={1.8} />
+    <a href="#top" className={cn("group flex min-w-0 items-center gap-1.5 sm:gap-2.5", className)} aria-label={tr("عطاویژن - صفحهٔ اصلی", "AtaVision home")}>
+      <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 shadow-lg shadow-brand-500/40 transition-transform duration-500 group-hover:rotate-[20deg] sm:h-10 sm:w-10">
+        <Atom className="h-5 w-5 text-white sm:h-6 sm:w-6" strokeWidth={1.8} />
       </span>
-      <span className="text-xl font-black tracking-tight">
+      <span className="text-base font-black tracking-tight sm:text-xl">
         {isEnglish() ? <>Ata<span className="gradient-text">Vision</span></> : <>عطا<span className="gradient-text">ویژن</span></>}
       </span>
     </a>
@@ -92,7 +92,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
   }, [open]);
 
   return (
-    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
+    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 px-2 pt-2 sm:px-3 sm:pt-3">
       <div
         className={cn(
           "philosophy-header-panel mx-auto max-w-6xl rounded-2xl border transition-all duration-500 backdrop-blur-2xl",
@@ -103,7 +103,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
           background: "rgba(16, 12, 13, 0.94)",
         }}
       >
-        <div className="flex h-14 items-center justify-between px-3 md:px-4">
+        <div className="flex h-14 items-center justify-between gap-1 px-2 sm:gap-2 sm:px-3 md:px-4">
           <Logo />
           <nav className="hidden items-center gap-1 md:flex" aria-label={tr("ناوبری اصلی", "Main navigation")}>
             {nav.map((n) => (
@@ -119,7 +119,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <a href={languageHref} lang={isEnglish() ? "fa" : "en"} dir="ltr" className="muted rounded-lg px-2 py-2 text-xs font-bold hover:text-brand-500">
+            <a href={languageHref} lang={isEnglish() ? "fa" : "en"} dir="ltr" className="muted rounded-lg px-1.5 py-2 text-[11px] font-bold hover:text-brand-500 sm:px-2 sm:text-xs">
               {isEnglish() ? "فارسی" : "English"}
             </a>
             <button
@@ -127,7 +127,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
               onClick={toggle}
               aria-label={themeAction}
               title={themeAction}
-              className="card flex h-10 w-10 items-center justify-center rounded-xl transition hover:scale-105"
+              className="card flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition hover:scale-105 sm:h-10 sm:w-10"
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
@@ -141,7 +141,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
                 </motion.span>
               </AnimatePresence>
             </button>
-            <a href="#download" className="btn-primary hidden rounded-xl px-5 py-2.5 text-sm font-bold sm:block">
+            <a href="#download" className="btn-primary hidden rounded-xl px-5 py-2.5 text-sm font-bold md:inline-flex">
               {tr("دریافت برنامه", "Get the app")}
             </a>
             <button
@@ -151,7 +151,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
               aria-label={open ? tr("بستن منو", "Close menu") : tr("بازکردن منو", "Open menu")}
               aria-controls="mobile-navigation"
               aria-expanded={open}
-              className="card flex h-10 w-10 items-center justify-center rounded-xl md:hidden"
+              className="card flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-10 sm:w-10 md:hidden"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
