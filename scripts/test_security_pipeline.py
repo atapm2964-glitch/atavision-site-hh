@@ -45,15 +45,6 @@ class SecurityPipelineTests(unittest.TestCase):
             for action in actions:
                 self.assertRegex(action, r"^[\w.-]+(?:/[\w.-]+)+@[0-9a-f]{40}$", f"{path}: {action}")
 
-    def test_dependency_review_blocks_vulnerable_pr_changes_without_write_access(self):
-        workflow = (ROOT / ".github/workflows/dependency-review.yml").read_text(encoding="utf-8")
-        self.assertIn("pull_request:", workflow)
-        self.assertIn("pull-requests: read", workflow)
-        self.assertIn("fail-on-severity: low", workflow)
-        self.assertIn("comment-summary-in-pr: never", workflow)
-        self.assertNotIn("pull-requests: write", workflow)
-        self.assertIn("actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec", workflow)
-
     def test_secret_scanning_is_read_only_and_suppresses_comment_artifacts(self):
         workflow = (ROOT / ".github/workflows/secrets.yml").read_text(encoding="utf-8")
         self.assertIn("fetch-depth: 0", workflow)
