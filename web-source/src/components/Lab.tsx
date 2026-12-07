@@ -236,7 +236,7 @@ function Density() {
   const tankH = 250;
   const waterTop = 80;
   const blockTop = floats ? waterTop + side * rho - side : tankH - side - 6;
-  const hue = 270 - Math.min(1, rho / 5) * 120;
+  const hue = 8 + Math.min(1, rho / 5) * 32;
 
   return (
     <div className="grid items-center gap-8 md:grid-cols-2">
@@ -253,7 +253,7 @@ function Density() {
         <div className="relative mx-auto w-full max-w-xs overflow-hidden rounded-b-3xl border-x-4 border-b-4 border-brand-400/40" style={{ height: tankH }}>
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-b from-accent-400/40 to-brand-500/45" style={{ height: tankH - waterTop }}>
             <svg className="absolute -top-2 left-0 w-full" height="10" viewBox="0 0 200 10" preserveAspectRatio="none">
-              <path d="M0 5 Q 12 0 25 5 T 50 5 T 75 5 T 100 5 T 125 5 T 150 5 T 175 5 T 200 5" fill="none" stroke="rgba(103,232,249,.9)" strokeWidth="2" strokeDasharray="60 60" className="animate-wave-move" />
+              <path d="M0 5 Q 12 0 25 5 T 50 5 T 75 5 T 100 5 T 125 5 T 150 5 T 175 5 T 200 5" fill="none" stroke="rgba(245,220,183,.92)" strokeWidth="2" strokeDasharray="60 60" className="animate-wave-move" />
             </svg>
             {[18, 46, 70, 86].map((l, i) => (
               <motion.span
@@ -274,7 +274,7 @@ function Density() {
               animate={{ width: side, height: side }}
               transition={{ type: "spring", stiffness: 90, damping: 14 }}
               className="animate-bob flex items-center justify-center rounded-xl text-sm font-black text-white shadow-2xl"
-              style={{ background: `linear-gradient(135deg, hsl(${hue} 85% 66%), hsl(${hue - 30} 80% 45%))` }}
+              style={{ background: `linear-gradient(135deg, hsl(${hue} 62% 46%), hsl(${hue - 12} 72% 30%))` }}
             >
               {fa(rho, 1)}
             </motion.div>
@@ -493,7 +493,7 @@ function WaveGraph({ amplitude, wavelength, frequency }: { amplitude: number; wa
             <linearGradient id="wg" x1="0" x2="1">
               <stop offset="0" stopColor="#8d2929" />
               <stop offset=".5" stopColor="#e5c9a5" />
-              <stop offset="1" stopColor="#a78bfa" />
+              <stop offset="1" stopColor="#876451" />
             </linearGradient>
           </defs>
           <line x1="0" x2="600" y1={middle} y2={middle} stroke="currentColor" strokeOpacity=".25" strokeDasharray="4 6" />
@@ -687,9 +687,9 @@ export default function Lab() {
       {/* window chrome */}
       <div className="flex items-center justify-between border-b px-5 py-3.5 hairline">
         <div className="flex gap-1.5" dir="ltr">
-          <span className="h-3 w-3 rounded-full bg-rose-400/80" />
-          <span className="h-3 w-3 rounded-full bg-amber-400/80" />
-          <span className="h-3 w-3 rounded-full bg-emerald-400/80" />
+          <span className="h-3 w-3 rounded-full bg-brand-400/80" />
+          <span className="h-3 w-3 rounded-full bg-accent-400/80" />
+          <span className="h-3 w-3 rounded-full bg-accent-600/80" />
         </div>
         <span className="muted font-mono text-xs" dir="ltr">atavision.ir / lab</span>
         <span className="w-12" />

@@ -141,7 +141,7 @@ export default function Features() {
                   key={i}
                   className={cn(
                     "flex h-14 w-14 items-center justify-center rounded-2xl border hairline",
-                    i === 0 ? "bg-amber-100 text-amber-600" : "bg-slate-900 text-indigo-300"
+                    i === 0 ? "bg-accent-300 text-brand-600" : "bg-[#2d1718] text-accent-300"
                   )}
                 >
                   <I className="h-6 w-6" />
