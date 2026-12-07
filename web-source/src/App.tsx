@@ -5,6 +5,7 @@ import Hero from "./components/Hero";
 import Features from "./components/Features";
 import StudyPath from "./components/StudyPath";
 import Lab from "./components/Lab";
+import FormulaLibrary from "./components/FormulaLibrary";
 import Chapters from "./components/Chapters";
 import Download from "./components/Download";
 import Books from "./components/Books";
@@ -100,6 +101,7 @@ export default function App() {
             />
             <Lab />
           </Container>
+          <FormulaLibrary />
           <Chapters />
           <Download />
           <Books />

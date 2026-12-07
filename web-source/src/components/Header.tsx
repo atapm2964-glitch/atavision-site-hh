@@ -7,6 +7,7 @@ import CommandSearch from "./CommandSearch";
 
 const nav = [
   { href: "#lab", label: tr("آزمایشگاه", "Lab") },
+  { href: "#formulas", label: tr("فرمول‌ها", "Formulas") },
   { href: "#chapters", label: tr("فصل‌ها", "Chapters") },
   { href: "#download", label: tr("دریافت", "Download") },
   { href: "#books", label: tr("کتاب‌ها", "Textbooks") },
