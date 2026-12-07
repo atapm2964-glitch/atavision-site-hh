@@ -71,7 +71,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
   }, [open]);
 
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 768px)");
+    const desktop = window.matchMedia("(min-width: 1024px)");
     const closeOnDesktop = (event: MediaQueryListEvent) => {
       if (event.matches) setOpen(false);
     };
@@ -98,14 +98,10 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
           "philosophy-header-panel mx-auto max-w-6xl rounded-2xl border transition-all duration-500 backdrop-blur-2xl",
           scrolled || open ? "shadow-2xl shadow-black/20" : ""
         )}
-        style={{
-          borderColor: "rgba(245, 225, 217, 0.15)",
-          background: "rgba(16, 12, 13, 0.94)",
-        }}
       >
         <div className="flex h-14 items-center justify-between gap-1 px-2 sm:gap-2 sm:px-3 md:px-4">
           <Logo />
-          <nav className="hidden items-center gap-1 md:flex" aria-label={tr("ناوبری اصلی", "Main navigation")}>
+          <nav className="hidden items-center gap-1 lg:flex" aria-label={tr("ناوبری اصلی", "Main navigation")}>
             {nav.map((n) => (
               <a
                 key={n.href}
@@ -141,7 +137,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
                 </motion.span>
               </AnimatePresence>
             </button>
-            <a href="#download" className="btn-primary hidden rounded-xl px-5 py-2.5 text-sm font-bold md:inline-flex">
+            <a href="#download" className="btn-primary hidden rounded-xl px-5 py-2.5 text-sm font-bold lg:inline-flex">
               {tr("دریافت برنامه", "Get the app")}
             </a>
             <button
@@ -151,7 +147,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
               aria-label={open ? tr("بستن منو", "Close menu") : tr("بازکردن منو", "Open menu")}
               aria-controls="mobile-navigation"
               aria-expanded={open}
-              className="card flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-10 sm:w-10 md:hidden"
+              className="card flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-10 sm:w-10 lg:hidden"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -166,7 +162,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
           initial={false}
           animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="overflow-hidden md:hidden"
+          className="overflow-hidden lg:hidden"
         >
           <div className="flex flex-col gap-1 px-3 pb-4">
             {nav.map((n) => (

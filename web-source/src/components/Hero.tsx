@@ -140,6 +140,7 @@ function FormulaMarquee() {
 
 export default function Hero() {
   const links = [
+    ["#start", tr("شروع سریع", "Start here")],
     ["#chapters", tr("فصل‌ها", "Chapters")],
     ["#books", tr("کد کتاب‌ها", "Textbook codes")],
     ["#download", tr("اطلاعات دریافت", "Download details")],

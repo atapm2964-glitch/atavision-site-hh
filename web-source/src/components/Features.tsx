@@ -42,7 +42,7 @@ export default function Features() {
   return (
     <Container id="features">
       <SectionHeading
-        eyebrow="INSIDE THE APPLICATION"
+        eyebrow={tr("امکانات برنامه", "INSIDE THE APPLICATION")}
         title={
           <>
             {tr("هرچه برای مرور فیزیک لازم داری، ", "Everything you need to study physics, ")}<span className="gradient-text">{tr("در یک برنامه", "in one app")}</span>

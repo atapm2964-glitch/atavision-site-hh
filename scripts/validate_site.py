@@ -227,8 +227,8 @@ def validate_responsive_layout(css_source, header_source, download_source, html_
     missing = [label for fragment, label in requirements if fragment not in css_source]
     if missing:
         raise ValueError("The site is missing responsive layout rules: " + ", ".join(missing))
-    if "md:hidden" not in header_source or "md:inline-flex" not in header_source or "min-w-0" not in header_source:
-        raise ValueError("The header must switch between compact mobile controls and the desktop navigation without overflow")
+    if "lg:hidden" not in header_source or "lg:inline-flex" not in header_source or "min-width: 1024px" not in header_source or "min-w-0" not in header_source:
+        raise ValueError("The header must keep compact controls through tablet widths and switch to desktop navigation without overflow")
     if "flex-col gap-3 sm:flex-row" not in download_source:
         raise ValueError("Download card headings must stack on narrow screens and return to columns on wider screens")
 
@@ -292,6 +292,7 @@ def validate_bilingual_app(persian_audit, english_audit, english_html):
         "Open HTML package 88.0.0.3 in Google Drive", "Open APK in Google Drive",
         "Open PWA package in Google Drive", "Open EXE in Google Drive",
         "not a fully verified release", "not an IPA", "was not run/tested on Windows",
+        "Find your chapter", "Explore the models", "Take it offline", "A SIMPLE WAY TO START",
     )
     missing = [phrase for phrase in required_copy if phrase not in english_html]
     if missing:

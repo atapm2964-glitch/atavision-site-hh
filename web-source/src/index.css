@@ -306,21 +306,23 @@ input[type="range"]::-moz-range-thumb {
 
 /* AI Philosophy reference adaptation: locally rendered, bilingual burgundy and parchment hero. */
 .philosophy-header-panel {
-  color: #f4efec;
-  background: rgba(16, 12, 13, 0.94) !important;
-  border-color: rgba(245, 225, 217, 0.15) !important;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg-2) 86%, transparent) !important;
+  border-color: var(--border) !important;
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--text) 12%, transparent);
 }
-.philosophy-header-panel .muted { color: #c2b9b5; }
-.philosophy-header-panel .nav-link:hover,
-.philosophy-header-panel .nav-link[aria-current="location"] {
-  color: #f2dfc0;
-  background: rgba(171, 86, 77, 0.16);
+.philosophy-header-panel .muted { color: var(--muted); }
+.philosophy-header-panel nav a:hover,
+.philosophy-header-panel nav a[aria-current="location"] {
+  color: var(--color-brand-600);
+  background: color-mix(in srgb, var(--color-brand-500) 10%, transparent);
 }
+.dark .philosophy-header-panel nav a:hover,
+.dark .philosophy-header-panel nav a[aria-current="location"] { color: var(--color-accent-300); }
 .philosophy-header-panel .card {
-  color: #f2dfc0;
-  background: #191314;
-  border-color: rgba(245, 225, 217, 0.18);
+  color: var(--text);
+  background: var(--card-solid);
+  border-color: var(--border);
 }
 .philosophy-hero-section {
   position: relative;
@@ -339,9 +341,32 @@ input[type="range"]::-moz-range-thumb {
   position: relative;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 28px;
-  background: var(--bg-2);
+  border-radius: 32px;
+  background:
+    radial-gradient(ellipse at 80% 0%, color-mix(in srgb, var(--color-accent-400) 14%, transparent), transparent 42%),
+    var(--bg-2);
   box-shadow: 0 26px 72px rgba(19, 10, 10, 0.16);
+}
+@media (min-width: 960px) {
+  .philosophy-hero-frame {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: stretch;
+  }
+  .philosophy-art {
+    height: auto;
+    min-height: 570px;
+  }
+  .philosophy-hero-copy {
+    display: flex;
+    max-width: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(2rem, 4vw, 3.7rem) clamp(1.5rem, 3vw, 3rem);
+  }
+  .philosophy-title { font-size: clamp(3rem, 5vw, 4.8rem); }
+  .philosophy-description { max-width: 560px; }
+  .philosophy-stats { gap: clamp(1rem, 3vw, 2.8rem); }
 }
 .dark .philosophy-hero-frame { box-shadow: 0 28px 80px rgba(0, 0, 0, 0.34); }
 .philosophy-art {
@@ -836,4 +861,92 @@ input[type="range"]::-moz-range-thumb {
   .philosophy-stats { gap: 0.55rem; }
   .philosophy-stats div { min-width: 0; flex: 1 1 0; }
   .philosophy-stats dd { line-height: 1.5; }
+}
+
+/* ---------- Guided learning path ---------- */
+.study-path-section { scroll-margin-top: 6rem; }
+.study-path-grid {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+}
+.study-path-reveal { position: relative; z-index: 1; }
+.study-path-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.6rem;
+  background: color-mix(in srgb, var(--card-solid) 82%, transparent);
+  transition: transform var(--duration-standard) var(--ease-ui), border-color var(--duration-standard) var(--ease-ui), box-shadow var(--duration-standard) var(--ease-ui);
+}
+.study-path-card::before {
+  position: absolute;
+  z-index: -1;
+  inset: auto -3.5rem -5rem auto;
+  width: 11rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-accent-400) 22%, transparent), transparent 70%);
+  content: "";
+  pointer-events: none;
+  transition: transform 500ms var(--ease-ui);
+}
+.study-path-card:hover { transform: translateY(-5px); }
+.study-path-card:hover::before { transform: scale(1.3); }
+.study-path-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.study-path-number {
+  display: inline-flex;
+  min-width: 3rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  font: 800 0.72rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.08em;
+}
+.study-path-icon {
+  display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--color-brand-500) 16%, var(--border));
+  border-radius: 1rem;
+  color: var(--color-brand-600);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--color-brand-500) 10%, var(--card-solid)), color-mix(in srgb, var(--color-accent-400) 22%, var(--card-solid)));
+}
+.dark .study-path-icon { color: var(--color-accent-300); }
+.study-path-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+  color: var(--color-brand-600);
+  font-size: 0.87rem;
+  font-weight: 800;
+}
+.dark .study-path-link { color: var(--color-accent-300); }
+.study-path-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 768px) {
+  .study-path-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
+  .study-path-grid::before {
+    position: absolute;
+    z-index: 0;
+    top: 1.4rem;
+    inset-inline: 15%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-strong), color-mix(in srgb, var(--color-accent-400) 80%, transparent), var(--border-strong), transparent);
+    content: "";
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .study-path-card,
+  .study-path-card::before { transition: none; }
 }
