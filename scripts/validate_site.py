@@ -278,6 +278,11 @@ def validate_safe_url_attributes(audit, relative_path):
         raise ValueError(f"{relative_path} contains an unsafe active URL: {details}")
 
 
+def validate_blank_target_rel(audit, relative_path):
+    if audit.unsafe_blank_links:
+        raise ValueError(f"{relative_path} has target=_blank links without rel=noopener noreferrer: {', '.join(audit.unsafe_blank_links[:5])}")
+
+
 def validate_bilingual_app(persian_audit, english_audit, english_html):
     executable_types = {"", "text/javascript", "application/javascript", "application/ecmascript", "text/ecmascript", "module"}
     persian_scripts = [body for kind, body in persian_audit.script_blocks if kind in executable_types]
@@ -551,7 +556,7 @@ class DocumentAudit(HTMLParser):
                 self.private_drive_folder_link = True
             if attrs.get("target", "").lower() == "_blank":
                 rel = set((attrs.get("rel") or "").lower().split())
-                if "noopener" not in rel:
+                if not {"noopener", "noreferrer"}.issubset(rel):
                     self.unsafe_blank_links.append(href)
 
     def handle_data(self, data):
@@ -632,8 +637,7 @@ def load_page(relative_path, expected_lang, expected_canonical, alternate_urls, 
     missing_fragments = sorted(set(audit.fragment_links) - audit.ids)
     if missing_fragments:
         raise ValueError(f"{relative_path} contains broken in-page links: {', '.join('#' + item for item in missing_fragments)}")
-    if audit.unsafe_blank_links:
-        raise ValueError(f"{relative_path} has target=_blank links without rel=noopener: {', '.join(audit.unsafe_blank_links)}")
+    validate_blank_target_rel(audit, relative_path)
     if audit.unsafe_schemes:
         raise ValueError(f"{relative_path} contains unsafe link schemes: {', '.join(audit.unsafe_schemes)}")
     validate_safe_url_attributes(audit, relative_path)

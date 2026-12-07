@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Dependency-free regression tests for CSP generation and verification."""
+import re
 import sys
 import tempfile
 import unittest
@@ -10,7 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from check_inline_js import validate_authored_source, validate_inline_script
 from finalize_site import finalize_document
-from validate_site import DocumentAudit, composite_rgba_over_hex, validate_bilingual_app, validate_csp, validate_english_focus_contrast, validate_displayed_download_facts, validate_lab_controls, validate_no_external_css, validate_no_remote_resources, validate_referrer_policy, validate_react_skip_link, validate_no_inline_handlers, validate_reduced_motion, validate_responsive_layout, validate_safe_url_attributes, validate_skip_link, validate_smooth_motion, validate_theme_contrast, validate_theme_modes, validate_theme_system, validate_drive_platform_links
+from validate_site import DocumentAudit, composite_rgba_over_hex, validate_bilingual_app, validate_blank_target_rel, validate_csp, validate_english_focus_contrast, validate_displayed_download_facts, validate_lab_controls, validate_no_external_css, validate_no_remote_resources, validate_referrer_policy, validate_react_skip_link, validate_no_inline_handlers, validate_reduced_motion, validate_responsive_layout, validate_safe_url_attributes, validate_skip_link, validate_smooth_motion, validate_theme_contrast, validate_theme_modes, validate_theme_system, validate_drive_platform_links
 
 
 class SecurityPipelineTests(unittest.TestCase):
@@ -31,6 +32,25 @@ class SecurityPipelineTests(unittest.TestCase):
         parser.feed(html)
         parser.close()
         return parser
+
+    def test_all_github_actions_are_sha_pinned_and_avoid_unsafe_pr_triggers(self):
+        workflows = sorted((ROOT / ".github/workflows").glob("*.yml"))
+        self.assertTrue(workflows)
+        for path in workflows:
+            source = path.read_text(encoding="utf-8")
+            self.assertNotIn("pull_request_target:", source, str(path))
+            self.assertRegex(source, r"(?m)^permissions:\s*$", str(path))
+            actions = re.findall(r"(?m)^\s+uses:\s*([^\s#]+)", source)
+            self.assertTrue(actions, str(path))
+            for action in actions:
+                self.assertRegex(action, r"^[\w.-]+(?:/[\w.-]+)+@[0-9a-f]{40}$", f"{path}: {action}")
+
+    def test_new_tab_links_require_noopener_and_noreferrer(self):
+        safe = self.audit('<a href="https://example.invalid" target="_blank" rel="noopener noreferrer">out</a>')
+        validate_blank_target_rel(safe, "safe.html")
+        unsafe = self.audit('<a href="https://example.invalid" target="_blank" rel="noopener">out</a>')
+        with self.assertRaisesRegex(ValueError, "noopener noreferrer"):
+            validate_blank_target_rel(unsafe, "unsafe.html")
 
     def test_codeql_and_dependabot_security_automation_is_pinned_and_least_privilege(self):
         workflow = (ROOT / ".github/workflows/codeql.yml").read_text(encoding="utf-8")
