@@ -141,18 +141,18 @@ Dark theme; activate for System
 
     def test_shared_visual_tokens_drive_components_and_browser_chrome(self):
         css = (
-            ":root { --theme-color: #f5f7ff; --gradient-action: linear-gradient(red, blue); "
+            ":root { --theme-color: #f4eee7; --gradient-action: linear-gradient(red, blue); "
             "--gradient-heading: linear-gradient(red, blue); --gradient-border: linear-gradient(red, blue); --shadow-action: none; } "
-            ".dark { --theme-color: #060914; } "
+            ".dark { --theme-color: #100c0d; } "
             ".btn-primary { background: var(--gradient-action); } "
             ".gradient-text { background: var(--gradient-heading); } "
             ".gborder::after { background: var(--gradient-border); }"
         )
         app = 'getPropertyValue("--theme-color")'
-        template = 'darkTheme ? "#060914" : "#f5f7ff"'
+        template = 'darkTheme ? "#100c0d" : "#f4eee7"'
         validate_theme_system(css, app, template)
         with self.assertRaisesRegex(ValueError, "browser chrome color"):
-            validate_theme_system(css.replace("#060914", "#000000"), app, template)
+            validate_theme_system(css.replace("#100c0d", "#000000"), app, template)
         with self.assertRaisesRegex(ValueError, "shared visual theme tokens"):
             validate_theme_system(css.replace("background: var(--gradient-heading)", "background: red"), app, template)
 

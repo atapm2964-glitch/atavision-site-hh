@@ -195,7 +195,7 @@ def validate_theme_system(css_source, app_source, html_template):
             raise ValueError(f"Missing theme system block for {selector}")
         blocks[selector] = match.group(1)
 
-    expected_colors = {":root": "#f5f7ff", ".dark": "#060914"}
+    expected_colors = {":root": "#f4eee7", ".dark": "#100c0d"}
     for selector, color in expected_colors.items():
         if not re.search(rf"--theme-color:\s*{re.escape(color)}\b", blocks[selector], re.I):
             raise ValueError(f"{selector} browser chrome color must match its page background")
@@ -211,7 +211,7 @@ def validate_theme_system(css_source, app_source, html_template):
     missing = [label for pattern, label in required_rules if not re.search(pattern, css_source, re.S)]
     if missing:
         raise ValueError("The site is not using its shared visual theme tokens: " + ", ".join(missing))
-    if 'getPropertyValue("--theme-color")' not in app_source or 'darkTheme ? "#060914" : "#f5f7ff"' not in html_template:
+    if 'getPropertyValue("--theme-color")' not in app_source or 'darkTheme ? "#100c0d" : "#f4eee7"' not in html_template:
         raise ValueError("Initial and live browser chrome colors must follow the selected theme")
 
 
