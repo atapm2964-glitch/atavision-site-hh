@@ -667,6 +667,17 @@ export default function Lab() {
   const [tab, setTab] = useState<(typeof tabs)[number]["id"]>("density");
   const Active = tabs.find((t) => t.id === tab)?.C ?? Density;
 
+  useEffect(() => {
+    const onOpenLab = (event: Event) => {
+      const selected = tabs.find((item) => item.id === (event as CustomEvent<string>).detail);
+      if (!selected) return;
+      setTab(selected.id);
+      requestAnimationFrame(() => document.getElementById(`lab-tab-${selected.id}`)?.focus());
+    };
+    window.addEventListener("atavision:open-lab", onOpenLab);
+    return () => window.removeEventListener("atavision:open-lab", onOpenLab);
+  }, []);
+
   const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
     const rtl = document.documentElement.dir === "rtl";
     let nextIndex = currentIndex;

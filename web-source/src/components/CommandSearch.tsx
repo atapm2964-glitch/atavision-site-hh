@@ -1,0 +1,202 @@
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import {
+  ArrowLeft,
+  BookOpen,
+  BookOpenCheck,
+  Download,
+  HelpCircle,
+  Layers3,
+  Search,
+  X,
+  Zap,
+  Waves,
+  Gauge,
+  Scale,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import { chapters } from "../data";
+import { isEnglish, tr } from "../utils/i18n";
+
+type SearchResult = {
+  id: string;
+  title: string;
+  detail: string;
+  href: string;
+  terms: string;
+  icon: LucideIcon;
+  labTab?: string;
+  chapterQuery?: string;
+};
+
+const normalize = (value: string) => value
+  .normalize("NFKC")
+  .replace(/[يى]/g, "ی")
+  .replace(/ك/g, "ک")
+  .replace(/[\u064B-\u065F\u0670]/g, "")
+  .toLocaleLowerCase()
+  .trim();
+
+const labResults: SearchResult[] = [
+  { id: "density", title: tr("مدل چگالی", "Density model"), detail: tr("جرم، حجم و شناوری", "Mass, volume, and buoyancy"), href: "#lab", terms: "density rho mass volume چگالی جرم حجم شناوری", icon: Scale, labTab: "density" },
+  { id: "coulomb", title: tr("نیروی کولن", "Coulomb force"), detail: tr("بار الکتریکی و فاصله", "Electric charge and distance"), href: "#lab", terms: "coulomb electric charge force بار کولن الکتریکی نیرو", icon: Zap, labTab: "coulomb" },
+  { id: "newton", title: tr("قانون دوم نیوتن", "Newton's second law"), detail: tr("رابطهٔ نیرو، جرم و شتاب", "Force, mass, and acceleration"), href: "#lab", terms: "newton acceleration force mass نیوتن شتاب نیرو جرم", icon: Gauge, labTab: "newton" },
+  { id: "wave", title: tr("مدل موج", "Wave model"), detail: tr("دامنه، طول موج و بسامد", "Amplitude, wavelength, and frequency"), href: "#lab", terms: "wave frequency wavelength amplitude موج بسامد طول دامنه", icon: Waves, labTab: "wave" },
+  { id: "ohm", title: tr("قانون اهم", "Ohm's law"), detail: tr("ولتاژ، جریان و مقاومت", "Voltage, current, and resistance"), href: "#lab", terms: "ohm voltage current resistance اهم ولتاژ جریان مقاومت", icon: Zap, labTab: "ohm" },
+  { id: "quiz", title: tr("آزمون کوتاه فیزیک", "Quick physics quiz"), detail: tr("چهار پرسش برای مرور", "Four questions for review"), href: "#lab", terms: "quiz questions practice آزمون پرسش تمرین", icon: HelpCircle, labTab: "quiz" },
+];
+
+const sectionResults: SearchResult[] = [
+  { id: "start", title: tr("شروع سریع", "Quick start"), detail: tr("مسیر مطالعه در سه گام", "A three-step study path"), href: "#start", terms: "start guide how to شروع راهنما مسیر", icon: BookOpenCheck },
+  { id: "features", title: tr("امکانات عطاویژن", "What AtaVision includes"), detail: tr("آفلاین، تعاملی و بدون حساب کاربری", "Offline, interactive, and no account required"), href: "#features", terms: "features offline account امکانات آفلاین حساب", icon: Layers3 },
+  { id: "chapters", title: tr("فصل‌ها و مباحث", "Chapters and topics"), detail: tr("نمونه‌فصل‌های پایه‌های دهم تا دوازدهم", "Sample topics for grades 10–12"), href: "#chapters", terms: "chapters topics grade فصل مبحث پایه", icon: BookOpen },
+  { id: "download", title: tr("دریافت نسخهٔ آفلاین", "Download the offline app"), detail: tr("نسخهٔ رسمی و اطلاعات پلتفرم‌ها", "Verified release and platform details"), href: "#download", terms: "download zip html apk ios windows دریافت دانلود", icon: Download },
+  { id: "books", title: tr("کد کتاب‌های فیزیک", "Physics textbook codes"), detail: tr("کد کتاب‌های پایه‌های دهم تا دوازدهم", "Textbook codes for grades 10–12"), href: "#books", terms: "textbooks codes books کتاب کد کتاب درسی", icon: BookOpen },
+  { id: "faq", title: tr("راهنما و پرسش‌های رایج", "Help and FAQs"), detail: tr("پاسخ به نکته‌های دریافت و اجرا", "Answers about downloading and using the app"), href: "#faq", terms: "help faq support راهنما سوال پرسش", icon: HelpCircle },
+];
+
+const chapterResults: SearchResult[] = chapters.map((chapter, index) => ({
+  id: `chapter-${index}`,
+  title: chapter.title,
+  detail: `${chapter.grade} · ${chapter.formula}`,
+  href: "#chapters",
+  terms: `${chapter.title} ${chapter.desc} ${chapter.grade} ${chapter.formula}`,
+  icon: chapter.icon,
+  chapterQuery: chapter.title,
+}));
+
+const results = [...sectionResults, ...labResults, ...chapterResults];
+
+export default function CommandSearch({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [query, setQuery] = useState("");
+  const normalizedQuery = normalize(query);
+  const filtered = useMemo(() => {
+    if (!normalizedQuery) return results.slice(0, 8);
+    return results.filter((item) => normalize(`${item.title} ${item.detail} ${item.terms}`).includes(normalizedQuery)).slice(0, 10);
+  }, [normalizedQuery]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (open && !dialog.open) {
+      dialog.showModal();
+      requestAnimationFrame(() => inputRef.current?.focus());
+    } else if (!open && dialog.open) {
+      dialog.close();
+    }
+  }, [open]);
+
+  useEffect(() => {
+    const onShortcut = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        onOpenChange(true);
+      }
+    };
+    window.addEventListener("keydown", onShortcut);
+    return () => window.removeEventListener("keydown", onShortcut);
+  }, [onOpenChange]);
+
+  const onInputKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "ArrowDown" && filtered.length) {
+      event.preventDefault();
+      document.getElementById("site-search-result-0")?.focus();
+    }
+  };
+
+  const onResultsKeyDown = (event: ReactKeyboardEvent<HTMLUListElement>) => {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    const links = Array.from(event.currentTarget.querySelectorAll<HTMLAnchorElement>("a[href]"));
+    const activeIndex = links.indexOf(document.activeElement as HTMLAnchorElement);
+    const nextIndex = event.key === "ArrowDown"
+      ? (activeIndex + 1) % links.length
+      : (activeIndex <= 0 ? links.length - 1 : activeIndex - 1);
+    if (links.length) {
+      event.preventDefault();
+      links[nextIndex]?.focus();
+    }
+  };
+
+  const selectResult = (item: SearchResult) => {
+    if (item.labTab) window.dispatchEvent(new CustomEvent("atavision:open-lab", { detail: item.labTab }));
+    if (item.chapterQuery) window.dispatchEvent(new CustomEvent("atavision:search-chapter", { detail: item.chapterQuery }));
+    onOpenChange(false);
+    setQuery("");
+  };
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className="site-search-dialog"
+      aria-labelledby="site-search-title"
+      aria-describedby="site-search-hint"
+      onClose={() => onOpenChange(false)}
+      onClick={(event) => { if (event.target === dialogRef.current) onOpenChange(false); }}
+    >
+      <div className="site-search-panel">
+        <div className="site-search-heading">
+          <div>
+            <p className="site-search-kicker">{tr("جست‌وجوی هوشمند", "QUICK FIND")}</p>
+            <h2 id="site-search-title">{tr("کجا می‌خواهی بروی؟", "Where would you like to go?")}</h2>
+          </div>
+          <button type="button" className="site-search-close" aria-label={tr("بستن جست‌وجو", "Close search")} onClick={() => onOpenChange(false)}>
+            <X aria-hidden="true" className="h-5 w-5" />
+          </button>
+        </div>
+        <label className="site-search-field">
+          <Search aria-hidden="true" className="h-5 w-5 shrink-0" />
+          <span className="sr-only">{tr("جست‌وجو در فصل‌ها، آزمایشگاه و بخش‌های سایت", "Search chapters, lab models, and site sections")}</span>
+          <input
+            ref={inputRef}
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={onInputKeyDown}
+            placeholder={tr("مثلاً چگالی، موج، کتاب یا دریافت…", "Try density, waves, textbooks, or downloads…")}
+            autoComplete="off"
+            autoCapitalize="off"
+            spellCheck={false}
+          />
+          <kbd dir="ltr">ESC</kbd>
+        </label>
+        <div id="site-search-hint" className="site-search-meta">
+          <span>{tr("جست‌وجو فقط در همین صفحه انجام می‌شود.", "Search stays on this page; nothing is sent anywhere.")}</span>
+          <span dir="ltr">{isEnglish() ? "⌘ K / Ctrl K" : "Ctrl + K"}</span>
+        </div>
+        <div className="site-search-results-heading" role="status" aria-live="polite" aria-atomic="true">
+          <span>{normalizedQuery ? tr("نتایج", "RESULTS") : tr("شروع از اینجا", "START HERE")}</span>
+          {filtered.length > 0 && <span>{filtered.length}</span>}
+        </div>
+        {filtered.length ? (
+          <ul className="site-search-results" onKeyDown={onResultsKeyDown}>
+            {filtered.map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <li key={item.id}>
+                  <a id={`site-search-result-${index}`} href={item.href} onClick={() => selectResult(item)}>
+                    <span className="site-search-result-icon"><Icon aria-hidden="true" className="h-4 w-4" /></span>
+                    <span className="site-search-result-copy">
+                      <b>{item.title}</b>
+                      <small>{item.detail}</small>
+                    </span>
+                    <ArrowLeft aria-hidden="true" className={isEnglish() ? "site-search-result-arrow is-english" : "site-search-result-arrow"} />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <div className="site-search-empty" role="status">
+            <Search aria-hidden="true" className="h-6 w-6" />
+            <b>{tr("نتیجه‌ای پیدا نشد", "No results found")}</b>
+            <span>{tr("نام مبحث یا عبارت کوتاه‌تری را امتحان کن.", "Try another topic or a shorter search.")}</span>
+          </div>
+        )}
+        <div className="site-search-footer">
+          <span>{tr("برای جابه‌جایی از کلیدهای جهت‌نما استفاده کن", "Use arrow keys to move through results")}</span>
+          <span className="site-search-key" dir="ltr">↵ {tr("بازکردن", "open")}</span>
+        </div>
+      </div>
+    </dialog>
+  );
+}
