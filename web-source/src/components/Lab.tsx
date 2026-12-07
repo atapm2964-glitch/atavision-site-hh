@@ -491,8 +491,8 @@ function WaveGraph({ amplitude, wavelength, frequency }: { amplitude: number; wa
         <svg viewBox="0 0 600 240" className="w-full" role="img" aria-label={tr("موج سینوسی", "Sine wave")}>
           <defs>
             <linearGradient id="wg" x1="0" x2="1">
-              <stop offset="0" stopColor="#6366f1" />
-              <stop offset=".5" stopColor="#22d3ee" />
+              <stop offset="0" stopColor="#8d2929" />
+              <stop offset=".5" stopColor="#e5c9a5" />
               <stop offset="1" stopColor="#a78bfa" />
             </linearGradient>
           </defs>

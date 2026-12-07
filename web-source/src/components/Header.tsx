@@ -95,12 +95,12 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
     <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
       <div
         className={cn(
-          "mx-auto max-w-6xl rounded-2xl border transition-all duration-500",
-          scrolled || open ? "shadow-2xl shadow-black/10 backdrop-blur-2xl" : "border-transparent"
+          "philosophy-header-panel mx-auto max-w-6xl rounded-2xl border transition-all duration-500 backdrop-blur-2xl",
+          scrolled || open ? "shadow-2xl shadow-black/20" : ""
         )}
         style={{
-          borderColor: scrolled || open ? "var(--border)" : "transparent",
-          background: scrolled || open ? "color-mix(in srgb, var(--bg) 72%, transparent)" : "transparent",
+          borderColor: "rgba(245, 225, 217, 0.15)",
+          background: "rgba(16, 12, 13, 0.94)",
         }}
       >
         <div className="flex h-14 items-center justify-between px-3 md:px-4">

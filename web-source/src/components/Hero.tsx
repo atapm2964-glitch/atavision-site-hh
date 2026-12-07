@@ -1,253 +1,57 @@
-import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
-import { ArrowLeft, Check, Sparkles, WifiOff, Zap } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { motion } from "motion/react";
+import { ArrowLeft, Sparkles } from "lucide-react";
 import { Counter } from "./ui";
 import { faDigits, formulas, VERSION } from "../data";
 import { isEnglish, tr } from "../utils/i18n";
 
-/* ---------- Interactive wave-interference dot field ---------- */
-function WaveField() {
-  const ref = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = ref.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    let dpr = 1;
-    const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    let reduce = motionPreference?.matches ?? false;
-    const gap = 30;
-    const mouse = { x: -9999, y: -9999, on: false };
-    let w = 0,
-      h = 0,
-      raf = 0,
-      pageVisible = !document.hidden,
-      canvasVisible = typeof IntersectionObserver === "undefined";
-
-    const resize = () => {
-      const r = canvas.getBoundingClientRect();
-      w = r.width;
-      h = r.height;
-      dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 640 ? 1.5 : 2);
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (reduce) draw(900);
-    };
-
-    const draw = (t: number) => {
-      const dark = document.documentElement.classList.contains("dark");
-      const time = t / 1000;
-      ctx.clearRect(0, 0, w, h);
-      const s1x = w * 0.28, s1y = h * 0.4;
-      const s2x = w * 0.82, s2y = h * 0.68;
-      for (let y = gap / 2; y < h; y += gap) {
-        for (let x = gap / 2; x < w; x += gap) {
-          const a = (Math.sin(Math.hypot(x - s1x, y - s1y) / 36 - time * 1.7) + Math.sin(Math.hypot(x - s2x, y - s2y) / 44 - time * 1.3)) / 2;
-          const boost = mouse.on ? Math.max(0, 1 - Math.hypot(x - mouse.x, y - mouse.y) / 170) : 0;
-          const r = 1 + (a + 1) * 0.95 + boost * 2.6;
-          const alpha = 0.1 + (a + 1) * 0.24 + boost * 0.55;
-          const hue = 240 - (x / w) * 62;
-          ctx.fillStyle = `hsla(${hue},${dark ? 88 : 72}%,${dark ? 70 : 46}%,${Math.min(alpha, 0.95)})`;
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, 6.2832);
-          ctx.fill();
-        }
-      }
-      if (!reduce && pageVisible && canvasVisible) raf = requestAnimationFrame(draw);
-    };
-
-    const start = () => {
-      if (raf) window.cancelAnimationFrame(raf);
-      raf = 0;
-      if (!reduce && pageVisible && canvasVisible) raf = window.requestAnimationFrame(draw);
-    };
-    const onMotionPreferenceChange = (event: MediaQueryListEvent) => {
-      reduce = event.matches;
-      if (reduce) {
-        if (raf) window.cancelAnimationFrame(raf);
-        raf = 0;
-        draw(900);
-      } else {
-        start();
-      }
-    };
-
-    resize();
-    start();
-    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(resize);
-    ro?.observe(canvas);
-    const io = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(([entry]) => {
-      canvasVisible = entry.isIntersecting;
-      if (canvasVisible) start();
-      else if (raf) {
-        window.cancelAnimationFrame(raf);
-        raf = 0;
-      }
-    });
-    io?.observe(canvas);
-    window.addEventListener("resize", resize, { passive: true });
-    const onVisibilityChange = () => {
-      pageVisible = !document.hidden;
-      if (pageVisible) start();
-      else if (raf) {
-        window.cancelAnimationFrame(raf);
-        raf = 0;
-      }
-    };
-    document.addEventListener("visibilitychange", onVisibilityChange);
-    motionPreference?.addEventListener?.("change", onMotionPreferenceChange);
-
-    const move = (e: PointerEvent) => {
-      const r = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - r.left;
-      mouse.y = e.clientY - r.top;
-      mouse.on = mouse.y >= 0 && mouse.y <= r.height;
-    };
-    window.addEventListener("pointermove", move, { passive: true });
-    return () => {
-      if (raf) window.cancelAnimationFrame(raf);
-      ro?.disconnect();
-      io?.disconnect();
-      window.removeEventListener("resize", resize);
-      window.removeEventListener("pointermove", move);
-      document.removeEventListener("visibilitychange", onVisibilityChange);
-      motionPreference?.removeEventListener?.("change", onMotionPreferenceChange);
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={ref}
-      aria-hidden
-      className="pointer-events-none absolute inset-0 h-full w-full"
-      style={{
-        maskImage: "radial-gradient(ellipse 80% 75% at 50% 40%, #000 30%, transparent 78%)",
-        WebkitMaskImage: "radial-gradient(ellipse 80% 75% at 50% 40%, #000 30%, transparent 78%)",
-      }}
-    />
-  );
-}
-
-/* ---------- Phone mockup with 3D tilt ---------- */
-function Phone() {
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 120, damping: 14 });
-  const sy = useSpring(my, { stiffness: 120, damping: 14 });
-  const rotY = useTransform(sx, [-0.5, 0.5], [-14, 14]);
-  const rotX = useTransform(sy, [-0.5, 0.5], [10, -10]);
-
-  const chip =
-    "card absolute flex items-center gap-2 rounded-2xl px-3.5 py-2.5 text-sm font-bold shadow-2xl shadow-black/20";
-
+function EinsteinPortrait() {
   return (
     <div
-      className="relative mx-auto flex h-[560px] w-full max-w-md items-center justify-center [perspective:1200px]"
-      onPointerMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        mx.set((e.clientX - r.left) / r.width - 0.5);
-        my.set((e.clientY - r.top) / r.height - 0.5);
-      }}
-      onPointerLeave={() => {
-        mx.set(0);
-        my.set(0);
-      }}
+      className="philosophy-art"
+      role="img"
+      aria-label={tr("تصویرسازی نقطه‌ای آلبرت اینشتین در قاب زرشکی", "A halftone-style portrait of Albert Einstein in a burgundy frame")}
     >
-      <div className="absolute h-72 w-72 rounded-full bg-gradient-to-br from-brand-500/40 to-accent-500/40 blur-[90px]" />
-
-      <motion.div
-        style={{ rotateY: rotY, rotateX: rotX, transformStyle: "preserve-3d" }}
-        initial={{ opacity: 0, y: 40, scale: 0.94 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        className="relative"
-      >
-        <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}>
-          {/* Device */}
-          <div
-            className="gborder relative h-[500px] w-[250px] rounded-[2.6rem] border p-2.5 shadow-2xl shadow-brand-500/30"
-            style={{ background: "var(--card-solid)", borderColor: "var(--border)" }}
-            dir={isEnglish() ? "ltr" : "rtl"}
-          >
-            <div className="absolute left-1/2 top-3.5 z-10 h-5 w-20 -translate-x-1/2 rounded-full bg-black/80" />
-            <div className="relative flex h-full flex-col overflow-hidden rounded-[2.1rem] bg-gradient-to-b from-[#12183a] to-[#0a0e24] p-4 pt-10 text-white">
-              <div className="flex items-center justify-between text-[10px] text-white/60">
-                <span>{tr("فیزیک (۱) · تجربی", "Physics (1) · Experimental")}</span>
-                <span dir="ltr">v{VERSION}</span>
-              </div>
-              <div className="mt-3 text-lg font-extrabold">{tr("مدل چگالی", "Density model")}</div>
-
-              {/* mini sim */}
-              <div className="relative mt-3 h-40 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
-                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-cyan-400/35 to-indigo-500/35">
-                  <svg className="absolute -top-2 left-0 w-full" height="10" viewBox="0 0 120 10" preserveAspectRatio="none">
-                    <path d="M0 5 Q 10 0 20 5 T 40 5 T 60 5 T 80 5 T 100 5 T 120 5" fill="none" stroke="rgba(103,232,249,.9)" strokeWidth="1.6" strokeDasharray="60 60" className="animate-wave-move" />
-                  </svg>
-                </div>
-                <div className="animate-bob absolute left-1/2 top-[52px] h-12 w-12 -translate-x-1/2 rounded-lg bg-gradient-to-br from-violet-400 to-indigo-600 shadow-xl">
-                  <span className="flex h-full items-center justify-center text-[11px] font-bold">{tr("۰٫۸", "0.8")}</span>
-                </div>
-              </div>
-
-              <div className="mt-3 grid grid-cols-2 gap-2 text-center">
-                <div className="rounded-xl bg-white/[0.06] p-2">
-                  <div className="text-[9px] text-white/50">{tr("چگالی", "Density")}</div>
-                  <div className="text-base font-extrabold text-cyan-300">{tr("۰٫۸", "0.8")}</div>
-                </div>
-                <div className="rounded-xl bg-white/[0.06] p-2">
-                  <div className="text-[9px] text-white/50">{tr("وضعیت", "Status")}</div>
-                  <div className="text-base font-extrabold text-indigo-300">{tr("شناور", "Floating")}</div>
-                </div>
-              </div>
-
-              <div className="mt-3 space-y-2.5">
-                {[62, 38].map((p, i) => (
-                  <div key={i} className="h-1.5 rounded-full bg-white/10" dir="ltr">
-                    <div className={i ? "h-full rounded-full bg-cyan-400" : "h-full rounded-full bg-indigo-400"} style={{ width: `${p}%` }} />
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-auto flex justify-around rounded-2xl bg-white/[0.06] py-2.5 text-[10px] text-white/60">
-                <span className="font-bold text-cyan-300">{tr("فصل‌ها", "Chapters")}</span>
-                <span>{tr("تمرین", "Practice")}</span>
-                <span>{tr("آزمون", "Quiz")}</span>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* floating chips */}
-        <motion.div
-          style={{ translateZ: 70 }}
-          animate={{ y: [0, -8, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
-          className={chip + " -right-12 top-16"}
-        >
-          <Zap className="h-4 w-4 text-amber-400" />
-          <span dir="ltr">F = 24 N</span>
-        </motion.div>
-        <motion.div
-          style={{ translateZ: 90 }}
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          className={chip + " -left-14 top-48"}
-        >
-          <WifiOff className="h-4 w-4 text-accent-400" />
-          {tr("آفلاین", "Offline")}
-        </motion.div>
-        <motion.div
-          style={{ translateZ: 60 }}
-          animate={{ y: [0, -7, 0] }}
-          transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-          className={chip + " -right-10 bottom-20"}
-        >
-          <Check className="h-4 w-4 text-emerald-400" />
-          {tr("تمرین حل شد", "Practice complete")}
-        </motion.div>
-      </motion.div>
+      <span className="philosophy-art-glow" aria-hidden="true" />
+      <span className="philosophy-orbit" aria-hidden="true" />
+      <span className="philosophy-orbit philosophy-orbit-two" aria-hidden="true" />
+      <span className="philosophy-equation equation-one" aria-hidden="true">E = mc²</span>
+      <span className="philosophy-equation equation-two" aria-hidden="true">v = λf</span>
+      <span className="philosophy-equation equation-three" aria-hidden="true">F = ma</span>
+      <svg className="philosophy-portrait" viewBox="0 0 440 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="einstein-coat" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#ead8bd"/><stop offset=".55" stopColor="#c7a98c"/><stop offset="1" stopColor="#876451"/></linearGradient>
+          <linearGradient id="einstein-face" x1=".15" y1="0" x2=".85" y2="1"><stop stopColor="#f4dfc1"/><stop offset=".62" stopColor="#dfbd9b"/><stop offset="1" stopColor="#b98e71"/></linearGradient>
+          <linearGradient id="einstein-hair" x1=".2" y1="0" x2=".85" y2="1"><stop stopColor="#fff0d1"/><stop offset=".62" stopColor="#dfc7a7"/><stop offset="1" stopColor="#aa8b70"/></linearGradient>
+          <pattern id="einstein-dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#542022" opacity=".72"/></pattern>
+          <mask id="einstein-mask">
+            <rect width="440" height="520" fill="black"/>
+            <path d="M55 520c9-88 36-137 96-160l69-26 69 26c60 23 87 72 96 160Z" fill="white"/>
+            <path d="M129 170c-31-17-26-44-4-57-18-22-8-46 18-52-3-27 23-44 46-31 12-30 43-34 60-13 23-23 54-14 60 13 27-10 50 8 42 34 28 5 39 34 19 54 20 18 15 42-4 57l-12 31-17-39c-8-16-17-27-31-36-20 13-44 16-67 9-23 15-49 20-74 10l-21 52Z" fill="white"/>
+            <path d="M143 139c8-63 49-94 106-91 57 4 89 45 81 113l-12 103c-8 64-45 102-100 102s-94-38-102-102Z" fill="white"/>
+          </mask>
+        </defs>
+        <g>
+          <path d="M55 520c9-88 36-137 96-160l69-26 69 26c60 23 87 72 96 160Z" fill="url(#einstein-coat)" stroke="#f3dfc2" strokeOpacity=".5" strokeWidth="2"/>
+          <path d="m151 375 69 72 69-72-29-28h-80Z" fill="#f4e5cf"/>
+          <path d="m182 365 38 55 38-55-17-20h-42Z" fill="#4d2924"/>
+          <path d="m220 420-18 100h36Z" fill="#6f4938"/>
+          <path d="M139 198c-23-13-37 7-28 36 7 20 20 30 36 26m146-62c23-13 37 7 28 36-7 20-20 30-36 26" fill="url(#einstein-face)" stroke="#b98e71" strokeWidth="3"/>
+          <path d="M143 139c8-63 49-94 106-91 57 4 89 45 81 113l-12 103c-8 64-45 102-100 102s-94-38-102-102Z" fill="url(#einstein-face)" stroke="#f3dfc2" strokeWidth="2"/>
+          <path d="M129 170c-31-17-26-44-4-57-18-22-8-46 18-52-3-27 23-44 46-31 12-30 43-34 60-13 23-23 54-14 60 13 27-10 50 8 42 34 28 5 39 34 19 54 20 18 15 42-4 57l-12 31-17-39c-8-16-17-27-31-36-20 13-44 16-67 9-23 15-49 20-74 10l-21 52Z" fill="url(#einstein-hair)" stroke="#f3dfc2" strokeWidth="3" strokeLinejoin="round"/>
+          <path d="M151 114c-21-17-13-38 8-46m29 24c-15-24 1-42 22-46m37 34c17-24 42-18 48 3m-7 26c25-13 43 5 36 26m-162-6c-16-14-32-7-35 8" fill="none" stroke="#fff0d8" strokeOpacity=".8" strokeWidth="8" strokeLinecap="round"/>
+          <path d="M158 196c17-12 34-12 50-2m24 0c17-12 35-11 51 1" fill="none" stroke="#8f6d57" strokeWidth="9" strokeLinecap="round"/>
+          <path d="M163 219c12-8 24-8 36 0m40 0c12-8 24-8 36 0" fill="none" stroke="#513a30" strokeWidth="4" strokeLinecap="round"/>
+          <path d="M151 207c0-20 14-31 33-31s33 11 33 31v16c0 18-14 30-33 30s-33-12-33-30Zm70 0c0-20 14-31 33-31s33 11 33 31v16c0 18-14 30-33 30s-33-12-33-30Z" fill="none" stroke="#a88a6f" strokeWidth="5"/>
+          <path d="M217 208h10" stroke="#a88a6f" strokeWidth="5"/>
+          <path d="M216 222c-2 21-8 45-13 61-4 12 5 18 20 17" fill="none" stroke="#b18468" strokeWidth="5" strokeLinecap="round"/>
+          <path d="M202 304c10 6 21 6 31 0" fill="none" stroke="#9b705c" strokeWidth="3" strokeLinecap="round"/>
+          <path d="M216 314c-19-20-45-23-69-12-16 8-24 21-17 33 8 13 30 10 50 4 16-5 27-9 40-5 13-4 24 0 40 5 20 6 42 9 50-4 7-12-1-25-17-33-24-11-50-8-69 12-2 1-4 1-8 0Z" fill="#f0dfc3" stroke="#e2c9a8" strokeWidth="3"/>
+          <path d="M145 320c20-5 42 2 60 13m90-13c-20-5-42 2-60 13" fill="none" stroke="#fff0d8" strokeOpacity=".78" strokeWidth="5" strokeLinecap="round"/>
+          <path d="M171 359c13 14 29 21 49 21s36-7 49-21" fill="none" stroke="#b18468" strokeWidth="3" strokeLinecap="round"/>
+          <path d="M98 493c16-51 34-78 59-94" fill="none" stroke="#fff1dc" strokeOpacity=".25" strokeWidth="3" strokeLinecap="round"/>
+        </g>
+        <rect width="440" height="520" fill="url(#einstein-dots)" mask="url(#einstein-mask)" opacity=".72"/>
+      </svg>
     </div>
   );
 }
@@ -255,19 +59,11 @@ function Phone() {
 function FormulaMarquee() {
   const items = [...formulas, ...formulas];
   return (
-    <div
-      className="relative overflow-hidden border-y py-5 hairline"
-      dir="ltr"
-      style={{
-        maskImage: "linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)",
-        WebkitMaskImage: "linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)",
-      }}
-    >
+    <div className="formula-strip" dir="ltr" aria-label={tr("فرمول‌های فیزیک", "Physics formulas")}>
       <div className="marquee">
-        {items.map((f, i) => (
-          <div key={i} className="flex shrink-0 items-center gap-8 pr-8">
-            <span className="muted font-mono text-lg font-semibold tracking-wide">{f}</span>
-            <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-br from-brand-500 to-accent-400" />
+        {items.map((formula, index) => (
+          <div key={`${formula}-${index}`} className="formula-item">
+            <span>{formula}</span><i aria-hidden="true" />
           </div>
         ))}
       </div>
@@ -276,67 +72,64 @@ function FormulaMarquee() {
 }
 
 export default function Hero() {
-  const container = {
-    hidden: {},
-    show: { transition: { staggerChildren: 0.11, delayChildren: 0.1 } },
-  };
-  const item = {
-    hidden: { opacity: 0, y: 26, filter: "blur(8px)" },
-    show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] as const } },
-  };
+  const links = [
+    ["#chapters", tr("فصل‌ها", "Chapters")],
+    ["#books", tr("کد کتاب‌ها", "Textbook codes")],
+    ["#download", tr("اطلاعات دریافت", "Download details")],
+    ["#faq", tr("راهنما", "Help")],
+  ];
 
   return (
     <>
-      <section id="top" className="relative overflow-hidden pb-16 pt-32 md:pb-24 md:pt-40">
-        <WaveField />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-[1.1fr_1fr]">
-          <motion.div variants={container} initial="hidden" animate="show">
-            <motion.div variants={item} className="card gborder mb-7 inline-flex items-center gap-2.5 rounded-full py-1.5 pe-4 ps-2 text-xs font-semibold">
-              <span className="flex items-center gap-1 rounded-full bg-gradient-to-l from-brand-600 to-accent-500 px-2.5 py-1 text-[11px] font-bold text-white">
-                <Sparkles className="h-3 w-3" /> {tr("جدید", "NEW")}
-              </span>
-              <span>
-                {tr("نسخهٔ ", "Version ")}<span dir="ltr">{faDigits(VERSION)}</span> · {tr("حساب کاربری لازم نیست", "No account required")}
-              </span>
-            </motion.div>
-
-            <motion.h1 variants={item} className="text-[clamp(2.4rem,6.2vw,4.6rem)] font-black leading-[1.28] tracking-tight">
-              {tr("فیزیک دهم تا دوازدهم", "Physics for grades 10–12")}
-              <br />
-              <span className="gradient-text">{tr("با تمرین و آزمون", "with practice and quizzes")}</span>
-            </motion.h1>
-
-            <motion.p variants={item} className="muted mt-7 max-w-xl text-lg leading-9">
-              {tr("فصل‌های علوم تجربی و ریاضی‌فیزیک، تمرین‌ها و ابزار مطالعه در یک برنامهٔ تعاملی. بخش‌های آموزشی پس از دریافت فایل‌های لازم آفلاین اجرا می‌شوند.", "Explore physics topics, practice, and study tools in one interactive experience. Learning content works offline after you download the required files.")}
-            </motion.p>
-
-            <motion.div variants={item} className="mt-9 flex flex-wrap gap-3">
-              <a href="#download" className="btn-primary group inline-flex items-center gap-2 rounded-2xl px-7 py-4 font-bold">
-                {tr("دریافت نسخهٔ ", "Download version ")}{faDigits(VERSION)}
-                <ArrowLeft className={`h-5 w-5 transition-transform group-hover:-translate-x-1 ${isEnglish() ? "rotate-180" : ""}`} />
-              </a>
-              <a href="#lab" className="card inline-flex items-center gap-2 rounded-2xl px-7 py-4 font-bold hover:-translate-y-0.5">
-                {tr("امتحان آزمایشگاه", "Try the lab")}
-              </a>
-            </motion.div>
-
-            <motion.dl variants={item} className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t pt-8 hairline">
-              {[
-                [26, tr("فصل آموزشی", "chapters")],
-                [88, tr("پیش‌نمایش تصویری", "image previews")],
-                [4, tr("پلتفرم", "platforms")],
-              ].map(([n, l]) => (
-                <div key={l}>
-                  <dt className="gradient-text text-4xl font-black">
-                    <Counter to={n as number} />
-                  </dt>
-                  <dd className="muted mt-1 text-xs font-medium">{l}</dd>
-                </div>
-              ))}
-            </motion.dl>
+      <section id="top" className="philosophy-hero-section">
+        <div className="mx-auto max-w-6xl px-5">
+          <motion.div
+            className="philosophy-hero-frame"
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <EinsteinPortrait />
+            <div className="philosophy-hero-copy">
+              <div className="philosophy-eyebrow">
+                <span className="philosophy-eyebrow-dot"><Sparkles aria-hidden="true" /></span>
+                <span>{tr("فیزیک پایه‌های دهم تا دوازدهم", "Physics for grades 10–12")}</span>
+              </div>
+              <h1 className="philosophy-title" id="hero-title">
+                {tr("عطاویژن", "AtaVision")} <span>{tr("فیزیک", "Physics")}</span>
+              </h1>
+              <p className="philosophy-description">
+                {tr(
+                  "برنامه‌ای تعاملی برای آموزش و مرور فیزیک پایه‌های دهم تا دوازدهم، برای رشته‌های علوم تجربی و ریاضی‌فیزیک؛ نه دورهٔ فروشی است و نه آموزشگاه.",
+                  "An interactive learning companion for grades 10–12 physics, with models and practice for both science and mathematics tracks. No account or subscription required."
+                )}
+              </p>
+              <div className="philosophy-actions">
+                <a href="#download" className="philosophy-primary-action">
+                  {tr("دریافت نسخهٔ ", "Get version ")}{faDigits(VERSION)}
+                  <ArrowLeft aria-hidden="true" className={isEnglish() ? "rotate-180" : ""} />
+                </a>
+                <a href="#lab" className="philosophy-secondary-action">
+                  {tr("آزمایشگاه تعاملی", "Interactive lab")}
+                </a>
+              </div>
+              <nav className="philosophy-quick-links" aria-label={tr("پیوندهای سریع", "Quick links")}>
+                {links.map(([href, label]) => <a href={href} key={href}>{label}</a>)}
+              </nav>
+              <dl className="philosophy-stats">
+                {[
+                  [26, tr("فصل آموزشی", "chapters")],
+                  [88, tr("پیش‌نمایش تصویری", "image previews")],
+                  [4, tr("پلتفرم", "platforms")],
+                ].map(([count, label]) => (
+                  <div key={label}>
+                    <dt><Counter to={count as number} /></dt>
+                    <dd>{label}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </motion.div>
-
-          <Phone />
         </div>
       </section>
       <FormulaMarquee />
