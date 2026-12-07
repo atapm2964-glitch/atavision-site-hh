@@ -1,13 +1,14 @@
-import { motion } from "motion/react";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { ArrowLeft, Sparkles } from "lucide-react";
 import { Counter } from "./ui";
 import { faDigits, formulas, VERSION } from "../data";
 import { isEnglish, tr } from "../utils/i18n";
 
 function EinsteinPortrait() {
+  const reduceMotion = useReducedMotion();
   return (
     <div
-      className="philosophy-art"
+      className="einstein-artwork"
       role="img"
       aria-label={tr("تصویرسازی نقطه‌ای آلبرت اینشتین در قاب زرشکی", "A halftone-style portrait of Albert Einstein in a burgundy frame")}
     >
@@ -17,7 +18,7 @@ function EinsteinPortrait() {
       <span className="philosophy-equation equation-one" aria-hidden="true">E = mc²</span>
       <span className="philosophy-equation equation-two" aria-hidden="true">v = λf</span>
       <span className="philosophy-equation equation-three" aria-hidden="true">F = ma</span>
-      <svg className="philosophy-portrait" viewBox="0 0 440 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <motion.svg className="philosophy-portrait" viewBox="0 0 440 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" animate={reduceMotion ? { y: 0, rotate: 0 } : { y: [0, -6, 0], rotate: [0, 0.35, 0] }} transition={{ duration: 8, repeat: reduceMotion ? 0 : Infinity, ease: "easeInOut" }}>
         <defs>
           <linearGradient id="einstein-coat" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#ead8bd"/><stop offset=".55" stopColor="#c7a98c"/><stop offset="1" stopColor="#876451"/></linearGradient>
           <linearGradient id="einstein-face" x1=".15" y1="0" x2=".85" y2="1"><stop stopColor="#f4dfc1"/><stop offset=".62" stopColor="#dfbd9b"/><stop offset="1" stopColor="#b98e71"/></linearGradient>
@@ -51,7 +52,67 @@ function EinsteinPortrait() {
           <path d="M98 493c16-51 34-78 59-94" fill="none" stroke="#fff1dc" strokeOpacity=".25" strokeWidth="3" strokeLinecap="round"/>
         </g>
         <rect width="440" height="520" fill="url(#einstein-dots)" mask="url(#einstein-mask)" opacity=".72"/>
-      </svg>
+      </motion.svg>
+    </div>
+  );
+}
+
+function PhonePreview() {
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const springX = useSpring(mx, { stiffness: 115, damping: 17, mass: 0.7 });
+  const springY = useSpring(my, { stiffness: 115, damping: 17, mass: 0.7 });
+  const rotateY = useTransform(springX, [-0.5, 0.5], [-8, 8]);
+  const rotateX = useTransform(springY, [-0.5, 0.5], [6, -6]);
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <div
+      className="philosophy-phone-stage"
+      role="group"
+      aria-label={tr("پیش‌نمایش تعاملی از برنامه روی گوشی", "Interactive phone preview of the app")}
+      onPointerMove={(event) => {
+        if (reduceMotion || event.pointerType === "touch") return;
+        const bounds = event.currentTarget.getBoundingClientRect();
+        mx.set((event.clientX - bounds.left) / bounds.width - 0.5);
+        my.set((event.clientY - bounds.top) / bounds.height - 0.5);
+      }}
+      onPointerLeave={() => { mx.set(0); my.set(0); }}
+    >
+      <span className="phone-halo" aria-hidden="true" />
+      <motion.div
+        className="phone-float"
+        style={{ rotateY: reduceMotion ? 0 : rotateY, rotateX: reduceMotion ? 0 : rotateX, transformStyle: "preserve-3d" }}
+        animate={reduceMotion ? { y: 0 } : { y: [0, -5, 0] }}
+        transition={{ duration: 6.5, repeat: reduceMotion ? 0 : Infinity, ease: "easeInOut" }}
+      >
+        <div className="philosophy-phone-shell">
+          <div className="phone-camera" aria-hidden="true" />
+          <div className="philosophy-phone-screen" dir={isEnglish() ? "ltr" : "rtl"}>
+            <div className="phone-status-row">
+              <span>{tr("فیزیک (۱) · تجربی", "Physics (1) · Science")}</span>
+              <span dir="ltr">v{VERSION}</span>
+            </div>
+            <h2>{tr("مدل چگالی", "Density model")}</h2>
+            <div className="phone-water-model" aria-hidden="true">
+              <div className="phone-waterline" />
+              <svg className="phone-wave" viewBox="0 0 120 10" preserveAspectRatio="none">
+                <path d="M0 5 Q 10 0 20 5 T 40 5 T 60 5 T 80 5 T 100 5 T 120 5" />
+              </svg>
+              <div className="phone-sample">0.8</div>
+            </div>
+            <div className="phone-reading-grid">
+              <div><small>{tr("چگالی", "Density")}</small><strong>0.8</strong></div>
+              <div><small>{tr("وضعیت", "Status")}</small><strong>{tr("شناور", "Floating")}</strong></div>
+            </div>
+            <div className="phone-progress-lines" aria-hidden="true"><i /><i /></div>
+            <div className="phone-bottom-nav"><b>{tr("فصل‌ها", "Chapters")}</b><span>{tr("تمرین", "Practice")}</span><span>{tr("آزمون", "Quiz")}</span></div>
+          </div>
+        </div>
+      </motion.div>
+      <span className="phone-float-chip phone-chip-formula" dir="ltr"><b aria-hidden="true">↗</b> F = 24 N</span>
+      <span className="phone-float-chip phone-chip-offline"><b aria-hidden="true">◌</b> {tr("آفلاین", "Offline")}</span>
+      <span className="phone-float-chip phone-chip-practice"><b aria-hidden="true">✓</b> {tr("تمرین حل شد", "Practice complete")}</span>
     </div>
   );
 }
@@ -89,7 +150,12 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
-            <EinsteinPortrait />
+            <div className="philosophy-art">
+              <div className="philosophy-art-stage" dir="ltr">
+                <EinsteinPortrait />
+                <PhonePreview />
+              </div>
+            </div>
             <div className="philosophy-hero-copy">
               <div className="philosophy-eyebrow">
                 <span className="philosophy-eyebrow-dot"><Sparkles aria-hidden="true" /></span>
