@@ -86,6 +86,7 @@ body {
 
 /* ---------- Surfaces ---------- */
 .card {
+  min-width: 0;
   background: var(--card);
   border: 1px solid var(--border);
   backdrop-filter: blur(14px);
@@ -554,4 +555,22 @@ input[type="range"]::-moz-range-thumb {
 @media (prefers-reduced-motion: reduce) {
   .philosophy-equation { animation: none !important; }
   .philosophy-primary-action, .philosophy-secondary-action { transition: none; }
+}
+
+/* Prevent narrow-grid children, labels, and header controls from forcing page overflow. */
+.philosophy-hero-copy,
+.philosophy-hero-frame,
+.philosophy-header-panel,
+.philosophy-header-panel > div,
+#download .card { min-width: 0; }
+.philosophy-hero-copy { overflow-wrap: break-word; }
+.philosophy-header-panel .group > span:last-child { min-width: 0; }
+@media (max-width: 420px) {
+  .philosophy-hero-section > div { padding-inline: 0.85rem; }
+  .philosophy-hero-copy { padding-inline: 1rem; }
+  .philosophy-quick-links { column-gap: 0.8rem; }
+  .philosophy-equation { font-size: 0.78rem; }
+  .philosophy-stats { gap: 0.55rem; }
+  .philosophy-stats div { min-width: 0; flex: 1 1 0; }
+  .philosophy-stats dd { line-height: 1.5; }
 }
