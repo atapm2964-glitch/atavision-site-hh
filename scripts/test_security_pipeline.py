@@ -40,6 +40,8 @@ class SecurityPipelineTests(unittest.TestCase):
         self.assertIn("queries: security-extended", workflow)
         self.assertIn("languages: javascript-typescript", workflow)
         self.assertIn("head.repo.full_name == github.repository", workflow)
+        self.assertIn("github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934", workflow)
+        self.assertIn("github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934", workflow)
         for action in ("actions/checkout", "github/codeql-action/init", "github/codeql-action/analyze"):
             self.assertRegex(workflow, rf"{action}@[0-9a-f]{{40}}")
         self.assertIn("package-ecosystem: npm", dependabot)
