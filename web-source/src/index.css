@@ -396,6 +396,8 @@ input[type="range"]::-moz-range-thumb {
   border-radius: 50%;
   background: rgba(230, 183, 140, 0.18);
   filter: blur(48px);
+  animation: einstein-glow 6.4s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 .philosophy-orbit {
   position: absolute;
@@ -405,6 +407,7 @@ input[type="range"]::-moz-range-thumb {
   border: 1px solid rgba(242, 223, 192, 0.2);
   border-radius: 50%;
   transform: rotate(-18deg);
+  animation: einstein-orbit-base 72s linear infinite;
 }
 .philosophy-orbit-two {
   width: min(56%, 560px);
@@ -412,7 +415,7 @@ input[type="range"]::-moz-range-thumb {
   border-style: dashed;
   border-color: rgba(242, 223, 192, 0.13);
   transform: rotate(25deg);
-  animation: einstein-orbit 48s linear infinite;
+  animation: einstein-orbit 54s linear infinite reverse;
 }
 .philosophy-portrait {
   position: relative;
@@ -629,12 +632,20 @@ input[type="range"]::-moz-range-thumb {
   font: 600 clamp(0.85rem, 1.8vw, 1.25rem)/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
   letter-spacing: 0.03em;
   direction: ltr;
-  animation: equation-drift 7s ease-in-out infinite alternate;
+  transform-origin: center;
+  will-change: transform, opacity;
 }
 .equation-one { inset-block-start: 24%; inset-inline-start: 15%; }
-.equation-two { inset-block-start: 38%; inset-inline-end: 13%; animation-delay: -2s; }
-.equation-three { inset-block-end: 22%; inset-inline-start: 21%; animation-delay: -4s; }
-@keyframes equation-drift { to { transform: translateY(-7px); opacity: 0.9; } }
+.equation-two { inset-block-start: 38%; inset-inline-end: 13%; }
+.equation-three { inset-block-end: 22%; inset-inline-start: 21%; }
+@keyframes einstein-glow {
+  0%, 100% { transform: scale(0.92); opacity: 0.62; }
+  50% { transform: scale(1.08); opacity: 0.96; }
+}
+@keyframes einstein-orbit-base {
+  from { transform: rotate(-18deg); }
+  to { transform: rotate(342deg); }
+}
 @keyframes einstein-orbit {
   from { transform: rotate(25deg); }
   to { transform: rotate(385deg); }

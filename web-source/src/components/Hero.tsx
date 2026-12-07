@@ -6,6 +6,12 @@ import { isEnglish, tr } from "../utils/i18n";
 
 function EinsteinPortrait() {
   const reduceMotion = useReducedMotion();
+  const equations = [
+    { className: "equation-one", text: "E = mc²", delay: 0.15 },
+    { className: "equation-two", text: "v = λf", delay: 0.4 },
+    { className: "equation-three", text: "F = ma", delay: 0.65 },
+  ];
+
   return (
     <div
       className="einstein-artwork"
@@ -15,10 +21,42 @@ function EinsteinPortrait() {
       <span className="philosophy-art-glow" aria-hidden="true" />
       <span className="philosophy-orbit" aria-hidden="true" />
       <span className="philosophy-orbit philosophy-orbit-two" aria-hidden="true" />
-      <span className="philosophy-equation equation-one" aria-hidden="true">E = mc²</span>
-      <span className="philosophy-equation equation-two" aria-hidden="true">v = λf</span>
-      <span className="philosophy-equation equation-three" aria-hidden="true">F = ma</span>
-      <motion.svg className="philosophy-portrait" viewBox="0 0 440 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" animate={reduceMotion ? { y: 0, rotate: 0 } : { y: [0, -6, 0], rotate: [0, 0.35, 0] }} transition={{ duration: 8, repeat: reduceMotion ? 0 : Infinity, ease: "easeInOut" }}>
+      {equations.map(({ className, text, delay }) => (
+        <motion.span
+          key={className}
+          className={`philosophy-equation ${className}`}
+          aria-hidden="true"
+          initial={reduceMotion ? false : { opacity: 0, y: 12, scale: 0.92 }}
+          animate={reduceMotion
+            ? { opacity: 0.82, y: 0, scale: 1 }
+            : { opacity: [0.62, 1, 0.62], y: [0, -7, 0], scale: [0.96, 1, 0.96] }}
+          transition={reduceMotion ? { duration: 0.01 } : {
+            opacity: { duration: 5.6, repeat: Infinity, delay, ease: "easeInOut" },
+            y: { duration: 5.6, repeat: Infinity, delay, ease: "easeInOut" },
+            scale: { duration: 5.6, repeat: Infinity, delay, ease: "easeInOut" },
+          }}
+        >
+          {text}
+        </motion.span>
+      ))}
+      <motion.svg
+        className="philosophy-portrait"
+        viewBox="0 0 440 520"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        focusable="false"
+        initial={reduceMotion ? false : { opacity: 0, y: 30, scale: 0.9, rotate: -2.5 }}
+        animate={reduceMotion
+          ? { opacity: 1, y: 0, scale: 1, rotate: 0 }
+          : { opacity: 1, y: [0, -5, 0], scale: [1, 1.014, 1], rotate: [0, 0.28, 0] }}
+        transition={reduceMotion ? { duration: 0.01 } : {
+          opacity: { duration: 0.85, ease: [0.22, 1, 0.36, 1] },
+          y: { duration: 7.2, repeat: Infinity, ease: "easeInOut" },
+          scale: { duration: 8.5, repeat: Infinity, ease: "easeInOut" },
+          rotate: { duration: 8.5, repeat: Infinity, ease: "easeInOut" },
+        }}
+        style={{ transformOrigin: "50% 55%", willChange: reduceMotion ? "auto" : "transform" }}
+      >
         <defs>
           <linearGradient id="einstein-coat" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#ead8bd"/><stop offset=".55" stopColor="#c7a98c"/><stop offset="1" stopColor="#876451"/></linearGradient>
           <linearGradient id="einstein-face" x1=".15" y1="0" x2=".85" y2="1"><stop stopColor="#f4dfc1"/><stop offset=".62" stopColor="#dfbd9b"/><stop offset="1" stopColor="#b98e71"/></linearGradient>
