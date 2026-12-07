@@ -76,7 +76,7 @@ function PhonePreview() {
     <div
       className="philosophy-phone-stage"
       role="group"
-      aria-label={tr("پیش‌نمایش برنامه روی آیفون ۱۸ شرابی‌رنگ با چرخش ۳۶۰ درجه", "Interactive 360-degree preview on a burgundy iPhone 18")}
+      aria-label={tr("پیش‌نمایش برنامه روی آیفون ۱۸ پرو مکس نارنجی با چرخش ۳۶۰ درجه", "Interactive 360-degree preview on an orange iPhone 18 Pro Max")}
       onPointerMove={(event) => {
         if (reduceMotion || event.pointerType === "touch") return;
         const bounds = event.currentTarget.getBoundingClientRect();
@@ -93,10 +93,23 @@ function PhonePreview() {
         transition={{ duration: 6.5, repeat: reduceMotion ? 0 : Infinity, ease: "easeInOut" }}
       >
         <div className="philosophy-phone-shell">
+          <i className="phone-side-key phone-side-left phone-side-action" aria-hidden="true" />
+          <i className="phone-side-key phone-side-left phone-side-volume-one" aria-hidden="true" />
+          <i className="phone-side-key phone-side-left phone-side-volume-two" aria-hidden="true" />
+          <i className="phone-side-key phone-side-right" aria-hidden="true" />
           <div className="phone-back-face" aria-hidden="true">
-            <div className="phone-rear-camera"><i /><i /><i /></div>
-            <span className="phone-back-mark">A</span>
-            <span className="phone-back-model">iPhone 18</span>
+            <div className="phone-camera-plate">
+              <i className="phone-lens phone-lens-one" />
+              <i className="phone-lens phone-lens-two" />
+              <i className="phone-lens phone-lens-three" />
+              <i className="phone-flash" />
+              <i className="phone-lidar" />
+              <i className="phone-microphone" />
+            </div>
+            <svg className="phone-back-logo" viewBox="0 0 36 42" aria-hidden="true">
+              <path d="M25.1 7.2c2.1-2.4 2.3-4.5 2.3-5.2-2.2.1-4.9 1.5-6.4 3.2-1.4 1.5-2.5 3.8-2.2 5.6 2.4.2 4.8-1.2 6.3-3.6ZM29.5 22.8c0-5.5 4.5-8.1 4.7-8.2-2.6-3.8-6.7-4.3-8.1-4.4-3.4-.4-6.6 2-8.3 2s-4.3-2-7.1-2c-3.7.1-7.1 2.2-9 5.5-3.9 6.8-1 16.8 2.8 22.3 1.9 2.7 4.1 5.7 7 5.6 2.8-.1 3.8-1.8 7.1-1.8s4.3 1.8 7.2 1.7c3-.1 4.9-2.7 6.7-5.4 2.1-3.1 3-6.1 3-6.3-.1-.1-5.9-2.3-6-9Z" />
+            </svg>
+            <span className="phone-back-model">iPhone 18 Pro Max</span>
           </div>
           <div className="phone-front-face">
             <div className="phone-camera" aria-hidden="true" />
