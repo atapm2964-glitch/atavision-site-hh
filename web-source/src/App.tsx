@@ -4,6 +4,7 @@ import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Features from "./components/Features";
 import StudyPath from "./components/StudyPath";
+import LearningDashboard from "./components/LearningDashboard";
 import Lab from "./components/Lab";
 import FormulaLibrary from "./components/FormulaLibrary";
 import Chapters from "./components/Chapters";
@@ -89,6 +90,7 @@ export default function App() {
           <Hero />
           <Features />
           <StudyPath />
+          <LearningDashboard />
           <Container id="lab">
             <SectionHeading
               eyebrow={tr("آزمایشگاه تعاملی", "INTERACTIVE LAB")}
