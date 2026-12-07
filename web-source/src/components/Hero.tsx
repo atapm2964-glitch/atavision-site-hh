@@ -76,7 +76,7 @@ function PhonePreview() {
     <div
       className="philosophy-phone-stage"
       role="group"
-      aria-label={tr("پیش‌نمایش برنامه روی آیفون ۱۸ شرابی‌رنگ با چرخش ۳۶۰ درجه", "Interactive 360-degree preview on a burgundy iPhone 18")}
+      aria-label={tr("پیش‌نمایش تعاملی از برنامه روی گوشی", "Interactive phone preview of the app")}
       onPointerMove={(event) => {
         if (reduceMotion || event.pointerType === "touch") return;
         const bounds = event.currentTarget.getBoundingClientRect();
@@ -93,14 +93,8 @@ function PhonePreview() {
         transition={{ duration: 6.5, repeat: reduceMotion ? 0 : Infinity, ease: "easeInOut" }}
       >
         <div className="philosophy-phone-shell">
-          <div className="phone-back-face" aria-hidden="true">
-            <div className="phone-rear-camera"><i /><i /><i /></div>
-            <span className="phone-back-mark">A</span>
-            <span className="phone-back-model">iPhone 18</span>
-          </div>
-          <div className="phone-front-face">
-            <div className="phone-camera" aria-hidden="true" />
-            <div className="philosophy-phone-screen" dir={isEnglish() ? "ltr" : "rtl"}>
+          <div className="phone-camera" aria-hidden="true" />
+          <div className="philosophy-phone-screen" dir={isEnglish() ? "ltr" : "rtl"}>
             <div className="phone-status-row">
               <span>{tr("فیزیک (۱) · تجربی", "Physics (1) · Science")}</span>
               <span dir="ltr">v{VERSION}</span>
@@ -119,7 +113,6 @@ function PhonePreview() {
             </div>
             <div className="phone-progress-lines" aria-hidden="true"><i /><i /></div>
             <div className="phone-bottom-nav"><b>{tr("فصل‌ها", "Chapters")}</b><span>{tr("تمرین", "Practice")}</span><span>{tr("آزمون", "Quiz")}</span></div>
-            </div>
           </div>
         </div>
       </motion.div>
