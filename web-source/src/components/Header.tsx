@@ -188,7 +188,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
       </div>
       <motion.div
         style={{ scaleX, transformOrigin: isEnglish() ? "0% 50%" : "100% 50%" }}
-        className={cn("pointer-events-none fixed inset-x-0 top-0 h-[3px] bg-gradient-to-r from-brand-500 via-accent-400 to-violet-glow", !isEnglish() && "bg-gradient-to-l")}
+        className={cn("pointer-events-none fixed inset-x-0 top-0 h-[3px] bg-gradient-to-r from-brand-500 via-accent-400 to-accent-glow", !isEnglish() && "bg-gradient-to-l")}
       />
     </header>
   );
