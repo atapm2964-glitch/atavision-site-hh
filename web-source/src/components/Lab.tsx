@@ -298,7 +298,7 @@ function Coulomb() {
   const x2 = 300 + d / 2;
   const rad = (q: number) => 18 + Math.abs(q) * 1.5;
   const arrow = Math.min(46, 14 + Math.log10(F + 1) * 12);
-  const color = (q: number) => (q > 0 ? ["#fb7185", "#e11d48"] : q < 0 ? ["#38bdf8", "#2563eb"] : ["#94a3b8", "#475569"]);
+  const color = (q: number) => (q > 0 ? ["#b65b51", "#681e22"] : q < 0 ? ["#9b7448", "#614525"] : ["#87756d", "#51413d"]);
   const sign = (q: number) => (q > 0 ? "+" : q < 0 ? "−" : "0");
   const fTxt = F >= 1000 ? fa(F / 1000, 2) : fa(F, 2);
 
@@ -331,7 +331,7 @@ function Coulomb() {
               );
             })}
             <marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-              <path d="M0 0 L10 5 L0 10 z" fill="#fbbf24" />
+              <path d="M0 0 L10 5 L0 10 z" fill="#e5c9a5" />
             </marker>
           </defs>
           <motion.line animate={{ x1, x2 }} y1="195" y2="195" stroke="currentColor" strokeOpacity=".4" strokeDasharray="4 5" className="text-brand-400" />
@@ -349,7 +349,7 @@ function Coulomb() {
                       x1={c.dir * (rad(c.q) + 6)}
                       y1="110"
                       y2="110"
-                      stroke="#fbbf24"
+                      stroke="#e5c9a5"
                       strokeWidth="5"
                       strokeLinecap="round"
                       markerEnd="url(#ah)"
@@ -499,9 +499,9 @@ function WaveGraph({ amplitude, wavelength, frequency }: { amplitude: number; wa
           <line x1="0" x2="600" y1={middle} y2={middle} stroke="currentColor" strokeOpacity=".25" strokeDasharray="4 6" />
           <path d={path} fill="none" stroke="url(#wg)" strokeWidth="10" strokeOpacity=".2" strokeLinecap="round" />
           <path d={path} fill="none" stroke="url(#wg)" strokeWidth="4" strokeLinecap="round" />
-          <line x1="300" x2="300" y1={middle} y2={buoyY} stroke="#fbbf24" strokeWidth="2" strokeDasharray="3 3" />
-          <circle cx="300" cy={buoyY} r="10" fill="#fbbf24" />
-          <circle cx="300" cy={buoyY} r="16" fill="none" stroke="#fbbf24" strokeOpacity=".4" />
+          <line x1="300" x2="300" y1={middle} y2={buoyY} stroke="#e5c9a5" strokeWidth="2" strokeDasharray="3 3" />
+          <circle cx="300" cy={buoyY} r="10" fill="#e5c9a5" />
+          <circle cx="300" cy={buoyY} r="16" fill="none" stroke="#e5c9a5" strokeOpacity=".4" />
           <g transform={`translate(40 ${middle + 105})`} className="text-brand-500">
             <line x1="0" x2={wavelength * pixelsPerCm} y1="0" y2="0" stroke="currentColor" strokeWidth="2" />
             <line x1="0" x2="0" y1="-6" y2="6" stroke="currentColor" strokeWidth="2" />
@@ -556,7 +556,7 @@ function Ohm() {
       </div>
       <Stage className="p-5">
         <svg viewBox="0 0 600 240" className="w-full" role="img" aria-label={tr("مدار ساده با باتری و مقاومت؛ ولتاژ و مقاومت قابل تنظیم‌اند", "Simple battery-and-resistor circuit; voltage and resistance are adjustable")}>
-          <path d="M90 55H235 M365 55H510V185H90V145 M90 95V55" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" className="text-slate-400 dark:text-slate-500" />
+          <path d="M90 55H235 M365 55H510V185H90V145 M90 95V55" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" className="muted" />
           <path d="M235 55l12-15 15 30 15-30 15 30 15-30 15 30 15-15" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" className="text-brand-600 dark:text-accent-400" />
           <line x1="90" y1="95" x2="90" y2="145" stroke="currentColor" strokeWidth="5" className="text-accent-500" />
           <line x1="72" y1="107" x2="108" y2="107" stroke="currentColor" strokeWidth="5" className="text-accent-500" />

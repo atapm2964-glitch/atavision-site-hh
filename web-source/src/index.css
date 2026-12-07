@@ -36,6 +36,8 @@
   --duration-standard: 320ms;
   --gradient-action: linear-gradient(100deg, #681e22, #8d2929 60%, #a23d36);
   --gradient-heading: linear-gradient(95deg, #8d2929 0%, #b56a56 55%, #876451 100%);
+  --shadow-card: 0 8px 24px -20px rgba(80, 36, 35, 0.22);
+  --shadow-card-hover: 0 16px 36px -22px rgba(104, 30, 34, 0.3);
   --gradient-border: linear-gradient(140deg, color-mix(in srgb, var(--color-brand-400) 70%, transparent), transparent 40%, transparent 60%, color-mix(in srgb, var(--color-accent-500) 62%, transparent));
   --shadow-action: 0 10px 30px -8px rgba(104, 30, 34, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   --shadow-action-hover: 0 16px 40px -8px rgba(104, 30, 34, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.3);
@@ -55,6 +57,9 @@
   --glow-b: rgba(201, 159, 121, 0.12);
   --glow-c: rgba(216, 185, 152, 0.14);
   --theme-color: #100c0d;
+  --gradient-heading: linear-gradient(95deg, #e2b18f 0%, #f4dfc1 54%, #d8b998 100%);
+  --shadow-card: 0 10px 30px -22px rgba(0, 0, 0, 0.72);
+  --shadow-card-hover: 0 18px 38px -22px rgba(0, 0, 0, 0.86), 0 0 0 1px rgba(242, 223, 192, 0.035);
   --shadow-action: 0 10px 30px -8px rgba(141, 41, 41, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
   --shadow-action-hover: 0 16px 40px -8px rgba(141, 41, 41, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   color-scheme: dark;
@@ -89,12 +94,14 @@ body {
   min-width: 0;
   background: var(--card);
   border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  transition: border-color var(--duration-standard) var(--ease-ui), transform var(--duration-standard) var(--ease-ui), background var(--duration-standard) var(--ease-ui);
+  transition: border-color var(--duration-standard) var(--ease-ui), transform var(--duration-standard) var(--ease-ui), background var(--duration-standard) var(--ease-ui), box-shadow var(--duration-standard) var(--ease-ui);
 }
 .card:hover {
   border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
 }
 .muted {
   color: var(--muted);
@@ -780,8 +787,7 @@ input[type="range"]::-moz-range-thumb {
   .philosophy-hero-section { padding-top: 6.4rem; }
   .philosophy-hero-frame { border-radius: 20px; }
   .philosophy-art { height: clamp(300px, 84vw, 390px); min-height: 300px; }
-  .philosophy-art-stage { width: 100%; }
-  .philosophy-art-stage { gap: 0.25rem; }
+  .philosophy-art-stage { width: 100%; gap: 0.25rem; }
   .einstein-artwork { width: min(58%, 330px); flex: 0 1 58%; }
   .philosophy-phone-stage { position: relative; width: auto; height: 100%; flex: 0 1 40%; }
   .philosophy-phone-shell { width: clamp(118px, 24vw, 165px); max-height: 78%; }
@@ -808,7 +814,9 @@ input[type="range"]::-moz-range-thumb {
   .philosophy-stats { gap: 0.65rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .philosophy-equation { animation: none !important; }
+  .philosophy-equation,
+  .philosophy-art-glow,
+  .philosophy-orbit { animation: none !important; will-change: auto; }
   .philosophy-primary-action, .philosophy-secondary-action { transition: none; }
 }
 
