@@ -21,7 +21,7 @@ export default function Books() {
   return (
     <Container id="books">
       <SectionHeading
-        eyebrow="TEXTBOOK CODES"
+        eyebrow={tr("کد کتاب‌های درسی", "TEXTBOOK CODES")}
         title={
           <>
             {tr("کد کتاب‌های ", "Physics ")}<span className="gradient-text">{tr("فیزیک", "textbook codes")}</span>

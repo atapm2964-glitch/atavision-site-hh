@@ -125,7 +125,7 @@ tr("سرعت پویانمایی", "Animation speed");
         @media (max-width: 700px) { .philosophy-art { height: clamp(300px, 84vw, 390px); } }
         @media (max-width: 420px) { .philosophy-stats div { min-width: 0; flex: 1 1 0; } }
         """
-        header = 'className="md:hidden" className="md:inline-flex min-w-0"'
+        header = 'className="lg:hidden" className="lg:inline-flex min-w-0" window.matchMedia("(min-width: 1024px)")'
         download = 'className="mb-5 flex flex-col gap-3 sm:flex-row"'
         template = '<meta name="viewport" content="width=device-width, initial-scale=1.0" />'
         validate_responsive_layout(css, header, download, template)
@@ -182,7 +182,7 @@ Dark theme; activate for System
     def test_english_and_persian_pages_share_the_same_app_bundle(self):
         persian = self.audit('<script>window.app = true;</script>')
         english = self.audit('<script>window.app = true;</script>')
-        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Offline access Download official ZIP Open HTML package 88.0.0.3 in Google Drive Open APK in Google Drive Open PWA package in Google Drive Open EXE in Google Drive not a fully verified release not an IPA was not run/tested on Windows Skip to main content Search chapters No matching topics Verify a downloaded ZIP on this device the file is never uploaded or sent Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law"
+        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Offline access Download official ZIP Open HTML package 88.0.0.3 in Google Drive Open APK in Google Drive Open PWA package in Google Drive Open EXE in Google Drive not a fully verified release not an IPA was not run/tested on Windows Skip to main content Search chapters No matching topics Verify a downloaded ZIP on this device the file is never uploaded or sent Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law Find your chapter Explore the models Take it offline A SIMPLE WAY TO START"
         validate_bilingual_app(persian, english, markers)
 
     def test_english_page_rejects_different_or_incomplete_app(self):

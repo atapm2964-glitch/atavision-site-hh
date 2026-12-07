@@ -3,6 +3,7 @@ import { MotionConfig } from "motion/react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Features from "./components/Features";
+import StudyPath from "./components/StudyPath";
 import Lab from "./components/Lab";
 import Chapters from "./components/Chapters";
 import Download from "./components/Download";
@@ -86,9 +87,10 @@ export default function App() {
         <main id="main" tabIndex={-1}>
           <Hero />
           <Features />
+          <StudyPath />
           <Container id="lab">
             <SectionHeading
-              eyebrow="INTERACTIVE LAB"
+              eyebrow={tr("آزمایشگاه تعاملی", "INTERACTIVE LAB")}
               title={
                 <>
                   {isEnglish() ? <>Physics you can <span className="gradient-text">explore</span></> : <>آزمایشگاهی که <span className="gradient-text">توی جیبته</span></>}
