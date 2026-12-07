@@ -191,6 +191,18 @@ Dark theme; activate for System
         ):
             self.assertIn(required, source)
 
+    def test_pendulum_uses_small_angle_period_and_localized_gravity_choices(self):
+        lab = (ROOT / "web-source/src/components/Lab.tsx").read_text(encoding="utf-8")
+        search = (ROOT / "web-source/src/components/CommandSearch.tsx").read_text(encoding="utf-8")
+        for required in (
+            'id: "pendulum"', 'value: 1.62', 'value: 9.81', 'value: 24.79',
+            'const period = 2 * Math.PI * Math.sqrt(length / gravity);',
+            'id: "pendulum", label: tr("آونگ", "Pendulum")',
+            "The bob mass does not change the period.",
+        ):
+            self.assertIn(required, lab)
+        self.assertIn('labTab: "pendulum"', search)
+
     def test_unit_converter_uses_base_unit_factors_and_is_searchable(self):
         lab = (ROOT / "web-source/src/components/Lab.tsx").read_text(encoding="utf-8")
         search = (ROOT / "web-source/src/components/CommandSearch.tsx").read_text(encoding="utf-8")
@@ -241,7 +253,7 @@ Dark theme; activate for System
     def test_english_and_persian_pages_share_the_same_app_bundle(self):
         persian = self.audit('<script>window.app = true;</script>')
         english = self.audit('<script>window.app = true;</script>')
-        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Offline access Download official ZIP Open HTML package 88.0.0.3 in Google Drive Open APK in Google Drive Open PWA package in Google Drive Open EXE in Google Drive not a fully verified release not an IPA was not run/tested on Windows Skip to main content Search chapters No matching topics Verify a downloaded ZIP on this device the file is never uploaded or sent Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law Find your chapter Explore the models Take it offline A SIMPLE WAY TO START Where would you like to go? Search stays on this page; nothing is sent anywhere. Use arrow keys to move through results QUICK FIND YOUR PHYSICS REFERENCE Copy expression formulas shown Saved formulas stay on this device only. Projectile motion Launch speed air resistance is ignored YOUR LEARNING CHECK-IN Today's plan This progress is stored on this device and is never sent to a server. Unit converter Choose a quantity Converted amount standard conversion factors"
+        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Offline access Download official ZIP Open HTML package 88.0.0.3 in Google Drive Open APK in Google Drive Open PWA package in Google Drive Open EXE in Google Drive not a fully verified release not an IPA was not run/tested on Windows Skip to main content Search chapters No matching topics Verify a downloaded ZIP on this device the file is never uploaded or sent Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law Find your chapter Explore the models Take it offline A SIMPLE WAY TO START Where would you like to go? Search stays on this page; nothing is sent anywhere. Use arrow keys to move through results QUICK FIND YOUR PHYSICS REFERENCE Copy expression formulas shown Saved formulas stay on this device only. Projectile motion Launch speed air resistance is ignored YOUR LEARNING CHECK-IN Today's plan This progress is stored on this device and is never sent to a server. Unit converter Choose a quantity Converted amount standard conversion factors Pendulum and gravity Small-angle ideal model with no energy loss."
         validate_bilingual_app(persian, english, markers)
 
     def test_english_page_rejects_different_or_incomplete_app(self):

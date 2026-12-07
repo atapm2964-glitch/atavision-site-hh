@@ -300,6 +300,7 @@ def validate_bilingual_app(persian_audit, english_audit, english_html):
         "Projectile motion", "Launch speed", "air resistance is ignored",
         "YOUR LEARNING CHECK-IN", "Today's plan", "This progress is stored on this device and is never sent to a server.",
         "Unit converter", "Choose a quantity", "Converted amount", "standard conversion factors",
+        "Pendulum and gravity", "Small-angle ideal model with no energy loss.",
     )
     missing = [phrase for phrase in required_copy if phrase not in english_html]
     if missing:
