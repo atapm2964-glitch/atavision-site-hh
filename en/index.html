@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr" class="dark">
   <head>
     <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-FicDv+nB2hnIfs6+AJ8524Z2ONTy9rbT8BCY5u11djE=&#x27; &#x27;sha256-M1mRCEBDaMwmqzNrLeIS+tZtGxCc4oMVQDBbq7vq6Jc=&#x27; &#x27;sha256-bYM807dpcNEVJ1P0edriii+eU+kKrlxhVBZoMnA7cSk=&#x27;; style-src &#x27;unsafe-inline&#x27;; font-src data:; img-src &#x27;self&#x27; data: blob:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;; media-src &#x27;none&#x27;">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-3vd9aV6IVF2Y19bdYNjSqIJUmMVW+cyGWNBdVbM+ar8=&#x27; &#x27;sha256-FicDv+nB2hnIfs6+AJ8524Z2ONTy9rbT8BCY5u11djE=&#x27; &#x27;sha256-M1mRCEBDaMwmqzNrLeIS+tZtGxCc4oMVQDBbq7vq6Jc=&#x27;; style-src &#x27;unsafe-inline&#x27;; font-src data:; img-src &#x27;self&#x27; data: blob:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;; media-src &#x27;none&#x27;">
   <meta name="theme-color" content="#100c0d" />
     <script>
       let savedTheme = null;
@@ -494,7 +494,7 @@ Error generating stack: `+l.message+`
     var figureMotion = node("span", "professor-figure-motion");
     var image = node("img", "professor-figure-image");
     image.src = portrait;
-    image.alt = copy("تصویر سه‌بعدی واقع‌گرایانهٔ پروفسور ویژن با کت زرشکی", "A realistic 3D-rendered portrait of Professor Vision in a burgundy jacket");
+    image.alt = copy("رندر واقع‌گرایانهٔ آلبرت اینشتین در لباس رسمی زرشکی پروفسور ویژن", "A realistic 3D-rendered portrait of Albert Einstein in Professor Vision’s burgundy academic attire");
     image.width = 800;
     image.height = 1000;
     image.decoding = "async";
@@ -533,7 +533,9 @@ Error generating stack: `+l.message+`
     suggestions.setAttribute("aria-label", copy("پیشنهادهای گفتگو", "Suggested questions"));
     [
       [copy("قانون دوم نیوتن", "Newton’s second law"), "force"],
-      [copy("انرژی و کار", "Work and energy"), "energy"],
+      [copy("انرژی جنبشی", "Kinetic energy"), "energy"],
+      [copy("سرعت و زمان", "Speed and time"), "kinematics"],
+      [copy("تکانه", "Momentum"), "momentum"],
       [copy("یک مثال ساده", "Give me an example"), "example"]
     ].forEach(function (item) {
       var suggestion = node("button", "professor-suggestion", item[0]);
@@ -601,24 +603,24 @@ Error generating stack: `+l.message+`
       var text = normalize(raw);
       var intent = requestedIntent || "";
       if (!intent) {
-        if (/مثال|نمونه|example|show me|برای من حساب|حساب کن/.test(text)) intent = "example";
-        else if (/انرژی|کار|توان|energy|work|power/.test(text)) intent = "energy";
+        if (/توان|power/.test(text)) intent = "power";
+        else if (/کار|انرژی|جنبشی|پتانسیل گرانشی|energy|work|kinetic/.test(text)) intent = "energy";
         else if (/چگالی|جرم حجمی|density/.test(text)) intent = "density";
         else if (/موج|طول موج|بسامد|فرکانس|سرعت موج|wave|frequency|wavelength/.test(text)) intent = "wave";
         else if (/اهم|ولتاژ|جریان الکتریکی|مقاومت|ohm|voltage|current|resistance/.test(text)) intent = "electricity";
+        else if (/تکانه|اندازه حرکت|momentum/.test(text)) intent = "momentum";
+        else if (/فشار|pressure/.test(text)) intent = "pressure";
+        else if (/سرعت|تندی|مسافت|زمان|velocity|speed|distance|time/.test(text)) intent = "kinematics";
         else if (/نیرو|شتاب|نیوتن|جرم|force|acceleration|newton|f\s*=\s*m/.test(text)) intent = "force";
+        else if (/مثال|نمونه|example|show me/.test(text)) intent = "example";
+        else if (/حساب کن|calculate|work it out/.test(text) && lastIntent !== "welcome") intent = lastIntent;
         else if (/کمک|راهنما|چه کار|چی کار|help|what can you do/.test(text)) intent = "help";
         else if (/سلام|درود|hi\b|hello|hey\b/.test(text)) intent = "welcome";
         else if (/بیشتر|ساده تر|ساده‌تر|نفهمیدم|more|simpler|again|why\b/.test(text) && lastIntent !== "welcome") intent = lastIntent;
         else if (/آزمایشگاه|شبیه ساز|شبیه‌ساز|lab|simulation/.test(text)) intent = "lab";
       }
       if (intent === "example") intent = lastIntent === "welcome" ? "force-example" : lastIntent + "-example";
-      if (intent === "force-example") intent = "force-example";
-      if (intent === "energy-example") intent = "energy-example";
-      if (intent === "density-example") intent = "density-example";
-      if (intent === "wave-example") intent = "wave-example";
-      if (intent === "electricity-example") intent = "electricity-example";
-
+      else if (/مثال|نمونه|example|show me/.test(text) && intent && intent !== "welcome" && intent !== "help") intent += "-example";
       var answers = {
         welcome: copy("سلام! می‌توانم قانون‌های پایهٔ فیزیک را توضیح بدهم و مثال حل کنم. از نیرو، انرژی، موج یا الکتریسیته شروع کنیم؟", "Hello! I can explain core physics ideas and work through examples. Shall we start with forces, energy, waves, or electricity?"),
         force: copy("قانون دوم نیوتن می‌گوید برآیند نیرو برابر جرم ضرب‌در شتاب است: F = ma. اگر جرم بر حسب کیلوگرم و شتاب بر حسب متر بر مجذور ثانیه باشد، نیرو بر حسب نیوتن به دست می‌آید.", "Newton’s second law says net force equals mass times acceleration: F = ma. With mass in kilograms and acceleration in metres per second squared, the answer is in newtons."),
@@ -631,7 +633,15 @@ Error generating stack: `+l.message+`
         "wave-example": copy("مثال: موجی با بسامد ۴ Hz و طول موج ۲ m سرعت v = ۴ × ۲ = ۸ m/s دارد.", "Example: a wave with frequency 4 Hz and wavelength 2 m travels at v = 4 × 2 = 8 m/s."),
         electricity: copy("قانون اهم رابطهٔ ولتاژ، جریان و مقاومت را می‌دهد: V = IR. اگر مقاومت ۴ Ω و جریان ۲ A باشد، ولتاژ ۸ V است.", "Ohm’s law relates voltage, current, and resistance: V = IR. A 4 Ω resistor carrying 2 A has a voltage of 8 V."),
         "electricity-example": copy("مثال: برای مقاومت ۶ Ω و ولتاژ ۱۲ V، جریان I = V/R = ۱۲ ÷ ۶ = ۲ A است.", "Example: for a 6 Ω resistor at 12 V, current I = V/R = 12 ÷ 6 = 2 A."),
-        help: copy("می‌توانم دربارهٔ نیرو و شتاب، کار و انرژی، چگالی، موج و قانون اهم توضیح بدهم یا یک مثال پایه حل کنم. سؤال را با واحدها بنویس تا دقیق‌تر راهنمایی کنم.", "I can explain forces and acceleration, work and energy, density, waves, and Ohm’s law, or solve a basic example. Include units for a more useful answer."),
+        kinematics: copy("در حرکت یکنواخت، سرعت متوسط از v = Δx/Δt به دست می‌آید؛ یعنی جابه‌جایی را بر زمان تقسیم می‌کنیم. شیب نمودار مکان–زمان هم سرعت را نشان می‌دهد.", "For uniform motion, average velocity is v = Δx/Δt: divide displacement by elapsed time. The slope of a position–time graph is velocity."),
+        "kinematics-example": copy("مثال: جابه‌جایی ۱۲۰ m در ۲۰ s یعنی v = ۱۲۰ ÷ ۲۰ = ۶ m/s. اگر مسیر رفت‌وبرگشت باشد، مسافت و جابه‌جایی یکی نیستند.", "Example: a displacement of 120 m in 20 s gives v = 120 ÷ 20 = 6 m/s. On a round trip, distance and displacement differ."),
+        momentum: copy("تکانهٔ خطی برابر جرم ضرب‌در سرعت برداری است: p = mv. واحد SI آن kg·m/s است؛ در برخوردها، تکانهٔ کلِ یک سامانهٔ منزوی پایسته می‌ماند.", "Linear momentum is mass times velocity: p = mv. Its SI unit is kg·m/s; total momentum is conserved in an isolated system during collisions."),
+        "momentum-example": copy("مثال: جسم ۲ kg که با سرعت ۳ m/s حرکت می‌کند، تکانهٔ p = ۲ × ۳ = ۶ kg·m/s دارد.", "Example: a 2 kg object moving at 3 m/s has momentum p = 2 × 3 = 6 kg·m/s."),
+        power: copy("توان نرخ انجام کار یا انتقال انرژی است: P = W/Δt. یکای SI آن وات است؛ هر ۱ W برابر ۱ J/s است.", "Power is the rate of doing work or transferring energy: P = W/Δt. Its SI unit is the watt; 1 W equals 1 J/s."),
+        "power-example": copy("مثال: اگر ۶۰ J کار در ۱۰ s انجام شود، توان متوسط P = ۶۰ ÷ ۱۰ = ۶ W است.", "Example: doing 60 J of work in 10 s gives an average power of P = 60 ÷ 10 = 6 W."),
+        pressure: copy("فشار نیروی عمودی بر واحد سطح است: p = F/A. برای نیروی یکسان، سطح تماس کمتر یعنی فشار بیشتر؛ یکای SI فشار پاسکال (Pa = N/m²) است.", "Pressure is normal force per unit area: p = F/A. For the same force, a smaller contact area means greater pressure. The SI unit is pascal (Pa = N/m²)."),
+        "pressure-example": copy("مثال: نیروی ۲۰ N روی سطح ۴ m² فشاری برابر p = ۲۰ ÷ ۴ = ۵ Pa ایجاد می‌کند.", "Example: a 20 N force over 4 m² produces p = 20 ÷ 4 = 5 Pa."),
+        help: copy("می‌توانم حرکت، نیرو، تکانه، کار و انرژی، توان، فشار، چگالی، موج و مدارهای ساده را توضیح بدهم و با واحدها محاسبه کنم. اگر سؤال چندمرحله‌ای است، داده‌ها و واحدها را کامل بنویس.", "I can explain motion, forces, momentum, work and energy, power, pressure, density, waves, and simple circuits, and calculate with units. For multi-step questions, include all values and units."),
         lab: copy("آزمایشگاه تعاملی سایت پایین‌تر در بخش «آزمایشگاه» است. آنجا می‌توانی متغیرها را تغییر بدهی و نتیجه را ببینی.", "The interactive lab is further down in the Lab section. You can change variables there and observe the result."),
         unknown: copy("این سؤال از محدودهٔ راهنمای آفلاین من فراتر است. اگر موضوع یا فرمولش را بگویی، می‌توانم دست‌کم مفهوم پایه یا یک مثال مرتبط را توضیح بدهم.", "That is beyond what this offline guide can answer reliably. If you share the topic or formula, I can still explain the core idea or a related example.")
       };
@@ -651,10 +661,46 @@ Error generating stack: `+l.message+`
         }
       }
       if (intent === "energy") {
-        var force = valueFor(/(\d+(?:\.\d+)?)\s*(?:n|نیوتن)(?=\s|$|[,،;؛.؟?])/);
-        var distance = valueFor(/(\d+(?:\.\d+)?)\s*(?:m|متر)(?=\s|$|[,،;؛.؟?])/);
-        if (Number.isFinite(force) && Number.isFinite(distance)) {
-          answers.energy = copy("با فرض هم‌جهت‌بودن نیرو و جابه‌جایی: W = Fd = " + showNumber(force) + " × " + showNumber(distance) + " = " + showNumber(force * distance) + " J. اگر زاویه داشته باشیم باید در cos θ هم ضرب کنیم.", "Assuming force and displacement point the same way: W = Fd = " + showNumber(force) + " × " + showNumber(distance) + " = " + showNumber(force * distance) + " J. With an angle, multiply by cos θ.");
+        if (/جنبشی|kinetic/.test(text)) {
+          var kineticMass = valueFor(/(\d+(?:\.\d+)?)\s*(?:kg|کیلوگرم)(?=\s|$|[,،;؛.؟?])/);
+          var kineticSpeed = valueFor(/(\d+(?:\.\d+)?)\s*(?:m\/s|متر بر ثانیه)(?=\s|$|[,،;؛.؟?])/);
+          if (Number.isFinite(kineticMass) && Number.isFinite(kineticSpeed)) {
+            answers.energy = copy("انرژی جنبشی: Eₖ = ½mv² = ½ × " + showNumber(kineticMass) + " × " + showNumber(kineticSpeed) + "² = " + showNumber(0.5 * kineticMass * kineticSpeed * kineticSpeed) + " J.", "Kinetic energy: Eₖ = ½mv² = ½ × " + showNumber(kineticMass) + " × " + showNumber(kineticSpeed) + "² = " + showNumber(0.5 * kineticMass * kineticSpeed * kineticSpeed) + " J.");
+          }
+        } else {
+          var force = valueFor(/(\d+(?:\.\d+)?)\s*(?:n|نیوتن)(?=\s|$|[,،;؛.؟?])/);
+          var distance = valueFor(/(\d+(?:\.\d+)?)\s*(?:m|متر)(?=\s|$|[,،;؛.؟?])/);
+          if (Number.isFinite(force) && Number.isFinite(distance)) {
+            answers.energy = copy("با فرض هم‌جهت‌بودن نیرو و جابه‌جایی: W = Fd = " + showNumber(force) + " × " + showNumber(distance) + " = " + showNumber(force * distance) + " J. اگر زاویه داشته باشیم باید در cos θ هم ضرب کنیم.", "Assuming force and displacement point the same way: W = Fd = " + showNumber(force) + " × " + showNumber(distance) + " = " + showNumber(force * distance) + " J. With an angle, multiply by cos θ.");
+          }
+        }
+      }
+      if (intent === "kinematics") {
+        var travelDistance = valueFor(/(\d+(?:\.\d+)?)\s*(?:m|متر)(?=\s|$|[,،;؛.؟?])/);
+        var elapsedTime = valueFor(/(\d+(?:\.\d+)?)\s*(?:s|sec|ثانیه)(?=\s|$|[,،;؛.؟?])/);
+        if (Number.isFinite(travelDistance) && Number.isFinite(elapsedTime) && elapsedTime !== 0) {
+          answers.kinematics = copy("سرعت متوسط v = Δx/Δt = " + showNumber(travelDistance) + " m ÷ " + showNumber(elapsedTime) + " s = " + showNumber(travelDistance / elapsedTime) + " m/s.", "Average velocity v = Δx/Δt = " + showNumber(travelDistance) + " m ÷ " + showNumber(elapsedTime) + " s = " + showNumber(travelDistance / elapsedTime) + " m/s.");
+        }
+      }
+      if (intent === "momentum") {
+        var momentumMass = valueFor(/(\d+(?:\.\d+)?)\s*(?:kg|کیلوگرم)(?=\s|$|[,،;؛.؟?])/);
+        var momentumSpeed = valueFor(/(\d+(?:\.\d+)?)\s*(?:m\/s|متر بر ثانیه)(?=\s|$|[,،;؛.؟?])/);
+        if (Number.isFinite(momentumMass) && Number.isFinite(momentumSpeed)) {
+          answers.momentum = copy("تکانه p = mv = " + showNumber(momentumMass) + " kg × " + showNumber(momentumSpeed) + " m/s = " + showNumber(momentumMass * momentumSpeed) + " kg·m/s.", "Momentum p = mv = " + showNumber(momentumMass) + " kg × " + showNumber(momentumSpeed) + " m/s = " + showNumber(momentumMass * momentumSpeed) + " kg·m/s.");
+        }
+      }
+      if (intent === "power") {
+        var work = valueFor(/(\d+(?:\.\d+)?)\s*(?:j|joules?|ژول)(?=\s|$|[,،;؛.؟?])/);
+        var duration = valueFor(/(\d+(?:\.\d+)?)\s*(?:s|sec|ثانیه)(?=\s|$|[,،;؛.؟?])/);
+        if (Number.isFinite(work) && Number.isFinite(duration) && duration !== 0) {
+          answers.power = copy("توان متوسط P = W/Δt = " + showNumber(work) + " J ÷ " + showNumber(duration) + " s = " + showNumber(work / duration) + " W.", "Average power P = W/Δt = " + showNumber(work) + " J ÷ " + showNumber(duration) + " s = " + showNumber(work / duration) + " W.");
+        }
+      }
+      if (intent === "pressure") {
+        var normalForce = valueFor(/(\d+(?:\.\d+)?)\s*(?:n|نیوتن)(?=\s|$|[,،;؛.؟?])/);
+        var area = valueFor(/(\d+(?:\.\d+)?)\s*(?:m(?:\^?2|²)|متر مربع)(?=\s|$|[,،;؛.؟?])/);
+        if (Number.isFinite(normalForce) && Number.isFinite(area) && area !== 0) {
+          answers.pressure = copy("فشار p = F/A = " + showNumber(normalForce) + " N ÷ " + showNumber(area) + " m² = " + showNumber(normalForce / area) + " Pa.", "Pressure p = F/A = " + showNumber(normalForce) + " N ÷ " + showNumber(area) + " m² = " + showNumber(normalForce / area) + " Pa.");
         }
       }
       if (intent === "density") {
@@ -713,7 +759,9 @@ Error generating stack: `+l.message+`
       var intent = button.getAttribute("data-intent");
       var prompts = {
         force: copy("قانون دوم نیوتن را توضیح بده", "Explain Newton’s second law"),
-        energy: copy("کار و انرژی یعنی چه؟", "What are work and energy?"),
+        energy: copy("انرژی جنبشی یعنی چه؟", "Explain kinetic energy"),
+        kinematics: copy("سرعت متوسط را چطور حساب کنم؟", "How do I calculate average speed?"),
+        momentum: copy("تکانه را با مثال توضیح بده", "Explain momentum with an example"),
         example: copy("یک مثال ساده بزن", "Give me a simple example")
       };
       send(prompts[intent], intent);
