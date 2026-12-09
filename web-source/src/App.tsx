@@ -3,7 +3,10 @@ import { MotionConfig } from "motion/react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Features from "./components/Features";
+import StudyPath from "./components/StudyPath";
+import LearningDashboard from "./components/LearningDashboard";
 import Lab from "./components/Lab";
+import FormulaLibrary from "./components/FormulaLibrary";
 import Chapters from "./components/Chapters";
 import Download from "./components/Download";
 import Books from "./components/Books";
@@ -67,7 +70,7 @@ export default function App() {
   };
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="user" transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}>
       <>
         <a
           href="#main"
@@ -86,9 +89,11 @@ export default function App() {
         <main id="main" tabIndex={-1}>
           <Hero />
           <Features />
+          <StudyPath />
+          <LearningDashboard />
           <Container id="lab">
             <SectionHeading
-              eyebrow="INTERACTIVE LAB"
+              eyebrow={tr("آزمایشگاه تعاملی", "INTERACTIVE LAB")}
               title={
                 <>
                   {isEnglish() ? <>Physics you can <span className="gradient-text">explore</span></> : <>آزمایشگاهی که <span className="gradient-text">توی جیبته</span></>}
@@ -98,6 +103,7 @@ export default function App() {
             />
             <Lab />
           </Container>
+          <FormulaLibrary />
           <Chapters />
           <Download />
           <Books />

@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { type MouseEvent, type ReactNode } from "react";
 import { cn } from "../utils/cn";
 import { fa } from "../data";
+import { isEnglish } from "../utils/i18n";
 
 export function Reveal({
   children,
@@ -17,9 +18,9 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: Math.min(y, 20) }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-48px" }}
+      initial={{ opacity: 0, y: Math.min(y, 20), scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.16, margin: "-40px" }}
       transition={{ duration: 0.58, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
@@ -67,8 +68,8 @@ export function SectionHeading({
   return (
     <Reveal className={cn("mb-14 max-w-2xl", align === "center" ? "mx-auto text-center" : "")}>
       <div
-        className="card mb-5 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-brand-600 dark:text-brand-300"
-        dir="ltr"
+        className={cn("card mb-5 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-bold text-brand-600 dark:text-brand-300", isEnglish() ? "uppercase tracking-[0.16em]" : "tracking-normal")}
+        dir={isEnglish() ? "ltr" : "rtl"}
       >
         <span className="h-1.5 w-1.5 rounded-full bg-accent-400" />
         {eyebrow}

@@ -17,8 +17,8 @@ function MiniWave() {
     <svg viewBox="0 0 400 90" className="mt-6 w-full" aria-hidden>
       <defs>
         <linearGradient id="fw" x1="0" x2="1">
-          <stop offset="0" stopColor="#6366f1" />
-          <stop offset="1" stopColor="#22d3ee" />
+          <stop offset="0" stopColor="#8d2929" />
+          <stop offset="1" stopColor="#e5c9a5" />
         </linearGradient>
       </defs>
       {[0, 1, 2].map((i) => (
@@ -42,7 +42,7 @@ export default function Features() {
   return (
     <Container id="features">
       <SectionHeading
-        eyebrow="INSIDE THE APPLICATION"
+        eyebrow={tr("امکانات برنامه", "INSIDE THE APPLICATION")}
         title={
           <>
             {tr("هرچه برای مرور فیزیک لازم داری، ", "Everything you need to study physics, ")}<span className="gradient-text">{tr("در یک برنامه", "in one app")}</span>
@@ -141,7 +141,7 @@ export default function Features() {
                   key={i}
                   className={cn(
                     "flex h-14 w-14 items-center justify-center rounded-2xl border hairline",
-                    i === 0 ? "bg-amber-100 text-amber-600" : "bg-slate-900 text-indigo-300"
+                    i === 0 ? "bg-accent-300 text-brand-600" : "bg-[#2d1718] text-accent-300"
                   )}
                 >
                   <I className="h-6 w-6" />
