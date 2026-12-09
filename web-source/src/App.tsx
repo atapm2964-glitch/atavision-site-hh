@@ -48,11 +48,16 @@ export default function App() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let x = 50;
     let y = 34;
+    let depth = 0;
     let frame = 0;
     const paint = () => {
       frame = 0;
-      document.documentElement.style.setProperty("--pointer-x", `${x.toFixed(1)}%`);
-      document.documentElement.style.setProperty("--pointer-y", `${y.toFixed(1)}%`);
+      const root = document.documentElement;
+      root.style.setProperty("--pointer-x", `${x.toFixed(1)}%`);
+      root.style.setProperty("--pointer-y", `${y.toFixed(1)}%`);
+      root.style.setProperty("--glass-scroll-a", `${(-depth * 38).toFixed(1)}px`);
+      root.style.setProperty("--glass-scroll-b", `${(depth * 24).toFixed(1)}px`);
+      root.style.setProperty("--glass-scroll-c", `${(-depth * 58).toFixed(1)}px`);
     };
     const queuePaint = () => { if (!frame) frame = window.requestAnimationFrame(paint); };
     const onPointerMove = (event: PointerEvent) => {
@@ -62,11 +67,22 @@ export default function App() {
       queuePaint();
     };
     const onPointerLeave = () => { x = 50; y = 34; queuePaint(); };
+    const onScroll = () => {
+      if (reducedMotion.matches) return;
+      const range = document.documentElement.scrollHeight - window.innerHeight;
+      depth = range > 0 ? Math.max(0, Math.min(1, window.scrollY / range)) : 0;
+      queuePaint();
+    };
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerleave", onPointerLeave, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    onScroll();
     return () => {
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerleave", onPointerLeave);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);

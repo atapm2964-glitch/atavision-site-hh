@@ -505,9 +505,12 @@ Dark theme; activate for System
         self.assertIn('window.requestAnimationFrame(paint)', app)
         self.assertIn('"--pointer-x"', app)
         self.assertIn('"--pointer-y"', app)
+        self.assertIn('"--glass-scroll-a"', app)
+        self.assertIn('window.addEventListener("scroll", onScroll', app)
         self.assertIn('reducedMotion.matches', app)
         self.assertIn(".aurora::after", css)
         self.assertIn("--ambient-pointer", css)
+        self.assertIn("translate: 0 var(--glass-scroll-c", css)
 
 
 if __name__ == "__main__":
