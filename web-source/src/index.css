@@ -1413,3 +1413,10 @@ body {
 }
 @media (pointer: coarse) { .aurora::after { display: none; } }
 @media (prefers-reduced-motion: reduce) { .aurora::after { display: none; transition: none; } }
+
+/* Scroll-depth parallax adds a second optical layer; the existing glow drift stays independent. */
+.aurora span { transition: translate 520ms var(--ease-ui); }
+.aurora span:nth-child(1) { translate: 0 var(--glass-scroll-a, 0px); }
+.aurora span:nth-child(2) { translate: 0 var(--glass-scroll-b, 0px); }
+.aurora span:nth-child(3) { translate: 0 var(--glass-scroll-c, 0px); }
+@media (prefers-reduced-motion: reduce) { .aurora span { translate: none; transition: none; } }
