@@ -18,8 +18,12 @@ const focusMinutes = [15, 25, 45] as const;
 
 function readFocusCount() {
   try {
-    const saved = JSON.parse(window.localStorage.getItem(focusCountKey) ?? "null");
-    return saved?.date === localDateKey(new Date()) && Number.isInteger(saved?.count) && saved.count >= 0 ? saved.count : 0;
+    const saved: unknown = JSON.parse(window.localStorage.getItem(focusCountKey) ?? "null");
+    if (!saved || typeof saved !== "object") return 0;
+    const record = saved as { date?: unknown; count?: unknown };
+    return record.date === localDateKey(new Date()) && Number.isSafeInteger(record.count) && (record.count as number) >= 0
+      ? record.count as number
+      : 0;
   } catch { return 0; }
 }
 
@@ -51,7 +55,7 @@ function FocusTimer() {
       }
     };
     tick();
-    const interval = window.setInterval(tick, 250);
+    const interval = window.setInterval(tick, 1000);
     return () => window.clearInterval(interval);
   }, [running, endAt]);
 
@@ -63,7 +67,14 @@ function FocusTimer() {
     setRunning(true);
   };
   const pause = () => {
-    if (endAt !== null) setRemaining(Math.max(0, Math.ceil((endAt - Date.now()) / 1000)));
+    if (endAt !== null) {
+      const seconds = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+      setRemaining(seconds);
+      if (seconds === 0 && !finished.current) {
+        finished.current = true;
+        setCompleted((count) => count + 1);
+      }
+    }
     setRunning(false);
     setEndAt(null);
   };
@@ -103,7 +114,7 @@ function FocusTimer() {
           </button>
           <button type="button" onClick={reset} aria-label={tr("بازنشانی زمان‌سنج", "Reset timer")} className="card inline-flex h-11 w-11 items-center justify-center rounded-xl transition hover:text-brand-600 dark:hover:text-accent-300"><RotateCcw aria-hidden="true" className="h-4 w-4" /></button>
         </div>
-        <p className="muted min-h-4 text-xs" aria-live="polite" aria-atomic="true">{remaining === 0 ? tr("بازه کامل شد؛ آفرین!", "Session complete—well done!") : running ? tr("روی همین لحظه تمرکز کن.", "Stay with the moment.") : tr("مدت را انتخاب و شروع کن.", "Choose a length and begin.")}</p>
+        <p className="muted min-h-4 text-xs" aria-live="polite">{remaining === 0 ? tr("تمام شد؛ آفرین!", "Session complete!") : running ? tr("تمرکز کن.", "Stay focused.") : tr("انتخاب و شروع کن.", "Choose and start.")}</p>
       </div>
     </section>
   );
