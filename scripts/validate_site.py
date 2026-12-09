@@ -168,11 +168,12 @@ def validate_smooth_motion(ui_source, app_source, css_source, lab_source):
     touch_spotlight = r"@media\s*\(pointer:\s*coarse\)\s*\{[^}]*\.spot::before\s*\{\s*display:\s*none"
     if "reducedMotion=\"user\"" not in app_source or not re.search(touch_spotlight, css_source, re.S):
         raise ValueError("Motion settings must honor user preferences and avoid pointer-follow effects on touch devices")
-    mobile_aurora = r"@media\s*\(max-width:\s*640px\)\s*\{[^}]*\.aurora span\s*\{\s*filter:\s*blur\(54px\)"
-    if not re.search(mobile_aurora, css_source, re.S):
-        raise ValueError("Mobile ambient effects must use the lighter theme treatment")
-    if "now - lastCommit >= 1000 / 60" not in lab_source:
-        raise ValueError("Visible physics animations should update at display-friendly frame intervals")
+    if any(token in app_source for token in ('window.addEventListener("pointermove"', '"--pointer-x"', '"--glass-scroll-')):
+        raise ValueError("The page shell must not continuously update full-page ambient effects")
+    if any(token in app_source + css_source for token in ("className=\"aurora\"", ".aurora", "className=\"noise\"", ".noise")):
+        raise ValueError("Large ambient blur and turbulence layers must stay out of the initial render")
+    if "now - lastCommit >= 1000 / 30" not in lab_source:
+        raise ValueError("Visible physics animations should use a bounded, display-friendly frame rate")
     if 'tr("توقف پویانمایی", "Pause animation")' not in lab_source or 'tr("ادامهٔ پویانمایی", "Resume animation")' not in lab_source:
         raise ValueError("Animated physics models must provide bilingual pause and resume controls")
     if "(now - lastFrame) * speed" not in lab_source or 'tr("سرعت پویانمایی", "Animation speed")' not in lab_source:

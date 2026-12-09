@@ -28,7 +28,7 @@ function EinsteinPortrait() {
       role="img"
       aria-label={tr("پرترهٔ حکاکی‌شدهٔ آلبرت اینشتین با رنگ‌های زرشکی و کرم", "An engraved-style portrait of Albert Einstein in burgundy and parchment tones")}
       onPointerMove={(event) => {
-        if (reduceMotion || event.pointerType !== "mouse") return;
+        if (reduceMotion || document.documentElement.classList.contains("performance-lite") || event.pointerType !== "mouse") return;
         const bounds = event.currentTarget.getBoundingClientRect();
         const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
         const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
@@ -100,7 +100,7 @@ function PhonePreview() {
       role="group"
       aria-label={tr("پیش‌نمایش تعاملی از برنامه روی گوشی", "Interactive phone preview of the app")}
       onPointerMove={(event) => {
-        if (reduceMotion || event.pointerType === "touch") return;
+        if (reduceMotion || document.documentElement.classList.contains("performance-lite") || event.pointerType === "touch") return;
         const bounds = event.currentTarget.getBoundingClientRect();
         mx.set((event.clientX - bounds.left) / bounds.width - 0.5);
         my.set((event.clientY - bounds.top) / bounds.height - 0.5);
@@ -144,11 +144,10 @@ function PhonePreview() {
 }
 
 function FormulaMarquee() {
-  const items = [...formulas, ...formulas];
   return (
-    <div className="formula-strip" dir="ltr" aria-label={tr("فرمول‌های فیزیک", "Physics formulas")}>
+    <div className="formula-strip" dir="ltr" role="region" tabIndex={0} aria-label={tr("فرمول‌های فیزیک", "Physics formulas")}>
       <div className="marquee">
-        {items.map((formula, index) => (
+        {formulas.map((formula, index) => (
           <div key={`${formula}-${index}`} className="formula-item">
             <span>{formula}</span><i aria-hidden="true" />
           </div>

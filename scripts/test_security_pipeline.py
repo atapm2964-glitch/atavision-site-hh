@@ -29,11 +29,11 @@ class SecurityPipelineTests(unittest.TestCase):
         self.temp.cleanup()
 
     def test_mascot_style_injection_normalizes_vite_trailing_newlines(self):
-        source = '<html><head><style>.aurora{color:red}' + "\n\n\n" + '</style></head><body></body></html>'
+        source = '<html><head><style>.app-styles{color:red}' + "\n\n\n" + '</style></head><body></body></html>'
         first = inject_mascot(source)
         second = inject_mascot(first)
         marker = '/* ===== Interactive 3D professor mascot ===== */'
-        self.assertIn('.aurora{color:red}\n\n' + marker, first)
+        self.assertIn('.app-styles{color:red}\n\n' + marker, first)
         self.assertEqual(first, second)
 
     def audit(self, html):
@@ -148,8 +148,8 @@ class SecurityPipelineTests(unittest.TestCase):
     def test_motion_uses_compositor_friendly_effects_and_touch_fallbacks(self):
         ui = '<motion.div initial={{opacity: 0, y: 20}} whileInView={{opacity: 1, y: 0}} transition={{duration: 0.58}} />'
         app = '<MotionConfig reducedMotion="user">'
-        css = '.gradient-text { background: var(--gradient-heading); } @media (pointer: coarse) { .spot::before { display: none; } } @media (max-width: 640px) { .aurora span { filter: blur(54px); } }'
-        lab = '''function useTime() { if (now - lastCommit >= 1000 / 60) {} }
+        css = '.gradient-text { background: var(--gradient-heading); } @media (pointer: coarse) { .spot::before { display: none; } }'
+        lab = '''function useTime() { if (now - lastCommit >= 1000 / 30) {} }
 function NewtonVisualization() { useTime(); }
 function Newton() {
   return null;
@@ -170,7 +170,7 @@ tr("سرعت پویانمایی", "Animation speed");
         with self.assertRaisesRegex(ValueError, "touch devices"):
             validate_smooth_motion(ui, '<MotionConfig>', css.replace("display: none;", "opacity: 0;"), lab)
         with self.assertRaisesRegex(ValueError, "display-friendly"):
-            validate_smooth_motion(ui, app, css, lab.replace("1000 / 60", "1000 / 30"))
+            validate_smooth_motion(ui, app, css, lab.replace("1000 / 30", "1000 / 60"))
         with self.assertRaisesRegex(ValueError, "pause and resume"):
             validate_smooth_motion(ui, app, css, lab.replace("Pause animation", "Play animation"))
         with self.assertRaisesRegex(ValueError, "playback-speed"):
@@ -529,18 +529,23 @@ Dark theme; activate for System
         self.assertIn("calc(18px + var(--depth-burst, 0px))", css)
         self.assertIn("@media (pointer: coarse)", css)
 
-    def test_page_wide_liquid_ambient_tracks_pointer_with_frame_throttling(self):
+    def test_static_ambient_layers_avoid_always_on_work(self):
         app = (ROOT / "web-source/src/App.tsx").read_text(encoding="utf-8")
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
-        self.assertIn('window.requestAnimationFrame(paint)', app)
-        self.assertIn('"--pointer-x"', app)
-        self.assertIn('"--pointer-y"', app)
-        self.assertIn('"--glass-scroll-a"', app)
-        self.assertIn('window.addEventListener("scroll", onScroll', app)
-        self.assertIn('reducedMotion.matches', app)
-        self.assertIn(".aurora::after", css)
-        self.assertIn("--ambient-pointer", css)
-        self.assertIn("translate: 0 var(--glass-scroll-c", css)
+        hero = (ROOT / "web-source/src/components/Hero.tsx").read_text(encoding="utf-8")
+        features = (ROOT / "web-source/src/components/Features.tsx").read_text(encoding="utf-8")
+        lab = (ROOT / "web-source/src/components/Lab.tsx").read_text(encoding="utf-8")
+        self.assertNotIn("window.addEventListener(\"pointermove\"", app)
+        self.assertNotIn("window.addEventListener(\"scroll\"", app)
+        self.assertNotIn('className="aurora"', app)
+        self.assertNotIn('className="noise"', app)
+        self.assertNotIn(".aurora", css)
+        self.assertNotIn(".noise", css)
+        self.assertNotIn("animation: einstein-orbit", css)
+        self.assertIn("overflow-x: auto", css)
+        self.assertIn('role="region" tabIndex={0}', hero)
+        self.assertNotIn("repeat: Infinity", features)
+        self.assertIn("1000 / 30", lab)
 
     def test_below_fold_lab_mount_is_deferred_but_search_activation_is_replayed(self):
         app = (ROOT / "web-source/src/App.tsx").read_text(encoding="utf-8")

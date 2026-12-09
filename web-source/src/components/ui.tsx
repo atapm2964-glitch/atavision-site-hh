@@ -40,7 +40,7 @@ export function Spot({
 }) {
   const pointerHistory = useRef({ x: 0.5, y: 0.5, at: 0 });
   const onMove = (e: PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (e.pointerType !== "mouse" || document.documentElement.classList.contains("performance-lite") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const r = e.currentTarget.getBoundingClientRect();
     const x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
     const y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
