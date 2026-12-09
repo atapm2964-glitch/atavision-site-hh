@@ -159,7 +159,7 @@ def validate_theme_contrast(css_source):
 
 
 def validate_smooth_motion(ui_source, app_source, css_source, lab_source):
-    reveal = re.search(r"<motion\.div\b.*?whileInView=\{\{([^}]*)\}\}.*?transition=\{\{([^}]*)\}\}", ui_source, re.S)
+    reveal = re.search(r"<(?:motion|mComponent)\.div\b.*?whileInView=\{\{([^}]*)\}\}.*?transition=\{\{([^}]*)\}\}", ui_source, re.S)
     if not reveal or "filter:" in reveal.group(0) or not re.search(r"duration:\s*0\.58", reveal.group(2)):
         raise ValueError("Scroll reveals must use short transform/opacity animation without per-frame blur filters")
     gradient = re.search(r"\.gradient-text\s*\{([^}]*)\}", css_source)

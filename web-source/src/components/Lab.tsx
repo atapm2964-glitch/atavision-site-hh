@@ -1,4 +1,4 @@
-import { LayoutGroup, motion, AnimatePresence } from "motion/react";
+import { m as mComponent, AnimatePresence } from "motion/react";
 import { Scale, Zap, Gauge, Waves, CircleHelp, RotateCcw, Pause, Play, Rocket, Ruler, ArrowLeftRight } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "../utils/cn";
@@ -179,8 +179,8 @@ function Stat({ label, value, unit, tone = "brand" }: { label: string; value: st
   return (
     <div className="card rounded-2xl p-4 text-center">
       <div className="muted text-xs font-medium">{label}</div>
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.div
+      <AnimatePresence initial={false}>
+        <mComponent.div
           key={value}
           initial={{ y: 10, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
@@ -192,7 +192,7 @@ function Stat({ label, value, unit, tone = "brand" }: { label: string; value: st
           )}
         >
           {value}
-        </motion.div>
+        </mComponent.div>
       </AnimatePresence>
       <div className="muted mt-0.5 text-[11px]" dir="ltr">
         {unit}
@@ -201,10 +201,10 @@ function Stat({ label, value, unit, tone = "brand" }: { label: string; value: st
   );
 }
 
-function Stage({ children, className }: { children: ReactNode; className?: string }) {
+function Stage({ children, className, padding = "p-4" }: { children: ReactNode; className?: string; padding?: string }) {
   return (
     <div
-      className={cn("gborder relative overflow-hidden rounded-3xl border p-4 hairline", className)}
+      className={cn("gborder relative overflow-hidden rounded-3xl border hairline", padding, className)}
       style={{ background: "color-mix(in srgb, var(--bg) 55%, transparent)" }}
     >
       <div
@@ -257,7 +257,7 @@ function Density() {
               <path d="M0 5 Q 12 0 25 5 T 50 5 T 75 5 T 100 5 T 125 5 T 150 5 T 175 5 T 200 5" fill="none" stroke="rgba(245,220,183,.92)" strokeWidth="2" strokeDasharray="60 60" className="animate-wave-move" />
             </svg>
             {[18, 46, 70, 86].map((l, i) => (
-              <motion.span
+              <mComponent.span
                 key={i}
                 className="absolute bottom-2 h-1.5 w-1.5 rounded-full bg-white/50"
                 style={{ left: `${l}%` }}
@@ -266,20 +266,20 @@ function Density() {
               />
             ))}
           </div>
-          <motion.div
+          <mComponent.div
             className="absolute inset-x-0 flex justify-center"
             animate={{ top: blockTop }}
             transition={{ type: "spring", stiffness: 90, damping: 14 }}
           >
-            <motion.div
+            <mComponent.div
               animate={{ width: side, height: side }}
               transition={{ type: "spring", stiffness: 90, damping: 14 }}
               className="animate-bob flex items-center justify-center rounded-xl text-sm font-black text-white shadow-2xl"
               style={{ background: `linear-gradient(135deg, hsl(${hue} 62% 46%), hsl(${hue - 12} 72% 30%))` }}
             >
               {fa(rho, 1)}
-            </motion.div>
-          </motion.div>
+            </mComponent.div>
+          </mComponent.div>
         </div>
       </Stage>
     </div>
@@ -335,17 +335,17 @@ function Coulomb() {
               <path d="M0 0 L10 5 L0 10 z" fill="#e5c9a5" />
             </marker>
           </defs>
-          <motion.line animate={{ x1, x2 }} y1="195" y2="195" stroke="currentColor" strokeOpacity=".4" strokeDasharray="4 5" className="text-brand-400" />
-          <motion.text animate={{ x: 300 }} y="222" textAnchor="middle" className="fill-current text-[13px] font-bold text-brand-500" direction="ltr">
+          <mComponent.line animate={{ x1, x2 }} y1="195" y2="195" stroke="currentColor" strokeOpacity=".4" strokeDasharray="4 5" className="text-brand-400" />
+          <mComponent.text animate={{ x: 300 }} y="222" textAnchor="middle" className="fill-current text-[13px] font-bold text-brand-500" direction="ltr">
             r = {fa(r, 0)} cm
-          </motion.text>
+          </mComponent.text>
           {charges.map((c) => {
             const g = c.q > 0 ? 0 : c.q < 0 ? 1 : 2;
             return (
               <g key={c.id}>
                 {!neutral && (
-                  <motion.g animate={{ x: c.x }} transition={{ type: "spring", stiffness: 120, damping: 18 }}>
-                    <motion.line
+                  <mComponent.g animate={{ x: c.x }} transition={{ type: "spring", stiffness: 120, damping: 18 }}>
+                    <mComponent.line
                       animate={{ x2: c.dir * (rad(c.q) + arrow) }}
                       x1={c.dir * (rad(c.q) + 6)}
                       y1="110"
@@ -355,17 +355,17 @@ function Coulomb() {
                       strokeLinecap="round"
                       markerEnd="url(#ah)"
                     />
-                  </motion.g>
+                  </mComponent.g>
                 )}
-                <motion.g animate={{ x: c.x }} transition={{ type: "spring", stiffness: 120, damping: 18 }}>
+                <mComponent.g animate={{ x: c.x }} transition={{ type: "spring", stiffness: 120, damping: 18 }}>
                   {c.q !== 0 && (
                     <circle cy="110" r={rad(c.q)} fill="none" stroke={color(c.q)[0]} strokeOpacity=".5" style={{ animation: "pulse-ring 2.2s ease-out infinite", transformOrigin: "center", transformBox: "fill-box" }} />
                   )}
-                  <motion.circle cy="110" animate={{ r: rad(c.q) }} fill={`url(#cg${g})`} />
+                  <mComponent.circle cy="110" animate={{ r: rad(c.q) }} fill={`url(#cg${g})`} />
                   <text y="119" textAnchor="middle" className="fill-white text-[28px] font-black">
                     {sign(c.q)}
                   </text>
-                </motion.g>
+                </mComponent.g>
               </g>
             );
           })}
@@ -402,7 +402,7 @@ function NewtonLane({ name, mass, acceleration, force, relativeForce, position, 
         </div>
       </div>
       <div className="mt-2 h-2.5 overflow-hidden rounded-full" style={{ background: "var(--border)" }} dir="ltr">
-        <motion.div className={cn("h-full rounded-full bg-gradient-to-r", grad)} animate={{ width: `${relativeForce * 100}%` }} transition={{ type: "spring", stiffness: 100, damping: 18 }} />
+        <mComponent.div className={cn("h-full rounded-full bg-gradient-to-r", grad)} animate={{ width: `${relativeForce * 100}%` }} transition={{ type: "spring", stiffness: 100, damping: 18 }} />
       </div>
     </div>
   );
@@ -615,7 +615,7 @@ function Ohm() {
         </div>
         <Formula>V = I · R　　P = V · I</Formula>
       </div>
-      <Stage className="p-5">
+      <Stage padding="p-5">
         <svg viewBox="0 0 600 240" className="w-full" role="img" aria-label={tr("مدار ساده با باتری و مقاومت؛ ولتاژ و مقاومت قابل تنظیم‌اند", "Simple battery-and-resistor circuit; voltage and resistance are adjustable")}>
           <path d="M90 55H235 M365 55H510V185H90V145 M90 95V55" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" className="muted" />
           <path d="M235 55l12-15 15 30 15-30 15 30 15-30 15 30 15-15" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" className="text-brand-600 dark:text-accent-400" />
@@ -676,7 +676,7 @@ function UnitConverter() {
         </div>
         <p className="muted rounded-xl border border-dashed p-3 text-center text-xs leading-6 hairline">{tr("تبدیل بر پایهٔ یکاهای SI و ضریب تبدیل استاندارد انجام می‌شود.", "Conversions use SI base units and standard conversion factors.")}</p>
       </div>
-      <Stage className="p-6 md:p-8">
+      <Stage padding="p-6 md:p-8">
         <div className="text-center">
           <p className="muted text-sm">{tr("مقدار تبدیل‌شده", "Converted amount")}</p>
           <output className="mt-3 block break-words text-3xl font-black text-brand-600 dark:text-brand-300" aria-live="polite" dir="ltr">{fa(result, 6)} <span className="text-xl">{to.symbol}</span></output>
@@ -883,8 +883,7 @@ export default function Lab() {
         <span className="w-12" />
       </div>
       <div className="p-5 md:p-9">
-        <LayoutGroup>
-          <div role="tablist" aria-label={tr("انتخاب فعالیت آزمایشگاه", "Choose a lab activity")} className="mx-auto mb-10 flex w-fit max-w-full flex-wrap justify-center gap-1.5 rounded-2xl border p-1.5 hairline" style={{ background: "var(--card)" }}>
+        <div role="tablist" aria-label={tr("انتخاب فعالیت آزمایشگاه", "Choose a lab activity")} className="mx-auto mb-10 flex w-fit max-w-full flex-wrap justify-center gap-1.5 rounded-2xl border p-1.5 hairline" style={{ background: "var(--card)" }}>
             {tabs.map(({ id, label, Icon }, index) => (
               <button
                 key={id}
@@ -899,18 +898,17 @@ export default function Lab() {
                 className={cn("relative flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-colors", tab === id ? "text-white" : "muted hover:text-current")}
               >
                 {tab === id && (
-                  <motion.span layoutId="lab-pill" className="absolute inset-0 rounded-xl bg-gradient-to-l from-brand-600 to-accent-500 shadow-lg shadow-brand-500/30" transition={{ type: "spring", stiffness: 380, damping: 30 }} />
+                  <span aria-hidden="true" className="selection-lens-enter absolute inset-0 rounded-xl bg-gradient-to-l from-brand-600 to-accent-500 shadow-lg shadow-brand-500/30" />
                 )}
                 <Icon className="relative h-4 w-4" />
                 <span className="relative">{label}</span>
               </button>
             ))}
-          </div>
-        </LayoutGroup>
+        </div>
         <AnimatePresence mode="wait">
-          <motion.div key={tab} id="lab-panel" role="tabpanel" aria-labelledby={`lab-tab-${tab}`} tabIndex={0} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.25 }}>
+          <mComponent.div key={tab} id="lab-panel" role="tabpanel" aria-labelledby={`lab-tab-${tab}`} tabIndex={0} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.25 }}>
             <Active />
-          </motion.div>
+          </mComponent.div>
         </AnimatePresence>
       </div>
     </div>

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Dependency-free regression tests for CSP generation and verification."""
+import json
 import re
 import sys
 import tempfile
@@ -527,6 +528,15 @@ Dark theme; activate for System
         self.assertIn("--ambient-pointer", css)
         self.assertIn("translate: 0 var(--glass-scroll-c", css)
 
+    def test_class_names_do_not_ship_the_large_tailwind_merge_runtime(self):
+        helper = (ROOT / "web-source/src/utils/cn.ts").read_text(encoding="utf-8")
+        package = json.loads((ROOT / "web-source/package.json").read_text(encoding="utf-8"))
+        self.assertIn("return clsx(inputs)", helper)
+        self.assertNotIn("tailwind-merge", helper)
+        self.assertNotIn("tailwind-merge", package.get("dependencies", {}))
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        self.assertIn(".site-container.site-container-compact", css)
+
     def test_offline_focus_timer_is_local_accessible_and_has_adjustable_sessions(self):
         dashboard = (ROOT / "web-source/src/components/LearningDashboard.tsx").read_text(encoding="utf-8")
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
@@ -544,14 +554,20 @@ Dark theme; activate for System
         self.assertIn(".focus-clock-progress", css)
         self.assertIn("@media (prefers-reduced-motion: reduce)", css)
 
-    def test_active_glass_lenses_share_spring_layout_between_nav_and_formula_filters(self):
+    def test_motion_uses_lazy_animation_features_and_lenses_remain_accessible(self):
+        app = (ROOT / "web-source/src/App.tsx").read_text(encoding="utf-8")
         header = (ROOT / "web-source/src/components/Header.tsx").read_text(encoding="utf-8")
         formulas = (ROOT / "web-source/src/components/FormulaLibrary.tsx").read_text(encoding="utf-8")
+        chapters = (ROOT / "web-source/src/components/Chapters.tsx").read_text(encoding="utf-8")
+        lab = (ROOT / "web-source/src/components/Lab.tsx").read_text(encoding="utf-8")
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
-        self.assertIn('layoutId="glass-nav-lens"', header)
-        self.assertIn('layoutId="formula-filter-lens"', formulas)
-        self.assertIn('type: "spring", stiffness: 520, damping: 38', header)
+        self.assertIn("<LazyMotion features={domAnimation} strict>", app)
+        self.assertNotIn("from \"motion/react\"", formulas)
+        for component in (header, chapters, lab):
+            self.assertIn("selection-lens-enter", component)
+        self.assertNotIn("layoutId=", header + chapters + lab)
         self.assertIn(".glass-nav-indicator, .formula-filter-lens", css)
+        self.assertIn("@media (prefers-reduced-motion: reduce)", css)
         self.assertIn(".dark .formula-filter.is-active", css)
 
 

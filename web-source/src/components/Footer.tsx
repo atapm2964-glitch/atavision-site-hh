@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m as mComponent } from "motion/react";
 import { Atom, ChevronUp, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Container, Reveal, SectionHeading } from "./ui";
@@ -29,17 +29,17 @@ export function About() {
                 </div>
               </div>
             </div>
-            <motion.div
+            <mComponent.div
               animate={{ rotate: 360 }}
               transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
               className="mx-auto flex h-40 w-40 items-center justify-center rounded-full border-2 border-dashed border-brand-400/40 md:h-48 md:w-48"
             >
               <div className="flex h-28 w-28 items-center justify-center rounded-3xl bg-gradient-to-br from-brand-500 to-accent-500 shadow-2xl shadow-brand-500/40 md:h-32 md:w-32">
-                <motion.div animate={{ rotate: -360 }} transition={{ duration: 30, repeat: Infinity, ease: "linear" }}>
+                <mComponent.div animate={{ rotate: -360 }} transition={{ duration: 30, repeat: Infinity, ease: "linear" }}>
                   <Atom className="h-14 w-14 text-white" strokeWidth={1.5} />
-                </motion.div>
+                </mComponent.div>
               </div>
-            </motion.div>
+            </mComponent.div>
           </div>
         </div>
       </Reveal>
@@ -68,12 +68,12 @@ export function Faq() {
                     className="flex w-full items-center justify-between gap-4 p-5 text-start text-base font-bold md:text-lg"
                   >
                     {f.q}
-                    <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-brand-500 transition-transform duration-300", isOpen && "rotate-45 bg-brand-500 text-white")}>
+                    <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-transform duration-300", isOpen ? "rotate-45 bg-brand-500 text-white" : "bg-brand-500/15 text-brand-500")}>
                       <Plus className="h-5 w-5" />
                     </span>
                   </button>
                 </h3>
-                <motion.div
+                <mComponent.div
                   id={`faq-${i}`}
                   role="region"
                   aria-labelledby={`faq-button-${i}`}
@@ -85,7 +85,7 @@ export function Faq() {
                   className="overflow-hidden"
                 >
                   <p className="muted px-5 pb-6 leading-9">{f.a}</p>
-                </motion.div>
+                </mComponent.div>
               </div>
             </Reveal>
           );
@@ -106,7 +106,7 @@ export function BackToTop() {
   return (
     <AnimatePresence>
       {show && (
-        <motion.a
+        <mComponent.a
           href="#top"
           aria-label={tr("بازگشت به بالا", "Back to top")}
           initial={{ opacity: 0, scale: 0.6, y: 20 }}
@@ -115,7 +115,7 @@ export function BackToTop() {
           className="btn-primary fixed bottom-6 left-6 z-40 flex h-12 w-12 items-center justify-center rounded-full"
         >
           <ChevronUp className="h-5 w-5" />
-        </motion.a>
+        </mComponent.a>
       )}
     </AnimatePresence>
   );

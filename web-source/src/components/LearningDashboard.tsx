@@ -172,7 +172,7 @@ export default function LearningDashboard() {
   };
 
   return (
-    <Container id="progress" className="py-8 md:py-12">
+    <Container id="progress" className="site-container-compact">
       <SectionHeading
         eyebrow={tr("رد پای یادگیری تو", "YOUR LEARNING CHECK-IN")}
         title={<>{tr("هر روز یک قدم، ", "Small steps, ")}<span className="gradient-text">{tr("پیشرفت واقعی", "real progress")}</span></>}

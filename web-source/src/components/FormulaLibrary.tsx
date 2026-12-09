@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { motion } from "motion/react";
 import { Bookmark, BookmarkCheck, Search } from "lucide-react";
 import { Container, Reveal, SectionHeading, Spot } from "./ui";
 import CopyButton from "./CopyButton";
@@ -72,7 +71,7 @@ export default function FormulaLibrary() {
         <div className="formula-library-filters" role="group" aria-label={tr("دسته‌بندی فرمول‌ها", "Filter formula categories")}>
           {categories.map(({ id, label }) => (
             <button key={id} type="button" aria-pressed={category === id} onClick={() => setCategory(id)} className={cn("formula-filter", category === id && "is-active")}>
-              {category === id && <motion.span layoutId="formula-filter-lens" className="formula-filter-lens" aria-hidden="true" transition={{ type: "spring", stiffness: 520, damping: 38 }} />}
+              {category === id && <span className="formula-filter-lens selection-lens-enter" aria-hidden="true" />}
               <span className="relative z-[1]">{label}{id === "saved" && <span className="formula-saved-count">{fa(saved.length, 0)}</span>}</span>
             </button>
           ))}

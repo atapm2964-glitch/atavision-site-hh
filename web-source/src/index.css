@@ -1431,7 +1431,7 @@ body {
   .liquid-card > :not(.liquid-card-glint) { translate: none !important; transition: none !important; }
 }
 
-/* Shared, spring-layout glass lenses glide between the active navigation and filter states. */
+/* Lightweight CSS lens transitions retain a clear active state without layout-projection runtime. */
 .glass-nav-link { overflow: hidden; }
 .glass-nav-indicator, .formula-filter-lens {
   position: absolute;
@@ -1444,6 +1444,8 @@ body {
   pointer-events: none;
 }
 .glass-nav-indicator { inset: 1px; }
+.selection-lens-enter { animation: glass-lens-enter 260ms var(--ease-ui) both; }
+@keyframes glass-lens-enter { from { opacity: .55; scale: .96; } to { opacity: 1; scale: 1; } }
 .philosophy-header-panel nav a.glass-nav-link:hover,
 .philosophy-header-panel nav a.glass-nav-link[aria-current="location"] { background: transparent; }
 .formula-filter { position: relative; isolation: isolate; overflow: hidden; }
@@ -1452,6 +1454,7 @@ body {
 .formula-filter.is-active > span { position: relative; }
 @media (prefers-reduced-motion: reduce) {
   .glass-nav-indicator, .formula-filter-lens { transition: none; }
+  .selection-lens-enter { animation: none; }
 }
 
 /* Private, offline focus timer with a restrained progress instrument. */
@@ -1461,3 +1464,11 @@ body {
 .focus-clock-track { stroke: color-mix(in srgb, var(--color-brand-500) 14%, transparent); }
 .focus-clock-progress { stroke: var(--color-accent-500); stroke-linecap: round; stroke-dasharray: 100; }
 .focus-clock-time { font-variant-numeric: tabular-nums; font-size: 1.65rem; font-weight: 900; letter-spacing: -.04em; direction: ltr; }
+
+/* Keep section rhythm predictable without pulling a runtime Tailwind conflict parser. */
+.site-container { padding-block: 5rem; }
+.site-container.site-container-compact { padding-block: 2rem; }
+@media (min-width: 768px) {
+  .site-container { padding-block: 7rem; }
+  .site-container.site-container-compact { padding-block: 3rem; }
+}
