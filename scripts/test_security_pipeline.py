@@ -386,6 +386,40 @@ Dark theme; activate for System
         with self.assertRaisesRegex(ValueError, "keyboard-accessible main"):
             validate_react_skip_link(source, "App.tsx")
 
+    def test_professor_animation_is_keyboard_operable_and_respects_reduced_motion(self):
+        source = (ROOT / "web-source/mascot/mascot.js").read_text(encoding="utf-8")
+        self.assertIn('stage.setAttribute("role", "button")', source)
+        self.assertIn('event.key === "Enter" || event.key === " "', source)
+        self.assertIn('if (!reduce) raf = requestAnimationFrame(frame);', source)
+        self.assertIn('var breathe = reduce ? 0 :', source)
+        self.assertIn('var fa = !/^\\/en(?:\\/|$)/.test(window.location.pathname);', source)
+        self.assertNotIn('phone.style.display = "none"', source)
+
+    def test_einstein_portrait_uses_extruded_3d_layers_spring_parallax_and_lighting(self):
+        hero = (ROOT / "web-source/src/components/Hero.tsx").read_text(encoding="utf-8")
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        self.assertIn("useSpring(pointerX", hero)
+        self.assertIn("Array.from({ length: 12 }", hero)
+        self.assertIn("translate3d(${index * 0.22}px", hero)
+        self.assertIn('style.setProperty("--light-x"', hero)
+        self.assertIn('style={{ "--einstein-mask":', hero)
+        self.assertIn('event.pointerType !== "mouse"', hero)
+        self.assertIn("rotateY: reduceMotion ? 0 : rotateY", hero)
+        self.assertIn("y: [0, -2, 0]", hero)
+        self.assertIn(".einstein-depth-layer", css)
+        self.assertIn("radial-gradient(ellipse at var(--light-x", css)
+
+    def test_section_status_accents_stay_in_the_burgundy_parchment_palette(self):
+        sources = "\\n".join(path.read_text(encoding="utf-8") for path in (ROOT / "web-source/src/components").glob("*.tsx"))
+        self.assertNotRegex(sources, r"(?:emerald|orange|amber|rose)-(?:50|100|200|300|400|500|600|700|800|900)")
+
+    def test_all_brand_and_accent_utilities_have_defined_theme_tokens(self):
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        components = "\\n".join(path.read_text(encoding="utf-8") for path in (ROOT / "web-source/src/components").glob("*.tsx"))
+        defined = set(re.findall(r"--color-(brand|accent)-(\\d+):", css))
+        used = set(re.findall(r"\\b(brand|accent)-(\\d+)\\b", components))
+        self.assertFalse(used - defined, f"Undefined Tailwind brand/accent tokens: {sorted(used - defined)}")
+
 
 if __name__ == "__main__":
     unittest.main()

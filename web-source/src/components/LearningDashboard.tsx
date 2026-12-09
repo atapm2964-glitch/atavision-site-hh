@@ -89,8 +89,8 @@ export default function LearningDashboard() {
               {tasks.map((task) => {
                 const complete = todayChecks.includes(task.id);
                 return <li key={task.id} className="flex items-center gap-2">
-                  <button type="button" aria-pressed={complete} onClick={() => toggleTask(task.id)} className={cn("flex min-h-12 flex-1 items-center gap-3 rounded-xl border px-3 text-start text-sm font-semibold transition hover:border-brand-400", complete ? "border-emerald-500/40 bg-emerald-500/5" : "hairline")}>
-                    <span className={cn("flex h-5 w-5 shrink-0 items-center justify-center rounded-md border", complete ? "border-emerald-600 bg-emerald-600 text-white" : "border-current muted")}>{complete && <Check aria-hidden="true" className="h-3.5 w-3.5" />}</span>
+                  <button type="button" aria-pressed={complete} onClick={() => toggleTask(task.id)} className={cn("flex min-h-12 flex-1 items-center gap-3 rounded-xl border px-3 text-start text-sm font-semibold transition hover:border-brand-400", complete ? "border-accent-500/50 bg-accent-500/10" : "hairline")}>
+                    <span className={cn("flex h-5 w-5 shrink-0 items-center justify-center rounded-md border", complete ? "border-brand-600 bg-brand-600 text-white dark:border-accent-400 dark:bg-accent-400 dark:text-brand-600" : "border-current muted")}>{complete && <Check aria-hidden="true" className="h-3.5 w-3.5" />}</span>
                     <span className={complete ? "line-through opacity-70" : ""}>{task.title}</span>
                   </button>
                   <a href={task.href} aria-label={`${tr("رفتن به", "Go to")} ${task.title}`} className="muted rounded-lg p-2 transition hover:text-brand-600 dark:hover:text-brand-300"><ArrowLeft aria-hidden="true" className={cn("h-4 w-4", isEnglish() && "rotate-180")} /></a>
@@ -102,18 +102,18 @@ export default function LearningDashboard() {
           <section aria-labelledby="activity-title" className="rounded-2xl bg-brand-500/[.035] p-4 md:p-5">
             <div className="mb-5 flex items-start justify-between gap-3">
               <div><h3 id="activity-title" className="font-black">{tr("ریتم این هفته", "Your week at a glance")}</h3><p className="muted mt-1 text-xs">{tr("گام‌های کامل‌شده در ۷ روز گذشته", "Goals completed in the last 7 days")}</p></div>
-              <div className="flex items-center gap-1.5 rounded-xl bg-orange-500/10 px-3 py-2 text-orange-700 dark:text-orange-300"><Flame aria-hidden="true" className="h-4 w-4" /><b className="text-sm">{fa(streak, 0)}</b><span className="text-[11px]">{tr("روز", "day streak")}</span></div>
+              <div className="flex items-center gap-1.5 rounded-xl border border-accent-500/30 bg-accent-500/10 px-3 py-2 text-accent-700 dark:text-accent-300"><Flame aria-hidden="true" className="h-4 w-4" /><b className="text-sm">{fa(streak, 0)}</b><span className="text-[11px]">{tr("روز", "day streak")}</span></div>
             </div>
             <div className="grid h-36 grid-cols-7 items-end gap-2" role="group" aria-label={tr("نمودار گام‌های روزانه در هفت روز اخیر", "Daily goals for the last seven days")}>
               {week.map((day) => <div key={day.key} className="flex h-full flex-col items-center justify-end gap-2">
                 <span className="muted text-[10px]">{fa(day.count, 0)}</span>
-                <div className="flex h-20 w-full items-end rounded-lg bg-brand-500/5"><div className={cn("w-full rounded-lg bg-gradient-to-t from-brand-700 to-accent-400 transition-[height]", day.today && "ring-2 ring-brand-500/30")} style={{ height: `${Math.max(day.count ? day.count / tasks.length * 100 : 5, 5)}%` }} /></div>
+                <div className="flex h-20 w-full items-end rounded-lg bg-brand-500/5"><div className={cn("w-full rounded-lg bg-gradient-to-t from-brand-600 to-accent-400 transition-[height]", day.today && "ring-2 ring-brand-500/30")} style={{ height: `${Math.max(day.count ? day.count / tasks.length * 100 : 5, 5)}%` }} /></div>
                 <span className={cn("text-[10px]", day.today ? "font-black text-brand-600 dark:text-brand-300" : "muted")} aria-label={tr(`${day.label}: ${day.count} گام`, `${day.label}: ${day.count} goals`)}>{day.label}</span>
               </div>)}
             </div>
             <div className="mt-5 flex items-center justify-between border-t pt-4 hairline">
               <p className="muted text-xs">{fa(week.reduce((sum, day) => sum + day.count, 0), 0)} {tr("گام در این هفته", "goals this week")}</p>
-              {log.length > 0 && <button type="button" onClick={clearProgress} className="muted inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs transition hover:text-red-600"><RotateCcw aria-hidden="true" className="h-3.5 w-3.5" />{tr("پاک‌کردن", "Reset")}</button>}
+              {log.length > 0 && <button type="button" onClick={clearProgress} className="muted inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs transition hover:text-brand-600 dark:hover:text-accent-300"><RotateCcw aria-hidden="true" className="h-3.5 w-3.5" />{tr("پاک‌کردن", "Reset")}</button>}
             </div>
           </section>
         </div>

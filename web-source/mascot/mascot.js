@@ -1,8 +1,9 @@
 (function () {
   "use strict";
   var NS = "http://www.w3.org/2000/svg";
-  var fa = (document.documentElement.lang || "fa").indexOf("fa") === 0;
-  var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var fa = !/^\/en(?:\/|$)/.test(window.location.pathname);
+  var motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var reduce = !!(motionQuery && motionQuery.matches);
 
   function el(tag, attrs, kids) {
     var n = document.createElementNS(NS, tag);
@@ -157,8 +158,9 @@
 
     var m = build();
     var stage = div("mascot-stage");
-    stage.setAttribute("role", "img");
-    stage.setAttribute("aria-label", fa ? "پروفسور کارتونی که با نگاهش نشانگر ماوس را دنبال می‌کند" : "A cartoon professor whose head and eyes follow your pointer");
+    stage.setAttribute("role", "button");
+    stage.setAttribute("tabindex", "0");
+    stage.setAttribute("aria-label", fa ? "استاد عطاویژن؛ برای شنیدن جملهٔ او فعال کن" : "AtaVision professor; activate to hear a message");
     stage.appendChild(div("mascot-glow"));
     stage.appendChild(div("mascot-ring"));
     chips.forEach(function (c) {
@@ -170,7 +172,9 @@
     stage.appendChild(div("mascot-shadow"));
     stage.appendChild(m.char);
     var bubble = div("mascot-bubble");
-    bubble.setAttribute("aria-hidden", "true");
+    bubble.setAttribute("role", "status");
+    bubble.setAttribute("aria-live", "polite");
+    bubble.setAttribute("aria-atomic", "true");
     stage.appendChild(bubble);
     stage.appendChild(div("mascot-hint", fa ? "ماوس را حرکت بده یا روی من بزن" : "Move your pointer, or tap me"));
 
@@ -183,7 +187,7 @@
   function run(stage, m, bubble) {
     var yaw = new Spring(150, 15), pitch = new Spring(150, 15), hop = new Spring(260, 13), hair = new Spring(90, 5);
     var happy = new Spring(80, 14), surprise = new Spring(200, 12), look = { x: 0, y: 0, px: 0, py: 0 };
-    var lastMove = 0, blink = 0, nextBlink = 1.5, blinkT = -1, visible = true, raf = 0, last = 0, prevYaw = 0, bubbleTimer = 0, lineIx = 0, hovering = false;
+    var lastMove = 0, blink = 0, nextBlink = 1.5, blinkT = -1, visible = true, raf = 0, last = 0, prevYaw = 0, bubbleTimer = 0, reactionTimer = 0, lineIx = 0, hovering = false;
 
     function fit() {
       var w = stage.clientWidth, h = stage.clientHeight;
@@ -195,6 +199,7 @@
     window.addEventListener("resize", fit);
 
     function aim(ev) {
+      if (reduce) return;
       var r = stage.getBoundingClientRect();
       var cx = r.left + r.width / 2, cy = r.top + r.height * 0.42;
       look.x = clamp((ev.clientX - cx) / Math.max(320, window.innerWidth * 0.45), -1, 1);
@@ -203,10 +208,8 @@
       look.py = clamp((ev.clientY / window.innerHeight) * 2 - 1, -1, 1);
       lastMove = performance.now() / 1000;
     }
-    if (!reduce) {
-      window.addEventListener("pointermove", aim, { passive: true });
-      window.addEventListener("pointerdown", aim, { passive: true });
-    }
+    window.addEventListener("pointermove", aim, { passive: true });
+    window.addEventListener("pointerdown", aim, { passive: true });
     stage.addEventListener("pointerenter", function () { hovering = true; happy.t = 1; });
     stage.addEventListener("pointerleave", function () { hovering = false; happy.t = 0; });
 
@@ -216,21 +219,45 @@
       clearTimeout(bubbleTimer);
       bubbleTimer = setTimeout(function () { bubble.classList.remove("on"); }, 2800);
     }
-    stage.addEventListener("click", function () {
-      surprise.v = 14; surprise.t = 0; surprise.x = 0.2; surprise.t = 0;
-      hop.v = -380; hair.v += 700; happy.t = 1;
+    function respond() {
+      if (!reduce) {
+        surprise.v = 14; surprise.t = 0; surprise.x = 0.2;
+        hop.v = -380; hair.v += 700; happy.t = 1;
+        clearTimeout(reactionTimer);
+        reactionTimer = setTimeout(function () { if (!hovering) happy.t = 0; }, 900);
+      }
       say();
+    }
+    stage.addEventListener("click", respond);
+    stage.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        respond();
+      }
     });
     setTimeout(function () { if (!reduce) say(); }, 1800);
 
+    function startFrame() {
+      if (raf || !visible || document.hidden) return;
+      last = 0;
+      if (reduce) frame(performance.now());
+      else raf = requestAnimationFrame(frame);
+    }
+    if (motionQuery && motionQuery.addEventListener) {
+      motionQuery.addEventListener("change", function (event) {
+        reduce = event.matches;
+        if (reduce && raf) { cancelAnimationFrame(raf); raf = 0; }
+        startFrame();
+      });
+    }
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (es) {
         visible = es[0].isIntersecting;
-        if (visible && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+        if (visible) startFrame();
       }).observe(stage);
     }
     document.addEventListener("visibilitychange", function () {
-      if (!document.hidden && visible && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+      if (!document.hidden) startFrame();
     });
 
     function mouthD(smile, open) {
@@ -248,7 +275,7 @@
       var t = now / 1000, dt = last ? Math.min(0.033, t - last) : 0.016; last = t;
       var idle = reduce || (t - lastMove > 3.5);
       var tx = look.x, ty = look.y;
-      if (idle) { tx = Math.sin(t * 0.55) * 0.55; ty = Math.sin(t * 0.37 + 1) * 0.25; if (reduce) { tx = 0.18; ty = 0; } }
+      if (idle) { tx = reduce ? 0 : Math.sin(t * 0.55) * 0.55; ty = reduce ? 0 : Math.sin(t * 0.37 + 1) * 0.25; }
       yaw.t = tx * 30; pitch.t = -ty * 17;
       var sub = 2, h = dt / sub;
       for (var i = 0; i < sub; i++) { yaw.step(h); pitch.step(h); hop.t = 0; hop.step(h); happy.step(h); surprise.step(h); }
@@ -257,7 +284,7 @@
       for (i = 0; i < sub; i++) hair.step(h);
       hair.x = clamp(hair.x, -22, 22);
 
-      var breathe = Math.sin(t * 1.8) * 0.5 + 0.5;
+      var breathe = reduce ? 0 : Math.sin(t * 1.8) * 0.5 + 0.5;
       m.head.style.transform = "translateY(" + (hop.x * 0.1 - breathe * 2).toFixed(2) + "px) rotateY(" + yaw.x.toFixed(2) + "deg) rotateX(" + pitch.x.toFixed(2) + "deg) rotateZ(" + (yaw.x * -0.12).toFixed(2) + "deg)";
       m.body.style.transform = "translateX(" + (yaw.x * 0.5).toFixed(2) + "px) rotateY(" + (yaw.x * 0.22).toFixed(2) + "deg) scaleY(" + (1 + breathe * 0.008).toFixed(4) + ")";
 
@@ -285,14 +312,14 @@
 
       for (i = 0; i < m.tufts.length; i++) {
         var u = m.tufts[i];
-        var a = u.base + hair.x * u.amp * (u.base < 0 ? 1 : 1) + Math.sin(t * 1.6 + u.ph) * 2.2 + sur * u.base * 0.35;
+        var a = reduce ? u.base : u.base + hair.x * u.amp + Math.sin(t * 1.6 + u.ph) * 2.2 + sur * u.base * 0.35;
         u.g.setAttribute("transform", "translate(" + u.x + " " + u.y + ") rotate(" + a.toFixed(2) + ")");
       }
       stage.style.setProperty("--px", (reduce ? 0 : look.px).toFixed(3));
       stage.style.setProperty("--py", (reduce ? 0 : look.py).toFixed(3));
-      raf = requestAnimationFrame(frame);
+      if (!reduce) raf = requestAnimationFrame(frame);
     }
-    raf = requestAnimationFrame(frame);
+    startFrame();
   }
 
   function boot() {
