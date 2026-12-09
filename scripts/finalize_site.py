@@ -161,7 +161,7 @@ def inject_mascot(document):
     document = re.sub(r"[ \t]*<script data-mascot>.*?</script>[ \t]*\r?\n?", "", document, flags=re.S)
     document = re.sub(re.escape(MASCOT_MARK) + r".*?(?=</style>)", "", document, flags=re.S)
     marker = css.replace("/* ===== Interactive 3D professor mascot ===== */", "").strip()
-    index = document.index("</style>", document.index(".aurora"))
+    index = document.index("</style>")
     # Vite/Tailwind may leave a different count of trailing CSS newlines across runners.
     # Normalize that boundary so finalization remains byte-for-byte reproducible in CI.
     document = document[:index].rstrip() + "\n\n" + MASCOT_MARK + "\n" + marker + "\n" + document[index:]

@@ -159,45 +159,6 @@ body {
   color: transparent;
 }
 
-/* Background aurora + noise */
-.aurora {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  overflow: hidden;
-  pointer-events: none;
-}
-.aurora span {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(82px);
-  will-change: transform;
-}
-.aurora span:nth-child(1) {
-  width: 55vw; height: 55vw; top: -22vw; right: -10vw;
-  background: var(--glow-a);
-  animation: drift 22s ease-in-out infinite alternate;
-}
-.aurora span:nth-child(2) {
-  width: 45vw; height: 45vw; top: 30vh; left: -18vw;
-  background: var(--glow-b);
-  animation: drift 28s ease-in-out infinite alternate-reverse;
-}
-.aurora span:nth-child(3) {
-  width: 40vw; height: 40vw; bottom: -15vw; right: 15vw;
-  background: var(--glow-c);
-  animation: drift 32s ease-in-out infinite alternate;
-}
-.noise {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
 /* Buttons */
 .btn-primary {
   position: relative;
@@ -260,21 +221,10 @@ input[type="range"]::-moz-range-thumb {
   border: 5px solid var(--color-brand-500);
 }
 
-/* Marquee */
-.marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 40s linear infinite;
-}
-.marquee:hover { animation-play-state: paused; }
+/* Formula row stays user-scrollable instead of running a perpetual marquee. */
+.marquee { display: flex; width: max-content; }
 
 /* Keyframes */
-@keyframes drift {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(6vw, 5vh, 0) scale(1.15); }
-}
-@keyframes marquee { to { transform: translateX(-50%); } }
-@keyframes orbit { to { transform: rotate(360deg); } }
 @keyframes pulse-ring {
   0% { transform: scale(0.85); opacity: 0.8; }
   100% { transform: scale(1.9); opacity: 0; }
@@ -288,7 +238,6 @@ input[type="range"]::-moz-range-thumb {
 .animate-wave-move { animation: wave-move 3s linear infinite; }
 
 @media (max-width: 640px) {
-  .aurora span { filter: blur(54px); }
   .card { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 }
 
@@ -471,7 +420,7 @@ input[type="range"]::-moz-range-thumb {
   aspect-ratio: 1;
   border-radius: 50%;
   background: rgba(230, 183, 140, 0.18);
-  filter: blur(48px);
+  filter: blur(30px);
 }
 .philosophy-orbit {
   position: absolute;
@@ -481,7 +430,6 @@ input[type="range"]::-moz-range-thumb {
   border: 1px solid rgba(242, 223, 192, 0.2);
   border-radius: 50%;
   transform: rotate(-18deg);
-  animation: einstein-orbit-base 72s linear infinite;
 }
 .philosophy-orbit-two {
   width: min(56%, 560px);
@@ -489,7 +437,6 @@ input[type="range"]::-moz-range-thumb {
   border-style: dashed;
   border-color: rgba(242, 223, 192, 0.13);
   transform: rotate(25deg);
-  animation: einstein-orbit 54s linear infinite reverse;
 }
 .philosophy-portrait {
   position: relative;
@@ -707,14 +654,6 @@ input[type="range"]::-moz-range-thumb {
 .equation-one { inset-block-start: 24%; inset-inline-start: 15%; }
 .equation-two { inset-block-start: 38%; inset-inline-end: 13%; }
 .equation-three { inset-block-end: 22%; inset-inline-start: 21%; }
-@keyframes einstein-orbit-base {
-  from { transform: rotate(-18deg); }
-  to { transform: rotate(342deg); }
-}
-@keyframes einstein-orbit {
-  from { transform: rotate(25deg); }
-  to { transform: rotate(385deg); }
-}
 .philosophy-hero-copy {
   max-width: 880px;
   margin-inline: auto;
@@ -823,15 +762,16 @@ input[type="range"]::-moz-range-thumb {
 .philosophy-stats dd { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.78rem; font-weight: 600; }
 .formula-strip {
   position: relative;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
   padding: 1.05rem 0;
   border-block: 1px solid var(--border);
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  scrollbar-width: none;
 }
+.formula-strip::-webkit-scrollbar { display: none; }
 .formula-item { display: flex; flex-shrink: 0; align-items: center; gap: 2rem; padding-inline-end: 2rem; }
 .formula-item span { color: var(--muted); font: 600 1rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
 .formula-item i { width: 0.38rem; height: 0.38rem; border-radius: 50%; background: var(--color-accent-500); }
-.formula-strip .marquee { animation-duration: 52s; }
 
 @media (max-width: 700px) {
   .philosophy-hero-section { padding-top: 6.4rem; }
@@ -1352,36 +1292,6 @@ body {
   .card.liquid-card:hover { transform: none; }
 }
 
-/* A single rAF-throttled ambient lens follows a fine pointer across the full page. */
-:root { --ambient-pointer: rgba(141, 41, 41, .13); }
-.dark { --ambient-pointer: rgba(229, 201, 165, .13); }
-.aurora::after {
-  position: absolute;
-  top: var(--pointer-y, 34%);
-  left: var(--pointer-x, 50%);
-  width: min(70vw, 760px);
-  min-width: 360px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--ambient-pointer), transparent 68%);
-  content: "";
-  filter: blur(20px);
-  opacity: .88;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-  transition: top 140ms ease-out, left 140ms ease-out;
-  mix-blend-mode: screen;
-}
-@media (pointer: coarse) { .aurora::after { display: none; } }
-@media (prefers-reduced-motion: reduce) { .aurora::after { display: none; transition: none; } }
-
-/* Scroll-depth parallax adds a second optical layer; the existing glow drift stays independent. */
-.aurora span { transition: translate 520ms var(--ease-ui); }
-.aurora span:nth-child(1) { translate: 0 var(--glass-scroll-a, 0px); }
-.aurora span:nth-child(2) { translate: 0 var(--glass-scroll-b, 0px); }
-.aurora span:nth-child(3) { translate: 0 var(--glass-scroll-c, 0px); }
-@media (prefers-reduced-motion: reduce) { .aurora span { translate: none; transition: none; } }
-
 /* Content planes lift at different Z-depths inside the tilted glass card. */
 @supports (translate: 0 0 1px) {
   .liquid-card > :not(.liquid-card-glint) { translate: 0 0 0; transition: translate 480ms var(--ease-ui); }
@@ -1480,8 +1390,7 @@ body { background-attachment: scroll; }
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
-.performance-lite .liquid-card .liquid-card-glint,
-.performance-lite .aurora::after { display: none !important; }
+.performance-lite .liquid-card .liquid-card-glint { display: none !important; }
 .performance-lite .liquid-card,
 .performance-lite .card:hover,
 .performance-lite .study-path-card:hover { transform: none !important; }

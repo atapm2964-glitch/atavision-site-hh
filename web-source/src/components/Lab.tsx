@@ -29,7 +29,7 @@ function useTime(speed = 1) {
     const frame = (now: number) => {
       if (lastFrame) elapsedRef.current += (now - lastFrame) * speed;
       lastFrame = now;
-      if (now - lastCommit >= 1000 / 60) {
+      if (now - lastCommit >= 1000 / 30) {
         setT(elapsedRef.current / 1000);
         lastCommit = now;
       }
