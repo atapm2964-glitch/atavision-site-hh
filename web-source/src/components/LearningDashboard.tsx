@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Check, Flame, RotateCcw, Target } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowLeft, Check, Flame, Pause, Play, RotateCcw, Target } from "lucide-react";
 import { Container, Reveal, SectionHeading } from "./ui";
 import { fa, faDigits } from "../data";
 import { cn } from "../utils/cn";
@@ -13,6 +13,101 @@ const tasks = [
   { id: "practice", title: tr("یک پرسش را حل کن", "Solve one practice question"), href: "#lab" },
 ];
 const localDateKey = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+const focusCountKey = "atavision-focus-count-v1";
+const focusMinutes = [15, 25, 45] as const;
+
+function readFocusCount() {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(focusCountKey) ?? "null");
+    return saved?.date === localDateKey(new Date()) && Number.isInteger(saved?.count) && saved.count >= 0 ? saved.count : 0;
+  } catch { return 0; }
+}
+
+function FocusTimer() {
+  const [minutes, setMinutes] = useState<number>(25);
+  const [remaining, setRemaining] = useState(25 * 60);
+  const [running, setRunning] = useState(false);
+  const [endAt, setEndAt] = useState<number | null>(null);
+  const [completed, setCompleted] = useState<number>(readFocusCount);
+  const finished = useRef(false);
+  const progress = 1 - remaining / (minutes * 60);
+  const time = `${String(Math.floor(remaining / 60)).padStart(2, "0")}:${String(remaining % 60).padStart(2, "0")}`;
+
+  useEffect(() => {
+    try { window.localStorage.setItem(focusCountKey, JSON.stringify({ date: localDateKey(new Date()), count: completed })); }
+    catch { /* The timer remains usable when storage is unavailable. */ }
+  }, [completed]);
+
+  useEffect(() => {
+    if (!running || endAt === null) return;
+    const tick = () => {
+      const next = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+      setRemaining(next);
+      if (next === 0 && !finished.current) {
+        finished.current = true;
+        setRunning(false);
+        setEndAt(null);
+        setCompleted((count) => count + 1);
+      }
+    };
+    tick();
+    const interval = window.setInterval(tick, 250);
+    return () => window.clearInterval(interval);
+  }, [running, endAt]);
+
+  const start = () => {
+    if (remaining === 0) setRemaining(minutes * 60);
+    const seconds = remaining || minutes * 60;
+    finished.current = false;
+    setEndAt(Date.now() + seconds * 1000);
+    setRunning(true);
+  };
+  const pause = () => {
+    if (endAt !== null) setRemaining(Math.max(0, Math.ceil((endAt - Date.now()) / 1000)));
+    setRunning(false);
+    setEndAt(null);
+  };
+  const reset = () => {
+    setRunning(false);
+    setEndAt(null);
+    setRemaining(minutes * 60);
+    finished.current = false;
+  };
+  const selectMinutes = (value: number) => {
+    if (running) return;
+    setMinutes(value);
+    setRemaining(value * 60);
+    finished.current = false;
+  };
+
+  return (
+    <section className="focus-timer card gborder mt-6 grid items-center gap-5 rounded-[1.75rem] p-5 md:grid-cols-[1fr_auto_1fr] md:p-7" aria-labelledby="focus-timer-title">
+      <div>
+        <div className="mb-2 flex items-center gap-2 text-brand-600 dark:text-accent-300"><Target aria-hidden="true" className="h-5 w-5" /><span className="text-xs font-extrabold tracking-wide">{tr("تمرکز آفلاین", "OFFLINE FOCUS")}</span></div>
+        <h3 id="focus-timer-title" className="text-lg font-black">{tr("یک بازه برای یادگیری عمیق", "Make room for deep learning")}</h3>
+        <p className="muted mt-1 text-sm leading-6">{tr("آفلاین، خصوصی و محلی.", "Offline, private, local.")}</p>
+        <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-accent-500/10 px-3 py-1.5 text-xs font-bold"><Check aria-hidden="true" className="h-3.5 w-3.5" />{fa(completed, 0)} {tr("بازه امروز", "today")}</p>
+      </div>
+      <div className="focus-clock" role="timer">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle className="focus-clock-track" cx="60" cy="60" r="52" /><circle className="focus-clock-progress" cx="60" cy="60" r="52" pathLength="100" style={{ strokeDashoffset: `${100 - progress * 100}` }} /></svg>
+        <span className="focus-clock-time">{time}</span>
+      </div>
+      <div className="flex flex-col items-center gap-3 md:items-end">
+        <div className="flex items-center gap-2" role="group" aria-label={tr("مدت بازهٔ تمرکز", "Focus session length")}>
+          {focusMinutes.map((value) => <button key={value} type="button" disabled={running} aria-pressed={minutes === value} onClick={() => selectMinutes(value)} className={cn("rounded-full border px-3 py-1.5 text-xs font-bold transition disabled:opacity-50", minutes === value ? "border-brand-500 bg-brand-500/10 text-brand-600 dark:text-accent-300" : "hairline muted hover:border-brand-400")}>{fa(value, 0)} {tr("دقیقه", "min")}</button>)}
+        </div>
+        <div className="flex gap-2">
+          <button type="button" onClick={running ? pause : start} className="btn-primary inline-flex min-h-11 items-center gap-2 rounded-xl px-5 font-bold">
+            {running ? <Pause aria-hidden="true" className="h-4 w-4" /> : <Play aria-hidden="true" className={cn("h-4 w-4", !isEnglish() && "rotate-180")} />}
+            {running ? tr("مکث", "Pause") : remaining === minutes * 60 ? tr("شروع تمرکز", "Start focus") : tr("ادامه", "Resume")}
+          </button>
+          <button type="button" onClick={reset} aria-label={tr("بازنشانی زمان‌سنج", "Reset timer")} className="card inline-flex h-11 w-11 items-center justify-center rounded-xl transition hover:text-brand-600 dark:hover:text-accent-300"><RotateCcw aria-hidden="true" className="h-4 w-4" /></button>
+        </div>
+        <p className="muted min-h-4 text-xs" aria-live="polite" aria-atomic="true">{remaining === 0 ? tr("بازه کامل شد؛ آفرین!", "Session complete—well done!") : running ? tr("روی همین لحظه تمرکز کن.", "Stay with the moment.") : tr("مدت را انتخاب و شروع کن.", "Choose a length and begin.")}</p>
+      </div>
+    </section>
+  );
+}
 
 function readLog(): DayLog[] {
   try {
@@ -118,6 +213,7 @@ export default function LearningDashboard() {
           </section>
         </div>
       </Reveal>
+      <Reveal delay={0.08}><FocusTimer /></Reveal>
     </Container>
   );
 }

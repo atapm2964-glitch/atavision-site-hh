@@ -527,6 +527,21 @@ Dark theme; activate for System
         self.assertIn("--ambient-pointer", css)
         self.assertIn("translate: 0 var(--glass-scroll-c", css)
 
+    def test_offline_focus_timer_is_local_accessible_and_has_adjustable_sessions(self):
+        dashboard = (ROOT / "web-source/src/components/LearningDashboard.tsx").read_text(encoding="utf-8")
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        self.assertIn('const focusCountKey = "atavision-focus-count-v1"', dashboard)
+        self.assertIn("const focusMinutes = [15, 25, 45]", dashboard)
+        self.assertIn("Date.now()", dashboard)
+        self.assertIn("window.setInterval(tick, 250)", dashboard)
+        self.assertIn('role="timer"', dashboard)
+        self.assertIn('<span className="focus-clock-time">{time}</span>', dashboard)
+        self.assertIn('aria-live="polite"', dashboard)
+        self.assertIn("setCompleted((count) => count + 1)", dashboard)
+        self.assertIn("Offline, private, local.", dashboard)
+        self.assertIn(".focus-clock-progress", css)
+        self.assertIn("@media (prefers-reduced-motion: reduce)", css)
+
     def test_active_glass_lenses_share_spring_layout_between_nav_and_formula_filters(self):
         header = (ROOT / "web-source/src/components/Header.tsx").read_text(encoding="utf-8")
         formulas = (ROOT / "web-source/src/components/FormulaLibrary.tsx").read_text(encoding="utf-8")
