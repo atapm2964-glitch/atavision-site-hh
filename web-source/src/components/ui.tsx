@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { type MouseEvent, type ReactNode } from "react";
+import { type PointerEvent, type ReactNode } from "react";
 import { cn } from "../utils/cn";
 import { fa } from "../data";
 import { isEnglish } from "../utils/i18n";
@@ -38,13 +38,27 @@ export function Spot({
   className?: string;
   as?: "div" | "article";
 }) {
-  const onMove = (e: MouseEvent<HTMLElement>) => {
+  const onMove = (e: PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const r = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+    const x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    const y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+    e.currentTarget.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+    e.currentTarget.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+    e.currentTarget.style.setProperty("--tilt-x", `${((0.5 - y) * 4.8).toFixed(2)}deg`);
+    e.currentTarget.style.setProperty("--tilt-y", `${((x - 0.5) * 4.8).toFixed(2)}deg`);
+    e.currentTarget.style.setProperty("--shine-angle", `${(135 + (x - y) * 18).toFixed(1)}deg`);
+  };
+  const onLeave = (e: PointerEvent<HTMLElement>) => {
+    e.currentTarget.style.setProperty("--tilt-x", "0deg");
+    e.currentTarget.style.setProperty("--tilt-y", "0deg");
+    e.currentTarget.style.setProperty("--shine-angle", "135deg");
+    e.currentTarget.style.setProperty("--mx", "50%");
+    e.currentTarget.style.setProperty("--my", "50%");
   };
   return (
-    <Tag onMouseMove={onMove} className={cn("card spot", className)}>
+    <Tag onPointerMove={onMove} onPointerLeave={onLeave} className={cn("card spot liquid-card", className)}>
+      <span className="liquid-card-glint" aria-hidden="true" />
       {children}
     </Tag>
   );
