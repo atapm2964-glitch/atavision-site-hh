@@ -488,6 +488,17 @@ Dark theme; activate for System
         self.assertIn(".philosophy-header-panel", css)
         self.assertIn(".study-path-card", css)
 
+    def test_liquid_cards_have_pointer_tilt_refraction_and_touch_fallback(self):
+        component = (ROOT / "web-source/src/components/ui.tsx").read_text(encoding="utf-8")
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        self.assertIn("onPointerMove={onMove}", component)
+        self.assertIn('setProperty("--tilt-x"', component)
+        self.assertIn('setProperty("--shine-angle"', component)
+        self.assertIn('pointerType !== "mouse"', component)
+        self.assertIn(".card.liquid-card:hover", css)
+        self.assertIn(".liquid-card-glint", css)
+        self.assertIn("@media (pointer: coarse)", css)
+
 
 if __name__ == "__main__":
     unittest.main()

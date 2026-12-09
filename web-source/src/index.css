@@ -1360,3 +1360,33 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .card:hover, .study-path-card:hover { transform: none; }
 }
+
+/* Pointer-driven liquid refraction: tilt and moving specular reflection on desktop cards. */
+.liquid-card { transform-style: preserve-3d; transition: transform 420ms var(--ease-ui), box-shadow 420ms var(--ease-ui), border-color 320ms var(--ease-ui); }
+.card.liquid-card:hover { transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-2px); }
+.liquid-card .liquid-card-glint {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(var(--shine-angle, 135deg), transparent 24%, color-mix(in srgb, var(--glass-edge) 58%, transparent) 49%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateZ(1px);
+  transition: opacity 360ms ease;
+}
+.liquid-card:hover .liquid-card-glint { opacity: .42; }
+.spot::before {
+  background:
+    radial-gradient(140px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--glass-edge) 74%, transparent), transparent 78%),
+    radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--glass-shine), transparent 72%),
+    radial-gradient(440px circle at var(--mx, 50%) var(--my, 50%), var(--glow-a), transparent 68%);
+}
+@media (pointer: coarse) {
+  .liquid-card { transform: none !important; }
+  .liquid-card .liquid-card-glint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .liquid-card, .liquid-card .liquid-card-glint { transition: none !important; }
+  .card.liquid-card:hover { transform: none; }
+}
