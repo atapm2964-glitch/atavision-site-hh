@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from check_inline_js import validate_authored_source, validate_inline_script
-from finalize_site import finalize_document
+from finalize_site import finalize_document, inject_mascot
 from validate_site import DocumentAudit, composite_rgba_over_hex, validate_bilingual_app, validate_blank_target_rel, validate_csp, validate_english_focus_contrast, validate_displayed_download_facts, validate_lab_controls, validate_no_external_css, validate_no_remote_resources, validate_referrer_policy, validate_react_skip_link, validate_no_inline_handlers, validate_reduced_motion, validate_safe_url_attributes, validate_skip_link, validate_smooth_motion, validate_theme_contrast, validate_theme_modes, validate_theme_system, validate_drive_platform_links
 
 
@@ -26,6 +26,14 @@ class SecurityPipelineTests(unittest.TestCase):
 
     def tearDown(self):
         self.temp.cleanup()
+
+    def test_mascot_style_injection_normalizes_vite_trailing_newlines(self):
+        source = '<html><head><style>.aurora{color:red}' + "\n\n\n" + '</style></head><body></body></html>'
+        first = inject_mascot(source)
+        second = inject_mascot(first)
+        marker = '/* ===== Interactive 3D professor mascot ===== */'
+        self.assertIn('.aurora{color:red}\n\n' + marker, first)
+        self.assertEqual(first, second)
 
     def audit(self, html):
         parser = DocumentAudit()
@@ -467,12 +475,12 @@ Dark theme; activate for System
         self.assertIn("radial-gradient(ellipse at var(--light-x", css)
 
     def test_section_status_accents_stay_in_the_burgundy_parchment_palette(self):
-        sources = "\\n".join(path.read_text(encoding="utf-8") for path in (ROOT / "web-source/src/components").glob("*.tsx"))
+        sources = "\n".join(path.read_text(encoding="utf-8") for path in (ROOT / "web-source/src/components").glob("*.tsx"))
         self.assertNotRegex(sources, r"(?:emerald|orange|amber|rose)-(?:50|100|200|300|400|500|600|700|800|900)")
 
     def test_all_brand_and_accent_utilities_have_defined_theme_tokens(self):
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
-        components = "\\n".join(path.read_text(encoding="utf-8") for path in (ROOT / "web-source/src/components").glob("*.tsx"))
+        components = "\n".join(path.read_text(encoding="utf-8") for path in (ROOT / "web-source/src/components").glob("*.tsx"))
         defined = set(re.findall(r"--color-(brand|accent)-(\\d+):", css))
         used = set(re.findall(r"\\b(brand|accent)-(\\d+)\\b", components))
         self.assertFalse(used - defined, f"Undefined Tailwind brand/accent tokens: {sorted(used - defined)}")
@@ -513,6 +521,16 @@ Dark theme; activate for System
         self.assertIn(".aurora::after", css)
         self.assertIn("--ambient-pointer", css)
         self.assertIn("translate: 0 var(--glass-scroll-c", css)
+
+    def test_active_glass_lenses_share_spring_layout_between_nav_and_formula_filters(self):
+        header = (ROOT / "web-source/src/components/Header.tsx").read_text(encoding="utf-8")
+        formulas = (ROOT / "web-source/src/components/FormulaLibrary.tsx").read_text(encoding="utf-8")
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        self.assertIn('layoutId="glass-nav-lens"', header)
+        self.assertIn('layoutId="formula-filter-lens"', formulas)
+        self.assertIn('type: "spring", stiffness: 520, damping: 38', header)
+        self.assertIn(".glass-nav-indicator, .formula-filter-lens", css)
+        self.assertIn(".dark .formula-filter.is-active", css)
 
 
 if __name__ == "__main__":

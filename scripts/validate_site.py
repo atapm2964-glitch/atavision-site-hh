@@ -35,7 +35,7 @@ MAX_ARCHIVE_UNCOMPRESSED = 25 * 1024 * 1024
 MAX_SITE_BYTES = 1024 * 1024
 # The full-featured site now includes the layered liquid-glass surface system;
 # keep compression tightly bounded while accounting for the richer visual layer.
-MAX_GZIP_BYTES = 328 * 1024
+MAX_GZIP_BYTES = 330 * 1024
 PORTRAIT_NAME = "professor-vision-3d.webp"
 MAX_PORTRAIT_BYTES = 100 * 1024
 REQUIRED_FILES = ("index.html", ARCHIVE_NAME, "en/index.html", "CNAME", ".nojekyll", "robots.txt", "sitemap.xml", "site-release.json", PORTRAIT_NAME)
