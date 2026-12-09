@@ -528,6 +528,15 @@ Dark theme; activate for System
         self.assertIn("--ambient-pointer", css)
         self.assertIn("translate: 0 var(--glass-scroll-c", css)
 
+    def test_below_fold_lab_mount_is_deferred_but_search_activation_is_replayed(self):
+        app = (ROOT / "web-source/src/App.tsx").read_text(encoding="utf-8")
+        ui = (ROOT / "web-source/src/components/ui.tsx").read_text(encoding="utf-8")
+        self.assertIn('<DeferredMount activationEvent="atavision:open-lab"', app)
+        self.assertIn('rootMargin: "700px 0px"', ui)
+        self.assertIn("window.dispatchEvent(new CustomEvent(activationEvent, { detail }))", ui)
+        self.assertIn('aria-busy={!ready}', ui)
+        self.assertIn('"IntersectionObserver" in window', ui)
+
     def test_only_arabic_and_basic_latin_font_subsets_are_bundled(self):
         fonts = (ROOT / "web-source/src/fonts.css").read_text(encoding="utf-8")
         self.assertIn("vazirmatn-arabic-wght-normal.woff2", fonts)

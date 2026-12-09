@@ -1,5 +1,5 @@
 import { m as mComponent } from "motion/react";
-import { useRef, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { cn } from "../utils/cn";
 import { fa } from "../data";
 import { isEnglish } from "../utils/i18n";
@@ -112,5 +112,72 @@ export function Container({ children, className, id }: { children: ReactNode; cl
     <section id={id} className={cn("site-container mx-auto w-full max-w-6xl px-5", className)}>
       {children}
     </section>
+  );
+}
+
+/** Delay mounting costly below-fold tools until they are close to the viewport. */
+export function DeferredMount({
+  children,
+  activationEvent,
+  minHeight,
+}: {
+  children: ReactNode;
+  activationEvent?: string;
+  minHeight: string;
+}) {
+  const host = useRef<HTMLDivElement>(null);
+  const readyRef = useRef(false);
+  const replaying = useRef(false);
+  const pendingDetail = useRef<unknown>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const activate = () => setReady(true);
+    const node = host.current;
+    let observer: IntersectionObserver | undefined;
+    if (node && "IntersectionObserver" in window) {
+      observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          activate();
+          observer?.disconnect();
+        }
+      }, { rootMargin: "700px 0px" });
+      observer.observe(node);
+    } else {
+      activate();
+    }
+
+    const onActivation = (event: Event) => {
+      if (!activationEvent || replaying.current || readyRef.current) return;
+      pendingDetail.current = (event as CustomEvent<unknown>).detail;
+      activate();
+    };
+    if (activationEvent) window.addEventListener(activationEvent, onActivation);
+    return () => {
+      observer?.disconnect();
+      if (activationEvent) window.removeEventListener(activationEvent, onActivation);
+    };
+  }, [activationEvent]);
+
+  useEffect(() => {
+    if (ready) readyRef.current = true;
+  }, [ready]);
+
+  useEffect(() => {
+    if (!ready || pendingDetail.current === null || !activationEvent) return;
+    const detail = pendingDetail.current;
+    pendingDetail.current = null;
+    const frame = window.requestAnimationFrame(() => {
+      replaying.current = true;
+      window.dispatchEvent(new CustomEvent(activationEvent, { detail }));
+      replaying.current = false;
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [activationEvent, ready]);
+
+  return (
+    <div ref={host} aria-busy={!ready} style={{ minHeight }}>
+      {ready ? children : <div className="deferred-lab-placeholder" aria-hidden="true" />}
+    </div>
   );
 }
