@@ -111,9 +111,10 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
                 href={n.href}
                 aria-current={activeSection === n.href ? "location" : undefined}
                 onClick={() => setActiveSection(n.href)}
-                className={cn("muted rounded-lg px-3.5 py-2 text-sm font-semibold transition hover:bg-brand-500/10 hover:text-brand-500", activeSection === n.href && "bg-brand-500/10 text-brand-600 dark:text-brand-300")}
+                className={cn("glass-nav-link muted relative isolate rounded-lg px-3.5 py-2 text-sm font-semibold transition hover:text-brand-500", activeSection === n.href && "text-brand-600 dark:text-brand-300")}
               >
-                {n.label}
+                {activeSection === n.href && <motion.span layoutId="glass-nav-lens" className="glass-nav-indicator" aria-hidden="true" transition={{ type: "spring", stiffness: 520, damping: 38 }} />}
+                <span className="relative z-[1]">{n.label}</span>
               </a>
             ))}
           </nav>

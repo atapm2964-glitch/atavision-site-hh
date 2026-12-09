@@ -514,6 +514,16 @@ Dark theme; activate for System
         self.assertIn("--ambient-pointer", css)
         self.assertIn("translate: 0 var(--glass-scroll-c", css)
 
+    def test_active_glass_lenses_share_spring_layout_between_nav_and_formula_filters(self):
+        header = (ROOT / "web-source/src/components/Header.tsx").read_text(encoding="utf-8")
+        formulas = (ROOT / "web-source/src/components/FormulaLibrary.tsx").read_text(encoding="utf-8")
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        self.assertIn('layoutId="glass-nav-lens"', header)
+        self.assertIn('layoutId="formula-filter-lens"', formulas)
+        self.assertIn('type: "spring", stiffness: 520, damping: 38', header)
+        self.assertIn(".glass-nav-indicator, .formula-filter-lens", css)
+        self.assertIn(".dark .formula-filter.is-active", css)
+
 
 if __name__ == "__main__":
     unittest.main()
