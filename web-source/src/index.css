@@ -1440,3 +1440,48 @@ body {
   .site-container { padding-block: 7rem; }
   .site-container.site-container-compact { padding-block: 3rem; }
 }
+
+/* Runtime performance pass: preserve translucent surfaces while shrinking costly blur regions. */
+:root { --glass-blur: 8px; }
+body { background-attachment: scroll; }
+.card, .study-path-card {
+  -webkit-backdrop-filter: blur(8px) saturate(1.12);
+  backdrop-filter: blur(8px) saturate(1.12);
+}
+.philosophy-header-panel {
+  -webkit-backdrop-filter: blur(10px) saturate(1.18);
+  backdrop-filter: blur(10px) saturate(1.18);
+}
+.philosophy-hero-frame {
+  -webkit-backdrop-filter: blur(8px) saturate(1.1);
+  backdrop-filter: blur(8px) saturate(1.1);
+}
+.philosophy-secondary-action,
+.formula-library-search, .site-search-field, .formula-expression,
+.formula-save, .formula-copy, .formula-lab-link, .formula-filter:not(.is-active) {
+  -webkit-backdrop-filter: blur(6px) saturate(1.08);
+  backdrop-filter: blur(6px) saturate(1.08);
+}
+@media (max-width: 640px) {
+  .card, .study-path-card, .philosophy-header-panel, .philosophy-hero-frame,
+  .philosophy-secondary-action, .formula-library-search, .site-search-field,
+  .formula-expression, .formula-save, .formula-copy, .formula-lab-link,
+  .formula-filter:not(.is-active) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+.performance-lite .card, .performance-lite .study-path-card,
+.performance-lite .philosophy-header-panel, .performance-lite .philosophy-hero-frame,
+.performance-lite .philosophy-secondary-action, .performance-lite .formula-library-search,
+.performance-lite .site-search-field, .performance-lite .formula-expression,
+.performance-lite .formula-save, .performance-lite .formula-copy,
+.performance-lite .formula-lab-link, .performance-lite .formula-filter:not(.is-active) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.performance-lite .liquid-card .liquid-card-glint,
+.performance-lite .aurora::after { display: none !important; }
+.performance-lite .liquid-card,
+.performance-lite .card:hover,
+.performance-lite .study-path-card:hover { transform: none !important; }
