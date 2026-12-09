@@ -411,6 +411,13 @@ Error generating stack: `+l.message+`
   .professor-chat-form { flex-direction: column; }
   .professor-chat-submit { min-height: 2.7rem; }
 }
+@media (min-width: 900px) and (max-height: 850px) {
+  .professor-mascot-section { padding-block: clamp(1.5rem, 3vh, 2rem); }
+  .professor-shell { padding: clamp(1rem, 2vh, 1.5rem); }
+  .professor-scene { min-height: min(56rem, 84vh); perspective: 720px; }
+  .professor-figure { height: min(50rem, 78vh); min-height: min(40rem, 70vh); }
+  .professor-figure-motion { perspective: 560px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .professor-scene-orbit,
   .professor-scene-orbit::before,
