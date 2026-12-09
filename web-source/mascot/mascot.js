@@ -70,7 +70,7 @@
     ])]);
 
     /* ---- body ---- */
-    var body = layer(-40, [
+    var body = layer(-80, [
       el("path", { d: "M168 330 L232 330 L236 410 L164 410Z", fill: "#dca077" }),
       el("path", { d: "M20 520 C30 428 105 392 200 392 C295 392 370 428 380 520Z", fill: "url(#mCoat)", stroke: "#bd9958", "stroke-width": 2 }),
       el("path", { d: "M160 392 L200 462 L240 392 Z", fill: "#f3ead8" }),
@@ -87,7 +87,7 @@
     ]);
 
     /* ---- head layers ---- */
-    var hairBack = layer(-34, [
+    var hairBack = layer(-60, [
       el("g", { fill: "url(#mHair)", stroke: "#c7c5ba", "stroke-width": 1.5 }, [
         el("circle", { cx: 200, cy: 112, r: 66 }), el("circle", { cx: 120, cy: 128, r: 54 }), el("circle", { cx: 280, cy: 128, r: 54 }),
         el("circle", { cx: 76, cy: 188, r: 46 }), el("circle", { cx: 324, cy: 188, r: 46 }),
@@ -95,7 +95,7 @@
         el("ellipse", { cx: 200, cy: 190, rx: 138, ry: 100 })
       ])
     ]);
-    var ears = layer(-10, [
+    var ears = layer(-24, [
       el("ellipse", { cx: 82, cy: 252, rx: 17, ry: 30, fill: "#e6ab82" }), el("ellipse", { cx: 318, cy: 252, rx: 17, ry: 30, fill: "#e6ab82" }),
       el("ellipse", { cx: 84, cy: 254, rx: 8, ry: 17, fill: "#d18f68" }), el("ellipse", { cx: 316, cy: 254, rx: 8, ry: 17, fill: "#d18f68" })
     ]);
@@ -111,15 +111,15 @@
     var pupR = el("g", {}, [el("circle", { r: 11.5, fill: "#2b1d16" }), el("circle", { cx: -4, cy: -4.5, r: 3.6, fill: "#fff" }), el("circle", { cx: 4, cy: 4, r: 1.8, fill: "#fff", opacity: 0.7 })]);
     var lidL = el("rect", { x: 120, y: 0, width: 66, height: 52, fill: SKIN });
     var lidR = el("rect", { x: 214, y: 0, width: 66, height: 52, fill: SKIN });
-    var eyes = layer(14, [
+    var eyes = layer(25, [
       el("ellipse", { cx: 153, cy: 238, rx: 21, ry: 24, fill: "#fff" }), el("ellipse", { cx: 247, cy: 238, rx: 21, ry: 24, fill: "#fff" }),
       el("g", { "clip-path": "url(#mClipL)" }, [pupL, lidL]), el("g", { "clip-path": "url(#mClipR)" }, [pupR, lidR])
     ]);
     var browL = el("path", { d: "M120 200 Q152 182 186 198", fill: "none", stroke: "#c7c5ba", "stroke-width": 13, "stroke-linecap": "round" });
     var browR = el("path", { d: "M214 198 Q248 182 280 200", fill: "none", stroke: "#c7c5ba", "stroke-width": 13, "stroke-linecap": "round" });
-    var brows = layer(22, [browL, browR]);
+    var brows = layer(34, [browL, browR]);
     var glint = el("path", { d: "M128 222 Q136 212 148 210 M222 222 Q230 212 242 210", fill: "none", stroke: "#fff", "stroke-width": 4, "stroke-linecap": "round", opacity: 0.8 });
-    var glasses = layer(28, [
+    var glasses = layer(52, [
       el("circle", { cx: 153, cy: 238, r: 38, fill: "url(#mGlass)", stroke: "#b38a4a", "stroke-width": 4.5 }),
       el("circle", { cx: 247, cy: 238, r: 38, fill: "url(#mGlass)", stroke: "#b38a4a", "stroke-width": 4.5 }),
       el("path", { d: "M190 232 Q200 224 210 232", fill: "none", stroke: "#b38a4a", "stroke-width": 4.5, "stroke-linecap": "round" }),
@@ -127,8 +127,8 @@
       glint
     ]);
     var mouthPath = el("path", { d: "", fill: "#7a2e35", stroke: "#7a2e35", "stroke-width": 4, "stroke-linecap": "round", "stroke-linejoin": "round" });
-    var mouth = layer(30, [mouthPath]);
-    var nose = layer(36, [
+    var mouth = layer(45, [mouthPath]);
+    var nose = layer(64, [
       el("ellipse", { cx: 200, cy: 280, rx: 19, ry: 16, fill: "#e8a47c" }),
       el("ellipse", { cx: 195, cy: 274, rx: 7, ry: 5, fill: "#f6c9a8", opacity: 0.9 }),
       el("circle", { cx: 192, cy: 288, r: 2.2, fill: "#b9704d", opacity: 0.6 }), el("circle", { cx: 208, cy: 288, r: 2.2, fill: "#b9704d", opacity: 0.6 })
@@ -140,9 +140,9 @@
       }),
       el("path", { d: "M200 300 L200 318", stroke: "#b38a4a", "stroke-width": 2 })
     ]);
-    var stacheL = layer(42, [stache]);
+    var stacheL = layer(70, [stache]);
 
-    var hairFront = layer(24, [
+    var hairFront = layer(38, [
       el("path", { d: "M92 190 C80 120 140 96 200 100 C260 96 320 120 308 190 C296 150 262 128 200 128 C138 128 104 150 92 190Z", fill: "url(#mHair)", stroke: "#c7c5ba", "stroke-width": 1.5 }),
       tuft(120, 124, -38, 86, 20), tuft(160, 112, -16, 100, 22), tuft(205, 106, 4, 108, 24), tuft(250, 112, 20, 98, 22), tuft(290, 126, 42, 84, 20),
       tuft(98, 168, -66, 70, 18), tuft(304, 170, 68, 70, 18), tuft(70, 220, -88, 56, 15), tuft(330, 222, 90, 56, 15)
@@ -168,16 +168,16 @@
   function startAvatarMotion(stage,m){
     var yaw=new MotionSpring(150,15),pitch=new MotionSpring(150,15),hop=new MotionSpring(260,13),hair=new MotionSpring(90,5),smile=new MotionSpring(80,14),surprise=new MotionSpring(200,12),gazeX=new MotionSpring(260,28),gazeY=new MotionSpring(260,28),expression=new MotionSpring(58,13);
     var look={x:0,y:0},lastMove=0,last=0,prevYaw=0,blink=0,blinkAt=performance.now()/1000+1.7,blinkTime=-1,talkingUntil=0,raf=0,visible=true,expressionTimer=0;
-    function fit(){var scale=Math.min(1,stage.clientWidth/410,stage.clientHeight/530);stage.style.setProperty("--mascot-scale",scale.toFixed(3));}
+    function fit(){var scale=Math.min(1.45,stage.clientWidth/410,stage.clientHeight/530);stage.style.setProperty("--mascot-scale",scale.toFixed(3));}
     fit();window.addEventListener("resize",fit);
     function aimPointer(event){if(reduce)return;var bounds=stage.getBoundingClientRect(),cx=bounds.left+bounds.width*.5,cy=bounds.top+bounds.height*.4;look.x=avatarClamp((event.clientX-cx)/Math.max(320,bounds.width*.84),-1,1);look.y=avatarClamp((event.clientY-cy)/Math.max(260,bounds.height*.62),-1,1);lastMove=performance.now()/1000;}
     window.addEventListener("pointermove",aimPointer,{passive:true});window.addEventListener("pointerdown",aimPointer,{passive:true});
     function mouthD(grin,open){
 var w=20+grin*5,y=345,curve=6+grin*14;if(open>.05){var h=6+open*20;return "M"+(200-w)+" "+y+" Q200 "+(y+curve*.4)+" "+(200+w)+" "+y+" Q200 "+(y+h*1.6+curve)+" "+(200-w)+" "+y+"Z";}return "M"+(200-w)+" "+y+" Q200 "+(y+curve)+" "+(200+w)+" "+y;}
-    function frame(now){raf=0;if(!visible||document.hidden)return;var t=now/1000,dt=last?Math.min(.033,t-last):.016;last=t;var idle=reduce||t-lastMove>3.2,tx=look.x,ty=look.y;if(idle){tx=reduce?0:Math.sin(t*.55)*.55;ty=reduce?0:Math.sin(t*.37+1)*.25;}yaw.t=tx*30;pitch.t=-ty*17;
+    function frame(now){raf=0;if(!visible||document.hidden)return;var t=now/1000,dt=last?Math.min(.033,t-last):.016;last=t;var idle=reduce||t-lastMove>3.2,tx=look.x,ty=look.y;if(idle){tx=reduce?0:Math.sin(t*.55)*.55;ty=reduce?0:Math.sin(t*.37+1)*.25;}yaw.t=tx*42;pitch.t=-ty*25;
       gazeX.t=(idle?tx:look.x)*9;gazeY.t=(idle?ty:look.y)*7;var sub=2,h=dt/sub;for(var i=0;i<sub;i++){yaw.step(h);pitch.step(h);hop.t=0;hop.step(h);smile.step(h);surprise.step(h);gazeX.step(h);gazeY.step(h);expression.step(h);}var velocity=(yaw.x-prevYaw)/Math.max(dt,.001);prevYaw=yaw.x;hair.t=-velocity*.35;for(i=0;i<sub;i++)hair.step(h);hair.x=avatarClamp(hair.x,-22,22);
       var breathe=reduce?0:Math.sin(t*1.8)*.5+.5;m.head.style.transform="translateY("+(hop.x*.1-breathe*2).toFixed(2)+"px) rotateY("+yaw.x.toFixed(2)+"deg) rotateX("+pitch.x.toFixed(2)+"deg) rotateZ("+(yaw.x*-.12).toFixed(2)+"deg)";m.body.style.transform="translateX("+(yaw.x*.5).toFixed(2)+"px) rotateY("+(yaw.x*.22).toFixed(2)+"deg) scaleY("+(1+breathe*.008).toFixed(4)+")";
-      var surpriseLevel=avatarClamp(surprise.x*3.5,0,1),happy=avatarClamp(smile.x,0,1),mood=avatarClamp(expression.x,-1,1),ex=(yaw.x/30)*3+gazeX.x,ey=(-pitch.x/17)*2+gazeY.x;ex=avatarClamp(ex,-11,11);ey=avatarClamp(ey,-8,8);var pupilScale=1-surpriseLevel*.18;
+      var surpriseLevel=avatarClamp(surprise.x*3.5,0,1),happy=avatarClamp(smile.x,0,1),mood=avatarClamp(expression.x,-1,1),ex=(yaw.x/42)*3+gazeX.x,ey=(-pitch.x/25)*2+gazeY.x;ex=avatarClamp(ex,-11,11);ey=avatarClamp(ey,-8,8);var pupilScale=1-surpriseLevel*.18;
       m.pupL.setAttribute("transform","translate("+(154.5+ex).toFixed(2)+" "+(238+ey).toFixed(2)+") scale("+pupilScale.toFixed(3)+")");m.pupR.setAttribute("transform","translate("+(245.5+ex).toFixed(2)+" "+(238+ey).toFixed(2)+") scale("+pupilScale.toFixed(3)+")");
       if(!reduce){if(blinkTime<0&&t>blinkAt)blinkTime=0;if(blinkTime>=0){blinkTime+=dt;var bp=blinkTime/.16;blink=bp<1?bp:Math.max(0,2-bp);if(bp>=2){blinkTime=-1;blink=0;blinkAt=t+(Math.random()<.18?.18:2.5+Math.random()*3.5);}}}
       var lid=avatarClamp(blink+happy*.14-surpriseLevel*.5,0,1),lidTransform="translate(0 "+(213-52*(1-lid)).toFixed(2)+")";m.lidL.setAttribute("transform",lidTransform);m.lidR.setAttribute("transform",lidTransform);m.lidL.setAttribute("height",52);m.lidR.setAttribute("height",52);
@@ -221,6 +221,9 @@ var w=20+grin*5,y=345,curve=6+grin*14;if(open>.05){var h=6+open*20;return "M"+(2
     var orbit = node("span", "professor-scene-orbit");
     orbit.setAttribute("aria-hidden", "true");
     scene.appendChild(orbit);
+    var orbitDepth = node("span", "professor-scene-orbit professor-scene-orbit-depth");
+    orbitDepth.setAttribute("aria-hidden", "true");
+    scene.appendChild(orbitDepth);
 
     [["E = mc²", "formula-chip formula-chip-one"], ["F = ma", "formula-chip formula-chip-two"], ["v = fλ", "formula-chip formula-chip-three"]].forEach(function (item) {
       var chip = node("span", "professor-formula " + item[1], item[0]);
