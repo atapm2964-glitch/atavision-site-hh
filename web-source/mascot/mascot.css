@@ -157,28 +157,29 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.professor-figure-motion { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; animation: professor-idle 6.8s ease-in-out infinite; }
-.professor-avatar-mesh { position: absolute; inset: 0; display: none; width: 100%; height: 100%; filter: drop-shadow(0 22px 28px color-mix(in srgb, var(--color-brand-600) 27%, transparent)); pointer-events: none; }
-.professor-figure.has-3d-model .professor-avatar-mesh { display: block; }
-.professor-figure.has-3d-model .professor-figure-image { opacity: 0; }
+.professor-figure-motion { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transform-origin: 50% 82%; animation: professor-idle 4.8s cubic-bezier(.42,0,.58,1) infinite; will-change: transform; }
+.professor-figure::after { position: absolute; z-index: -1; right: 13%; bottom: 1.5%; left: 13%; height: 8%; border-radius: 50%; background: radial-gradient(ellipse, color-mix(in srgb, var(--color-brand-800) 48%, transparent), transparent 72%); content: ""; filter: blur(8px); animation: professor-shadow 4.8s ease-in-out infinite; }
 .professor-figure-image {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: center bottom;
-  transform: perspective(1100px) rotateY(calc(var(--look-x) * 4deg)) rotateX(calc(var(--look-y) * -2deg)) translateZ(8px);
-  transform-origin: 50% 75%;
-  filter: drop-shadow(0 22px 28px color-mix(in srgb, var(--color-brand-600) 27%, transparent));
-  transition: transform 360ms cubic-bezier(.2,.8,.2,1), filter 360ms ease;
+  transform: perspective(900px) rotateY(calc(var(--look-x) * 9deg)) rotateX(calc(var(--look-y) * -5deg)) translateZ(12px) scale(1.015);
+  transform-origin: 50% 76%;
+  filter: drop-shadow(0 20px 26px color-mix(in srgb, var(--color-brand-600) 34%, transparent));
+  transition: transform 260ms cubic-bezier(.2,.8,.2,1), filter 300ms ease;
   user-select: none;
   -webkit-user-drag: none;
 }
 .professor-figure:hover .professor-figure-image,
-.professor-figure.is-engaged .professor-figure-image { filter: drop-shadow(0 28px 36px color-mix(in srgb, var(--color-brand-600) 34%, transparent)) brightness(1.025); }
-.professor-figure.is-speaking .professor-figure-motion { animation: professor-answer 900ms ease-in-out 1; }
-@keyframes professor-idle { 0%, 100% { transform: translateY(0) rotateZ(0); } 50% { transform: translateY(-7px) rotateZ(-.35deg); } }
-@keyframes professor-answer { 0%, 100% { transform: translateY(0) rotateZ(0); } 32% { transform: translateY(-12px) rotateZ(-1.2deg); } 66% { transform: translateY(-3px) rotateZ(.7deg); } }
+.professor-figure.is-engaged .professor-figure-image { filter: drop-shadow(0 28px 36px color-mix(in srgb, var(--color-brand-600) 42%, transparent)) brightness(1.04) saturate(1.04); }
+.professor-figure.is-speaking .professor-figure-motion { animation: professor-answer 1.25s cubic-bezier(.2,.8,.25,1) 1; }
+.professor-figure.is-speaking::after { animation: professor-answer-shadow 1.25s ease-out 1; }
+@keyframes professor-idle { 0%, 100% { transform: translateY(0) rotateZ(.25deg) scale(1); } 25% { transform: translateY(-7px) rotateZ(-.45deg) scale(1.006); } 52% { transform: translateY(-15px) rotateZ(-1.15deg) scale(1.018); } 78% { transform: translateY(-5px) rotateZ(-.2deg) scale(1.008); } }
+@keyframes professor-answer { 0%, 100% { transform: translateY(0) rotateZ(0) scale(1); } 20% { transform: translateY(-18px) rotateZ(-1.8deg) scale(1.025); } 43% { transform: translateY(-28px) rotateZ(.8deg) scale(1.04); } 68% { transform: translateY(-8px) rotateZ(-.6deg) scale(1.015); } }
+@keyframes professor-shadow { 0%, 100% { transform: scaleX(1); opacity: .62; } 52% { transform: scaleX(.72); opacity: .3; } }
+@keyframes professor-answer-shadow { 0%, 100% { transform: scaleX(1); opacity: .62; } 43% { transform: scaleX(.58); opacity: .2; } }
 .professor-speech-bubble {
   position: absolute;
   z-index: 5;
@@ -260,7 +261,9 @@
 @media (prefers-reduced-motion: reduce) {
   .professor-scene-orbit::before,
   .professor-formula,
-  .professor-figure-motion { animation: none !important; }
+  .professor-figure-motion,
+  .professor-figure::after { animation: none !important; }
+  .professor-figure-motion { transform: none !important; }
   .professor-figure-image { transform: none !important; transition: none !important; }
   .professor-suggestion { transition: none !important; }
 }
