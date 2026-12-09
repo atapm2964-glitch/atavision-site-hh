@@ -528,6 +528,13 @@ Dark theme; activate for System
         self.assertIn("--ambient-pointer", css)
         self.assertIn("translate: 0 var(--glass-scroll-c", css)
 
+    def test_only_arabic_and_basic_latin_font_subsets_are_bundled(self):
+        fonts = (ROOT / "web-source/src/fonts.css").read_text(encoding="utf-8")
+        self.assertIn("vazirmatn-arabic-wght-normal.woff2", fonts)
+        self.assertIn("vazirmatn-latin-wght-normal.woff2", fonts)
+        self.assertNotIn("latin-ext", fonts)
+        self.assertEqual(fonts.count("@font-face"), 2)
+
     def test_class_names_do_not_ship_the_large_tailwind_merge_runtime(self):
         helper = (ROOT / "web-source/src/utils/cn.ts").read_text(encoding="utf-8")
         package = json.loads((ROOT / "web-source/package.json").read_text(encoding="utf-8"))
