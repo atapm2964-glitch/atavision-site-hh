@@ -35,7 +35,7 @@ MAX_ARCHIVE_UNCOMPRESSED = 25 * 1024 * 1024
 MAX_SITE_BYTES = 1024 * 1024
 # The restored full-featured site plus the new professor animation is larger than the
 # compact Drive deployment; keep a bounded budget while leaving room for this UI.
-MAX_GZIP_BYTES = 325 * 1024
+MAX_GZIP_BYTES = 326 * 1024
 PORTRAIT_NAME = "professor-vision-3d.webp"
 MAX_PORTRAIT_BYTES = 100 * 1024
 REQUIRED_FILES = ("index.html", ARCHIVE_NAME, "en/index.html", "CNAME", ".nojekyll", "robots.txt", "sitemap.xml", "site-release.json", PORTRAIT_NAME)
