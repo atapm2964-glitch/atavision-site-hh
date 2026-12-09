@@ -6,8 +6,6 @@ import { Counter } from "./ui";
 import { faDigits, formulas, VERSION } from "../data";
 import { isEnglish, tr } from "../utils/i18n";
 
-const portraitDepthLayers = Array.from({ length: 12 }, (_, index) => index);
-
 function EinsteinPortrait() {
   const reduceMotion = useReducedMotion();
   const pointerX = useMotionValue(0);
@@ -49,23 +47,10 @@ function EinsteinPortrait() {
       <span className="philosophy-art-glow" aria-hidden="true" />
       <span className="philosophy-orbit" aria-hidden="true" />
       <span className="philosophy-orbit philosophy-orbit-two" aria-hidden="true" />
-      {equations.map(({ className, text, delay }) => (
-        <mComponent.span
-          key={className}
-          className={`philosophy-equation ${className}`}
-          aria-hidden="true"
-          initial={reduceMotion ? false : { opacity: 0, y: 12, scale: 0.92 }}
-          animate={reduceMotion
-            ? { opacity: 0.82, y: 0, scale: 1 }
-            : { opacity: [0.62, 1, 0.62], y: [0, -7, 0], scale: [0.96, 1, 0.96] }}
-          transition={reduceMotion ? { duration: 0.01 } : {
-            opacity: { duration: 5.6, repeat: Infinity, delay, ease: "easeInOut" },
-            y: { duration: 5.6, repeat: Infinity, delay, ease: "easeInOut" },
-            scale: { duration: 5.6, repeat: Infinity, delay, ease: "easeInOut" },
-          }}
-        >
+      {equations.map(({ className, text }) => (
+        <span key={className} className={`philosophy-equation ${className}`} aria-hidden="true">
           {text}
-        </mComponent.span>
+        </span>
       ))}
       <mComponent.div
         className="einstein-portrait-wrap"
@@ -79,34 +64,7 @@ function EinsteinPortrait() {
           willChange: reduceMotion ? "auto" : "transform",
         }}
       >
-        <mComponent.div
-          className="einstein-idle-motion"
-          animate={reduceMotion
-            ? { rotateX: 0, rotateY: 0, y: 0 }
-            : { rotateY: [-1.6, 1.6, -1.6], rotateX: [0.45, -0.45, 0.45], y: [0, -1.8, 0] }}
-          transition={reduceMotion ? { duration: 0.01 } : {
-            rotateX: { duration: 17, repeat: Infinity, ease: "easeInOut" },
-            rotateY: { duration: 19, repeat: Infinity, ease: "easeInOut" },
-            y: { duration: 11, repeat: Infinity, ease: "easeInOut" },
-          }}
-          style={{ transformStyle: "preserve-3d", willChange: reduceMotion ? "auto" : "transform" }}
-        >
-          <div className="einstein-depth-stack" aria-hidden="true">
-            {portraitDepthLayers.map((index) => (
-              <img
-                key={index}
-                className="einstein-depth-layer"
-                src={einsteinPortrait}
-                alt=""
-                draggable={false}
-                decoding="async"
-                style={{
-                  transform: `translate3d(${index * 0.22}px, ${index * 0.28}px, ${-index * 1.15}px)`,
-                  filter: `brightness(${0.48 + index * 0.036}) sepia(0.18) saturate(1.08)`,
-                }}
-              />
-            ))}
-          </div>
+        <div className="einstein-idle-motion" style={{ transformStyle: "preserve-3d" }}>
           <div className="einstein-portrait-front" style={{ "--einstein-mask": `url("${einsteinPortrait}")` } as CSSProperties}>
             <mComponent.img
               className="philosophy-portrait"
@@ -116,19 +74,12 @@ function EinsteinPortrait() {
               draggable={false}
               decoding="async"
               initial={reduceMotion ? false : { opacity: 0, y: 16, scale: 0.97, rotate: -1.1 }}
-              animate={reduceMotion
-                ? { opacity: 1, y: 0, scale: 1, rotate: 0 }
-                : { opacity: 1, y: [0, -2, 0], scale: [1, 1.009, 1], rotate: [0, 0.16, 0] }}
-              transition={reduceMotion ? { duration: 0.01 } : {
-                opacity: { duration: 1, ease: [0.22, 1, 0.36, 1] },
-                y: { duration: 10, repeat: Infinity, ease: "easeInOut" },
-                scale: { duration: 10, repeat: Infinity, ease: "easeInOut" },
-                rotate: { duration: 12, repeat: Infinity, ease: "easeInOut" },
-              }}
-              style={{ transformOrigin: "50% 55%", willChange: reduceMotion ? "auto" : "transform" }}
+              animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
+              transition={{ duration: reduceMotion ? 0.01 : 0.7, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transformOrigin: "50% 55%" }}
             />
           </div>
-        </mComponent.div>
+        </div>
       </mComponent.div>
     </div>
   );
@@ -160,8 +111,6 @@ function PhonePreview() {
       <mComponent.div
         className="phone-float"
         style={{ rotateY: reduceMotion ? 0 : rotateY, rotateX: reduceMotion ? 0 : rotateX, transformStyle: "preserve-3d" }}
-        animate={reduceMotion ? { y: 0 } : { y: [0, -5, 0] }}
-        transition={{ duration: 6.5, repeat: reduceMotion ? 0 : Infinity, ease: "easeInOut" }}
       >
         <div className="philosophy-phone-shell">
           <div className="phone-camera" aria-hidden="true" />

@@ -461,18 +461,20 @@ Dark theme; activate for System
         self.assertNotIn('fetch(', source)
         self.assertNotIn('XMLHttpRequest', source)
 
-    def test_einstein_portrait_uses_extruded_3d_layers_spring_parallax_and_lighting(self):
+    def test_einstein_hero_keeps_pointer_parallax_without_duplicate_layers_or_idle_loops(self):
         hero = (ROOT / "web-source/src/components/Hero.tsx").read_text(encoding="utf-8")
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         self.assertIn("useSpring(pointerX", hero)
-        self.assertIn("Array.from({ length: 12 }", hero)
-        self.assertIn("translate3d(${index * 0.22}px", hero)
+        self.assertEqual(hero.count("src={einsteinPortrait}"), 1)
+        self.assertNotIn("portraitDepthLayers", hero)
+        self.assertNotIn("repeat: Infinity", hero)
         self.assertIn('style.setProperty("--light-x"', hero)
         self.assertIn('style={{ "--einstein-mask":', hero)
         self.assertIn('event.pointerType !== "mouse"', hero)
         self.assertIn("rotateY: reduceMotion ? 0 : rotateY", hero)
-        self.assertIn("y: [0, -2, 0]", hero)
-        self.assertIn(".einstein-depth-layer", css)
+        self.assertNotIn(".einstein-depth-layer", css)
+        self.assertNotIn("phone-chip-drift", css)
+        self.assertNotIn("phone-sample-float", css)
         self.assertIn("radial-gradient(ellipse at var(--light-x", css)
 
     def test_section_status_accents_stay_in_the_burgundy_parchment_palette(self):
