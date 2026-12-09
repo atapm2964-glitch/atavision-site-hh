@@ -1,10 +1,10 @@
 (function () {
   "use strict";
 
+  var NS = "http://www.w3.org/2000/svg";
   var fa = !/^\/en(?:\/|$)/.test(window.location.pathname);
   var motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   var reduce = !!(motionQuery && motionQuery.matches);
-  var portrait = "/professor-vision-3d.webp";
   var lastIntent = "welcome";
   var messageId = 0;
 
@@ -25,10 +25,176 @@
       .replace(/\u200c/g, " ").replace(/\s+/g, " ").trim();
   }
 
+  function el(tag, attrs, kids) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    (kids || []).forEach(function (c) { n.appendChild(c); });
+    return n;
+  }
+  function div(cls, text) {
+    var d = document.createElement("div");
+    d.className = cls;
+    if (text) d.textContent = text;
+    return d;
+  }
+  function stop(o, c, off) { return el("stop", { offset: off, "stop-color": c }); }
+  function grad(id, type, attrs, stops) {
+    return el(type, Object.assign({ id: id }, attrs), stops.map(function (s) { return stop(0, s[1], s[0]); }));
+  }
+  function layer(z, kids) {
+    var s = el("svg", { viewBox: "0 0 400 520", width: 400, height: 520, "class": "mascot-layer", "aria-hidden": "true" }, kids);
+    s.style.transform = "translateZ(" + z + "px)";
+    return s;
+  }
+
+  var SKIN = "#f0c29b";
+  var tufts = [];
+  function tuft(x, y, base, len, wid, fill) {
+    var g = el("g", {}, [el("path", {
+      d: "M0 0 C " + -wid + " " + -len * 0.35 + " " + -wid * 0.7 + " " + -len * 0.75 + " 0 " + -len +
+         " C " + wid * 0.7 + " " + -len * 0.75 + " " + wid + " " + -len * 0.35 + " 0 0Z",
+      fill: fill || "url(#mHair)", stroke: "#c7c5ba", "stroke-width": 1.5, "stroke-linejoin": "round"
+    })]);
+    tufts.push({ g: g, x: x, y: y, base: base, amp: 0.6 + Math.random() * 0.9, ph: Math.random() * 6.28 });
+    return g;
+  }
+
+  function buildAnimatedAvatar() {
+    var defs = el("svg", { width: 0, height: 0, style: "position:absolute", "aria-hidden": "true" }, [el("defs", {}, [
+      grad("mSkin", "radialGradient", { cx: "50%", cy: "42%", r: "62%" }, [[0, "#f8d6b6"], [0.7, "#f0c29b"], [1, "#dca077"]]),
+      grad("mHair", "linearGradient", { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, "#ffffff"], [1, "#d9dff0"]]),
+      grad("mCoat", "linearGradient", { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, "#7a263b"], [1, "#3a1020"]]),
+      grad("mGlass", "linearGradient", { x1: 0, y1: 0, x2: 1, y2: 1 }, [[0, "rgba(250,232,196,.42)"], [1, "rgba(180,137,69,.12)"]]),
+      el("clipPath", { id: "mClipL" }, [el("ellipse", { cx: 153, cy: 238, rx: 21, ry: 24 })]),
+      el("clipPath", { id: "mClipR" }, [el("ellipse", { cx: 247, cy: 238, rx: 21, ry: 24 })])
+    ])]);
+
+    /* ---- body ---- */
+    var body = layer(-40, [
+      el("path", { d: "M168 330 L232 330 L236 410 L164 410Z", fill: "#dca077" }),
+      el("path", { d: "M20 520 C30 428 105 392 200 392 C295 392 370 428 380 520Z", fill: "url(#mCoat)", stroke: "#bd9958", "stroke-width": 2 }),
+      el("path", { d: "M160 392 L200 462 L240 392 Z", fill: "#f3ead8" }),
+      el("path", { d: "M160 392 L112 440 L158 470 L190 430Z", fill: "#f6eedf", stroke: "#bd9958", "stroke-width": 2, "stroke-linejoin": "round" }),
+      el("path", { d: "M240 392 L288 440 L242 470 L210 430Z", fill: "#f6eedf", stroke: "#bd9958", "stroke-width": 2, "stroke-linejoin": "round" }),
+      el("rect", { x: 262, y: 470, width: 64, height: 50, rx: 8, fill: "#491526", stroke: "#bd9958", "stroke-width": 2 }),
+      el("rect", { x: 284, y: 452, width: 6, height: 30, rx: 3, fill: "#c4a064" }),
+      el("rect", { x: 296, y: 456, width: 6, height: 26, rx: 3, fill: "#ead9b7" }),
+      el("g", { transform: "translate(200 420)" }, [
+        el("path", { d: "M0 0 L-38 -18 L-38 18Z", fill: "#c4a064" }),
+        el("path", { d: "M0 0 L38 -18 L38 18Z", fill: "#5a162a" }),
+        el("rect", { x: -9, y: -10, width: 18, height: 20, rx: 6, fill: "#d6b776" })
+      ])
+    ]);
+
+    /* ---- head layers ---- */
+    var hairBack = layer(-34, [
+      el("g", { fill: "url(#mHair)", stroke: "#c7c5ba", "stroke-width": 1.5 }, [
+        el("circle", { cx: 200, cy: 112, r: 66 }), el("circle", { cx: 120, cy: 128, r: 54 }), el("circle", { cx: 280, cy: 128, r: 54 }),
+        el("circle", { cx: 76, cy: 188, r: 46 }), el("circle", { cx: 324, cy: 188, r: 46 }),
+        el("circle", { cx: 66, cy: 252, r: 34 }), el("circle", { cx: 334, cy: 252, r: 34 }),
+        el("ellipse", { cx: 200, cy: 190, rx: 138, ry: 100 })
+      ])
+    ]);
+    var ears = layer(-10, [
+      el("ellipse", { cx: 82, cy: 252, rx: 17, ry: 30, fill: "#e6ab82" }), el("ellipse", { cx: 318, cy: 252, rx: 17, ry: 30, fill: "#e6ab82" }),
+      el("ellipse", { cx: 84, cy: 254, rx: 8, ry: 17, fill: "#d18f68" }), el("ellipse", { cx: 316, cy: 254, rx: 8, ry: 17, fill: "#d18f68" })
+    ]);
+    var face = layer(0, [
+      el("path", { d: "M200 108 C285 108 322 178 320 250 C318 330 268 382 200 382 C132 382 82 330 80 250 C78 178 115 108 200 108Z", fill: "url(#mSkin)" }),
+      el("g", { fill: "none", stroke: "#b97955", "stroke-width": 3, "stroke-linecap": "round", opacity: 0.28 }, [
+        el("path", { d: "M138 162 Q200 148 262 162" }), el("path", { d: "M146 176 Q200 164 254 176" })
+      ]),
+      el("circle", { cx: 118, cy: 296, r: 24, fill: "#f08a8a", opacity: 0.32 }), el("circle", { cx: 282, cy: 296, r: 24, fill: "#f08a8a", opacity: 0.32 })
+    ]);
+
+    var pupL = el("g", {}, [el("circle", { r: 11.5, fill: "#2b1d16" }), el("circle", { cx: -4, cy: -4.5, r: 3.6, fill: "#fff" }), el("circle", { cx: 4, cy: 4, r: 1.8, fill: "#fff", opacity: 0.7 })]);
+    var pupR = el("g", {}, [el("circle", { r: 11.5, fill: "#2b1d16" }), el("circle", { cx: -4, cy: -4.5, r: 3.6, fill: "#fff" }), el("circle", { cx: 4, cy: 4, r: 1.8, fill: "#fff", opacity: 0.7 })]);
+    var lidL = el("rect", { x: 120, y: 0, width: 66, height: 52, fill: SKIN });
+    var lidR = el("rect", { x: 214, y: 0, width: 66, height: 52, fill: SKIN });
+    var eyes = layer(14, [
+      el("ellipse", { cx: 153, cy: 238, rx: 21, ry: 24, fill: "#fff" }), el("ellipse", { cx: 247, cy: 238, rx: 21, ry: 24, fill: "#fff" }),
+      el("g", { "clip-path": "url(#mClipL)" }, [pupL, lidL]), el("g", { "clip-path": "url(#mClipR)" }, [pupR, lidR])
+    ]);
+    var browL = el("path", { d: "M120 200 Q152 182 186 198", fill: "none", stroke: "#c7c5ba", "stroke-width": 13, "stroke-linecap": "round" });
+    var browR = el("path", { d: "M214 198 Q248 182 280 200", fill: "none", stroke: "#c7c5ba", "stroke-width": 13, "stroke-linecap": "round" });
+    var brows = layer(22, [browL, browR]);
+    var glasses = layer(28, [
+      el("circle", { cx: 153, cy: 238, r: 38, fill: "url(#mGlass)", stroke: "#b38a4a", "stroke-width": 4.5 }),
+      el("circle", { cx: 247, cy: 238, r: 38, fill: "url(#mGlass)", stroke: "#b38a4a", "stroke-width": 4.5 }),
+      el("path", { d: "M190 232 Q200 224 210 232", fill: "none", stroke: "#b38a4a", "stroke-width": 4.5, "stroke-linecap": "round" }),
+      el("path", { d: "M116 230 L86 224 M284 230 L314 224", stroke: "#b38a4a", "stroke-width": 4, "stroke-linecap": "round" }),
+      el("path", { d: "M128 222 Q136 212 148 210 M222 222 Q230 212 242 210", fill: "none", stroke: "#fff", "stroke-width": 4, "stroke-linecap": "round", opacity: 0.8 })
+    ]);
+    var mouthPath = el("path", { d: "", fill: "#7a2e35", stroke: "#7a2e35", "stroke-width": 4, "stroke-linecap": "round", "stroke-linejoin": "round" });
+    var mouth = layer(30, [mouthPath]);
+    var nose = layer(36, [
+      el("ellipse", { cx: 200, cy: 280, rx: 19, ry: 16, fill: "#e8a47c" }),
+      el("ellipse", { cx: 195, cy: 274, rx: 7, ry: 5, fill: "#f6c9a8", opacity: 0.9 }),
+      el("circle", { cx: 192, cy: 288, r: 2.2, fill: "#b9704d", opacity: 0.6 }), el("circle", { cx: 208, cy: 288, r: 2.2, fill: "#b9704d", opacity: 0.6 })
+    ]);
+    var stache = el("g", {}, [
+      el("path", {
+        d: "M200 298 C182 288 150 292 128 308 C108 322 116 342 140 334 C160 327 180 320 200 320 C220 320 240 327 260 334 C284 342 292 322 272 308 C250 292 218 288 200 298Z",
+        fill: "url(#mHair)", stroke: "#c7c5ba", "stroke-width": 2
+      }),
+      el("path", { d: "M200 300 L200 318", stroke: "#b38a4a", "stroke-width": 2 })
+    ]);
+    var stacheL = layer(42, [stache]);
+
+    var hairFront = layer(24, [
+      el("path", { d: "M92 190 C80 120 140 96 200 100 C260 96 320 120 308 190 C296 150 262 128 200 128 C138 128 104 150 92 190Z", fill: "url(#mHair)", stroke: "#c7c5ba", "stroke-width": 1.5 }),
+      tuft(120, 124, -38, 86, 20), tuft(160, 112, -16, 100, 22), tuft(205, 106, 4, 108, 24), tuft(250, 112, 20, 98, 22), tuft(290, 126, 42, 84, 20),
+      tuft(98, 168, -66, 70, 18), tuft(304, 170, 68, 70, 18), tuft(70, 220, -88, 56, 15), tuft(330, 222, 90, 56, 15)
+    ]);
+    tufts.forEach(function (t) { t.g.setAttribute("transform", "translate(" + t.x + " " + t.y + ") rotate(" + t.base + ")"); });
+
+    var head = div("mascot-head");
+    [hairBack, ears, face, eyes, brows, glasses, mouth, nose, stacheL, hairFront].forEach(function (l) { head.appendChild(l); });
+    var bodyWrap = div("mascot-body");
+    bodyWrap.appendChild(body);
+
+    var ch = div("mascot-char");
+    ch.setAttribute("aria-hidden", "true");
+    ch.appendChild(defs);
+    ch.appendChild(bodyWrap);
+    ch.appendChild(head);
+    return { char: ch, head: head, body: bodyWrap, pupL: pupL, pupR: pupR, lidL: lidL, lidR: lidR, browL: browL, browR: browR, mouth: mouthPath, stache: stache, tufts: tufts };
+  }
+
+  function MotionSpring(stiffness, damping) { this.k=stiffness; this.c=damping; this.x=0; this.v=0; this.t=0; }
+  MotionSpring.prototype.step=function(dt){var a=this.k*(this.t-this.x)-this.c*this.v;this.v+=a*dt;this.x+=this.v*dt;return this.x;};
+  function avatarClamp(v,a,b){return Math.max(a,Math.min(b,v));}
+  function startAvatarMotion(stage,m){
+    var yaw=new MotionSpring(150,15),pitch=new MotionSpring(150,15),hop=new MotionSpring(260,13),hair=new MotionSpring(90,5),smile=new MotionSpring(80,14),surprise=new MotionSpring(200,12);
+    var look={x:0,y:0},lastMove=0,last=0,prevYaw=0,blink=0,blinkAt=performance.now()/1000+1.7,blinkTime=-1,talkingUntil=0,raf=0,visible=true;
+    function fit(){var scale=Math.min(1,stage.clientWidth/410,stage.clientHeight/530);stage.style.setProperty("--mascot-scale",scale.toFixed(3));}
+    fit();window.addEventListener("resize",fit);
+    function mouthD(grin,open){var w=20+grin*5,y=345,curve=6+grin*14;if(open>.05){var h=6+open*20;return "M"+(200-w)+" "+y+" Q200 "+(y+curve*.4)+" "+(200+w)+" "+y+" Q200 "+(y+h*1.6+curve)+" "+(200-w)+" "+y+"Z";}return "M"+(200-w)+" "+y+" Q200 "+(y+curve)+" "+(200+w)+" "+y;}
+    function frame(now){raf=0;if(!visible||document.hidden)return;var t=now/1000,dt=last?Math.min(.033,t-last):.016;last=t;var idle=reduce||t-lastMove>3.2,tx=look.x,ty=look.y;if(idle){tx=reduce?0:Math.sin(t*.55)*.55;ty=reduce?0:Math.sin(t*.37+1)*.25;}yaw.t=tx*30;pitch.t=-ty*17;
+      var sub=2,h=dt/sub;for(var i=0;i<sub;i++){yaw.step(h);pitch.step(h);hop.t=0;hop.step(h);smile.step(h);surprise.step(h);}var velocity=(yaw.x-prevYaw)/Math.max(dt,.001);prevYaw=yaw.x;hair.t=-velocity*.35;for(i=0;i<sub;i++)hair.step(h);hair.x=avatarClamp(hair.x,-22,22);
+      var breathe=reduce?0:Math.sin(t*1.8)*.5+.5;m.head.style.transform="translateY("+(hop.x*.1-breathe*2).toFixed(2)+"px) rotateY("+yaw.x.toFixed(2)+"deg) rotateX("+pitch.x.toFixed(2)+"deg) rotateZ("+(yaw.x*-.12).toFixed(2)+"deg)";m.body.style.transform="translateX("+(yaw.x*.5).toFixed(2)+"px) rotateY("+(yaw.x*.22).toFixed(2)+"deg) scaleY("+(1+breathe*.008).toFixed(4)+")";
+      var surpriseLevel=avatarClamp(surprise.x*3.5,0,1),happy=avatarClamp(smile.x,0,1),ex=(yaw.x/30)*6+look.x*5*(idle?0:1),ey=(-pitch.x/17)*4+look.y*3*(idle?0:1);if(idle){ex=(yaw.x/30)*8;ey=(-pitch.x/17)*5;}ex=avatarClamp(ex,-9,9);ey=avatarClamp(ey,-7,7);var pupilScale=1-surpriseLevel*.18;
+      m.pupL.setAttribute("transform","translate("+(154.5+ex).toFixed(2)+" "+(238+ey).toFixed(2)+") scale("+pupilScale.toFixed(3)+")");m.pupR.setAttribute("transform","translate("+(245.5+ex).toFixed(2)+" "+(238+ey).toFixed(2)+") scale("+pupilScale.toFixed(3)+")");
+      if(!reduce){if(blinkTime<0&&t>blinkAt)blinkTime=0;if(blinkTime>=0){blinkTime+=dt;var bp=blinkTime/.16;blink=bp<1?bp:Math.max(0,2-bp);if(bp>=2){blinkTime=-1;blink=0;blinkAt=t+2.5+Math.random()*3.5;}}}
+      var lid=avatarClamp(blink+happy*.14-surpriseLevel*.5,0,1),lidTransform="translate(0 "+(213-52*(1-lid)).toFixed(2)+")";m.lidL.setAttribute("transform",lidTransform);m.lidR.setAttribute("transform",lidTransform);m.lidL.setAttribute("height",52);m.lidR.setAttribute("height",52);
+      var brow=-surpriseLevel*12-happy*3+(ey<0?ey*.8:0);m.browL.setAttribute("transform","translate(0 "+brow.toFixed(2)+") rotate("+(-happy*4-surpriseLevel*6)+" 152 196)");m.browR.setAttribute("transform","translate(0 "+brow.toFixed(2)+") rotate("+(happy*4+surpriseLevel*6)+" 248 196)");
+      var talking=!reduce&&now<talkingUntil?Math.max(0,Math.sin(now*.018))*.82:surpriseLevel*.22;m.mouth.setAttribute("d",mouthD(.35+happy*.65,talking));m.stache.setAttribute("transform","translate(0 "+(surpriseLevel*3).toFixed(2)+")");
+      for(i=0;i<m.tufts.length;i++){var tuft=m.tufts[i],angle=reduce?tuft.base:tuft.base+hair.x*tuft.amp+Math.sin(t*1.6+tuft.ph)*2.2+surpriseLevel*tuft.base*.35;tuft.g.setAttribute("transform","translate("+tuft.x+" "+tuft.y+") rotate("+angle.toFixed(2)+")");}
+      if(!reduce)raf=window.requestAnimationFrame(frame);
+    }
+    function schedule(){if(!raf&&visible&&!document.hidden)raf=window.requestAnimationFrame(frame);}
+    if("IntersectionObserver" in window)new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;if(visible){last=0;if(reduce)frame(performance.now());else schedule();}else if(raf){window.cancelAnimationFrame(raf);raf=0;}}).observe(stage);
+    document.addEventListener("visibilitychange",function(){if(document.hidden){if(raf){window.cancelAnimationFrame(raf);raf=0;}}else{last=0;if(reduce)frame(performance.now());else schedule();}});
+    if(motionQuery&&motionQuery.addEventListener)motionQuery.addEventListener("change",function(event){reduce=event.matches;if(reduce&&raf){window.cancelAnimationFrame(raf);raf=0;}last=0;if(reduce)frame(performance.now());else schedule();});
+    last=0;if(reduce)frame(performance.now());else schedule();
+    return {look:function(x,y){look.x=avatarClamp(x,-1,1);look.y=avatarClamp(y,-1,1);lastMove=performance.now()/1000;if(reduce)frame(performance.now());},react:function(){if(reduce)return;surprise.v=14;surprise.t=0;surprise.x=.2;hop.v=-380;hair.v+=700;smile.t=1;window.setTimeout(function(){smile.t=0;},900);},talk:function(duration){talkingUntil=performance.now()+duration;schedule();}};
+  }
+
   function mount() {
     var target = document.getElementById("professor-mascot");
     if (!target || target.getAttribute("data-mascot")) return;
     target.setAttribute("data-mascot", "1");
+    var avatarMotion = null;
     var shell = node("div", "professor-shell");
     var intro = node("div", "professor-intro");
     intro.appendChild(node("span", "professor-kicker", copy("راهنمای تعاملی فیزیک", "YOUR PHYSICS GUIDE")));
@@ -60,18 +226,12 @@
 
     var figure = node("button", "professor-figure");
     figure.type = "button";
-    figure.setAttribute("aria-label", copy("گفتگو با پروفسور ویژن را باز کن", "Open a conversation with Professor Vision"));
+    figure.setAttribute("aria-label", copy("گفتگو با پروفسور ویژن با ظاهر آلبرت اینشتین را باز کن", "Open a conversation with Einstein-inspired Professor Vision"));
     figure.setAttribute("aria-expanded", "false");
     figure.setAttribute("aria-controls", "professor-chat");
     var figureMotion = node("span", "professor-figure-motion");
-    var image = node("img", "professor-figure-image");
-    image.src = portrait;
-    image.alt = copy("پرترهٔ واقع‌گرایانهٔ آلبرت اینشتین با لباس رسمی زرشکی پروفسور ویژن", "A realistic portrait of Albert Einstein in Professor Vision’s burgundy academic attire");
-    image.width = 800;
-    image.height = 993;
-    image.decoding = "async";
-    image.draggable = false;
-    figureMotion.appendChild(image);
+    var animatedAvatar = buildAnimatedAvatar();
+    figureMotion.appendChild(animatedAvatar.char);
     figure.appendChild(figureMotion);
     scene.appendChild(figure);
 
@@ -141,6 +301,7 @@
     shell.appendChild(scene);
     shell.appendChild(assistant);
     target.appendChild(shell);
+    avatarMotion = startAvatarMotion(figure, animatedAvatar);
 
     function openChat(focusInput) {
       assistant.hidden = false;
@@ -157,6 +318,7 @@
       figure.focus();
     }
     figure.addEventListener("click", function () {
+      if (avatarMotion) avatarMotion.react();
       if (assistant.hidden) openChat(true); else closeChat();
     });
     closeButton.addEventListener("click", closeChat);
@@ -315,6 +477,7 @@
       bubble.classList.add("is-visible");
       shell.classList.add("is-speaking");
       figure.classList.add("is-speaking");
+      if (avatarMotion) { avatarMotion.react(); avatarMotion.talk(reduce ? 0 : 1400); }
       window.setTimeout(function () { shell.classList.remove("is-speaking"); figure.classList.remove("is-speaking"); }, reduce ? 0 : 1400);
       if (requestedIntent) input.value = "";
       if (!requestedIntent) input.value = "";
@@ -348,12 +511,14 @@
       scene.style.setProperty("--look-y", (y * 2).toFixed(3));
       scene.style.setProperty("--light-x", ((x + 0.5) * 100).toFixed(1) + "%");
       scene.style.setProperty("--light-y", ((y + 0.5) * 100).toFixed(1) + "%");
+      if (avatarMotion) avatarMotion.look(x * 2, y * 2);
     });
     scene.addEventListener("pointerleave", function () {
       scene.style.setProperty("--look-x", "0");
       scene.style.setProperty("--look-y", "0");
       scene.style.setProperty("--light-x", "50%");
       scene.style.setProperty("--light-y", "40%");
+      if (avatarMotion) avatarMotion.look(0, 0);
     });
 
     var helloTimer = window.setTimeout(function () {
