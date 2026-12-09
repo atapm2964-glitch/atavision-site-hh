@@ -1,6 +1,6 @@
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { ArrowLeft, Search, X } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { Container, SectionHeading, Spot } from "./ui";
 import { chapters, fa, type Track } from "../data";
 import { cn } from "../utils/cn";
@@ -23,7 +23,6 @@ const filters: { id: "all" | Track; label: string }[] = [
 export default function Chapters() {
   const [f, setF] = useState<"all" | Track>("all");
   const [query, setQuery] = useState("");
-  const searchRef = useRef<HTMLInputElement>(null);
   const activeFilter = filters.find((filter) => filter.id === f)?.label ?? tr("همه", "All");
   const list = useMemo(() => {
     const term = normalizeSearch(query);
@@ -32,18 +31,6 @@ export default function Chapters() {
       && (!term || [chapter.grade, chapter.title, chapter.desc, chapter.formula].some((field) => normalizeSearch(field).includes(term)))
     );
   }, [f, query]);
-
-  useEffect(() => {
-    const onSearchChapter = (event: Event) => {
-      const term = (event as CustomEvent<string>).detail;
-      if (!term) return;
-      setF("all");
-      setQuery(term);
-      requestAnimationFrame(() => searchRef.current?.focus({ preventScroll: true }));
-    };
-    window.addEventListener("atavision:search-chapter", onSearchChapter);
-    return () => window.removeEventListener("atavision:search-chapter", onSearchChapter);
-  }, []);
 
   return (
     <Container id="chapters">
@@ -62,7 +49,6 @@ export default function Chapters() {
         <div className="card flex items-center gap-3 rounded-2xl px-4 py-3 focus-within:ring-2 focus-within:ring-brand-500/60">
           <Search aria-hidden="true" className="muted h-5 w-5 shrink-0" />
           <input
-            ref={searchRef}
             id="chapter-search"
             type="search"
             value={query}

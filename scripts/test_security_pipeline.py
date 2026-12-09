@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from check_inline_js import validate_authored_source, validate_inline_script
 from finalize_site import finalize_document
-from validate_site import DocumentAudit, composite_rgba_over_hex, validate_bilingual_app, validate_blank_target_rel, validate_csp, validate_english_focus_contrast, validate_displayed_download_facts, validate_lab_controls, validate_no_external_css, validate_no_remote_resources, validate_referrer_policy, validate_react_skip_link, validate_no_inline_handlers, validate_reduced_motion, validate_responsive_layout, validate_safe_url_attributes, validate_skip_link, validate_smooth_motion, validate_theme_contrast, validate_theme_modes, validate_theme_system, validate_drive_platform_links
+from validate_site import DocumentAudit, composite_rgba_over_hex, validate_bilingual_app, validate_blank_target_rel, validate_csp, validate_english_focus_contrast, validate_displayed_download_facts, validate_lab_controls, validate_no_external_css, validate_no_remote_resources, validate_referrer_policy, validate_react_skip_link, validate_no_inline_handlers, validate_reduced_motion, validate_safe_url_attributes, validate_skip_link, validate_smooth_motion, validate_theme_contrast, validate_theme_modes, validate_theme_system, validate_drive_platform_links
 
 
 class SecurityPipelineTests(unittest.TestCase):
@@ -55,13 +55,6 @@ class SecurityPipelineTests(unittest.TestCase):
         self.assertNotIn("pull-requests: write", workflow)
         self.assertIn("gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e", workflow)
 
-    def test_new_tab_links_require_noopener_and_noreferrer(self):
-        safe = self.audit('<a href="https://example.invalid" target="_blank" rel="noopener noreferrer">out</a>')
-        validate_blank_target_rel(safe, "safe.html")
-        unsafe = self.audit('<a href="https://example.invalid" target="_blank" rel="noopener">out</a>')
-        with self.assertRaisesRegex(ValueError, "noopener noreferrer"):
-            validate_blank_target_rel(unsafe, "unsafe.html")
-
     def test_codeql_and_dependabot_security_automation_is_pinned_and_least_privilege(self):
         workflow = (ROOT / ".github/workflows/codeql.yml").read_text(encoding="utf-8")
         dependabot = (ROOT / ".github/dependabot.yml").read_text(encoding="utf-8")
@@ -78,6 +71,13 @@ class SecurityPipelineTests(unittest.TestCase):
         self.assertIn("directory: /web-source", dependabot)
         self.assertIn("package-ecosystem: github-actions", dependabot)
         self.assertGreaterEqual(dependabot.count("interval: weekly"), 2)
+
+    def test_new_tab_links_require_noopener_and_noreferrer(self):
+        safe = self.audit('<a href="https://example.invalid" target="_blank" rel="noopener noreferrer">out</a>')
+        validate_blank_target_rel(safe, "safe.html")
+        unsafe = self.audit('<a href="https://example.invalid" target="_blank" rel="noopener">out</a>')
+        with self.assertRaisesRegex(ValueError, "noopener noreferrer"):
+            validate_blank_target_rel(unsafe, "unsafe.html")
 
     def test_displayed_statistics_are_stable_on_both_locales(self):
         source = (ROOT / "web-source/src/components/ui.tsx").read_text(encoding="utf-8")
@@ -167,20 +167,6 @@ tr("سرعت پویانمایی", "Animation speed");
         with self.assertRaisesRegex(ValueError, "playback-speed"):
             validate_smooth_motion(ui, app, css, lab.replace(" * speed", ""))
 
-    def test_responsive_layout_requires_mobile_hero_and_stacked_download_cards(self):
-        css = """
-        @media (max-width: 700px) { .philosophy-art { height: clamp(300px, 84vw, 390px); } }
-        @media (max-width: 420px) { .philosophy-stats div { min-width: 0; flex: 1 1 0; } }
-        """
-        header = 'className="lg:hidden" className="lg:inline-flex min-w-0" window.matchMedia("(min-width: 1024px)")'
-        download = 'className="mb-5 flex flex-col gap-3 sm:flex-row"'
-        template = '<meta name="viewport" content="width=device-width, initial-scale=1.0" />'
-        validate_responsive_layout(css, header, download, template)
-        with self.assertRaisesRegex(ValueError, "device-width viewport"):
-            validate_responsive_layout(css, header, download, '<meta name="viewport" content="initial-scale=1" />')
-        with self.assertRaisesRegex(ValueError, "Download card headings"):
-            validate_responsive_layout(css, header, "flex-col", template)
-
     def test_theme_cycle_exposes_system_light_and_dark_accessibly(self):
         app = '''export type ThemeMode = "system" | "light" | "dark";
 themeMode === "system" ? "light" : themeMode === "light" ? "dark" : "system"
@@ -202,91 +188,20 @@ Dark theme; activate for System
 
     def test_shared_visual_tokens_drive_components_and_browser_chrome(self):
         css = (
-            ":root { --theme-color: #f4eee7; --gradient-action: linear-gradient(red, blue); "
+            ":root { --theme-color: #f5f7ff; --gradient-action: linear-gradient(red, blue); "
             "--gradient-heading: linear-gradient(red, blue); --gradient-border: linear-gradient(red, blue); --shadow-action: none; } "
-            ".dark { --theme-color: #100c0d; } "
+            ".dark { --theme-color: #060914; } "
             ".btn-primary { background: var(--gradient-action); } "
             ".gradient-text { background: var(--gradient-heading); } "
             ".gborder::after { background: var(--gradient-border); }"
         )
         app = 'getPropertyValue("--theme-color")'
-        template = 'darkTheme ? "#100c0d" : "#f4eee7"'
+        template = 'darkTheme ? "#060914" : "#f5f7ff"'
         validate_theme_system(css, app, template)
         with self.assertRaisesRegex(ValueError, "browser chrome color"):
-            validate_theme_system(css.replace("#100c0d", "#000000"), app, template)
+            validate_theme_system(css.replace("#060914", "#000000"), app, template)
         with self.assertRaisesRegex(ValueError, "shared visual theme tokens"):
             validate_theme_system(css.replace("background: var(--gradient-heading)", "background: red"), app, template)
-
-    def test_command_search_is_local_accessible_and_deep_links_to_topics(self):
-        source = (ROOT / "web-source/src/components/CommandSearch.tsx").read_text(encoding="utf-8")
-        for required in (
-            "<dialog", "aria-labelledby=", "aria-describedby=", "dialog.showModal()",
-            "Ctrl K", "Search stays on this page; nothing is sent anywhere.",
-            "atavision:open-lab", "atavision:search-chapter", "ArrowDown", "ArrowUp",
-        ):
-            self.assertIn(required, source)
-        for forbidden in ("fetch(", "XMLHttpRequest", "WebSocket("):
-            self.assertNotIn(forbidden, source)
-
-    def test_projectile_model_updates_range_height_and_flight_time(self):
-        source = (ROOT / "web-source/src/components/Lab.tsx").read_text(encoding="utf-8")
-        for required in (
-            "const flightTime = 2 * speed * Math.sin(radians) / gravity;",
-            "const range = speed ** 2 * Math.sin(2 * radians) / gravity;",
-            "const peak = (speed * Math.sin(radians)) ** 2 / (2 * gravity);",
-            'id: "projectile"', "air resistance is ignored", "v₀² sin(2θ) / g",
-        ):
-            self.assertIn(required, source)
-
-    def test_pendulum_uses_small_angle_period_and_localized_gravity_choices(self):
-        lab = (ROOT / "web-source/src/components/Lab.tsx").read_text(encoding="utf-8")
-        search = (ROOT / "web-source/src/components/CommandSearch.tsx").read_text(encoding="utf-8")
-        for required in (
-            'id: "pendulum"', 'value: 1.62', 'value: 9.81', 'value: 24.79',
-            'const period = 2 * Math.PI * Math.sqrt(length / gravity);',
-            'id: "pendulum", label: tr("آونگ", "Pendulum")',
-            "The bob mass does not change the period.",
-        ):
-            self.assertIn(required, lab)
-        self.assertIn('labTab: "pendulum"', search)
-
-    def test_unit_converter_uses_base_unit_factors_and_is_searchable(self):
-        lab = (ROOT / "web-source/src/components/Lab.tsx").read_text(encoding="utf-8")
-        search = (ROOT / "web-source/src/components/CommandSearch.tsx").read_text(encoding="utf-8")
-        for required in (
-            'id: "converter"', 'id: "speed"', 'factor: 1 / 3.6',
-            'factor: 4.184', 'const result = value * from.factor / to.factor;',
-            'aria-label={tr("جابه‌جایی یکاهای مبدأ و مقصد", "Swap source and target units")}',
-        ):
-            self.assertIn(required, lab)
-        self.assertIn('labTab: "converter"', search)
-        self.assertIn("Physics unit converter", search)
-
-    def test_learning_dashboard_keeps_daily_goals_local_and_bilingual(self):
-        source = (ROOT / "web-source/src/components/LearningDashboard.tsx").read_text(encoding="utf-8")
-        for required in (
-            'const storageKey = "atavision-study-log-v1"',
-            "window.localStorage.setItem(storageKey, JSON.stringify(log))",
-            'id: "formula"', 'id: "model"', 'id: "practice"',
-            'id="progress"', "YOUR LEARNING CHECK-IN", "رد پای یادگیری تو",
-            "This progress is stored on this device and is never sent to a server.",
-        ):
-            self.assertIn(required, source)
-        app = (ROOT / "web-source/src/App.tsx").read_text(encoding="utf-8")
-        search = (ROOT / "web-source/src/components/CommandSearch.tsx").read_text(encoding="utf-8")
-        self.assertIn('<LearningDashboard />', app)
-        self.assertIn('id: "progress"', search)
-        self.assertIn('href: "#progress"', search)
-
-    def test_formula_library_saves_locally_and_offers_copy_and_lab_links(self):
-        source = (ROOT / "web-source/src/components/FormulaLibrary.tsx").read_text(encoding="utf-8")
-        for required in (
-            'window.localStorage.setItem(savedKey', 'aria-pressed={isSaved}',
-            'label={tr("کپی فرمول", "Copy formula")}', 'atavision:open-lab',
-            'id="formulas"', 'role="group"',
-        ):
-            self.assertIn(required, source)
-        self.assertNotIn("fetch(", source)
 
     def test_physics_sliders_have_spoken_values_and_keyboard_focus(self):
         source = 'aria-valuetext={`${fa(value, digits)} ${unit}`}'
@@ -300,7 +215,7 @@ Dark theme; activate for System
     def test_english_and_persian_pages_share_the_same_app_bundle(self):
         persian = self.audit('<script>window.app = true;</script>')
         english = self.audit('<script>window.app = true;</script>')
-        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Offline access Download official ZIP Open HTML package 88.0.0.3 in Google Drive Open APK in Google Drive Open PWA package in Google Drive Open EXE in Google Drive not a fully verified release not an IPA was not run/tested on Windows Skip to main content Search chapters No matching topics Verify a downloaded ZIP on this device the file is never uploaded or sent Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law Find your chapter Explore the models Take it offline A SIMPLE WAY TO START Where would you like to go? Search stays on this page; nothing is sent anywhere. Use arrow keys to move through results QUICK FIND YOUR PHYSICS REFERENCE Copy expression formulas shown Saved formulas stay on this device only. Projectile motion Launch speed air resistance is ignored YOUR LEARNING CHECK-IN Today's plan This progress is stored on this device and is never sent to a server. Unit converter Choose a quantity Converted amount standard conversion factors Pendulum and gravity Small-angle ideal model with no energy loss."
+        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Offline access Download official ZIP Open HTML package 88.0.0.3 in Google Drive Open APK in Google Drive Open PWA package in Google Drive Open EXE in Google Drive not a fully verified release not an IPA was not run/tested on Windows Skip to main content Search chapters No matching topics Verify a downloaded ZIP on this device the file is never uploaded or sent Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law"
         validate_bilingual_app(persian, english, markers)
 
     def test_english_page_rejects_different_or_incomplete_app(self):
