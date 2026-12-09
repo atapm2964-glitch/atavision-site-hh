@@ -25,142 +25,10 @@
       .replace(/\u200c/g, " ").replace(/\s+/g, " ").trim();
   }
 
-  function mountMeshAvatar(container, image, button) {
-    var canvas = node("canvas", "professor-avatar-mesh");
-    canvas.setAttribute("aria-hidden", "true");
-    canvas.width = 800;
-    canvas.height = 993;
-    container.appendChild(canvas);
-    var gl = null;
-    try { gl = canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: false }); }
-    catch (_) { canvas.remove(); return null; }
-    if (!gl) { canvas.remove(); return null; }
-
-    var vertexSource = "attribute vec3 a_position; attribute vec3 a_normal; attribute vec2 a_uv; uniform float u_yaw; uniform float u_pitch; uniform float u_breathe; varying vec2 v_uv; varying vec3 v_normal; varying vec3 v_position; void main(){ vec3 p=a_position,n=a_normal; float c=cos(u_yaw),s=sin(u_yaw); p=vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z); n=vec3(c*n.x+s*n.z,n.y,-s*n.x+c*n.z); c=cos(u_pitch);s=sin(u_pitch);p=vec3(p.x,c*p.y-s*p.z,s*p.y+c*p.z);n=vec3(n.x,c*n.y-s*n.z,s*n.y+c*n.z);p.y+=u_breathe*max(p.y,-0.2); float perspective=2.7/(2.7-p.z); gl_Position=vec4(p.x*perspective,p.y*perspective,p.z/4.0,1.0);v_uv=a_uv;v_normal=normalize(n);v_position=p; }";
-    var fragmentSource = "precision mediump float; varying vec2 v_uv; varying vec3 v_normal; varying vec3 v_position; uniform sampler2D u_image; uniform vec2 u_light; uniform vec2 u_gaze; uniform float u_blink; uniform float u_talk; float oval(vec2 p,vec2 c,vec2 r){return 1.0-smoothstep(0.78,1.0,length((p-c)/r));} void main(){float le=oval(v_uv,vec2(0.425,0.535),vec2(0.07,0.035)),re=oval(v_uv,vec2(0.585,0.535),vec2(0.07,0.035));float eyes=max(le,re);vec2 gaze=vec2(u_gaze.x*0.009,u_gaze.y*0.006)*eyes;vec4 color=texture2D(u_image,clamp(v_uv+gaze,0.002,0.998));float blink=eyes*u_blink;vec3 lid=texture2D(u_image,vec2(v_uv.x,clamp(v_uv.y-0.045,0.0,1.0))).rgb;color.rgb=mix(color.rgb,lid,blink*0.96);float crease=(le+re)*u_blink*(1.0-smoothstep(0.0,0.004,abs(v_uv.y-0.535)));color.rgb=mix(color.rgb,vec3(0.25,0.16,0.13),crease*0.42);float mouth=oval(v_uv,vec2(0.505,0.405),vec2(0.045,0.006+u_talk*0.025))*u_talk;color.rgb=mix(color.rgb,vec3(0.12,0.018,0.025),mouth);float lip=oval(v_uv,vec2(0.505,0.402),vec2(0.049,0.029))*u_talk*0.24;color.rgb=mix(color.rgb,vec3(0.48,0.20,0.18),lip);vec3 n=normalize(v_normal),l=normalize(vec3((u_light.x-0.5)*1.15,(u_light.y-0.5)*1.15,1.0));float diffuse=max(dot(n,l),0.0);float spec=pow(max(dot(reflect(-l,n),vec3(0.0,0.0,1.0)),0.0),24.0);float rim=pow(1.0-max(dot(n,vec3(0.0,0.0,1.0)),0.0),2.0);color.rgb*=0.91+diffuse*0.12;color.rgb+=vec3(0.32,0.22,0.12)*(spec*0.12+rim*0.045);gl_FragColor=color; }";
-
-    function compile(type, source) {
-      var shader = gl.createShader(type);
-      gl.shaderSource(shader, source);
-      gl.compileShader(shader);
-      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) { gl.deleteShader(shader); return null; }
-      return shader;
-    }
-    var vertex = compile(gl.VERTEX_SHADER, vertexSource);
-    var fragment = compile(gl.FRAGMENT_SHADER, fragmentSource);
-    if (!vertex || !fragment) { canvas.remove(); return null; }
-    var program = gl.createProgram();
-    gl.attachShader(program, vertex);
-    gl.attachShader(program, fragment);
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { canvas.remove(); return null; }
-    gl.useProgram(program);
-
-    var lowPower = (navigator.deviceMemory && navigator.deviceMemory <= 4) || (window.matchMedia && window.matchMedia("(max-width: 600px)").matches);
-    var columns = lowPower ? 84 : 128, rows = lowPower ? 106 : 160, vertices = [], indices = [];
-    function gaussian(x, y, cx, cy, sx, sy) {
-      var dx=(x-cx)/sx, dy=(y-cy)/sy;
-      return Math.exp(-0.5*(dx*dx+dy*dy));
-    }
-    function surface(u,v) {
-      var face=Math.sqrt(Math.max(0,1-Math.pow((u-0.5)/0.355,2)-Math.pow((v-0.535)/0.315,2)));
-      var z=face*0.18;
-      z+=gaussian(u,v,0.5,0.477,0.035,0.105)*0.115;
-      z+=gaussian(u,v,0.5,0.435,0.052,0.042)*0.105;
-      z+=(gaussian(u,v,0.414,0.468,0.082,0.065)+gaussian(u,v,0.586,0.468,0.082,0.065))*0.045;
-      z+=(gaussian(u,v,0.425,0.55,0.072,0.027)+gaussian(u,v,0.585,0.55,0.072,0.027))*0.025;
-      z+=gaussian(u,v,0.5,0.365,0.11,0.045)*0.045;
-      z+=Math.exp(-Math.pow((u-0.5)/0.58,4))*Math.max(0,1-v/0.46)*0.105;
-      var lapel=Math.min(Math.abs(v-(0.18+Math.abs(u-0.5)*0.92)),Math.abs(v-(0.23+Math.abs(u-0.5)*0.67)));
-      z+=Math.exp(-lapel*lapel/0.00012)*Math.max(0,0.38-v)*0.012;
-      return z;
-    }
-    for (var row=0; row<=rows; row++) {
-      var v=row/rows, y=(v-0.5)*1.98;
-      for (var col=0; col<=columns; col++) {
-        var u=col/columns, x=(u-0.5)*1.6, z=surface(u,v), step=0.001;
-        var dx=(surface(Math.min(1,u+step),v)-surface(Math.max(0,u-step),v))/(Math.min(1,u+step)-Math.max(0,u-step))/1.6;
-        var dy=(surface(u,Math.min(1,v+step))-surface(u,Math.max(0,v-step)))/(Math.min(1,v+step)-Math.max(0,v-step))/1.98;
-        var normalLength=Math.sqrt(dx*dx+dy*dy+1);
-        vertices.push(x,y,z,-dx/normalLength,-dy/normalLength,1/normalLength,u,v);
-      }
-    }
-    for (row=0; row<rows; row++) for (col=0; col<columns; col++) {
-      var a=row*(columns+1)+col, b=a+columns+1;
-      indices.push(a,b,a+1,a+1,b,b+1);
-    }
-    var vertexBuffer=gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER,vertexBuffer);
-    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);
-    var indexBuffer=gl.createBuffer();
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indexBuffer);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
-    var stride=8*4, position=gl.getAttribLocation(program,"a_position"), normal=gl.getAttribLocation(program,"a_normal"), uv=gl.getAttribLocation(program,"a_uv");
-    gl.enableVertexAttribArray(position); gl.vertexAttribPointer(position,3,gl.FLOAT,false,stride,0);
-    gl.enableVertexAttribArray(normal); gl.vertexAttribPointer(normal,3,gl.FLOAT,false,stride,3*4);
-    gl.enableVertexAttribArray(uv); gl.vertexAttribPointer(uv,2,gl.FLOAT,false,stride,6*4);
-    var yawLoc=gl.getUniformLocation(program,"u_yaw"), pitchLoc=gl.getUniformLocation(program,"u_pitch");
-    var breatheLoc=gl.getUniformLocation(program,"u_breathe"), blinkLoc=gl.getUniformLocation(program,"u_blink");
-    var talkLoc=gl.getUniformLocation(program,"u_talk"), lightLoc=gl.getUniformLocation(program,"u_light"), gazeLoc=gl.getUniformLocation(program,"u_gaze");
-    var texture=gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D,texture);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
-    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-    gl.clearColor(0,0,0,0);
-
-    var lookX=0, lookY=0, smoothX=0, smoothY=0, lightX=0.52, lightY=0.62, talkingUntil=0, nextBlink=0, blinkStart=-1, raf=0, visible=true, ready=false;
-    function draw(now) {
-      raf=0;
-      if (!ready) return;
-      var ratio=Math.min(2,window.devicePixelRatio||1), width=Math.round(canvas.clientWidth*ratio), height=Math.round(canvas.clientHeight*ratio);
-      if (canvas.width!==width||canvas.height!==height) { canvas.width=width; canvas.height=height; }
-      gl.viewport(0,0,width,height); gl.clear(gl.COLOR_BUFFER_BIT);
-      var time=now/1000, blink=0;
-      if (!reduce) {
-        if (blinkStart<0&&now>nextBlink) blinkStart=now;
-        if (blinkStart>=0) { var progress=(now-blinkStart)/170; blink=progress<0.5?progress*2:Math.max(0,2-progress*2); if(progress>=1){blinkStart=-1;nextBlink=now+2800+Math.random()*3000;} }
-      }
-      var talk=!reduce&&now<talkingUntil?0.45+0.55*Math.max(0,Math.sin(now*0.018)):0;
-      smoothX+=(lookX-smoothX)*(reduce?1:0.09); smoothY+=(lookY-smoothY)*(reduce?1:0.09);
-      gl.uniform1f(yawLoc,reduce?0:smoothX*0.16+Math.sin(time*0.32)*0.018);
-      gl.uniform1f(pitchLoc,reduce?0:smoothY*0.09+Math.sin(time*0.24)*0.012);
-      gl.uniform1f(breatheLoc,reduce?0:Math.sin(time*1.5)*0.008);
-      gl.uniform1f(blinkLoc,blink); gl.uniform1f(talkLoc,talk);
-      gl.uniform2f(lightLoc,lightX,lightY);
-      gl.uniform2f(gazeLoc,smoothX,-smoothY);
-      gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
-      if (!reduce&&visible&&!document.hidden) raf=window.requestAnimationFrame(draw);
-    }
-    function schedule() { if (visible&&!document.hidden&&!raf) raf=window.requestAnimationFrame(draw); }
-    function upload() {
-      if (!image.complete||!image.naturalWidth) return;
-      try { gl.bindTexture(gl.TEXTURE_2D,texture); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image); }
-      catch (_) { canvas.remove(); return; }
-      ready=true; button.classList.add("has-3d-model"); nextBlink=performance.now()+1700+Math.random()*1800;
-      gl.viewport(0,0,canvas.width,canvas.height); draw(performance.now()); schedule();
-    }
-    canvas.addEventListener("webglcontextlost",function (event) { event.preventDefault(); ready=false; canvas.remove(); button.classList.remove("has-3d-model"); });
-    image.addEventListener("load",upload,{once:true});
-    if (image.complete&&image.naturalWidth) upload();
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (entries) { visible=entries[0].isIntersecting; if (visible) schedule(); else if (raf) { window.cancelAnimationFrame(raf); raf=0; } }).observe(button);
-    document.addEventListener("visibilitychange",function () { if (!document.hidden) schedule(); else if (raf) { window.cancelAnimationFrame(raf); raf=0; } });
-    if (motionQuery&&motionQuery.addEventListener) motionQuery.addEventListener("change",function (event) { reduce=event.matches; if (reduce&&raf) { window.cancelAnimationFrame(raf); raf=0; draw(performance.now()); } else schedule(); });
-    return {
-      look:function (x,y,lx,ly) { lookX=x; lookY=y; lightX=lx; lightY=ly; if (reduce) draw(performance.now()); },
-      talk:function (duration) { talkingUntil=performance.now()+duration; schedule(); }
-    };
-  }
-
   function mount() {
     var target = document.getElementById("professor-mascot");
     if (!target || target.getAttribute("data-mascot")) return;
     target.setAttribute("data-mascot", "1");
-    var meshAvatar = null;
-
     var shell = node("div", "professor-shell");
     var intro = node("div", "professor-intro");
     intro.appendChild(node("span", "professor-kicker", copy("راهنمای تعاملی فیزیک", "YOUR PHYSICS GUIDE")));
@@ -273,7 +141,6 @@
     shell.appendChild(scene);
     shell.appendChild(assistant);
     target.appendChild(shell);
-    meshAvatar = mountMeshAvatar(figureMotion, image, figure);
 
     function openChat(focusInput) {
       assistant.hidden = false;
@@ -448,7 +315,6 @@
       bubble.classList.add("is-visible");
       shell.classList.add("is-speaking");
       figure.classList.add("is-speaking");
-      if (meshAvatar) meshAvatar.talk(reduce ? 0 : 1400);
       window.setTimeout(function () { shell.classList.remove("is-speaking"); figure.classList.remove("is-speaking"); }, reduce ? 0 : 1400);
       if (requestedIntent) input.value = "";
       if (!requestedIntent) input.value = "";
@@ -474,7 +340,7 @@
     });
 
     scene.addEventListener("pointermove", function (event) {
-      if (reduce || event.pointerType !== "mouse") return;
+      if (reduce) return;
       var bounds = scene.getBoundingClientRect();
       var x = Math.max(-0.5, Math.min(0.5, (event.clientX - bounds.left) / bounds.width - 0.5));
       var y = Math.max(-0.5, Math.min(0.5, (event.clientY - bounds.top) / bounds.height - 0.5));
@@ -482,14 +348,12 @@
       scene.style.setProperty("--look-y", (y * 2).toFixed(3));
       scene.style.setProperty("--light-x", ((x + 0.5) * 100).toFixed(1) + "%");
       scene.style.setProperty("--light-y", ((y + 0.5) * 100).toFixed(1) + "%");
-      if (meshAvatar) meshAvatar.look(x, y, x + 0.5, 0.5 - y);
     });
     scene.addEventListener("pointerleave", function () {
       scene.style.setProperty("--look-x", "0");
       scene.style.setProperty("--look-y", "0");
       scene.style.setProperty("--light-x", "50%");
       scene.style.setProperty("--light-y", "40%");
-      if (meshAvatar) meshAvatar.look(0, 0, 0.52, 0.62);
     });
 
     var helloTimer = window.setTimeout(function () {
