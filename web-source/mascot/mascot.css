@@ -157,7 +157,10 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.professor-figure-motion { display: block; width: 100%; height: 100%; transform-style: preserve-3d; animation: professor-idle 6.8s ease-in-out infinite; }
+.professor-figure-motion { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; animation: professor-idle 6.8s ease-in-out infinite; }
+.professor-avatar-mesh { position: absolute; inset: 0; display: none; width: 100%; height: 100%; filter: drop-shadow(0 22px 28px color-mix(in srgb, var(--color-brand-600) 27%, transparent)); pointer-events: none; }
+.professor-figure.has-3d-model .professor-avatar-mesh { display: block; }
+.professor-figure.has-3d-model .professor-figure-image { opacity: 0; }
 .professor-figure-image {
   display: block;
   width: 100%;

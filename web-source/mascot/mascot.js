@@ -25,10 +25,124 @@
       .replace(/\u200c/g, " ").replace(/\s+/g, " ").trim();
   }
 
+  function mountMeshAvatar(container, image, button) {
+    var canvas = node("canvas", "professor-avatar-mesh");
+    canvas.setAttribute("aria-hidden", "true");
+    canvas.width = 800;
+    canvas.height = 993;
+    container.appendChild(canvas);
+    var gl = null;
+    try { gl = canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: false }); }
+    catch (_) { canvas.remove(); return null; }
+    if (!gl) { canvas.remove(); return null; }
+
+    var vertexSource = "attribute vec3 a_position; attribute vec2 a_uv; uniform float u_yaw; uniform float u_pitch; uniform float u_breathe; varying vec2 v_uv; void main(){ vec3 p=a_position; float c=cos(u_yaw),s=sin(u_yaw); p=vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z); c=cos(u_pitch);s=sin(u_pitch);p=vec3(p.x,c*p.y-s*p.z,s*p.y+c*p.z); float perspective=2.7/(2.7-p.z); p.y+=u_breathe*max(p.y,-0.2); gl_Position=vec4(p.x*perspective,p.y*perspective,p.z/4.0,1.0); v_uv=a_uv; }";
+    var fragmentSource = "precision mediump float; varying vec2 v_uv; uniform sampler2D u_image; uniform vec2 u_light; uniform float u_blink; uniform float u_talk; float oval(vec2 p,vec2 c,vec2 r){return 1.0-smoothstep(0.78,1.0,length((p-c)/r));} void main(){ vec4 color=texture2D(u_image,v_uv); float leftEye=oval(v_uv,vec2(0.425,0.535),vec2(0.065,0.022)); float rightEye=oval(v_uv,vec2(0.585,0.535),vec2(0.065,0.022)); float eyes=max(leftEye,rightEye)*u_blink; vec3 lid=texture2D(u_image,vec2(v_uv.x,clamp(v_uv.y-0.045,0.0,1.0))).rgb; color.rgb=mix(color.rgb,lid,eyes*0.96); float crease=(leftEye+rightEye)*u_blink*(1.0-smoothstep(0.0,0.004,abs(v_uv.y-0.535))); color.rgb=mix(color.rgb,vec3(0.25,0.16,0.13),crease*0.42); float mouth=oval(v_uv,vec2(0.505,0.405),vec2(0.045,0.006+u_talk*0.025))*u_talk; color.rgb=mix(color.rgb,vec3(0.12,0.018,0.025),mouth); float lip=oval(v_uv,vec2(0.505,0.402),vec2(0.049,0.029))*u_talk*0.24; color.rgb=mix(color.rgb,vec3(0.48,0.20,0.18),lip); float shine=max(0.0,1.0-length(v_uv-u_light)*3.2); color.rgb+=vec3(0.28,0.18,0.11)*shine*0.075; gl_FragColor=color; }";
+
+    function compile(type, source) {
+      var shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) { gl.deleteShader(shader); return null; }
+      return shader;
+    }
+    var vertex = compile(gl.VERTEX_SHADER, vertexSource);
+    var fragment = compile(gl.FRAGMENT_SHADER, fragmentSource);
+    if (!vertex || !fragment) { canvas.remove(); return null; }
+    var program = gl.createProgram();
+    gl.attachShader(program, vertex);
+    gl.attachShader(program, fragment);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { canvas.remove(); return null; }
+    gl.useProgram(program);
+
+    var columns = 88, rows = 110, vertices = [], indices = [];
+    function gaussian(x, y, cx, cy, sx, sy) {
+      var dx=(x-cx)/sx, dy=(y-cy)/sy;
+      return Math.exp(-0.5*(dx*dx+dy*dy));
+    }
+    for (var row=0; row<=rows; row++) {
+      var v=row/rows, y=(v-0.5)*1.98;
+      for (var col=0; col<=columns; col++) {
+        var u=col/columns, x=(u-0.5)*1.6;
+        var head=Math.sqrt(Math.max(0,1-Math.pow((u-0.5)/0.36,2)-Math.pow((v-0.54)/0.31,2)))*0.22;
+        var nose=gaussian(u,v,0.5,0.475,0.055,0.105)*0.105;
+        var cheeks=(gaussian(u,v,0.42,0.46,0.09,0.07)+gaussian(u,v,0.58,0.46,0.09,0.07))*0.032;
+        var body=Math.exp(-Math.pow((u-0.5)/0.58,4))*Math.max(0,1-v/0.46)*0.11;
+        vertices.push(x,y,head+nose+cheeks+body,u,v);
+      }
+    }
+    for (row=0; row<rows; row++) for (col=0; col<columns; col++) {
+      var a=row*(columns+1)+col, b=a+columns+1;
+      indices.push(a,b,a+1,a+1,b,b+1);
+    }
+    var vertexBuffer=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,vertexBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);
+    var indexBuffer=gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indexBuffer);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
+    var stride=5*4, position=gl.getAttribLocation(program,"a_position"), uv=gl.getAttribLocation(program,"a_uv");
+    gl.enableVertexAttribArray(position); gl.vertexAttribPointer(position,3,gl.FLOAT,false,stride,0);
+    gl.enableVertexAttribArray(uv); gl.vertexAttribPointer(uv,2,gl.FLOAT,false,stride,3*4);
+    var yawLoc=gl.getUniformLocation(program,"u_yaw"), pitchLoc=gl.getUniformLocation(program,"u_pitch");
+    var breatheLoc=gl.getUniformLocation(program,"u_breathe"), blinkLoc=gl.getUniformLocation(program,"u_blink");
+    var talkLoc=gl.getUniformLocation(program,"u_talk"), lightLoc=gl.getUniformLocation(program,"u_light");
+    var texture=gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D,texture);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+    gl.clearColor(0,0,0,0);
+
+    var lookX=0, lookY=0, lightX=0.52, lightY=0.62, talkingUntil=0, nextBlink=0, blinkStart=-1, raf=0, visible=true, ready=false;
+    function draw(now) {
+      raf=0;
+      if (!ready) return;
+      var ratio=Math.min(2,window.devicePixelRatio||1), width=Math.round(canvas.clientWidth*ratio), height=Math.round(canvas.clientHeight*ratio);
+      if (canvas.width!==width||canvas.height!==height) { canvas.width=width; canvas.height=height; }
+      gl.viewport(0,0,width,height); gl.clear(gl.COLOR_BUFFER_BIT);
+      var time=now/1000, blink=0;
+      if (!reduce) {
+        if (blinkStart<0&&now>nextBlink) blinkStart=now;
+        if (blinkStart>=0) { var progress=(now-blinkStart)/170; blink=progress<0.5?progress*2:Math.max(0,2-progress*2); if(progress>=1){blinkStart=-1;nextBlink=now+2800+Math.random()*3000;} }
+      }
+      var talk=!reduce&&now<talkingUntil?0.45+0.55*Math.max(0,Math.sin(now*0.018)):0;
+      gl.uniform1f(yawLoc,reduce?0:lookX*0.16+Math.sin(time*0.32)*0.018);
+      gl.uniform1f(pitchLoc,reduce?0:lookY*0.09+Math.sin(time*0.24)*0.012);
+      gl.uniform1f(breatheLoc,reduce?0:Math.sin(time*1.5)*0.008);
+      gl.uniform1f(blinkLoc,blink); gl.uniform1f(talkLoc,talk);
+      gl.uniform2f(lightLoc,lightX,lightY);
+      gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
+      if (!reduce&&visible&&!document.hidden) raf=window.requestAnimationFrame(draw);
+    }
+    function schedule() { if (visible&&!document.hidden&&!raf) raf=window.requestAnimationFrame(draw); }
+    function upload() {
+      if (!image.complete||!image.naturalWidth) return;
+      try { gl.bindTexture(gl.TEXTURE_2D,texture); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image); }
+      catch (_) { canvas.remove(); return; }
+      ready=true; button.classList.add("has-3d-model"); nextBlink=performance.now()+1700+Math.random()*1800;
+      gl.viewport(0,0,canvas.width,canvas.height); draw(performance.now()); schedule();
+    }
+    image.addEventListener("load",upload,{once:true});
+    if (image.complete&&image.naturalWidth) upload();
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (entries) { visible=entries[0].isIntersecting; if (visible) schedule(); else if (raf) { window.cancelAnimationFrame(raf); raf=0; } }).observe(button);
+    document.addEventListener("visibilitychange",function () { if (!document.hidden) schedule(); else if (raf) { window.cancelAnimationFrame(raf); raf=0; } });
+    if (motionQuery&&motionQuery.addEventListener) motionQuery.addEventListener("change",function (event) { reduce=event.matches; if (reduce&&raf) { window.cancelAnimationFrame(raf); raf=0; draw(performance.now()); } else schedule(); });
+    return {
+      look:function (x,y,lx,ly) { lookX=x; lookY=y; lightX=lx; lightY=ly; if (reduce) draw(performance.now()); },
+      talk:function (duration) { talkingUntil=performance.now()+duration; schedule(); }
+    };
+  }
+
   function mount() {
     var target = document.getElementById("professor-mascot");
     if (!target || target.getAttribute("data-mascot")) return;
     target.setAttribute("data-mascot", "1");
+    var meshAvatar = null;
 
     var shell = node("div", "professor-shell");
     var intro = node("div", "professor-intro");
@@ -142,6 +256,7 @@
     shell.appendChild(scene);
     shell.appendChild(assistant);
     target.appendChild(shell);
+    meshAvatar = mountMeshAvatar(figureMotion, image, figure);
 
     function openChat(focusInput) {
       assistant.hidden = false;
@@ -316,6 +431,7 @@
       bubble.classList.add("is-visible");
       shell.classList.add("is-speaking");
       figure.classList.add("is-speaking");
+      if (meshAvatar) meshAvatar.talk(reduce ? 0 : 1400);
       window.setTimeout(function () { shell.classList.remove("is-speaking"); figure.classList.remove("is-speaking"); }, reduce ? 0 : 1400);
       if (requestedIntent) input.value = "";
       if (!requestedIntent) input.value = "";
@@ -349,12 +465,14 @@
       scene.style.setProperty("--look-y", (y * 2).toFixed(3));
       scene.style.setProperty("--light-x", ((x + 0.5) * 100).toFixed(1) + "%");
       scene.style.setProperty("--light-y", ((y + 0.5) * 100).toFixed(1) + "%");
+      if (meshAvatar) meshAvatar.look(x, y, x + 0.5, 0.5 - y);
     });
     scene.addEventListener("pointerleave", function () {
       scene.style.setProperty("--look-x", "0");
       scene.style.setProperty("--look-y", "0");
       scene.style.setProperty("--light-x", "50%");
       scene.style.setProperty("--light-y", "40%");
+      if (meshAvatar) meshAvatar.look(0, 0, 0.52, 0.62);
     });
 
     var helloTimer = window.setTimeout(function () {
