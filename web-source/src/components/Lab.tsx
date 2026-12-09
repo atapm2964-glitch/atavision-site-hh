@@ -1,8 +1,7 @@
 import { LayoutGroup, motion, AnimatePresence } from "motion/react";
-import { Scale, Zap, Gauge, Waves, CircleHelp, RotateCcw, Pause, Play, Rocket, Ruler, ArrowLeftRight } from "lucide-react";
+import { Scale, Zap, Gauge, Waves, CircleHelp, RotateCcw, Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "../utils/cn";
-import CopyButton from "./CopyButton";
 import { fa } from "../data";
 import { isEnglish, tr } from "../utils/i18n";
 
@@ -237,7 +236,7 @@ function Density() {
   const tankH = 250;
   const waterTop = 80;
   const blockTop = floats ? waterTop + side * rho - side : tankH - side - 6;
-  const hue = 8 + Math.min(1, rho / 5) * 32;
+  const hue = 270 - Math.min(1, rho / 5) * 120;
 
   return (
     <div className="grid items-center gap-8 md:grid-cols-2">
@@ -254,7 +253,7 @@ function Density() {
         <div className="relative mx-auto w-full max-w-xs overflow-hidden rounded-b-3xl border-x-4 border-b-4 border-brand-400/40" style={{ height: tankH }}>
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-b from-accent-400/40 to-brand-500/45" style={{ height: tankH - waterTop }}>
             <svg className="absolute -top-2 left-0 w-full" height="10" viewBox="0 0 200 10" preserveAspectRatio="none">
-              <path d="M0 5 Q 12 0 25 5 T 50 5 T 75 5 T 100 5 T 125 5 T 150 5 T 175 5 T 200 5" fill="none" stroke="rgba(245,220,183,.92)" strokeWidth="2" strokeDasharray="60 60" className="animate-wave-move" />
+              <path d="M0 5 Q 12 0 25 5 T 50 5 T 75 5 T 100 5 T 125 5 T 150 5 T 175 5 T 200 5" fill="none" stroke="rgba(103,232,249,.9)" strokeWidth="2" strokeDasharray="60 60" className="animate-wave-move" />
             </svg>
             {[18, 46, 70, 86].map((l, i) => (
               <motion.span
@@ -275,7 +274,7 @@ function Density() {
               animate={{ width: side, height: side }}
               transition={{ type: "spring", stiffness: 90, damping: 14 }}
               className="animate-bob flex items-center justify-center rounded-xl text-sm font-black text-white shadow-2xl"
-              style={{ background: `linear-gradient(135deg, hsl(${hue} 62% 46%), hsl(${hue - 12} 72% 30%))` }}
+              style={{ background: `linear-gradient(135deg, hsl(${hue} 85% 66%), hsl(${hue - 30} 80% 45%))` }}
             >
               {fa(rho, 1)}
             </motion.div>
@@ -299,7 +298,7 @@ function Coulomb() {
   const x2 = 300 + d / 2;
   const rad = (q: number) => 18 + Math.abs(q) * 1.5;
   const arrow = Math.min(46, 14 + Math.log10(F + 1) * 12);
-  const color = (q: number) => (q > 0 ? ["#b65b51", "#681e22"] : q < 0 ? ["#9b7448", "#614525"] : ["#87756d", "#51413d"]);
+  const color = (q: number) => (q > 0 ? ["#fb7185", "#e11d48"] : q < 0 ? ["#38bdf8", "#2563eb"] : ["#94a3b8", "#475569"]);
   const sign = (q: number) => (q > 0 ? "+" : q < 0 ? "−" : "0");
   const fTxt = F >= 1000 ? fa(F / 1000, 2) : fa(F, 2);
 
@@ -332,7 +331,7 @@ function Coulomb() {
               );
             })}
             <marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-              <path d="M0 0 L10 5 L0 10 z" fill="#e5c9a5" />
+              <path d="M0 0 L10 5 L0 10 z" fill="#fbbf24" />
             </marker>
           </defs>
           <motion.line animate={{ x1, x2 }} y1="195" y2="195" stroke="currentColor" strokeOpacity=".4" strokeDasharray="4 5" className="text-brand-400" />
@@ -350,7 +349,7 @@ function Coulomb() {
                       x1={c.dir * (rad(c.q) + 6)}
                       y1="110"
                       y2="110"
-                      stroke="#e5c9a5"
+                      stroke="#fbbf24"
                       strokeWidth="5"
                       strokeLinecap="round"
                       markerEnd="url(#ah)"
@@ -471,67 +470,7 @@ function Newton() {
   );
 }
 
-/* ---------- 4. Projectile motion ---------- */
-function Projectile() {
-  const [speed, setSpeed] = useState(25);
-  const [angle, setAngle] = useState(45);
-  const radians = angle * Math.PI / 180;
-  const gravity = 9.81;
-  const flightTime = 2 * speed * Math.sin(radians) / gravity;
-  const range = speed ** 2 * Math.sin(2 * radians) / gravity;
-  const peak = (speed * Math.sin(radians)) ** 2 / (2 * gravity);
-  const chartMaxRange = 170;
-  const chartMaxHeight = 85;
-  const landingX = 60 + range / chartMaxRange * 480;
-  const peakX = (60 + landingX) / 2;
-  const peakY = 210 - peak / chartMaxHeight * 160;
-  const trajectory = Array.from({ length: 41 }, (_, index) => {
-    const progress = index / 40;
-    const x = 60 + range * progress / chartMaxRange * 480;
-    const height = 4 * peak * progress * (1 - progress);
-    const y = 210 - height / chartMaxHeight * 160;
-    return `${index === 0 ? "M" : "L"}${x} ${y}`;
-  }).join(" ");
-
-  return (
-    <div className="grid items-center gap-8 md:grid-cols-2">
-      <div className="space-y-6">
-        <Slider label={tr("تندی آغازین", "Launch speed")} unit="m/s" value={speed} min={5} max={40} digits={0} onChange={setSpeed} />
-        <Slider label={tr("زاویهٔ پرتاب", "Launch angle")} unit="°" value={angle} min={15} max={75} digits={0} onChange={setAngle} />
-        <div className="grid grid-cols-3 gap-2">
-          <Stat label={tr("برد افقی", "Range")} value={fa(range, 1)} unit="m" />
-          <Stat label={tr("اوج مسیر", "Peak height")} value={fa(peak, 1)} unit="m" tone="accent" />
-          <Stat label={tr("زمان پرواز", "Flight time")} value={fa(flightTime, 2)} unit="s" />
-        </div>
-        <Formula>R = v₀² sin(2θ) / g　 ·　 H = v₀² sin²(θ) / 2g</Formula>
-        <p className="muted text-xs leading-6">{tr("مدل ایده‌آل است: مقاومت هوا نادیده گرفته شده و پرتابه در همان ارتفاع آغازین فرود می‌آید.", "Idealized model: air resistance is ignored and the projectile lands at its launch height.")}</p>
-      </div>
-      <Stage>
-        <svg viewBox="0 0 600 250" className="w-full" role="img" aria-label={tr(`مسیر پرتابه با زاویهٔ ${fa(angle, 0)} درجه؛ برد ${fa(range, 1)} متر و بیشینه‌ارتفاع ${fa(peak, 1)} متر`, `Projectile path at ${fa(angle, 0)} degrees; range ${fa(range, 1)} metres and peak height ${fa(peak, 1)} metres`)}>
-          <defs>
-            <linearGradient id="projectile-gradient" x1="0" x2="1">
-              <stop offset="0" stopColor="#8d2929" />
-              <stop offset="1" stopColor="#e5c9a5" />
-            </linearGradient>
-          </defs>
-          <line x1="45" x2="560" y1="210" y2="210" stroke="currentColor" strokeOpacity=".28" strokeWidth="2" />
-          <line x1="60" x2="60" y1="30" y2="215" stroke="currentColor" strokeOpacity=".2" strokeDasharray="4 6" />
-          <path d={trajectory} fill="none" stroke="url(#projectile-gradient)" strokeWidth="14" strokeOpacity=".16" strokeLinecap="round" />
-          <path d={trajectory} fill="none" stroke="url(#projectile-gradient)" strokeWidth="4" strokeLinecap="round" />
-          <line x1={peakX} x2={peakX} y1={peakY} y2="210" stroke="#e5c9a5" strokeOpacity=".7" strokeDasharray="5 5" />
-          <circle cx={peakX} cy={peakY} r="7" fill="#e5c9a5" />
-          <circle cx="60" cy="210" r="6" fill="#8d2929" />
-          <circle cx={landingX} cy="210" r="6" fill="#c99f79" />
-          <text x={peakX} y={Math.max(24, peakY - 16)} textAnchor="middle" className="fill-current text-sm font-bold">H = {fa(peak, 1)} m</text>
-          <text x={(60 + landingX) / 2} y="238" textAnchor="middle" className="fill-current text-sm font-bold">R = {fa(range, 1)} m</text>
-          <text x="60" y="236" textAnchor="middle" className="fill-current text-xs">0</text>
-        </svg>
-      </Stage>
-    </div>
-  );
-}
-
-/* ---------- 5. Wave ---------- */
+/* ---------- 4. Wave ---------- */
 function WaveGraph({ amplitude, wavelength, frequency }: { amplitude: number; wavelength: number; frequency: number }) {
   const [speed, setSpeed] = useState(1);
   const { t, stageRef, paused, setPaused, systemReducedMotion } = useTime(speed);
@@ -552,17 +491,17 @@ function WaveGraph({ amplitude, wavelength, frequency }: { amplitude: number; wa
         <svg viewBox="0 0 600 240" className="w-full" role="img" aria-label={tr("موج سینوسی", "Sine wave")}>
           <defs>
             <linearGradient id="wg" x1="0" x2="1">
-              <stop offset="0" stopColor="#8d2929" />
-              <stop offset=".5" stopColor="#e5c9a5" />
-              <stop offset="1" stopColor="#876451" />
+              <stop offset="0" stopColor="#6366f1" />
+              <stop offset=".5" stopColor="#22d3ee" />
+              <stop offset="1" stopColor="#a78bfa" />
             </linearGradient>
           </defs>
           <line x1="0" x2="600" y1={middle} y2={middle} stroke="currentColor" strokeOpacity=".25" strokeDasharray="4 6" />
           <path d={path} fill="none" stroke="url(#wg)" strokeWidth="10" strokeOpacity=".2" strokeLinecap="round" />
           <path d={path} fill="none" stroke="url(#wg)" strokeWidth="4" strokeLinecap="round" />
-          <line x1="300" x2="300" y1={middle} y2={buoyY} stroke="#e5c9a5" strokeWidth="2" strokeDasharray="3 3" />
-          <circle cx="300" cy={buoyY} r="10" fill="#e5c9a5" />
-          <circle cx="300" cy={buoyY} r="16" fill="none" stroke="#e5c9a5" strokeOpacity=".4" />
+          <line x1="300" x2="300" y1={middle} y2={buoyY} stroke="#fbbf24" strokeWidth="2" strokeDasharray="3 3" />
+          <circle cx="300" cy={buoyY} r="10" fill="#fbbf24" />
+          <circle cx="300" cy={buoyY} r="16" fill="none" stroke="#fbbf24" strokeOpacity=".4" />
           <g transform={`translate(40 ${middle + 105})`} className="text-brand-500">
             <line x1="0" x2={wavelength * pixelsPerCm} y1="0" y2="0" stroke="currentColor" strokeWidth="2" />
             <line x1="0" x2="0" y1="-6" y2="6" stroke="currentColor" strokeWidth="2" />
@@ -617,7 +556,7 @@ function Ohm() {
       </div>
       <Stage className="p-5">
         <svg viewBox="0 0 600 240" className="w-full" role="img" aria-label={tr("مدار ساده با باتری و مقاومت؛ ولتاژ و مقاومت قابل تنظیم‌اند", "Simple battery-and-resistor circuit; voltage and resistance are adjustable")}>
-          <path d="M90 55H235 M365 55H510V185H90V145 M90 95V55" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" className="muted" />
+          <path d="M90 55H235 M365 55H510V185H90V145 M90 95V55" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" className="text-slate-400 dark:text-slate-500" />
           <path d="M235 55l12-15 15 30 15-30 15 30 15-30 15 30 15-15" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" className="text-brand-600 dark:text-accent-400" />
           <line x1="90" y1="95" x2="90" y2="145" stroke="currentColor" strokeWidth="5" className="text-accent-500" />
           <line x1="72" y1="107" x2="108" y2="107" stroke="currentColor" strokeWidth="5" className="text-accent-500" />
@@ -629,119 +568,6 @@ function Ohm() {
         </svg>
       </Stage>
       <p className="muted text-sm leading-7 md:col-span-2">{tr("با ثابت‌بودن مقاومت، افزایش ولتاژ جریان را بیشتر می‌کند؛ با ثابت‌بودن ولتاژ، افزایش مقاومت جریان را کاهش می‌دهد.", "At fixed resistance, raising voltage increases current; at fixed voltage, raising resistance reduces current.")}</p>
-    </div>
-  );
-}
-
-type QuantityUnit = { id: string; label: string; symbol: string; factor: number };
-type Quantity = { id: string; label: string; units: QuantityUnit[] };
-const quantities: Quantity[] = [
-  { id: "length", label: tr("طول", "Length"), units: [{ id: "m", label: tr("متر", "metre"), symbol: "m", factor: 1 }, { id: "km", label: tr("کیلومتر", "kilometre"), symbol: "km", factor: 1000 }, { id: "cm", label: tr("سانتی‌متر", "centimetre"), symbol: "cm", factor: .01 }, { id: "mm", label: tr("میلی‌متر", "millimetre"), symbol: "mm", factor: .001 }] },
-  { id: "mass", label: tr("جرم", "Mass"), units: [{ id: "kg", label: tr("کیلوگرم", "kilogram"), symbol: "kg", factor: 1 }, { id: "g", label: tr("گرم", "gram"), symbol: "g", factor: .001 }, { id: "mg", label: tr("میلی‌گرم", "milligram"), symbol: "mg", factor: .000001 }] },
-  { id: "time", label: tr("زمان", "Time"), units: [{ id: "s", label: tr("ثانیه", "second"), symbol: "s", factor: 1 }, { id: "min", label: tr("دقیقه", "minute"), symbol: "min", factor: 60 }, { id: "h", label: tr("ساعت", "hour"), symbol: "h", factor: 3600 }] },
-  { id: "speed", label: tr("تندی", "Speed"), units: [{ id: "ms", label: tr("متر بر ثانیه", "metres per second"), symbol: "m/s", factor: 1 }, { id: "kmh", label: tr("کیلومتر بر ساعت", "kilometres per hour"), symbol: "km/h", factor: 1 / 3.6 }] },
-  { id: "volume", label: tr("حجم", "Volume"), units: [{ id: "m3", label: tr("متر مکعب", "cubic metre"), symbol: "m³", factor: 1 }, { id: "l", label: tr("لیتر", "litre"), symbol: "L", factor: .001 }, { id: "ml", label: tr("میلی‌لیتر", "millilitre"), symbol: "mL", factor: .000001 }] },
-  { id: "energy", label: tr("انرژی", "Energy"), units: [{ id: "j", label: tr("ژول", "joule"), symbol: "J", factor: 1 }, { id: "kj", label: tr("کیلوژول", "kilojoule"), symbol: "kJ", factor: 1000 }, { id: "cal", label: tr("کالری کوچک", "small calorie"), symbol: "cal", factor: 4.184 }] },
-  { id: "pressure", label: tr("فشار", "Pressure"), units: [{ id: "pa", label: tr("پاسکال", "pascal"), symbol: "Pa", factor: 1 }, { id: "kpa", label: tr("کیلوپاسکال", "kilopascal"), symbol: "kPa", factor: 1000 }, { id: "bar", label: tr("بار", "bar"), symbol: "bar", factor: 100000 }] },
-];
-
-function UnitConverter() {
-  const [quantityId, setQuantityId] = useState("length");
-  const [fromId, setFromId] = useState("m");
-  const [toId, setToId] = useState("km");
-  const [value, setValue] = useState(1);
-  const quantity = quantities.find((item) => item.id === quantityId) ?? quantities[0];
-  const from = quantity.units.find((unit) => unit.id === fromId) ?? quantity.units[0];
-  const to = quantity.units.find((unit) => unit.id === toId) ?? quantity.units[1] ?? quantity.units[0];
-  const result = value * from.factor / to.factor;
-  const selectClass = "card min-h-12 w-full rounded-xl border px-3 text-sm font-semibold hairline";
-
-  const changeQuantity = (id: string) => {
-    const next = quantities.find((item) => item.id === id) ?? quantities[0];
-    setQuantityId(id);
-    setFromId(next.units[0].id);
-    setToId(next.units[1]?.id ?? next.units[0].id);
-  };
-  const swap = () => { setFromId(to.id); setToId(from.id); };
-
-  return (
-    <div className="grid items-center gap-8 md:grid-cols-2">
-      <div className="space-y-5">
-        <label className="block space-y-2 text-sm font-semibold"><span className="muted">{tr("کمیت فیزیکی", "Physical quantity")}</span><select className={selectClass} value={quantityId} onChange={(event) => changeQuantity(event.target.value)} aria-label={tr("انتخاب کمیت فیزیکی", "Choose a quantity")}>{quantities.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
-        <label className="block space-y-2 text-sm font-semibold"><span className="muted">{tr("مقدار", "Amount")}</span><input className={selectClass} type="number" inputMode="decimal" step="any" value={value} onChange={(event) => setValue(Number(event.target.value))} aria-label={tr("مقدار برای تبدیل", "Amount to convert")} /></label>
-        <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
-          <label className="block min-w-0 space-y-2 text-xs font-semibold"><span className="muted">{tr("از یکا", "From unit")}</span><select className={selectClass} value={from.id} onChange={(event) => setFromId(event.target.value)} aria-label={tr("یکای مبدأ", "Source unit")}>{quantity.units.map((unit) => <option key={unit.id} value={unit.id}>{unit.label} ({unit.symbol})</option>)}</select></label>
-          <button type="button" onClick={swap} aria-label={tr("جابه‌جایی یکاهای مبدأ و مقصد", "Swap source and target units")} className="card mb-0.5 flex h-11 w-11 items-center justify-center rounded-xl transition hover:text-brand-600 dark:hover:text-accent-300"><ArrowLeftRight aria-hidden="true" className="h-4 w-4" /></button>
-          <label className="block min-w-0 space-y-2 text-xs font-semibold"><span className="muted">{tr("به یکا", "To unit")}</span><select className={selectClass} value={to.id} onChange={(event) => setToId(event.target.value)} aria-label={tr("یکای مقصد", "Target unit")}>{quantity.units.map((unit) => <option key={unit.id} value={unit.id}>{unit.label} ({unit.symbol})</option>)}</select></label>
-        </div>
-        <p className="muted rounded-xl border border-dashed p-3 text-center text-xs leading-6 hairline">{tr("تبدیل بر پایهٔ یکاهای SI و ضریب تبدیل استاندارد انجام می‌شود.", "Conversions use SI base units and standard conversion factors.")}</p>
-      </div>
-      <Stage className="p-6 md:p-8">
-        <div className="text-center">
-          <p className="muted text-sm">{tr("مقدار تبدیل‌شده", "Converted amount")}</p>
-          <output className="mt-3 block break-words text-3xl font-black text-brand-600 dark:text-brand-300" aria-live="polite" dir="ltr">{fa(result, 6)} <span className="text-xl">{to.symbol}</span></output>
-          <p className="muted mt-5 rounded-xl bg-brand-500/5 p-3 font-mono text-xs leading-6" dir="ltr">{fa(value, 6)} {from.symbol} × {fa(from.factor / to.factor, 8)} = {fa(result, 6)} {to.symbol}</p>
-          <CopyButton value={`${result} ${to.symbol}`} label={tr("نتیجه", "result")} className="card mt-4 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold">{tr("کپی نتیجه", "Copy result")}</CopyButton>
-        </div>
-      </Stage>
-    </div>
-  );
-}
-
-const gravities = [
-  { id: "moon", label: tr("ماه", "Moon"), value: 1.62 },
-  { id: "earth", label: tr("زمین", "Earth"), value: 9.81 },
-  { id: "jupiter", label: tr("مشتری", "Jupiter"), value: 24.79 },
-];
-
-function Pendulum() {
-  const [length, setLength] = useState(1);
-  const [mass, setMass] = useState(0.5);
-  const [angle, setAngle] = useState(12);
-  const [gravityId, setGravityId] = useState("earth");
-  const [speed, setSpeed] = useState(1);
-  const { t, stageRef, paused, setPaused, systemReducedMotion } = useTime(speed);
-  const gravity = gravities.find((item) => item.id === gravityId)?.value ?? 9.81;
-  const period = 2 * Math.PI * Math.sqrt(length / gravity);
-  const maxSpeed = angle * Math.PI / 180 * Math.sqrt(gravity * length);
-  const swing = systemReducedMotion ? 0 : angle * Math.cos(2 * Math.PI * t / period);
-  const displayLength = 55 + length * 52;
-  const arc = angle * Math.PI / 180;
-  const arcStartX = 300 - Math.sin(arc) * displayLength;
-  const arcStartY = 42 + Math.cos(arc) * displayLength;
-  const arcEndX = 300 + Math.sin(arc) * displayLength;
-  const arcEndY = arcStartY;
-
-  return (
-    <div className="grid items-center gap-8 md:grid-cols-2">
-      <div className="space-y-5">
-        <Slider label={tr("طول نخ", "String length")} unit="m" value={length} min={0.2} max={2} step={0.05} digits={2} onChange={setLength} />
-        <Slider label={tr("جرم آونگ", "Bob mass")} unit="kg" value={mass} min={0.1} max={2} step={0.1} onChange={setMass} />
-        <Slider label={tr("زاویهٔ آغازین", "Initial angle")} unit="°" value={angle} min={3} max={15} digits={0} onChange={setAngle} />
-        <label className="block space-y-2 text-sm font-semibold"><span className="muted">{tr("میدان گرانش", "Gravity")}</span><select className="card min-h-12 w-full rounded-xl border px-3 text-sm font-semibold hairline" value={gravityId} onChange={(event) => setGravityId(event.target.value)} aria-label={tr("انتخاب گرانش سیاره", "Choose planetary gravity")}>{gravities.map((item) => <option key={item.id} value={item.id}>{item.label} · {fa(item.value, 2)} m/s²</option>)}</select></label>
-        <div className="grid grid-cols-2 gap-3">
-          <Stat label={tr("دورهٔ نوسان", "Period")} value={fa(period, 2)} unit="s" />
-          <Stat label={tr("تندی بیشینه", "Maximum speed")} value={fa(maxSpeed, 2)} unit="m/s" tone="accent" />
-        </div>
-        <Formula>T ≈ 2π√(L / g)　 ·　 vₘₐₓ ≈ θ₀(rad)√(gL)</Formula>
-        <p className="muted text-xs leading-6">{tr("مدل آونگ ساده با زاویهٔ کوچک و بدون اتلاف انرژی است. جرم آونگ دوره را تغییر نمی‌دهد.", "Small-angle ideal model with no energy loss. The bob mass does not change the period.")}</p>
-      </div>
-      <div ref={stageRef}>
-        <AnimationControls paused={paused} speed={speed} onPausedChange={setPaused} onSpeedChange={setSpeed} />
-        <Stage>
-          <svg viewBox="0 0 600 270" className="w-full" role="img" aria-label={tr(`آونگ با طول ${fa(length, 2)} متر در گرانش ${fa(gravity, 2)} متر بر مجذور ثانیه؛ دوره ${fa(period, 2)} ثانیه`, `Pendulum of length ${fa(length, 2)} metres at ${fa(gravity, 2)} metres per second squared; period ${fa(period, 2)} seconds`)}>
-            <path d={`M${arcStartX} ${arcStartY} A${displayLength} ${displayLength} 0 0 1 ${arcEndX} ${arcEndY}`} fill="none" stroke="currentColor" strokeOpacity=".25" strokeWidth="2" strokeDasharray="4 6" />
-            <circle cx="300" cy="42" r="8" fill="#e5c9a5" />
-            <g transform={`rotate(${swing} 300 42)`}>
-              <line x1="300" y1="42" x2="300" y2={42 + displayLength} stroke="currentColor" strokeWidth="4" strokeLinecap="round" className="muted" />
-              <circle cx="300" cy={42 + displayLength} r="22" fill="url(#pendulum-bob)" stroke="#e5c9a5" strokeWidth="2" />
-            </g>
-            <defs><radialGradient id="pendulum-bob" cx="35%" cy="30%"><stop offset="0" stopColor="#e5c9a5" /><stop offset="1" stopColor="#8d2929" /></radialGradient></defs>
-            <text x="300" y="250" textAnchor="middle" className="fill-current text-sm font-bold">{tr("جرم", "Mass")} = {fa(mass, 1)} kg　·　θ = {fa(swing, 1)}°</text>
-          </svg>
-          <div className="mt-2 flex justify-center"><span className="rounded-full bg-brand-500/10 px-3 py-1 text-xs font-bold">{tr("طول نخ", "Length")}: {fa(length, 2)} m　·　g: {fa(gravity, 2)} m/s²</span></div>
-        </Stage>
-      </div>
     </div>
   );
 }
@@ -832,28 +658,14 @@ const tabs = [
   { id: "density", label: tr("چگالی", "Density"), Icon: Scale, C: Density },
   { id: "coulomb", label: tr("نیروی کولن", "Coulomb's law"), Icon: Zap, C: Coulomb },
   { id: "newton", label: tr("قانون دوم نیوتن", "Newton's second law"), Icon: Gauge, C: Newton },
-  { id: "projectile", label: tr("پرتابه", "Projectile"), Icon: Rocket, C: Projectile },
   { id: "wave", label: tr("موج", "Wave"), Icon: Waves, C: Wave },
   { id: "ohm", label: tr("قانون اهم", "Ohm's law"), Icon: Zap, C: Ohm },
-  { id: "converter", label: tr("تبدیل یکا", "Unit converter"), Icon: Ruler, C: UnitConverter },
-  { id: "pendulum", label: tr("آونگ", "Pendulum"), Icon: Waves, C: Pendulum },
   { id: "quiz", label: tr("آزمون کوتاه", "Quick quiz"), Icon: CircleHelp, C: QuickQuiz },
 ] as const;
 
 export default function Lab() {
   const [tab, setTab] = useState<(typeof tabs)[number]["id"]>("density");
   const Active = tabs.find((t) => t.id === tab)?.C ?? Density;
-
-  useEffect(() => {
-    const onOpenLab = (event: Event) => {
-      const selected = tabs.find((item) => item.id === (event as CustomEvent<string>).detail);
-      if (!selected) return;
-      setTab(selected.id);
-      requestAnimationFrame(() => document.getElementById(`lab-tab-${selected.id}`)?.focus());
-    };
-    window.addEventListener("atavision:open-lab", onOpenLab);
-    return () => window.removeEventListener("atavision:open-lab", onOpenLab);
-  }, []);
 
   const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
     const rtl = document.documentElement.dir === "rtl";
@@ -875,9 +687,9 @@ export default function Lab() {
       {/* window chrome */}
       <div className="flex items-center justify-between border-b px-5 py-3.5 hairline">
         <div className="flex gap-1.5" dir="ltr">
-          <span className="h-3 w-3 rounded-full bg-brand-400/80" />
-          <span className="h-3 w-3 rounded-full bg-accent-400/80" />
-          <span className="h-3 w-3 rounded-full bg-accent-600/80" />
+          <span className="h-3 w-3 rounded-full bg-rose-400/80" />
+          <span className="h-3 w-3 rounded-full bg-amber-400/80" />
+          <span className="h-3 w-3 rounded-full bg-emerald-400/80" />
         </div>
         <span className="muted font-mono text-xs" dir="ltr">atavision.ir / lab</span>
         <span className="w-12" />

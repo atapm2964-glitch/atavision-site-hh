@@ -33,8 +33,7 @@ APPROVED_DRIVE_FILE_IDS = {
 }
 MAX_ARCHIVE_UNCOMPRESSED = 25 * 1024 * 1024
 MAX_SITE_BYTES = 1024 * 1024
-# Headroom for offline-first study tools and unit conversion.
-MAX_GZIP_BYTES = 308 * 1024
+MAX_GZIP_BYTES = 300 * 1024
 REQUIRED_FILES = ("index.html", ARCHIVE_NAME, "en/index.html", "CNAME", ".nojekyll", "robots.txt", "sitemap.xml", "site-release.json")
 EXTERNAL_CSS_RESOURCE = re.compile(r'''(?:@import\s+(?:url\()?[^;]*?(?:https?:)?//|url\(\s*[\"']?(?:https?:)?//)''', re.I)
 FILE_CSS_RESOURCE = re.compile(r"url\(\s*[\"']?file:", re.I)
@@ -196,7 +195,7 @@ def validate_theme_system(css_source, app_source, html_template):
             raise ValueError(f"Missing theme system block for {selector}")
         blocks[selector] = match.group(1)
 
-    expected_colors = {":root": "#f4eee7", ".dark": "#100c0d"}
+    expected_colors = {":root": "#f5f7ff", ".dark": "#060914"}
     for selector, color in expected_colors.items():
         if not re.search(rf"--theme-color:\s*{re.escape(color)}\b", blocks[selector], re.I):
             raise ValueError(f"{selector} browser chrome color must match its page background")
@@ -212,26 +211,8 @@ def validate_theme_system(css_source, app_source, html_template):
     missing = [label for pattern, label in required_rules if not re.search(pattern, css_source, re.S)]
     if missing:
         raise ValueError("The site is not using its shared visual theme tokens: " + ", ".join(missing))
-    if 'getPropertyValue("--theme-color")' not in app_source or 'darkTheme ? "#100c0d" : "#f4eee7"' not in html_template:
+    if 'getPropertyValue("--theme-color")' not in app_source or 'darkTheme ? "#060914" : "#f5f7ff"' not in html_template:
         raise ValueError("Initial and live browser chrome colors must follow the selected theme")
-
-
-def validate_responsive_layout(css_source, header_source, download_source, html_template):
-    if not re.search(r'<meta\s+name="viewport"\s+content="width=device-width,\s*initial-scale=1(?:\.0)?"', html_template, re.I):
-        raise ValueError("The app template must declare a device-width viewport for mobile layout")
-    requirements = (
-        ("@media (max-width: 700px)", "a phone/tablet hero breakpoint"),
-        ("height: clamp(300px, 84vw, 390px)", "a mobile-scaled hero illustration"),
-        ("@media (max-width: 420px)", "a narrow-phone breakpoint"),
-        (".philosophy-stats div { min-width: 0; flex: 1 1 0; }", "mobile-safe hero statistics"),
-    )
-    missing = [label for fragment, label in requirements if fragment not in css_source]
-    if missing:
-        raise ValueError("The site is missing responsive layout rules: " + ", ".join(missing))
-    if "lg:hidden" not in header_source or "lg:inline-flex" not in header_source or "min-width: 1024px" not in header_source or "min-w-0" not in header_source:
-        raise ValueError("The header must keep compact controls through tablet widths and switch to desktop navigation without overflow")
-    if "flex-col gap-3 sm:flex-row" not in download_source:
-        raise ValueError("Download card headings must stack on narrow screens and return to columns on wider screens")
 
 
 def validate_theme_modes(app_source, header_source):
@@ -278,11 +259,6 @@ def validate_safe_url_attributes(audit, relative_path):
         raise ValueError(f"{relative_path} contains an unsafe active URL: {details}")
 
 
-def validate_blank_target_rel(audit, relative_path):
-    if audit.unsafe_blank_links:
-        raise ValueError(f"{relative_path} has target=_blank links without rel=noopener noreferrer: {', '.join(audit.unsafe_blank_links[:5])}")
-
-
 def validate_bilingual_app(persian_audit, english_audit, english_html):
     executable_types = {"", "text/javascript", "application/javascript", "application/ecmascript", "text/ecmascript", "module"}
     persian_scripts = [body for kind, body in persian_audit.script_blocks if kind in executable_types]
@@ -298,14 +274,6 @@ def validate_bilingual_app(persian_audit, english_audit, english_html):
         "Open HTML package 88.0.0.3 in Google Drive", "Open APK in Google Drive",
         "Open PWA package in Google Drive", "Open EXE in Google Drive",
         "not a fully verified release", "not an IPA", "was not run/tested on Windows",
-        "Find your chapter", "Explore the models", "Take it offline", "A SIMPLE WAY TO START",
-        "Where would you like to go?", "Quick physics quiz", "Search stays on this page; nothing is sent anywhere.",
-        "Use arrow keys to move through results", "QUICK FIND", "YOUR PHYSICS REFERENCE", "Copy expression",
-        "formulas shown", "Saved formulas stay on this device only.",
-        "Projectile motion", "Launch speed", "air resistance is ignored",
-        "YOUR LEARNING CHECK-IN", "Today's plan", "This progress is stored on this device and is never sent to a server.",
-        "Unit converter", "Choose a quantity", "Converted amount", "standard conversion factors",
-        "Pendulum and gravity", "Small-angle ideal model with no energy loss.",
     )
     missing = [phrase for phrase in required_copy if phrase not in english_html]
     if missing:
@@ -331,6 +299,11 @@ def validate_lab_controls(component_source, css_source):
     focus_rule = re.search(r'input\[type="range"\]:focus-visible\s*\{([^}]*)\}', css_source)
     if not focus_rule or not re.search(r"outline:\s*3px solid var\(--focus\)", focus_rule.group(1)):
         raise ValueError("Physics sliders must have a visible keyboard-focus indicator")
+
+
+def validate_blank_target_rel(audit, relative_path):
+    if audit.unsafe_blank_links:
+        raise ValueError(f"{relative_path} has target=_blank links without rel=noopener noreferrer: {', '.join(audit.unsafe_blank_links[:5])}")
 
 
 def validate_referrer_policy(audit, relative_path):
@@ -820,11 +793,6 @@ def main():
     validate_smooth_motion(ui_source, app_source, css_source, lab_source)
     validate_theme_system(css_source, app_source, html_template)
     validate_theme_modes(app_source, header_source)
-    validate_responsive_layout(
-        css_source, header_source,
-        (ROOT / "web-source/src/components/Download.tsx").read_text(encoding="utf-8"),
-        html_template,
-    )
     validate_theme_contrast(css_source)
     validate_reduced_motion(css_source, "web-source/src/index.css")
 

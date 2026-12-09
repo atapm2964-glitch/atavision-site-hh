@@ -1,124 +1,253 @@
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
-import einsteinPortrait from "../assets/einstein-ai-portrait.webp";
-import { ArrowLeft, Sparkles } from "lucide-react";
+import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import { ArrowLeft, Check, Sparkles, WifiOff, Zap } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { Counter } from "./ui";
 import { faDigits, formulas, VERSION } from "../data";
 import { isEnglish, tr } from "../utils/i18n";
 
-function EinsteinPortrait() {
-  const reduceMotion = useReducedMotion();
-  const equations = [
-    { className: "equation-one", text: "E = mc²", delay: 0.15 },
-    { className: "equation-two", text: "v = λf", delay: 0.4 },
-    { className: "equation-three", text: "F = ma", delay: 0.65 },
-  ];
+/* ---------- Interactive wave-interference dot field ---------- */
+function WaveField() {
+  const ref = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    let dpr = 1;
+    const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    let reduce = motionPreference?.matches ?? false;
+    const gap = 30;
+    const mouse = { x: -9999, y: -9999, on: false };
+    let w = 0,
+      h = 0,
+      raf = 0,
+      pageVisible = !document.hidden,
+      canvasVisible = typeof IntersectionObserver === "undefined";
+
+    const resize = () => {
+      const r = canvas.getBoundingClientRect();
+      w = r.width;
+      h = r.height;
+      dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 640 ? 1.5 : 2);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (reduce) draw(900);
+    };
+
+    const draw = (t: number) => {
+      const dark = document.documentElement.classList.contains("dark");
+      const time = t / 1000;
+      ctx.clearRect(0, 0, w, h);
+      const s1x = w * 0.28, s1y = h * 0.4;
+      const s2x = w * 0.82, s2y = h * 0.68;
+      for (let y = gap / 2; y < h; y += gap) {
+        for (let x = gap / 2; x < w; x += gap) {
+          const a = (Math.sin(Math.hypot(x - s1x, y - s1y) / 36 - time * 1.7) + Math.sin(Math.hypot(x - s2x, y - s2y) / 44 - time * 1.3)) / 2;
+          const boost = mouse.on ? Math.max(0, 1 - Math.hypot(x - mouse.x, y - mouse.y) / 170) : 0;
+          const r = 1 + (a + 1) * 0.95 + boost * 2.6;
+          const alpha = 0.1 + (a + 1) * 0.24 + boost * 0.55;
+          const hue = 240 - (x / w) * 62;
+          ctx.fillStyle = `hsla(${hue},${dark ? 88 : 72}%,${dark ? 70 : 46}%,${Math.min(alpha, 0.95)})`;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, 6.2832);
+          ctx.fill();
+        }
+      }
+      if (!reduce && pageVisible && canvasVisible) raf = requestAnimationFrame(draw);
+    };
+
+    const start = () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = 0;
+      if (!reduce && pageVisible && canvasVisible) raf = window.requestAnimationFrame(draw);
+    };
+    const onMotionPreferenceChange = (event: MediaQueryListEvent) => {
+      reduce = event.matches;
+      if (reduce) {
+        if (raf) window.cancelAnimationFrame(raf);
+        raf = 0;
+        draw(900);
+      } else {
+        start();
+      }
+    };
+
+    resize();
+    start();
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(resize);
+    ro?.observe(canvas);
+    const io = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(([entry]) => {
+      canvasVisible = entry.isIntersecting;
+      if (canvasVisible) start();
+      else if (raf) {
+        window.cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    });
+    io?.observe(canvas);
+    window.addEventListener("resize", resize, { passive: true });
+    const onVisibilityChange = () => {
+      pageVisible = !document.hidden;
+      if (pageVisible) start();
+      else if (raf) {
+        window.cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    motionPreference?.addEventListener?.("change", onMotionPreferenceChange);
+
+    const move = (e: PointerEvent) => {
+      const r = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left;
+      mouse.y = e.clientY - r.top;
+      mouse.on = mouse.y >= 0 && mouse.y <= r.height;
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      ro?.disconnect();
+      io?.disconnect();
+      window.removeEventListener("resize", resize);
+      window.removeEventListener("pointermove", move);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      motionPreference?.removeEventListener?.("change", onMotionPreferenceChange);
+    };
+  }, []);
 
   return (
-    <div
-      className="einstein-artwork"
-      role="img"
-      aria-label={tr("پرترهٔ حکاکی‌شدهٔ آلبرت اینشتین با رنگ‌های زرشکی و کرم", "An engraved-style portrait of Albert Einstein in burgundy and parchment tones")}
-    >
-      <span className="philosophy-art-glow" aria-hidden="true" />
-      <span className="philosophy-orbit" aria-hidden="true" />
-      <span className="philosophy-orbit philosophy-orbit-two" aria-hidden="true" />
-      {equations.map(({ className, text, delay }) => (
-        <motion.span
-          key={className}
-          className={`philosophy-equation ${className}`}
-          aria-hidden="true"
-          initial={reduceMotion ? false : { opacity: 0, y: 12, scale: 0.92 }}
-          animate={reduceMotion
-            ? { opacity: 0.82, y: 0, scale: 1 }
-            : { opacity: [0.62, 1, 0.62], y: [0, -7, 0], scale: [0.96, 1, 0.96] }}
-          transition={reduceMotion ? { duration: 0.01 } : {
-            opacity: { duration: 5.6, repeat: Infinity, delay, ease: "easeInOut" },
-            y: { duration: 5.6, repeat: Infinity, delay, ease: "easeInOut" },
-            scale: { duration: 5.6, repeat: Infinity, delay, ease: "easeInOut" },
-          }}
-        >
-          {text}
-        </motion.span>
-      ))}
-      <motion.img
-        className="philosophy-portrait"
-        src={einsteinPortrait}
-        alt=""
-        aria-hidden="true"
-        draggable={false}
-        decoding="async"
-        initial={reduceMotion ? false : { opacity: 0, y: 30, scale: 0.9, rotate: -2.5 }}
-        animate={reduceMotion
-          ? { opacity: 1, y: 0, scale: 1, rotate: 0 }
-          : { opacity: 1, y: [0, -5, 0], scale: [1, 1.014, 1], rotate: [0, 0.28, 0] }}
-        transition={reduceMotion ? { duration: 0.01 } : {
-          opacity: { duration: 0.85, ease: [0.22, 1, 0.36, 1] },
-          y: { duration: 7.2, repeat: Infinity, ease: "easeInOut" },
-          scale: { duration: 8.5, repeat: Infinity, ease: "easeInOut" },
-          rotate: { duration: 8.5, repeat: Infinity, ease: "easeInOut" },
-        }}
-        style={{ transformOrigin: "50% 55%", willChange: reduceMotion ? "auto" : "transform" }}
-      />
-    </div>
+    <canvas
+      ref={ref}
+      aria-hidden
+      className="pointer-events-none absolute inset-0 h-full w-full"
+      style={{
+        maskImage: "radial-gradient(ellipse 80% 75% at 50% 40%, #000 30%, transparent 78%)",
+        WebkitMaskImage: "radial-gradient(ellipse 80% 75% at 50% 40%, #000 30%, transparent 78%)",
+      }}
+    />
   );
 }
 
-function PhonePreview() {
+/* ---------- Phone mockup with 3D tilt ---------- */
+function Phone() {
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const springX = useSpring(mx, { stiffness: 115, damping: 17, mass: 0.7 });
-  const springY = useSpring(my, { stiffness: 115, damping: 17, mass: 0.7 });
-  const rotateY = useTransform(springX, [-0.5, 0.5], [-8, 8]);
-  const rotateX = useTransform(springY, [-0.5, 0.5], [6, -6]);
-  const reduceMotion = useReducedMotion();
+  const sx = useSpring(mx, { stiffness: 120, damping: 14 });
+  const sy = useSpring(my, { stiffness: 120, damping: 14 });
+  const rotY = useTransform(sx, [-0.5, 0.5], [-14, 14]);
+  const rotX = useTransform(sy, [-0.5, 0.5], [10, -10]);
+
+  const chip =
+    "card absolute flex items-center gap-2 rounded-2xl px-3.5 py-2.5 text-sm font-bold shadow-2xl shadow-black/20";
 
   return (
     <div
-      className="philosophy-phone-stage"
-      role="group"
-      aria-label={tr("پیش‌نمایش تعاملی از برنامه روی گوشی", "Interactive phone preview of the app")}
-      onPointerMove={(event) => {
-        if (reduceMotion || event.pointerType === "touch") return;
-        const bounds = event.currentTarget.getBoundingClientRect();
-        mx.set((event.clientX - bounds.left) / bounds.width - 0.5);
-        my.set((event.clientY - bounds.top) / bounds.height - 0.5);
+      className="relative mx-auto flex h-[560px] w-full max-w-md items-center justify-center [perspective:1200px]"
+      onPointerMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        mx.set((e.clientX - r.left) / r.width - 0.5);
+        my.set((e.clientY - r.top) / r.height - 0.5);
       }}
-      onPointerLeave={() => { mx.set(0); my.set(0); }}
+      onPointerLeave={() => {
+        mx.set(0);
+        my.set(0);
+      }}
     >
-      <span className="phone-halo" aria-hidden="true" />
+      <div className="absolute h-72 w-72 rounded-full bg-gradient-to-br from-brand-500/40 to-accent-500/40 blur-[90px]" />
+
       <motion.div
-        className="phone-float"
-        style={{ rotateY: reduceMotion ? 0 : rotateY, rotateX: reduceMotion ? 0 : rotateX, transformStyle: "preserve-3d" }}
-        animate={reduceMotion ? { y: 0 } : { y: [0, -5, 0] }}
-        transition={{ duration: 6.5, repeat: reduceMotion ? 0 : Infinity, ease: "easeInOut" }}
+        style={{ rotateY: rotY, rotateX: rotX, transformStyle: "preserve-3d" }}
+        initial={{ opacity: 0, y: 40, scale: 0.94 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+        className="relative"
       >
-        <div className="philosophy-phone-shell">
-          <div className="phone-camera" aria-hidden="true" />
-          <div className="philosophy-phone-screen" dir={isEnglish() ? "ltr" : "rtl"}>
-            <div className="phone-status-row">
-              <span>{tr("فیزیک (۱) · تجربی", "Physics (1) · Science")}</span>
-              <span dir="ltr">v{VERSION}</span>
+        <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}>
+          {/* Device */}
+          <div
+            className="gborder relative h-[500px] w-[250px] rounded-[2.6rem] border p-2.5 shadow-2xl shadow-brand-500/30"
+            style={{ background: "var(--card-solid)", borderColor: "var(--border)" }}
+            dir={isEnglish() ? "ltr" : "rtl"}
+          >
+            <div className="absolute left-1/2 top-3.5 z-10 h-5 w-20 -translate-x-1/2 rounded-full bg-black/80" />
+            <div className="relative flex h-full flex-col overflow-hidden rounded-[2.1rem] bg-gradient-to-b from-[#12183a] to-[#0a0e24] p-4 pt-10 text-white">
+              <div className="flex items-center justify-between text-[10px] text-white/60">
+                <span>{tr("فیزیک (۱) · تجربی", "Physics (1) · Experimental")}</span>
+                <span dir="ltr">v{VERSION}</span>
+              </div>
+              <div className="mt-3 text-lg font-extrabold">{tr("مدل چگالی", "Density model")}</div>
+
+              {/* mini sim */}
+              <div className="relative mt-3 h-40 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
+                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-cyan-400/35 to-indigo-500/35">
+                  <svg className="absolute -top-2 left-0 w-full" height="10" viewBox="0 0 120 10" preserveAspectRatio="none">
+                    <path d="M0 5 Q 10 0 20 5 T 40 5 T 60 5 T 80 5 T 100 5 T 120 5" fill="none" stroke="rgba(103,232,249,.9)" strokeWidth="1.6" strokeDasharray="60 60" className="animate-wave-move" />
+                  </svg>
+                </div>
+                <div className="animate-bob absolute left-1/2 top-[52px] h-12 w-12 -translate-x-1/2 rounded-lg bg-gradient-to-br from-violet-400 to-indigo-600 shadow-xl">
+                  <span className="flex h-full items-center justify-center text-[11px] font-bold">{tr("۰٫۸", "0.8")}</span>
+                </div>
+              </div>
+
+              <div className="mt-3 grid grid-cols-2 gap-2 text-center">
+                <div className="rounded-xl bg-white/[0.06] p-2">
+                  <div className="text-[9px] text-white/50">{tr("چگالی", "Density")}</div>
+                  <div className="text-base font-extrabold text-cyan-300">{tr("۰٫۸", "0.8")}</div>
+                </div>
+                <div className="rounded-xl bg-white/[0.06] p-2">
+                  <div className="text-[9px] text-white/50">{tr("وضعیت", "Status")}</div>
+                  <div className="text-base font-extrabold text-indigo-300">{tr("شناور", "Floating")}</div>
+                </div>
+              </div>
+
+              <div className="mt-3 space-y-2.5">
+                {[62, 38].map((p, i) => (
+                  <div key={i} className="h-1.5 rounded-full bg-white/10" dir="ltr">
+                    <div className={i ? "h-full rounded-full bg-cyan-400" : "h-full rounded-full bg-indigo-400"} style={{ width: `${p}%` }} />
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-auto flex justify-around rounded-2xl bg-white/[0.06] py-2.5 text-[10px] text-white/60">
+                <span className="font-bold text-cyan-300">{tr("فصل‌ها", "Chapters")}</span>
+                <span>{tr("تمرین", "Practice")}</span>
+                <span>{tr("آزمون", "Quiz")}</span>
+              </div>
             </div>
-            <h2>{tr("مدل چگالی", "Density model")}</h2>
-            <div className="phone-water-model" aria-hidden="true">
-              <div className="phone-waterline" />
-              <svg className="phone-wave" viewBox="0 0 120 10" preserveAspectRatio="none">
-                <path d="M0 5 Q 10 0 20 5 T 40 5 T 60 5 T 80 5 T 100 5 T 120 5" />
-              </svg>
-              <div className="phone-sample">0.8</div>
-            </div>
-            <div className="phone-reading-grid">
-              <div><small>{tr("چگالی", "Density")}</small><strong>0.8</strong></div>
-              <div><small>{tr("وضعیت", "Status")}</small><strong>{tr("شناور", "Floating")}</strong></div>
-            </div>
-            <div className="phone-progress-lines" aria-hidden="true"><i /><i /></div>
-            <div className="phone-bottom-nav"><b>{tr("فصل‌ها", "Chapters")}</b><span>{tr("تمرین", "Practice")}</span><span>{tr("آزمون", "Quiz")}</span></div>
           </div>
-        </div>
+        </motion.div>
+
+        {/* floating chips */}
+        <motion.div
+          style={{ translateZ: 70 }}
+          animate={{ y: [0, -8, 0] }}
+          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
+          className={chip + " -right-12 top-16"}
+        >
+          <Zap className="h-4 w-4 text-amber-400" />
+          <span dir="ltr">F = 24 N</span>
+        </motion.div>
+        <motion.div
+          style={{ translateZ: 90 }}
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          className={chip + " -left-14 top-48"}
+        >
+          <WifiOff className="h-4 w-4 text-accent-400" />
+          {tr("آفلاین", "Offline")}
+        </motion.div>
+        <motion.div
+          style={{ translateZ: 60 }}
+          animate={{ y: [0, -7, 0] }}
+          transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+          className={chip + " -right-10 bottom-20"}
+        >
+          <Check className="h-4 w-4 text-emerald-400" />
+          {tr("تمرین حل شد", "Practice complete")}
+        </motion.div>
       </motion.div>
-      <span className="phone-float-chip phone-chip-formula" dir="ltr"><b aria-hidden="true">↗</b> F = 24 N</span>
-      <span className="phone-float-chip phone-chip-offline"><b aria-hidden="true">◌</b> {tr("آفلاین", "Offline")}</span>
-      <span className="phone-float-chip phone-chip-practice"><b aria-hidden="true">✓</b> {tr("تمرین حل شد", "Practice complete")}</span>
     </div>
   );
 }
@@ -126,11 +255,19 @@ function PhonePreview() {
 function FormulaMarquee() {
   const items = [...formulas, ...formulas];
   return (
-    <div className="formula-strip" dir="ltr" aria-label={tr("فرمول‌های فیزیک", "Physics formulas")}>
+    <div
+      className="relative overflow-hidden border-y py-5 hairline"
+      dir="ltr"
+      style={{
+        maskImage: "linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)",
+        WebkitMaskImage: "linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)",
+      }}
+    >
       <div className="marquee">
-        {items.map((formula, index) => (
-          <div key={`${formula}-${index}`} className="formula-item">
-            <span>{formula}</span><i aria-hidden="true" />
+        {items.map((f, i) => (
+          <div key={i} className="flex shrink-0 items-center gap-8 pr-8">
+            <span className="muted font-mono text-lg font-semibold tracking-wide">{f}</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-br from-brand-500 to-accent-400" />
           </div>
         ))}
       </div>
@@ -139,71 +276,67 @@ function FormulaMarquee() {
 }
 
 export default function Hero() {
-  const links = [
-    ["#start", tr("شروع سریع", "Start here")],
-    ["#formulas", tr("فرمول‌ها", "Formulas")],
-    ["#chapters", tr("فصل‌ها", "Chapters")],
-    ["#books", tr("کد کتاب‌ها", "Textbook codes")],
-    ["#download", tr("اطلاعات دریافت", "Download details")],
-    ["#faq", tr("راهنما", "Help")],
-  ];
+  const container = {
+    hidden: {},
+    show: { transition: { staggerChildren: 0.11, delayChildren: 0.1 } },
+  };
+  const item = {
+    hidden: { opacity: 0, y: 26, filter: "blur(8px)" },
+    show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] as const } },
+  };
 
   return (
     <>
-      <section id="top" className="philosophy-hero-section">
-        <div className="mx-auto max-w-6xl px-5">
-          <motion.div
-            className="philosophy-hero-frame"
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="philosophy-art">
-              <div className="philosophy-art-stage" dir="ltr">
-                <EinsteinPortrait />
-                <PhonePreview />
-              </div>
-            </div>
-            <div className="philosophy-hero-copy">
-              <div className="philosophy-eyebrow">
-                <span className="philosophy-eyebrow-dot"><Sparkles aria-hidden="true" /></span>
-                <span>{tr("فیزیک پایه‌های دهم تا دوازدهم", "Physics for grades 10–12")}</span>
-              </div>
-              <h1 className="philosophy-title" id="hero-title">
-                {tr("عطاویژن", "AtaVision")} <span>{tr("فیزیک", "Physics")}</span>
-              </h1>
-              <p className="philosophy-description">
-                {tr(
-                  "برنامه‌ای تعاملی برای آموزش و مرور فیزیک پایه‌های دهم تا دوازدهم، برای رشته‌های علوم تجربی و ریاضی‌فیزیک؛ نه دورهٔ فروشی است و نه آموزشگاه.",
-                  "An interactive learning companion for grades 10–12 physics, with models and practice for both science and mathematics tracks. No account or subscription required."
-                )}
-              </p>
-              <div className="philosophy-actions">
-                <a href="#download" className="philosophy-primary-action">
-                  {tr("دریافت نسخهٔ ", "Get version ")}{faDigits(VERSION)}
-                  <ArrowLeft aria-hidden="true" className={isEnglish() ? "rotate-180" : ""} />
-                </a>
-                <a href="#lab" className="philosophy-secondary-action">
-                  {tr("آزمایشگاه تعاملی", "Interactive lab")}
-                </a>
-              </div>
-              <nav className="philosophy-quick-links" aria-label={tr("پیوندهای سریع", "Quick links")}>
-                {links.map(([href, label]) => <a href={href} key={href}>{label}</a>)}
-              </nav>
-              <dl className="philosophy-stats">
-                {[
-                  [26, tr("فصل آموزشی", "chapters")],
-                  [88, tr("پیش‌نمایش تصویری", "image previews")],
-                  [4, tr("پلتفرم", "platforms")],
-                ].map(([count, label]) => (
-                  <div key={label}>
-                    <dt><Counter to={count as number} /></dt>
-                    <dd>{label}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+      <section id="top" className="relative overflow-hidden pb-16 pt-32 md:pb-24 md:pt-40">
+        <WaveField />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-[1.1fr_1fr]">
+          <motion.div variants={container} initial="hidden" animate="show">
+            <motion.div variants={item} className="card gborder mb-7 inline-flex items-center gap-2.5 rounded-full py-1.5 pe-4 ps-2 text-xs font-semibold">
+              <span className="flex items-center gap-1 rounded-full bg-gradient-to-l from-brand-600 to-accent-500 px-2.5 py-1 text-[11px] font-bold text-white">
+                <Sparkles className="h-3 w-3" /> {tr("جدید", "NEW")}
+              </span>
+              <span>
+                {tr("نسخهٔ ", "Version ")}<span dir="ltr">{faDigits(VERSION)}</span> · {tr("حساب کاربری لازم نیست", "No account required")}
+              </span>
+            </motion.div>
+
+            <motion.h1 variants={item} className="text-[clamp(2.4rem,6.2vw,4.6rem)] font-black leading-[1.28] tracking-tight">
+              {tr("فیزیک دهم تا دوازدهم", "Physics for grades 10–12")}
+              <br />
+              <span className="gradient-text">{tr("با تمرین و آزمون", "with practice and quizzes")}</span>
+            </motion.h1>
+
+            <motion.p variants={item} className="muted mt-7 max-w-xl text-lg leading-9">
+              {tr("فصل‌های علوم تجربی و ریاضی‌فیزیک، تمرین‌ها و ابزار مطالعه در یک برنامهٔ تعاملی. بخش‌های آموزشی پس از دریافت فایل‌های لازم آفلاین اجرا می‌شوند.", "Explore physics topics, practice, and study tools in one interactive experience. Learning content works offline after you download the required files.")}
+            </motion.p>
+
+            <motion.div variants={item} className="mt-9 flex flex-wrap gap-3">
+              <a href="#download" className="btn-primary group inline-flex items-center gap-2 rounded-2xl px-7 py-4 font-bold">
+                {tr("دریافت نسخهٔ ", "Download version ")}{faDigits(VERSION)}
+                <ArrowLeft className={`h-5 w-5 transition-transform group-hover:-translate-x-1 ${isEnglish() ? "rotate-180" : ""}`} />
+              </a>
+              <a href="#lab" className="card inline-flex items-center gap-2 rounded-2xl px-7 py-4 font-bold hover:-translate-y-0.5">
+                {tr("امتحان آزمایشگاه", "Try the lab")}
+              </a>
+            </motion.div>
+
+            <motion.dl variants={item} className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t pt-8 hairline">
+              {[
+                [26, tr("فصل آموزشی", "chapters")],
+                [88, tr("پیش‌نمایش تصویری", "image previews")],
+                [4, tr("پلتفرم", "platforms")],
+              ].map(([n, l]) => (
+                <div key={l}>
+                  <dt className="gradient-text text-4xl font-black">
+                    <Counter to={n as number} />
+                  </dt>
+                  <dd className="muted mt-1 text-xs font-medium">{l}</dd>
+                </div>
+              ))}
+            </motion.dl>
           </motion.div>
+
+          <Phone />
         </div>
       </section>
       <FormulaMarquee />

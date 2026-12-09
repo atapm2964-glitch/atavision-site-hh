@@ -60,6 +60,110 @@ def english_variant(document):
     replace_once(r'<script\s+type="application/ld\+json"[^>]*>.*?</script>', jsonld, "structured data")
     return document
 
+SITE = "https://atavision.ir"
+OG_IMAGES = {"fa": "og-image.png", "en": "og-image-en.png"}
+
+
+def read_faqs():
+    """Read the visible FAQ pairs from data.ts so the FAQPage schema never drifts from the page."""
+    data = (SOURCE / "src/data.ts").read_text(encoding="utf-8")
+    start = data.index("export const faqs")
+    block = data[start:data.index("export const formulas")]
+    english_block, persian_block = block.split("] : [", 1)
+    pair = re.compile(r'q:\s*"((?:[^"\\]|\\.)*)"\s*,\s*a:\s*"((?:[^"\\]|\\.)*)"', re.S)
+    load = lambda text: [{"@type": "Question", "name": json.loads(f'"{q}"'), "acceptedAnswer": {"@type": "Answer", "text": json.loads(f'"{a}"')}} for q, a in pair.findall(text)]
+    faqs = {"en": load(english_block), "fa": load(persian_block)}
+    if not faqs["en"] or len(faqs["en"]) != len(faqs["fa"]):
+        raise SystemExit("Could not read matching FAQ lists from data.ts")
+    return faqs
+
+
+def archive_facts():
+    data = (SOURCE / "src/data.ts").read_text(encoding="utf-8")
+    return int(re.search(r"export const ARCHIVE_BYTES = (\d+);", data).group(1)), re.search(r'export const ARCHIVE_FILE = "([^"]+)"', data).group(1)
+
+
+def enrich_document(document, lang):
+    """Add social-card image, touch icon, rich structured data and a no-JavaScript fallback."""
+    fa = lang == "fa"
+    # Make the step idempotent when finalize runs again on an already enriched page.
+    document = re.sub(r'[ \t]*<(?:meta\s+(?:property="og:(?:image[^"]*|locale:alternate)"|name="(?:twitter:image[^"]*|format-detection)")|link\s+rel="apple-touch-icon")[^>]*>[ \t]*\r?\n?', "", document, flags=re.I)
+    document = re.sub(r'[ \t]*<noscript>.*?</noscript>[ \t]*\r?\n?', "", document, flags=re.I | re.S)
+    image = f"{SITE}/{OG_IMAGES[lang]}"
+    url = f"{SITE}/" if fa else f"{SITE}/en/"
+    title = "عطاویژن | فیزیک دهم تا دوازدهم با تمرین و آزمون" if fa else "AtaVision | Interactive Physics for Grades 10–12"
+    alt = "پیش‌نمایش عطاویژن: فیزیک دهم تا دوازدهم" if fa else "AtaVision: interactive physics for grades 10–12"
+    document = re.sub(r'<meta\s+name="twitter:card"[^>]*>', '<meta name="twitter:card" content="summary_large_image" />', document, count=1, flags=re.I)
+    tags = "\n    ".join((
+        f'<meta property="og:image" content="{image}" />',
+        '<meta property="og:image:type" content="image/png" />',
+        '<meta property="og:image:width" content="1200" />',
+        '<meta property="og:image:height" content="630" />',
+        f'<meta property="og:image:alt" content="{alt}" />',
+        f'<meta name="twitter:image" content="{image}" />',
+        f'<meta name="twitter:image:alt" content="{alt}" />',
+        f'<meta property="og:locale:alternate" content="{"en_US" if fa else "fa_IR"}" />',
+        '<meta name="format-detection" content="telephone=no" />',
+    ))
+    document, count = re.subn(r'(<meta\s+name="twitter:description"[^>]*>)', lambda m: m.group(1) + "\n    " + tags, document, count=1, flags=re.I)
+    if count != 1:
+        raise SystemExit("Could not place social image metadata")
+
+    size, archive = archive_facts()
+    description = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', document, re.I).group(1)
+    graph = [
+        {"@type": "WebSite", "@id": f"{SITE}/#website", "name": "عطاویژن (AtaVision)" if fa else "AtaVision", "url": url, "inLanguage": "fa-IR" if fa else "en"},
+        {"@type": "WebPage", "@id": url + "#webpage", "name": title, "url": url, "description": description, "inLanguage": "fa-IR" if fa else "en",
+         "isPartOf": {"@id": f"{SITE}/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": image, "width": 1200, "height": 630}},
+        {"@type": "SoftwareApplication", "name": "عطاویژن (AtaVision)" if fa else "AtaVision", "applicationCategory": "EducationalApplication",
+         "operatingSystem": "Web", "softwareVersion": "88.0.0.13", "inLanguage": "fa-IR" if fa else "en", "url": url,
+         "image": image, "isAccessibleForFree": True, "educationalLevel": "Grades 10–12",
+         "downloadUrl": f"{SITE}/{archive}", "fileSize": f"{size // 1024} KB",
+         "author": {"@type": "Person", "name": "عطا حسین پور معتمد"},
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "IRR"}},
+        {"@type": "FAQPage", "@id": url + "#faq", "inLanguage": "fa-IR" if fa else "en", "mainEntity": read_faqs()[lang]},
+    ]
+    jsonld = '<script type="application/ld+json">\n' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2) + "\n</script>"
+    document, count = re.subn(r'<script\s+type="application/ld\+json"[^>]*>.*?</script>', lambda _: jsonld, document, count=1, flags=re.I | re.S)
+    if count != 1:
+        raise SystemExit("Could not replace structured data")
+
+    if fa:
+        fallback = (f'<noscript><main style="max-width:42rem;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;line-height:1.9">'
+                    f'<h1>عطاویژن: فیزیک دهم تا دوازدهم</h1><p>{description}</p>'
+                    f'<p>برای استفاده از آزمایشگاه تعاملی این صفحه به JavaScript نیاز دارد. می‌توانید بستهٔ آفلاین رسمی را مستقیم دریافت کنید:</p>'
+                    f'<p><a href="{SITE}/{archive}">دریافت بستهٔ آفلاین ۸۸.۰.۰.۱۳ (ZIP)</a></p>'
+                    f'<p><a href="{SITE}/en/">English</a></p></main></noscript>')
+    else:
+        fallback = (f'<noscript><main style="max-width:42rem;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;line-height:1.8">'
+                    f'<h1>AtaVision: interactive physics for grades 10–12</h1><p>{description}</p>'
+                    f'<p>The interactive lab on this page needs JavaScript. You can still download the official offline package directly:</p>'
+                    f'<p><a href="{SITE}/{archive}">Download the 88.0.0.13 offline package (ZIP)</a></p>'
+                    f'<p><a href="{SITE}/">فارسی</a></p></main></noscript>')
+    document, count = re.subn(r'(<body\b[^>]*>)', lambda m: m.group(1) + "\n    " + fallback, document, count=1, flags=re.I)
+    if count != 1:
+        raise SystemExit("Could not place the no-JavaScript fallback")
+    return document
+
+
+MASCOT_MARK = "/* ===== Interactive 3D professor mascot ===== */"
+
+
+def inject_mascot(document):
+    """Add the hero mascot (CSS + one inline script). Safe to run repeatedly."""
+    css = (SOURCE / "mascot/mascot.css").read_text(encoding="utf-8").strip()
+    js = (SOURCE / "mascot/mascot.js").read_text(encoding="utf-8").strip()
+    if "</script" in js.lower() or "</style" in css.lower():
+        raise SystemExit("Mascot sources must not close their own tags")
+    document = re.sub(r"[ \t]*<script data-mascot>.*?</script>[ \t]*\r?\n?", "", document, flags=re.S)
+    document = re.sub(re.escape(MASCOT_MARK) + r".*?(?=</style>)", "", document, flags=re.S)
+    marker = css.replace("/* ===== Interactive 3D professor mascot ===== */", "").strip()
+    index = document.index("</style>", document.index(".aurora"))
+    document = document[:index] + "\n" + MASCOT_MARK + "\n" + marker + "\n" + document[index:]
+    body_end = document.rindex("</body>")
+    return document[:body_end] + "<script data-mascot>\n" + js + "\n</script>\n" + document[body_end:]
+
+
 class InlineScriptHashes(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=False)
@@ -147,7 +251,9 @@ def main():
     if not english.is_file():
         raise SystemExit("English page is missing")
 
-    english.write_text(english_variant(DIST.read_text(encoding="utf-8")), encoding="utf-8")
+    base_document = inject_mascot(DIST.read_text(encoding="utf-8"))
+    DIST.write_text(enrich_document(base_document, "fa"), encoding="utf-8")
+    english.write_text(enrich_document(english_variant(base_document), "en"), encoding="utf-8")
     encoded, parser = finalize_document(DIST)
     english_encoded, english_parser = finalize_document(english)
     release = json.loads(RELEASE.read_text(encoding="utf-8"))
