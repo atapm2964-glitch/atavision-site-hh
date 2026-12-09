@@ -40,7 +40,7 @@ jobs:
       - name: Finalize static page with restrictive CSP
         run: |
           python3 scripts/finalize_site.py
-          git diff --exit-code -- index.html en/index.html site-release.json
+          git diff --exit-code -- index.html en/index.html site-release.json professor-vision-3d.webp
       - name: Verify published files, security pipeline and inline JavaScript
         run: |
           before="$(sha256sum AtaVision-88.0.0.13-Offline-Release.zip index.html en/index.html site-release.json | sha256sum | cut -d ' ' -f 1)"

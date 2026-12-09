@@ -386,14 +386,26 @@ Dark theme; activate for System
         with self.assertRaisesRegex(ValueError, "keyboard-accessible main"):
             validate_react_skip_link(source, "App.tsx")
 
-    def test_professor_animation_is_keyboard_operable_and_respects_reduced_motion(self):
+    def test_professor_guide_is_accessible_local_bilingual_and_reduced_motion_aware(self):
         source = (ROOT / "web-source/mascot/mascot.js").read_text(encoding="utf-8")
-        self.assertIn('stage.setAttribute("role", "button")', source)
-        self.assertIn('event.key === "Enter" || event.key === " "', source)
-        self.assertIn('if (!reduce) raf = requestAnimationFrame(frame);', source)
-        self.assertIn('var breathe = reduce ? 0 :', source)
+        css = (ROOT / "web-source/mascot/mascot.css").read_text(encoding="utf-8")
+        self.assertIn('figure.type = "button"', source)
+        self.assertIn('submit.type = "submit"', source)
+        self.assertIn('event.key === "Escape"', source)
+        self.assertIn('prefers-reduced-motion: reduce', source)
+        self.assertIn('aria-live", "polite"', source)
+        self.assertIn('var portrait = "/professor-vision-3d.webp"', source)
+        self.assertTrue((ROOT / "web-source/public/professor-vision-3d.webp").is_file())
+        self.assertIn('function normalize(text)', source)
+        self.assertIn('"force-example"', source)
+        self.assertIn('"energy-example"', source)
+        self.assertIn('LOCAL GUIDE · NO CHAT HISTORY SAVED', source)
         self.assertIn('var fa = !/^\\/en(?:\\/|$)/.test(window.location.pathname);', source)
-        self.assertNotIn('phone.style.display = "none"', source)
+        self.assertIn('var(--color-brand-500)', css)
+        self.assertIn('var(--color-accent-400)', css)
+        self.assertIn('@media (prefers-reduced-motion: reduce)', css)
+        self.assertNotIn('fetch(', source)
+        self.assertNotIn('XMLHttpRequest', source)
 
     def test_einstein_portrait_uses_extruded_3d_layers_spring_parallax_and_lighting(self):
         hero = (ROOT / "web-source/src/components/Hero.tsx").read_text(encoding="utf-8")

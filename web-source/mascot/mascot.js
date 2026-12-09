@@ -1,333 +1,329 @@
 (function () {
   "use strict";
-  var NS = "http://www.w3.org/2000/svg";
+
   var fa = !/^\/en(?:\/|$)/.test(window.location.pathname);
   var motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   var reduce = !!(motionQuery && motionQuery.matches);
+  var portrait = "/professor-vision-3d.webp";
+  var lastIntent = "welcome";
+  var messageId = 0;
 
-  function el(tag, attrs, kids) {
-    var n = document.createElementNS(NS, tag);
-    for (var k in attrs) n.setAttribute(k, attrs[k]);
-    (kids || []).forEach(function (c) { n.appendChild(c); });
-    return n;
-  }
-  function div(cls, text) {
-    var d = document.createElement("div");
-    d.className = cls;
-    if (text) d.textContent = text;
-    return d;
-  }
-  function stop(o, c, off) { return el("stop", { offset: off, "stop-color": c }); }
-  function grad(id, type, attrs, stops) {
-    return el(type, Object.assign({ id: id }, attrs), stops.map(function (s) { return stop(0, s[1], s[0]); }));
-  }
-  function layer(z, kids) {
-    var s = el("svg", { viewBox: "0 0 400 520", width: 400, height: 520, "class": "mascot-layer", "aria-hidden": "true" }, kids);
-    s.style.transform = "translateZ(" + z + "px)";
-    return s;
+  function node(tag, className, text) {
+    var result = document.createElement(tag);
+    if (className) result.className = className;
+    if (text) result.textContent = text;
+    return result;
   }
 
-  var SKIN = "#f0c29b";
-  var tufts = [];
-  function tuft(x, y, base, len, wid, fill) {
-    var g = el("g", {}, [el("path", {
-      d: "M0 0 C " + -wid + " " + -len * 0.35 + " " + -wid * 0.7 + " " + -len * 0.75 + " 0 " + -len +
-         " C " + wid * 0.7 + " " + -len * 0.75 + " " + wid + " " + -len * 0.35 + " 0 0Z",
-      fill: fill || "url(#mHair)", stroke: "#b9c2dc", "stroke-width": 1.5, "stroke-linejoin": "round"
-    })]);
-    tufts.push({ g: g, x: x, y: y, base: base, amp: 0.6 + Math.random() * 0.9, ph: Math.random() * 6.28 });
-    return g;
+  function copy(faText, enText) { return fa ? faText : enText; }
+  function normalize(text) {
+    return String(text || "")
+      .toLocaleLowerCase()
+      .replace(/[ي]/g, "ی").replace(/[ك]/g, "ک")
+      .replace(/[\u064b-\u065f\u0670]/g, "")
+      .replace(/[۰-۹]/g, function (digit) { return String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)); })
+      .replace(/\u200c/g, " ").replace(/\s+/g, " ").trim();
   }
-
-  function build() {
-    var defs = el("svg", { width: 0, height: 0, style: "position:absolute", "aria-hidden": "true" }, [el("defs", {}, [
-      grad("mSkin", "radialGradient", { cx: "50%", cy: "42%", r: "62%" }, [[0, "#f8d6b6"], [0.7, "#f0c29b"], [1, "#dca077"]]),
-      grad("mHair", "linearGradient", { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, "#ffffff"], [1, "#d9dff0"]]),
-      grad("mCoat", "linearGradient", { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, "#ffffff"], [1, "#d8def2"]]),
-      grad("mGlass", "linearGradient", { x1: 0, y1: 0, x2: 1, y2: 1 }, [[0, "rgba(186,230,253,.38)"], [1, "rgba(165,180,252,.12)"]]),
-      el("clipPath", { id: "mClipL" }, [el("ellipse", { cx: 153, cy: 238, rx: 21, ry: 24 })]),
-      el("clipPath", { id: "mClipR" }, [el("ellipse", { cx: 247, cy: 238, rx: 21, ry: 24 })])
-    ])]);
-
-    /* ---- body ---- */
-    var body = layer(-40, [
-      el("path", { d: "M168 330 L232 330 L236 410 L164 410Z", fill: "#dca077" }),
-      el("path", { d: "M20 520 C30 428 105 392 200 392 C295 392 370 428 380 520Z", fill: "url(#mCoat)", stroke: "#c3cbe6", "stroke-width": 2 }),
-      el("path", { d: "M160 392 L200 462 L240 392 Z", fill: "#c7d2fe" }),
-      el("path", { d: "M160 392 L112 440 L158 470 L190 430Z", fill: "#fff", stroke: "#c3cbe6", "stroke-width": 2, "stroke-linejoin": "round" }),
-      el("path", { d: "M240 392 L288 440 L242 470 L210 430Z", fill: "#fff", stroke: "#c3cbe6", "stroke-width": 2, "stroke-linejoin": "round" }),
-      el("rect", { x: 262, y: 470, width: 64, height: 50, rx: 8, fill: "#eef1fb", stroke: "#c3cbe6", "stroke-width": 2 }),
-      el("rect", { x: 284, y: 452, width: 6, height: 30, rx: 3, fill: "#6366f1" }),
-      el("rect", { x: 296, y: 456, width: 6, height: 26, rx: 3, fill: "#22d3ee" }),
-      el("g", { transform: "translate(200 420)" }, [
-        el("path", { d: "M0 0 L-38 -18 L-38 18Z", fill: "#6366f1" }),
-        el("path", { d: "M0 0 L38 -18 L38 18Z", fill: "#4f46e5" }),
-        el("rect", { x: -9, y: -10, width: 18, height: 20, rx: 6, fill: "#818cf8" })
-      ])
-    ]);
-
-    /* ---- head layers ---- */
-    var hairBack = layer(-34, [
-      el("g", { fill: "url(#mHair)", stroke: "#b9c2dc", "stroke-width": 1.5 }, [
-        el("circle", { cx: 200, cy: 112, r: 66 }), el("circle", { cx: 120, cy: 128, r: 54 }), el("circle", { cx: 280, cy: 128, r: 54 }),
-        el("circle", { cx: 76, cy: 188, r: 46 }), el("circle", { cx: 324, cy: 188, r: 46 }),
-        el("circle", { cx: 66, cy: 252, r: 34 }), el("circle", { cx: 334, cy: 252, r: 34 }),
-        el("ellipse", { cx: 200, cy: 190, rx: 138, ry: 100 })
-      ])
-    ]);
-    var ears = layer(-10, [
-      el("ellipse", { cx: 82, cy: 252, rx: 17, ry: 30, fill: "#e6ab82" }), el("ellipse", { cx: 318, cy: 252, rx: 17, ry: 30, fill: "#e6ab82" }),
-      el("ellipse", { cx: 84, cy: 254, rx: 8, ry: 17, fill: "#d18f68" }), el("ellipse", { cx: 316, cy: 254, rx: 8, ry: 17, fill: "#d18f68" })
-    ]);
-    var face = layer(0, [
-      el("path", { d: "M200 108 C285 108 322 178 320 250 C318 330 268 382 200 382 C132 382 82 330 80 250 C78 178 115 108 200 108Z", fill: "url(#mSkin)" }),
-      el("g", { fill: "none", stroke: "#b97955", "stroke-width": 3, "stroke-linecap": "round", opacity: 0.28 }, [
-        el("path", { d: "M138 162 Q200 148 262 162" }), el("path", { d: "M146 176 Q200 164 254 176" })
-      ]),
-      el("circle", { cx: 118, cy: 296, r: 24, fill: "#f08a8a", opacity: 0.32 }), el("circle", { cx: 282, cy: 296, r: 24, fill: "#f08a8a", opacity: 0.32 })
-    ]);
-
-    var pupL = el("g", {}, [el("circle", { r: 11.5, fill: "#2b1d16" }), el("circle", { cx: -4, cy: -4.5, r: 3.6, fill: "#fff" }), el("circle", { cx: 4, cy: 4, r: 1.8, fill: "#fff", opacity: 0.7 })]);
-    var pupR = el("g", {}, [el("circle", { r: 11.5, fill: "#2b1d16" }), el("circle", { cx: -4, cy: -4.5, r: 3.6, fill: "#fff" }), el("circle", { cx: 4, cy: 4, r: 1.8, fill: "#fff", opacity: 0.7 })]);
-    var lidL = el("rect", { x: 120, y: 0, width: 66, height: 52, fill: SKIN });
-    var lidR = el("rect", { x: 214, y: 0, width: 66, height: 52, fill: SKIN });
-    var eyes = layer(14, [
-      el("ellipse", { cx: 153, cy: 238, rx: 21, ry: 24, fill: "#fff" }), el("ellipse", { cx: 247, cy: 238, rx: 21, ry: 24, fill: "#fff" }),
-      el("g", { "clip-path": "url(#mClipL)" }, [pupL, lidL]), el("g", { "clip-path": "url(#mClipR)" }, [pupR, lidR])
-    ]);
-    var browL = el("path", { d: "M120 200 Q152 182 186 198", fill: "none", stroke: "#d4daea", "stroke-width": 13, "stroke-linecap": "round" });
-    var browR = el("path", { d: "M214 198 Q248 182 280 200", fill: "none", stroke: "#d4daea", "stroke-width": 13, "stroke-linecap": "round" });
-    var brows = layer(22, [browL, browR]);
-    var glasses = layer(28, [
-      el("circle", { cx: 153, cy: 238, r: 38, fill: "url(#mGlass)", stroke: "#1f2544", "stroke-width": 4.5 }),
-      el("circle", { cx: 247, cy: 238, r: 38, fill: "url(#mGlass)", stroke: "#1f2544", "stroke-width": 4.5 }),
-      el("path", { d: "M190 232 Q200 224 210 232", fill: "none", stroke: "#1f2544", "stroke-width": 4.5, "stroke-linecap": "round" }),
-      el("path", { d: "M116 230 L86 224 M284 230 L314 224", stroke: "#1f2544", "stroke-width": 4, "stroke-linecap": "round" }),
-      el("path", { d: "M128 222 Q136 212 148 210 M222 222 Q230 212 242 210", fill: "none", stroke: "#fff", "stroke-width": 4, "stroke-linecap": "round", opacity: 0.8 })
-    ]);
-    var mouthPath = el("path", { d: "", fill: "#7a2e35", stroke: "#7a2e35", "stroke-width": 4, "stroke-linecap": "round", "stroke-linejoin": "round" });
-    var mouth = layer(30, [mouthPath]);
-    var nose = layer(36, [
-      el("ellipse", { cx: 200, cy: 280, rx: 19, ry: 16, fill: "#e8a47c" }),
-      el("ellipse", { cx: 195, cy: 274, rx: 7, ry: 5, fill: "#f6c9a8", opacity: 0.9 }),
-      el("circle", { cx: 192, cy: 288, r: 2.2, fill: "#b9704d", opacity: 0.6 }), el("circle", { cx: 208, cy: 288, r: 2.2, fill: "#b9704d", opacity: 0.6 })
-    ]);
-    var stache = el("g", {}, [
-      el("path", {
-        d: "M200 298 C182 288 150 292 128 308 C108 322 116 342 140 334 C160 327 180 320 200 320 C220 320 240 327 260 334 C284 342 292 322 272 308 C250 292 218 288 200 298Z",
-        fill: "url(#mHair)", stroke: "#b9c2dc", "stroke-width": 2
-      }),
-      el("path", { d: "M200 300 L200 318", stroke: "#c3cbe6", "stroke-width": 2 })
-    ]);
-    var stacheL = layer(42, [stache]);
-
-    var hairFront = layer(24, [
-      el("path", { d: "M92 190 C80 120 140 96 200 100 C260 96 320 120 308 190 C296 150 262 128 200 128 C138 128 104 150 92 190Z", fill: "url(#mHair)", stroke: "#b9c2dc", "stroke-width": 1.5 }),
-      tuft(120, 124, -38, 86, 20), tuft(160, 112, -16, 100, 22), tuft(205, 106, 4, 108, 24), tuft(250, 112, 20, 98, 22), tuft(290, 126, 42, 84, 20),
-      tuft(98, 168, -66, 70, 18), tuft(304, 170, 68, 70, 18), tuft(70, 220, -88, 56, 15), tuft(330, 222, 90, 56, 15)
-    ]);
-    tufts.forEach(function (t) { t.g.setAttribute("transform", "translate(" + t.x + " " + t.y + ") rotate(" + t.base + ")"); });
-
-    var head = div("mascot-head");
-    [hairBack, ears, face, eyes, brows, glasses, mouth, nose, stacheL, hairFront].forEach(function (l) { head.appendChild(l); });
-    var bodyWrap = div("mascot-body");
-    bodyWrap.appendChild(body);
-
-    var ch = div("mascot-char");
-    ch.appendChild(defs);
-    ch.appendChild(bodyWrap);
-    ch.appendChild(head);
-    return { char: ch, head: head, body: bodyWrap, pupL: pupL, pupR: pupR, lidL: lidL, lidR: lidR, browL: browL, browR: browR, mouth: mouthPath, stache: stache, tufts: tufts };
-  }
-
-  function Spring(k, c) { this.k = k; this.c = c; this.x = 0; this.v = 0; this.t = 0; }
-  Spring.prototype.step = function (dt) {
-    var a = this.k * (this.t - this.x) - this.c * this.v;
-    this.v += a * dt; this.x += this.v * dt; return this.x;
-  };
-  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-
-  var lines = fa
-    ? ["سلام! من پروفسور ویژن هستم.", "هر عمل، یک عکس‌العمل دارد!", "چگالی = جرم ÷ حجم", "پرسیدن، نیمی از فیزیک است.", "آزمایشگاه پایین‌تر منتظر توست!", "v = λ · f را یادت نره!"]
-    : ["Hi! I'm Professor Vision.", "Every action has a reaction!", "Density = mass ÷ volume", "Asking is half of physics.", "The lab below is waiting for you!", "Don't forget v = λ · f!"];
-  var chips = [["E = mc²", "4%", "10%", 14, 0], ["F = ma", "74%", "6%", 18, 1.2], ["v = λf", "2%", "62%", 12, 2.1], ["ΔE", "86%", "56%", 16, 0.6], ["∇·E = ρ/ε₀", "62%", "86%", 10, 1.8]];
 
   function mount() {
     var target = document.getElementById("professor-mascot");
-    if (!target || target.getAttribute("data-mascot")) return !!(target && target.getAttribute("data-mascot"));
+    if (!target || target.getAttribute("data-mascot")) return;
+    target.setAttribute("data-mascot", "1");
 
-    var m = build();
-    var stage = div("mascot-stage");
-    stage.setAttribute("role", "button");
-    stage.setAttribute("tabindex", "0");
-    stage.setAttribute("aria-label", fa ? "استاد عطاویژن؛ برای شنیدن جملهٔ او فعال کن" : "AtaVision professor; activate to hear a message");
-    stage.appendChild(div("mascot-glow"));
-    stage.appendChild(div("mascot-ring"));
-    chips.forEach(function (c) {
-      var d = div("mascot-chip", c[0]);
-      d.style.right = c[1]; d.style.top = c[2]; d.style.setProperty("--d", c[3]); d.style.animationDelay = c[4] + "s";
-      d.setAttribute("aria-hidden", "true");
-      stage.appendChild(d);
+    var shell = node("div", "professor-shell");
+    var intro = node("div", "professor-intro");
+    intro.appendChild(node("span", "professor-kicker", copy("راهنمای تعاملی فیزیک", "YOUR PHYSICS GUIDE")));
+    intro.appendChild(node("h2", "professor-title", copy("با پروفسور ویژن فکر کن", "Think with Professor Vision")));
+    intro.appendChild(node("p", "professor-description", copy(
+      "سؤال بپرس، یک مفهوم را مرور کن یا از او مثال بخواه. پاسخ‌گو در همین صفحه و بدون ارسال پیام‌ها به سرور کار می‌کند.",
+      "Ask a question, review a concept, or request an example. This on-page guide works locally; your messages are not sent to a server."
+    )));
+    var localBadge = node("span", "professor-local-badge", copy("پاسخ‌گوی محلی · بدون ذخیرهٔ گفتگو", "LOCAL GUIDE · NO CHAT HISTORY SAVED"));
+    intro.appendChild(localBadge);
+
+    var scene = node("div", "professor-scene");
+    scene.setAttribute("aria-label", copy("پروفسور ویژن، استاد فیزیک عطاویژن", "Professor Vision, the AtaVision physics guide"));
+    var glow = node("span", "professor-scene-glow");
+    glow.setAttribute("aria-hidden", "true");
+    scene.appendChild(glow);
+    var ring = node("span", "professor-scene-ring");
+    ring.setAttribute("aria-hidden", "true");
+    scene.appendChild(ring);
+    var orbit = node("span", "professor-scene-orbit");
+    orbit.setAttribute("aria-hidden", "true");
+    scene.appendChild(orbit);
+
+    [["E = mc²", "formula-chip formula-chip-one"], ["F = ma", "formula-chip formula-chip-two"], ["v = fλ", "formula-chip formula-chip-three"]].forEach(function (item) {
+      var chip = node("span", "professor-formula " + item[1], item[0]);
+      chip.setAttribute("aria-hidden", "true");
+      scene.appendChild(chip);
     });
-    stage.appendChild(div("mascot-shadow"));
-    stage.appendChild(m.char);
-    var bubble = div("mascot-bubble");
+
+    var figure = node("button", "professor-figure");
+    figure.type = "button";
+    figure.setAttribute("aria-label", copy("گفتگو با پروفسور ویژن را باز کن", "Open a conversation with Professor Vision"));
+    figure.setAttribute("aria-expanded", "false");
+    figure.setAttribute("aria-controls", "professor-chat");
+    var figureMotion = node("span", "professor-figure-motion");
+    var image = node("img", "professor-figure-image");
+    image.src = portrait;
+    image.alt = copy("تصویر سه‌بعدی واقع‌گرایانهٔ پروفسور ویژن با کت زرشکی", "A realistic 3D-rendered portrait of Professor Vision in a burgundy jacket");
+    image.width = 800;
+    image.height = 1000;
+    image.decoding = "async";
+    image.draggable = false;
+    figureMotion.appendChild(image);
+    figure.appendChild(figureMotion);
+    scene.appendChild(figure);
+
+    var bubble = node("div", "professor-speech-bubble", copy("سلام! چه چیزی از فیزیک ذهنت را مشغول کرده؟", "Hello! What is on your mind about physics?"));
     bubble.setAttribute("role", "status");
     bubble.setAttribute("aria-live", "polite");
-    bubble.setAttribute("aria-atomic", "true");
-    stage.appendChild(bubble);
-    stage.appendChild(div("mascot-hint", fa ? "ماوس را حرکت بده یا روی من بزن" : "Move your pointer, or tap me"));
+    scene.appendChild(bubble);
 
-    target.setAttribute("data-mascot", "1");
-    target.appendChild(stage);
-    run(stage, m, bubble);
-    return true;
-  }
+    var assistant = node("section", "professor-chat");
+    assistant.id = "professor-chat";
+    assistant.hidden = true;
+    assistant.setAttribute("aria-label", copy("گفتگو با راهنمای فیزیک", "Chat with the physics guide"));
+    var chatHeader = node("div", "professor-chat-header");
+    var chatTitleGroup = node("div", "professor-chat-title-group");
+    chatTitleGroup.appendChild(node("strong", "professor-chat-title", copy("از کجا شروع کنیم؟", "Where shall we start?")));
+    chatTitleGroup.appendChild(node("span", "professor-chat-subtitle", copy("یک موضوع را انتخاب کن یا سؤال خودت را بنویس", "Choose a topic or write your own question")));
+    chatHeader.appendChild(chatTitleGroup);
+    var closeButton = node("button", "professor-chat-close", copy("بستن", "Close"));
+    closeButton.type = "button";
+    closeButton.setAttribute("aria-label", copy("بستن پنجرهٔ گفتگو", "Close conversation"));
+    chatHeader.appendChild(closeButton);
+    assistant.appendChild(chatHeader);
 
-  function run(stage, m, bubble) {
-    var yaw = new Spring(150, 15), pitch = new Spring(150, 15), hop = new Spring(260, 13), hair = new Spring(90, 5);
-    var happy = new Spring(80, 14), surprise = new Spring(200, 12), look = { x: 0, y: 0, px: 0, py: 0 };
-    var lastMove = 0, blink = 0, nextBlink = 1.5, blinkT = -1, visible = true, raf = 0, last = 0, prevYaw = 0, bubbleTimer = 0, reactionTimer = 0, lineIx = 0, hovering = false;
+    var log = node("div", "professor-chat-log");
+    log.setAttribute("role", "log");
+    log.setAttribute("aria-live", "polite");
+    log.setAttribute("aria-relevant", "additions text");
+    assistant.appendChild(log);
 
-    function fit() {
-      var w = stage.clientWidth, h = stage.clientHeight;
-      var s = Math.min(1, w / 430, h / 590);
-      stage.style.setProperty("--ms", s.toFixed(3));
-      stage.style.setProperty("--r", (stage.clientWidth * 0.52) + "px");
-    }
-    fit();
-    window.addEventListener("resize", fit);
-
-    function aim(ev) {
-      if (reduce) return;
-      var r = stage.getBoundingClientRect();
-      var cx = r.left + r.width / 2, cy = r.top + r.height * 0.42;
-      look.x = clamp((ev.clientX - cx) / Math.max(320, window.innerWidth * 0.45), -1, 1);
-      look.y = clamp((ev.clientY - cy) / Math.max(260, window.innerHeight * 0.45), -1, 1);
-      look.px = clamp((ev.clientX / window.innerWidth) * 2 - 1, -1, 1);
-      look.py = clamp((ev.clientY / window.innerHeight) * 2 - 1, -1, 1);
-      lastMove = performance.now() / 1000;
-    }
-    window.addEventListener("pointermove", aim, { passive: true });
-    window.addEventListener("pointerdown", aim, { passive: true });
-    stage.addEventListener("pointerenter", function () { hovering = true; happy.t = 1; });
-    stage.addEventListener("pointerleave", function () { hovering = false; happy.t = 0; });
-
-    function say() {
-      bubble.textContent = lines[lineIx++ % lines.length];
-      bubble.classList.add("on");
-      clearTimeout(bubbleTimer);
-      bubbleTimer = setTimeout(function () { bubble.classList.remove("on"); }, 2800);
-    }
-    function respond() {
-      if (!reduce) {
-        surprise.v = 14; surprise.t = 0; surprise.x = 0.2;
-        hop.v = -380; hair.v += 700; happy.t = 1;
-        clearTimeout(reactionTimer);
-        reactionTimer = setTimeout(function () { if (!hovering) happy.t = 0; }, 900);
-      }
-      say();
-    }
-    stage.addEventListener("click", respond);
-    stage.addEventListener("keydown", function (event) {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        respond();
-      }
+    var suggestions = node("div", "professor-suggestions");
+    suggestions.setAttribute("aria-label", copy("پیشنهادهای گفتگو", "Suggested questions"));
+    [
+      [copy("قانون دوم نیوتن", "Newton’s second law"), "force"],
+      [copy("انرژی و کار", "Work and energy"), "energy"],
+      [copy("یک مثال ساده", "Give me an example"), "example"]
+    ].forEach(function (item) {
+      var suggestion = node("button", "professor-suggestion", item[0]);
+      suggestion.type = "button";
+      suggestion.setAttribute("data-intent", item[1]);
+      suggestions.appendChild(suggestion);
     });
-    setTimeout(function () { if (!reduce) say(); }, 1800);
+    assistant.appendChild(suggestions);
 
-    function startFrame() {
-      if (raf || !visible || document.hidden) return;
-      last = 0;
-      if (reduce) frame(performance.now());
-      else raf = requestAnimationFrame(frame);
+    var form = node("form", "professor-chat-form");
+    var input = node("input", "professor-chat-input");
+    input.type = "text";
+    input.name = "question";
+    input.autocomplete = "off";
+    input.maxLength = 320;
+    input.required = true;
+    input.placeholder = copy("مثلاً: نیروی ۲ کیلوگرم با شتاب ۳ چقدر است؟", "For example: what force accelerates 2 kg at 3 m/s²?");
+    input.setAttribute("aria-label", copy("سؤالت را بنویس", "Write your question"));
+    form.appendChild(input);
+    var submit = node("button", "professor-chat-submit", copy("بپرس", "Ask"));
+    submit.type = "submit";
+    form.appendChild(submit);
+    assistant.appendChild(form);
+    var footnote = node("p", "professor-chat-footnote", copy(
+      "راهنمای آفلاین برای مفاهیم پایه؛ پاسخ‌ها جایگزین بررسی کتاب درسی نیستند.",
+      "An offline guide to core ideas; verify important details with your course materials."
+    ));
+    assistant.appendChild(footnote);
+
+    shell.appendChild(intro);
+    shell.appendChild(scene);
+    shell.appendChild(assistant);
+    target.appendChild(shell);
+
+    function openChat(focusInput) {
+      assistant.hidden = false;
+      figure.setAttribute("aria-expanded", "true");
+      figure.classList.add("is-engaged");
+      shell.classList.add("chat-open");
+      if (focusInput) input.focus();
     }
-    if (motionQuery && motionQuery.addEventListener) {
-      motionQuery.addEventListener("change", function (event) {
-        reduce = event.matches;
-        if (reduce && raf) { cancelAnimationFrame(raf); raf = 0; }
-        startFrame();
-      });
+    function closeChat() {
+      assistant.hidden = true;
+      figure.setAttribute("aria-expanded", "false");
+      figure.classList.remove("is-engaged");
+      shell.classList.remove("chat-open");
+      figure.focus();
     }
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (es) {
-        visible = es[0].isIntersecting;
-        if (visible) startFrame();
-      }).observe(stage);
-    }
-    document.addEventListener("visibilitychange", function () {
-      if (!document.hidden) startFrame();
+    figure.addEventListener("click", function () {
+      if (assistant.hidden) openChat(true); else closeChat();
+    });
+    closeButton.addEventListener("click", closeChat);
+    assistant.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeChat();
     });
 
-    function mouthD(smile, open) {
-      var w = 20 + smile * 5, y = 345, cv = 6 + smile * 14;
-      if (open > 0.05) {
-        var h = 6 + open * 20;
-        return "M" + (200 - w) + " " + y + " Q200 " + (y + cv * 0.4) + " " + (200 + w) + " " + y + " Q200 " + (y + h * 1.6 + cv) + " " + (200 - w) + " " + y + "Z";
-      }
-      return "M" + (200 - w) + " " + y + " Q200 " + (y + cv) + " " + (200 + w) + " " + y;
+    function appendMessage(kind, text) {
+      var message = node("p", "professor-message professor-message-" + kind, text);
+      message.id = "professor-message-" + (++messageId);
+      log.appendChild(message);
+      log.scrollTop = log.scrollHeight;
     }
 
-    function frame(now) {
-      raf = 0;
-      if (!visible || document.hidden) return;
-      var t = now / 1000, dt = last ? Math.min(0.033, t - last) : 0.016; last = t;
-      var idle = reduce || (t - lastMove > 3.5);
-      var tx = look.x, ty = look.y;
-      if (idle) { tx = reduce ? 0 : Math.sin(t * 0.55) * 0.55; ty = reduce ? 0 : Math.sin(t * 0.37 + 1) * 0.25; }
-      yaw.t = tx * 30; pitch.t = -ty * 17;
-      var sub = 2, h = dt / sub;
-      for (var i = 0; i < sub; i++) { yaw.step(h); pitch.step(h); hop.t = 0; hop.step(h); happy.step(h); surprise.step(h); }
-      var yv = (yaw.x - prevYaw) / Math.max(dt, 0.001); prevYaw = yaw.x;
-      hair.t = -yv * 0.35;
-      for (i = 0; i < sub; i++) hair.step(h);
-      hair.x = clamp(hair.x, -22, 22);
-
-      var breathe = reduce ? 0 : Math.sin(t * 1.8) * 0.5 + 0.5;
-      m.head.style.transform = "translateY(" + (hop.x * 0.1 - breathe * 2).toFixed(2) + "px) rotateY(" + yaw.x.toFixed(2) + "deg) rotateX(" + pitch.x.toFixed(2) + "deg) rotateZ(" + (yaw.x * -0.12).toFixed(2) + "deg)";
-      m.body.style.transform = "translateX(" + (yaw.x * 0.5).toFixed(2) + "px) rotateY(" + (yaw.x * 0.22).toFixed(2) + "deg) scaleY(" + (1 + breathe * 0.008).toFixed(4) + ")";
-
-      var sur = clamp(surprise.x * 3.5, 0, 1), hp = clamp(happy.x, 0, 1);
-      var ex = (yaw.x / 30) * 6 + look.x * 5 * (idle ? 0 : 1), ey = (-pitch.x / 17) * 4 + look.y * 3 * (idle ? 0 : 1);
-      if (idle) { ex = (yaw.x / 30) * 8; ey = (-pitch.x / 17) * 5; }
-      ex = clamp(ex, -9, 9); ey = clamp(ey, -7, 7);
-      var sc = 1 - sur * 0.18;
-      m.pupL.setAttribute("transform", "translate(" + (153 + ex + 1.5).toFixed(2) + " " + (238 + ey).toFixed(2) + ") scale(" + sc.toFixed(3) + ")");
-      m.pupR.setAttribute("transform", "translate(" + (247 + ex - 1.5).toFixed(2) + " " + (238 + ey).toFixed(2) + ") scale(" + sc.toFixed(3) + ")");
-
-      if (!reduce) {
-        if (blinkT < 0 && t > nextBlink) blinkT = 0;
-        if (blinkT >= 0) { blinkT += dt; var p = blinkT / 0.16; blink = p < 1 ? p : Math.max(0, 2 - p); if (p >= 2) { blinkT = -1; blink = 0; nextBlink = t + 2.5 + Math.random() * 3.5; } }
+    function answerFor(raw, requestedIntent) {
+      var text = normalize(raw);
+      var intent = requestedIntent || "";
+      if (!intent) {
+        if (/مثال|نمونه|example|show me|برای من حساب|حساب کن/.test(text)) intent = "example";
+        else if (/انرژی|کار|توان|energy|work|power/.test(text)) intent = "energy";
+        else if (/چگالی|جرم حجمی|density/.test(text)) intent = "density";
+        else if (/موج|طول موج|بسامد|فرکانس|سرعت موج|wave|frequency|wavelength/.test(text)) intent = "wave";
+        else if (/اهم|ولتاژ|جریان الکتریکی|مقاومت|ohm|voltage|current|resistance/.test(text)) intent = "electricity";
+        else if (/نیرو|شتاب|نیوتن|جرم|force|acceleration|newton|f\s*=\s*m/.test(text)) intent = "force";
+        else if (/کمک|راهنما|چه کار|چی کار|help|what can you do/.test(text)) intent = "help";
+        else if (/سلام|درود|hi\b|hello|hey\b/.test(text)) intent = "welcome";
+        else if (/بیشتر|ساده تر|ساده‌تر|نفهمیدم|more|simpler|again|why\b/.test(text) && lastIntent !== "welcome") intent = lastIntent;
+        else if (/آزمایشگاه|شبیه ساز|شبیه‌ساز|lab|simulation/.test(text)) intent = "lab";
       }
-      var lidScale = clamp(blink + hp * 0.14 - sur * 0.5, 0, 1), top = 238 - 25;
-      var lt = "translate(0 " + (top - 52 * (1 - lidScale)).toFixed(2) + ")";
-      m.lidL.setAttribute("transform", lt); m.lidR.setAttribute("transform", lt);
-      m.lidL.setAttribute("height", 52); m.lidR.setAttribute("height", 52);
-      var brow = -sur * 12 - hp * 3 + (ey < 0 ? ey * 0.8 : 0);
-      m.browL.setAttribute("transform", "translate(0 " + brow.toFixed(2) + ") rotate(" + (-hp * 4 + sur * -6) + " 152 196)");
-      m.browR.setAttribute("transform", "translate(0 " + brow.toFixed(2) + ") rotate(" + (hp * 4 + sur * 6) + " 248 196)");
-      m.mouth.setAttribute("d", mouthD(0.35 + hp * 0.65, sur));
-      m.stache.setAttribute("transform", "translate(0 " + (sur * 3).toFixed(2) + ")");
+      if (intent === "example") intent = lastIntent === "welcome" ? "force-example" : lastIntent + "-example";
+      if (intent === "force-example") intent = "force-example";
+      if (intent === "energy-example") intent = "energy-example";
+      if (intent === "density-example") intent = "density-example";
+      if (intent === "wave-example") intent = "wave-example";
+      if (intent === "electricity-example") intent = "electricity-example";
 
-      for (i = 0; i < m.tufts.length; i++) {
-        var u = m.tufts[i];
-        var a = reduce ? u.base : u.base + hair.x * u.amp + Math.sin(t * 1.6 + u.ph) * 2.2 + sur * u.base * 0.35;
-        u.g.setAttribute("transform", "translate(" + u.x + " " + u.y + ") rotate(" + a.toFixed(2) + ")");
+      var answers = {
+        welcome: copy("سلام! می‌توانم قانون‌های پایهٔ فیزیک را توضیح بدهم و مثال حل کنم. از نیرو، انرژی، موج یا الکتریسیته شروع کنیم؟", "Hello! I can explain core physics ideas and work through examples. Shall we start with forces, energy, waves, or electricity?"),
+        force: copy("قانون دوم نیوتن می‌گوید برآیند نیرو برابر جرم ضرب‌در شتاب است: F = ma. اگر جرم بر حسب کیلوگرم و شتاب بر حسب متر بر مجذور ثانیه باشد، نیرو بر حسب نیوتن به دست می‌آید.", "Newton’s second law says net force equals mass times acceleration: F = ma. With mass in kilograms and acceleration in metres per second squared, the answer is in newtons."),
+        "force-example": copy("مثال: اگر جرم جسم ۲ kg و شتابش ۳ m/s² باشد، F = ۲ × ۳ = ۶ N. یعنی برآیند نیروهای وارد بر جسم ۶ نیوتن است.", "Example: for a 2 kg object accelerating at 3 m/s², F = 2 × 3 = 6 N. The net force is 6 newtons."),
+        energy: copy("کار مکانیکی وقتی انجام می‌شود که نیرو جابه‌جایی ایجاد کند. برای نیروی ثابت در راستای حرکت: W = Fd؛ اگر زاویه داشته باشیم: W = Fd cos θ. انرژی جنبشی هم برابر ½mv² است.", "Mechanical work happens when a force causes displacement. For a constant force along the motion, W = Fd; at an angle, W = Fd cos θ. Kinetic energy is ½mv²."),
+        "energy-example": copy("مثال: نیروی ۱۰ N جسمی را ۳ m در همان راستا جابه‌جا می‌کند؛ پس W = ۱۰ × ۳ = ۳۰ J. اگر نیرو عمود بر حرکت باشد، کار آن نیرو صفر است.", "Example: a 10 N force moves an object 3 m in the same direction, so W = 10 × 3 = 30 J. A force perpendicular to the motion does zero work."),
+        density: copy("چگالی مقدار جرم در واحد حجم است: ρ = m/V. مثلاً اگر ۲۰۰ گرم ماده ۱۰۰ cm³ حجم داشته باشد، چگالی آن ۲ g/cm³ است.", "Density is mass per unit volume: ρ = m/V. For example, 200 grams in 100 cm³ gives a density of 2 g/cm³."),
+        "density-example": copy("یک مثال: جسمی با جرم ۵۰۰ g و حجم ۲۵۰ cm³ چگالی ρ = ۵۰۰ ÷ ۲۵۰ = ۲ g/cm³ دارد. اول واحدهای جرم و حجم را هماهنگ نگه دار.", "Example: an object with mass 500 g and volume 250 cm³ has density ρ = 500 ÷ 250 = 2 g/cm³. Keep the mass and volume units consistent."),
+        wave: copy("برای موج، سرعت انتشار برابر بسامد ضرب‌در طول موج است: v = fλ. اگر f بر حسب هرتز و λ بر حسب متر باشد، v بر حسب m/s خواهد بود.", "For a wave, speed equals frequency times wavelength: v = fλ. With frequency in hertz and wavelength in metres, speed is in m/s."),
+        "wave-example": copy("مثال: موجی با بسامد ۴ Hz و طول موج ۲ m سرعت v = ۴ × ۲ = ۸ m/s دارد.", "Example: a wave with frequency 4 Hz and wavelength 2 m travels at v = 4 × 2 = 8 m/s."),
+        electricity: copy("قانون اهم رابطهٔ ولتاژ، جریان و مقاومت را می‌دهد: V = IR. اگر مقاومت ۴ Ω و جریان ۲ A باشد، ولتاژ ۸ V است.", "Ohm’s law relates voltage, current, and resistance: V = IR. A 4 Ω resistor carrying 2 A has a voltage of 8 V."),
+        "electricity-example": copy("مثال: برای مقاومت ۶ Ω و ولتاژ ۱۲ V، جریان I = V/R = ۱۲ ÷ ۶ = ۲ A است.", "Example: for a 6 Ω resistor at 12 V, current I = V/R = 12 ÷ 6 = 2 A."),
+        help: copy("می‌توانم دربارهٔ نیرو و شتاب، کار و انرژی، چگالی، موج و قانون اهم توضیح بدهم یا یک مثال پایه حل کنم. سؤال را با واحدها بنویس تا دقیق‌تر راهنمایی کنم.", "I can explain forces and acceleration, work and energy, density, waves, and Ohm’s law, or solve a basic example. Include units for a more useful answer."),
+        lab: copy("آزمایشگاه تعاملی سایت پایین‌تر در بخش «آزمایشگاه» است. آنجا می‌توانی متغیرها را تغییر بدهی و نتیجه را ببینی.", "The interactive lab is further down in the Lab section. You can change variables there and observe the result."),
+        unknown: copy("این سؤال از محدودهٔ راهنمای آفلاین من فراتر است. اگر موضوع یا فرمولش را بگویی، می‌توانم دست‌کم مفهوم پایه یا یک مثال مرتبط را توضیح بدهم.", "That is beyond what this offline guide can answer reliably. If you share the topic or formula, I can still explain the core idea or a related example.")
+      };
+
+      function valueFor(pattern) {
+        var match = text.match(pattern);
+        return match ? Number(match[1]) : NaN;
       }
-      stage.style.setProperty("--px", (reduce ? 0 : look.px).toFixed(3));
-      stage.style.setProperty("--py", (reduce ? 0 : look.py).toFixed(3));
-      if (!reduce) raf = requestAnimationFrame(frame);
+      function showNumber(number) {
+        return new Intl.NumberFormat(fa ? "fa-IR" : "en-US", { maximumFractionDigits: 4 }).format(number);
+      }
+      if (intent === "force") {
+        var mass = valueFor(/(\d+(?:\.\d+)?)\s*(?:kg|کیلوگرم)(?=\s|$|[,،;؛.؟?])/);
+        var acceleration = valueFor(/(\d+(?:\.\d+)?)\s*(?:m\/s(?:\^?2|²)|متر بر مجذور ثانیه)(?=\s|$|[,،;؛.؟?])/);
+        if (Number.isFinite(mass) && Number.isFinite(acceleration)) {
+          answers.force = copy("با قانون F = ma: " + showNumber(mass) + " kg × " + showNumber(acceleration) + " m/s² = " + showNumber(mass * acceleration) + " N. این محاسبه بر اساس واحدهایی است که نوشتی.", "Using F = ma: " + showNumber(mass) + " kg × " + showNumber(acceleration) + " m/s² = " + showNumber(mass * acceleration) + " N. This uses the units you provided.");
+        }
+      }
+      if (intent === "energy") {
+        var force = valueFor(/(\d+(?:\.\d+)?)\s*(?:n|نیوتن)(?=\s|$|[,،;؛.؟?])/);
+        var distance = valueFor(/(\d+(?:\.\d+)?)\s*(?:m|متر)(?=\s|$|[,،;؛.؟?])/);
+        if (Number.isFinite(force) && Number.isFinite(distance)) {
+          answers.energy = copy("با فرض هم‌جهت‌بودن نیرو و جابه‌جایی: W = Fd = " + showNumber(force) + " × " + showNumber(distance) + " = " + showNumber(force * distance) + " J. اگر زاویه داشته باشیم باید در cos θ هم ضرب کنیم.", "Assuming force and displacement point the same way: W = Fd = " + showNumber(force) + " × " + showNumber(distance) + " = " + showNumber(force * distance) + " J. With an angle, multiply by cos θ.");
+        }
+      }
+      if (intent === "density") {
+        var grams = valueFor(/(\d+(?:\.\d+)?)\s*(?:g|گرم)(?=\s|$|[,،;؛.؟?])/);
+        var volume = valueFor(/(\d+(?:\.\d+)?)\s*(?:cm(?:\^?3|³)|سانتی متر مکعب|سانتی مترمکعب)(?=\s|$|[,،;؛.؟?])/);
+        if (Number.isFinite(grams) && Number.isFinite(volume) && volume !== 0) {
+          answers.density = copy("با ρ = m/V: " + showNumber(grams) + " g ÷ " + showNumber(volume) + " cm³ = " + showNumber(grams / volume) + " g/cm³.", "Using ρ = m/V: " + showNumber(grams) + " g ÷ " + showNumber(volume) + " cm³ = " + showNumber(grams / volume) + " g/cm³.");
+        }
+      }
+      if (intent === "wave") {
+        var frequency = valueFor(/(\d+(?:\.\d+)?)\s*(?:hz|هرتز)(?=\s|$|[,،;؛.؟?])/);
+        var wavelength = valueFor(/(\d+(?:\.\d+)?)\s*(?:m|متر)(?=\s|$|[,،;؛.؟?])/);
+        if (Number.isFinite(frequency) && Number.isFinite(wavelength)) {
+          answers.wave = copy("با v = fλ: " + showNumber(frequency) + " Hz × " + showNumber(wavelength) + " m = " + showNumber(frequency * wavelength) + " m/s.", "Using v = fλ: " + showNumber(frequency) + " Hz × " + showNumber(wavelength) + " m = " + showNumber(frequency * wavelength) + " m/s.");
+        }
+      }
+      if (intent === "electricity") {
+        var voltage = valueFor(/(\d+(?:\.\d+)?)\s*(?:v|ولت)(?=\s|$|[,،;؛.؟?])/);
+        var current = valueFor(/(\d+(?:\.\d+)?)\s*(?:a|آمپر)(?=\s|$|[,،;؛.؟?])/);
+        var resistance = valueFor(/(\d+(?:\.\d+)?)\s*(?:ω|اهم)(?=\s|$|[,،;؛.؟?])/);
+        if (Number.isFinite(voltage) && Number.isFinite(resistance) && resistance !== 0) {
+          answers.electricity = copy("با قانون اهم: I = V/R = " + showNumber(voltage) + " V ÷ " + showNumber(resistance) + " Ω = " + showNumber(voltage / resistance) + " A.", "Using Ohm’s law: I = V/R = " + showNumber(voltage) + " V ÷ " + showNumber(resistance) + " Ω = " + showNumber(voltage / resistance) + " A.");
+        } else if (Number.isFinite(current) && Number.isFinite(resistance)) {
+          answers.electricity = copy("با قانون اهم: V = IR = " + showNumber(current) + " A × " + showNumber(resistance) + " Ω = " + showNumber(current * resistance) + " V.", "Using Ohm’s law: V = IR = " + showNumber(current) + " A × " + showNumber(resistance) + " Ω = " + showNumber(current * resistance) + " V.");
+        }
+      }
+      if (!answers[intent]) intent = "unknown";
+      return { intent: intent.replace(/-example$/, ""), answer: answers[intent] };
     }
-    startFrame();
+
+    function send(raw, requestedIntent) {
+      var question = String(raw || "").trim();
+      if (!question) return;
+      openChat(false);
+      appendMessage("user", question);
+      var result = answerFor(question, requestedIntent);
+      lastIntent = result.intent;
+      appendMessage("assistant", result.answer);
+      bubble.textContent = result.answer;
+      bubble.classList.add("is-visible");
+      shell.classList.add("is-speaking");
+      figure.classList.add("is-speaking");
+      window.setTimeout(function () { shell.classList.remove("is-speaking"); figure.classList.remove("is-speaking"); }, reduce ? 0 : 1400);
+      if (requestedIntent) input.value = "";
+      if (!requestedIntent) input.value = "";
+      input.focus();
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      send(input.value);
+    });
+    suggestions.addEventListener("click", function (event) {
+      var button = event.target.closest("button[data-intent]");
+      if (!button) return;
+      var intent = button.getAttribute("data-intent");
+      var prompts = {
+        force: copy("قانون دوم نیوتن را توضیح بده", "Explain Newton’s second law"),
+        energy: copy("کار و انرژی یعنی چه؟", "What are work and energy?"),
+        example: copy("یک مثال ساده بزن", "Give me a simple example")
+      };
+      send(prompts[intent], intent);
+    });
+
+    scene.addEventListener("pointermove", function (event) {
+      if (reduce || event.pointerType !== "mouse") return;
+      var bounds = scene.getBoundingClientRect();
+      var x = Math.max(-0.5, Math.min(0.5, (event.clientX - bounds.left) / bounds.width - 0.5));
+      var y = Math.max(-0.5, Math.min(0.5, (event.clientY - bounds.top) / bounds.height - 0.5));
+      scene.style.setProperty("--look-x", (x * 2).toFixed(3));
+      scene.style.setProperty("--look-y", (y * 2).toFixed(3));
+      scene.style.setProperty("--light-x", ((x + 0.5) * 100).toFixed(1) + "%");
+      scene.style.setProperty("--light-y", ((y + 0.5) * 100).toFixed(1) + "%");
+    });
+    scene.addEventListener("pointerleave", function () {
+      scene.style.setProperty("--look-x", "0");
+      scene.style.setProperty("--look-y", "0");
+      scene.style.setProperty("--light-x", "50%");
+      scene.style.setProperty("--light-y", "40%");
+    });
+
+    var helloTimer = window.setTimeout(function () {
+      if (!reduce && !shell.classList.contains("chat-open")) bubble.classList.add("is-visible");
+    }, 900);
+    figure.addEventListener("click", function () { window.clearTimeout(helloTimer); bubble.classList.add("is-visible"); });
   }
 
   function boot() {
     var tries = 0;
     (function wait() {
-      if (mount() || ++tries > 80) return;
-      setTimeout(wait, 100);
+      var target = document.getElementById("professor-mascot");
+      if (target) { mount(); return; }
+      if (++tries < 80) window.setTimeout(wait, 100);
     })();
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
 })();

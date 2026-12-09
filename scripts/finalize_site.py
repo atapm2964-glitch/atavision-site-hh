@@ -7,6 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "web-source/dist/index.html"
@@ -14,6 +15,8 @@ PUBLISHED = ROOT / "index.html"
 RELEASE = ROOT / "site-release.json"
 EXECUTABLE_TYPES = {"", "text/javascript", "application/javascript", "application/ecmascript", "text/ecmascript", "module"}
 SOURCE = ROOT / "web-source"
+PORTRAIT_SOURCE = SOURCE / "public/professor-vision-3d.webp"
+PORTRAIT_PUBLISHED = ROOT / "professor-vision-3d.webp"
 
 
 def source_tree_hash():
@@ -226,7 +229,7 @@ def finalize_document(path):
         "script-src " + " ".join(sorted(set(parser.hashes))),
         "style-src 'unsafe-inline'",
         "font-src data:",
-        "img-src data: blob:",
+        "img-src 'self' data: blob:",
         "connect-src 'none'",
         "object-src 'none'",
         "base-uri 'none'",
@@ -250,6 +253,9 @@ def main():
         raise SystemExit("Vite output is missing; run npm run build in web-source first")
     if not english.is_file():
         raise SystemExit("English page is missing")
+    if not PORTRAIT_SOURCE.is_file():
+        raise SystemExit("The local Professor Vision portrait asset is missing")
+    shutil.copyfile(PORTRAIT_SOURCE, PORTRAIT_PUBLISHED)
 
     base_document = inject_mascot(DIST.read_text(encoding="utf-8"))
     DIST.write_text(enrich_document(base_document, "fa"), encoding="utf-8")
@@ -264,6 +270,10 @@ def main():
     release["siteVersion"] = version_match.group(1)
     release["publishedFile"] = "index.html"
     release["sourceTreeSha256"] = source_tree_hash()
+    portrait_bytes = PORTRAIT_PUBLISHED.read_bytes()
+    release["professorPortraitFile"] = PORTRAIT_PUBLISHED.name
+    release["professorPortraitBytes"] = len(portrait_bytes)
+    release["professorPortraitSha256"] = hashlib.sha256(portrait_bytes).hexdigest()
     release["publishedBytes"] = len(encoded)
     release["publishedSha256"] = hashlib.sha256(encoded).hexdigest()
     release["englishPublishedBytes"] = len(english_encoded)
