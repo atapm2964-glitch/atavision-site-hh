@@ -497,6 +497,8 @@ Dark theme; activate for System
         self.assertIn('pointerType !== "mouse"', component)
         self.assertIn(".card.liquid-card:hover", css)
         self.assertIn(".liquid-card-glint", css)
+        self.assertIn("@supports (translate: 0 0 1px)", css)
+        self.assertIn("translate: 0 0 18px", css)
         self.assertIn("@media (pointer: coarse)", css)
 
     def test_page_wide_liquid_ambient_tracks_pointer_with_frame_throttling(self):
