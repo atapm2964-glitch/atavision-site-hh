@@ -499,6 +499,18 @@ Dark theme; activate for System
         self.assertIn(".philosophy-header-panel", css)
         self.assertIn(".study-path-card", css)
 
+    def test_glass_render_cost_is_bounded_and_adapts_to_constrained_devices(self):
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        main = (ROOT / "web-source/src/main.tsx").read_text(encoding="utf-8")
+        self.assertIn(":root { --glass-blur: 8px; }", css)
+        self.assertRegex(css, r"body\s*\{\s*background-attachment:\s*scroll")
+        self.assertIn("@media (max-width: 640px)", css)
+        self.assertIn(".performance-lite .card", css)
+        self.assertIn("-webkit-backdrop-filter: none !important", css)
+        self.assertIn("navigator.hardwareConcurrency", main)
+        self.assertIn("deviceMemory", main)
+        self.assertIn('classList.add("performance-lite")', main)
+
     def test_liquid_cards_have_pointer_tilt_refraction_and_touch_fallback(self):
         component = (ROOT / "web-source/src/components/ui.tsx").read_text(encoding="utf-8")
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
