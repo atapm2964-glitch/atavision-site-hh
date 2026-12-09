@@ -167,10 +167,13 @@
   function avatarClamp(v,a,b){return Math.max(a,Math.min(b,v));}
   function startAvatarMotion(stage,m){
     var yaw=new MotionSpring(150,15),pitch=new MotionSpring(150,15),hop=new MotionSpring(260,13),hair=new MotionSpring(90,5),smile=new MotionSpring(80,14),surprise=new MotionSpring(200,12),gazeX=new MotionSpring(260,28),gazeY=new MotionSpring(260,28),expression=new MotionSpring(58,13);
-    var look={x:0,y:0},lastMove=0,last=0,prevYaw=0,blink=0,blinkAt=performance.now()/1000+1.7,blinkTime=-1,talkingUntil=0,raf=0,visible=true,expressionTimer=0;
+    var look={x:0,y:0},drag={active:false,moved:false,x:0,y:0,baseX:0,baseY:0,pointerId:-1},suppressClick=false,lastMove=0,last=0,prevYaw=0,blink=0,blinkAt=performance.now()/1000+1.7,blinkTime=-1,talkingUntil=0,raf=0,visible=true,expressionTimer=0;
     function fit(){var scale=Math.min(1.5,stage.clientWidth/410,stage.clientHeight/600);stage.style.setProperty("--mascot-scale",scale.toFixed(3));}
     fit();window.addEventListener("resize",fit);
-    function aimPointer(event){if(reduce)return;var bounds=stage.getBoundingClientRect(),cx=bounds.left+bounds.width*.5,cy=bounds.top+bounds.height*.4;look.x=avatarClamp((event.clientX-cx)/Math.max(320,bounds.width*.84),-1,1);look.y=avatarClamp((event.clientY-cy)/Math.max(260,bounds.height*.62),-1,1);lastMove=performance.now()/1000;}
+    function aimPointer(event){if(reduce)return;var bounds=stage.getBoundingClientRect(),cx=bounds.left+bounds.width*.5,cy=bounds.top+bounds.height*.4;if(drag.active){var dx=event.clientX-drag.x,dy=event.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>7)drag.moved=true;if(drag.moved){look.x=avatarClamp(drag.baseX+dx/Math.max(220,window.innerWidth*.34),-1,1);look.y=avatarClamp(drag.baseY+dy/Math.max(180,window.innerHeight*.3),-1,1);}}else{look.x=avatarClamp((event.clientX-cx)/Math.max(320,bounds.width*.84),-1,1);look.y=avatarClamp((event.clientY-cy)/Math.max(260,bounds.height*.62),-1,1);}lastMove=performance.now()/1000;}
+    function beginOrbit(event){if(reduce||(event.pointerType==="mouse"&&event.button!==0))return;drag.active=true;drag.moved=false;drag.x=event.clientX;drag.y=event.clientY;drag.baseX=look.x;drag.baseY=look.y;drag.pointerId=event.pointerId;stage.classList.add("is-dragging");if(stage.setPointerCapture&&event.pointerId!==undefined)try{stage.setPointerCapture(event.pointerId);}catch(_){}}
+    function endOrbit(event){if(!drag.active||(event.pointerId!==undefined&&drag.pointerId!==event.pointerId))return;drag.active=false;stage.classList.remove("is-dragging");if(drag.moved){suppressClick=true;window.setTimeout(function(){suppressClick=false;},0);}}
+    stage.addEventListener("pointerdown",beginOrbit);window.addEventListener("pointerup",endOrbit);window.addEventListener("pointercancel",endOrbit);
     window.addEventListener("pointermove",aimPointer,{passive:true});window.addEventListener("pointerdown",aimPointer,{passive:true});
     function mouthD(grin,open){
 var w=20+grin*5,y=345,curve=6+grin*14;if(open>.05){var h=6+open*20;return "M"+(200-w)+" "+y+" Q200 "+(y+curve*.4)+" "+(200+w)+" "+y+" Q200 "+(y+h*1.6+curve)+" "+(200-w)+" "+y+"Z";}return "M"+(200-w)+" "+y+" Q200 "+(y+curve)+" "+(200+w)+" "+y;}
@@ -191,7 +194,7 @@ var w=20+grin*5,y=345,curve=6+grin*14;if(open>.05){var h=6+open*20;return "M"+(2
     document.addEventListener("visibilitychange",function(){if(document.hidden){if(raf){window.cancelAnimationFrame(raf);raf=0;}}else{last=0;if(reduce)frame(performance.now());else schedule();}});
     if(motionQuery&&motionQuery.addEventListener)motionQuery.addEventListener("change",function(event){reduce=event.matches;if(reduce&&raf){window.cancelAnimationFrame(raf);raf=0;}last=0;if(reduce)frame(performance.now());else schedule();});
     last=0;if(reduce)frame(performance.now());else schedule();
-    return {look:function(x,y){look.x=avatarClamp(x,-1,1);look.y=avatarClamp(y,-1,1);lastMove=performance.now()/1000;if(reduce)frame(performance.now());},react:function(intent){if(reduce)return;var curious=intent==="unknown",delighted=/^(energy|example|wave|lab)$/.test(intent||"");expression.t=curious?-.55:delighted?.9:.45;surprise.v=14;surprise.t=0;surprise.x=.2;hop.v=delighted?-440:-380;hair.v+=700;smile.t=delighted?1:.72;window.clearTimeout(expressionTimer);expressionTimer=window.setTimeout(function(){smile.t=0;expression.t=0;},1200);},talk:function(duration){talkingUntil=performance.now()+duration;schedule();}};
+    return {look:function(x,y){look.x=avatarClamp(x,-1,1);look.y=avatarClamp(y,-1,1);lastMove=performance.now()/1000;if(reduce)frame(performance.now());},consumeDrag:function(){var moved=suppressClick;suppressClick=false;return moved;},react:function(intent){if(reduce)return;var curious=intent==="unknown",delighted=/^(energy|example|wave|lab)$/.test(intent||"");expression.t=curious?-.55:delighted?.9:.45;surprise.v=14;surprise.t=0;surprise.x=.2;hop.v=delighted?-440:-380;hair.v+=700;smile.t=delighted?1:.72;window.clearTimeout(expressionTimer);expressionTimer=window.setTimeout(function(){smile.t=0;expression.t=0;},1200);},talk:function(duration){talkingUntil=performance.now()+duration;schedule();}};
   }
 
   function mount() {
@@ -236,7 +239,7 @@ var w=20+grin*5,y=345,curve=6+grin*14;if(open>.05){var h=6+open*20;return "M"+(2
 
     var figure = node("button", "professor-figure");
     figure.type = "button";
-    figure.setAttribute("aria-label", copy("گفتگو با پروفسور ویژن با ظاهر آلبرت اینشتین را باز کن", "Open a conversation with Einstein-inspired Professor Vision"));
+    figure.setAttribute("aria-label", copy("برای چرخاندن پروفسور ویژن با ظاهر آلبرت اینشتین بکش؛ برای گفتگو کلیک کن", "Drag to rotate Einstein-inspired Professor Vision; click to chat"));
     figure.setAttribute("aria-expanded", "false");
     figure.setAttribute("aria-controls", "professor-chat");
     var figureMotion = node("span", "professor-figure-motion");
@@ -327,7 +330,8 @@ var w=20+grin*5,y=345,curve=6+grin*14;if(open>.05){var h=6+open*20;return "M"+(2
       shell.classList.remove("chat-open");
       figure.focus();
     }
-    figure.addEventListener("click", function () {
+    figure.addEventListener("click", function (event) {
+      if (avatarMotion && avatarMotion.consumeDrag()) { event.preventDefault(); return; }
       if (avatarMotion) avatarMotion.react();
       if (assistant.hidden) openChat(true); else closeChat();
     });
