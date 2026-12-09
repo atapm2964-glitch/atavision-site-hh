@@ -10,11 +10,11 @@ type Verification =
 const resultStyles: Record<Verification["status"], string> = {
   idle: "muted",
   checking: "text-brand-600 dark:text-brand-300",
-  verified: "text-emerald-700 dark:text-emerald-300",
-  unsupported: "text-amber-700 dark:text-amber-300",
-  "read-error": "text-rose-700 dark:text-rose-300",
-  "wrong-size": "text-rose-700 dark:text-rose-300",
-  mismatch: "text-rose-700 dark:text-rose-300",
+  verified: "text-accent-700 dark:text-accent-300",
+  unsupported: "text-brand-600 dark:text-accent-300",
+  "read-error": "text-brand-600 dark:text-brand-300",
+  "wrong-size": "text-brand-600 dark:text-brand-300",
+  mismatch: "text-brand-600 dark:text-brand-300",
 };
 
 export default function ArchiveVerifier() {
@@ -75,7 +75,7 @@ export default function ArchiveVerifier() {
         accept=".zip,application/zip"
         onChange={verify}
         aria-describedby="zip-verification-result"
-        className="mt-2 block w-full cursor-pointer rounded-lg text-xs file:me-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-brand-500/10 file:px-3 file:py-2 file:font-bold file:text-brand-700 hover:file:bg-brand-500/20 dark:file:text-brand-200"
+        className="mt-2 block w-full cursor-pointer rounded-lg text-xs file:me-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-brand-500/10 file:px-3 file:py-2 file:font-bold file:text-brand-600 hover:file:bg-brand-500/20 dark:file:text-accent-300"
       />
       <p id="zip-verification-result" role="status" aria-live="polite" aria-atomic="true" aria-busy={result.status === "checking"} className={`mt-2 text-xs leading-6 ${resultStyles[result.status]}`}>
         {message}

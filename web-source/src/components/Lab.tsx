@@ -794,7 +794,7 @@ function QuickQuiz() {
       </div>
       {complete ? (
         <div className="py-5 text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300"><CircleHelp aria-hidden="true" className="h-7 w-7" /></div>
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-500/15 text-brand-600 dark:text-accent-300"><CircleHelp aria-hidden="true" className="h-7 w-7" /></div>
           <h3 className="text-2xl font-black">{tr("آفرین!", "Nice work!")}</h3>
           <p className="muted mt-2" role="status" aria-live="polite">{tr("امتیاز تو: ", "Your score: ")}<b className="text-current">{fa(score, 0)} / {fa(quizQuestions.length, 0)}</b></p>
           <button type="button" onClick={restart} className="btn-primary mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold"><RotateCcw aria-hidden="true" className="h-4 w-4" />{tr("شروع دوباره", "Try again")}</button>
@@ -802,7 +802,7 @@ function QuickQuiz() {
       ) : (
         <>
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <span className="rounded-full bg-brand-500/10 px-3 py-1.5 text-xs font-bold text-brand-700 dark:text-brand-200">{tr("پرسش", "Question")} {fa(index + 1, 0)} / {fa(quizQuestions.length, 0)}</span>
+            <span className="rounded-full bg-brand-500/10 px-3 py-1.5 text-xs font-bold text-brand-600 dark:text-accent-300">{tr("پرسش", "Question")} {fa(index + 1, 0)} / {fa(quizQuestions.length, 0)}</span>
             <span className="muted text-sm">{tr("امتیاز", "Score")}: <b className="text-current">{fa(score, 0)}</b></span>
           </div>
           <div className="mb-7 h-2 overflow-hidden rounded-full bg-brand-500/10" role="progressbar" aria-label={tr("پیشرفت آزمون", "Quiz progress")} aria-valuemin={1} aria-valuemax={quizQuestions.length} aria-valuenow={index + 1}>
@@ -813,7 +813,7 @@ function QuickQuiz() {
             {question.options.map((option, choice) => {
               const isChosen = selected === choice;
               const isCorrect = selected !== null && question.answer === choice;
-              return <button key={option} type="button" aria-pressed={isChosen} onClick={() => answer(choice)} className={cn("w-full rounded-2xl border p-4 text-start text-sm font-semibold transition hover:border-brand-400 hover:bg-brand-500/5", isCorrect && "border-emerald-500 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200", isChosen && !isCorrect && "border-rose-500 bg-rose-500/10 text-rose-800 dark:text-rose-200")}>
+              return <button key={option} type="button" aria-pressed={isChosen} onClick={() => answer(choice)} className={cn("w-full rounded-2xl border p-4 text-start text-sm font-semibold transition hover:border-brand-400 hover:bg-brand-500/5", isCorrect && "border-accent-500 bg-accent-500/15 text-accent-700 dark:text-accent-300", isChosen && !isCorrect && "border-brand-500 bg-brand-500/10 text-brand-600 dark:text-accent-300")}>
                 <span dir={tr("rtl", "ltr")}>{option}</span>
               </button>;
             })}

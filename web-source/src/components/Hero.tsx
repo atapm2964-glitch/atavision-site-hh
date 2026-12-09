@@ -1,12 +1,23 @@
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
+import type { CSSProperties } from "react";
 import einsteinPortrait from "../assets/einstein-ai-portrait.webp";
 import { ArrowLeft, Sparkles } from "lucide-react";
 import { Counter } from "./ui";
 import { faDigits, formulas, VERSION } from "../data";
 import { isEnglish, tr } from "../utils/i18n";
 
+const portraitDepthLayers = Array.from({ length: 12 }, (_, index) => index);
+
 function EinsteinPortrait() {
   const reduceMotion = useReducedMotion();
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const springX = useSpring(pointerX, { stiffness: 72, damping: 20, mass: 0.8 });
+  const springY = useSpring(pointerY, { stiffness: 72, damping: 20, mass: 0.8 });
+  const rotateY = useTransform(springX, [-0.5, 0.5], [-6.8, 6.8]);
+  const rotateX = useTransform(springY, [-0.5, 0.5], [4.5, -4.5]);
+  const depthX = useTransform(springX, [-0.5, 0.5], [-3.2, 3.2]);
+  const depthY = useTransform(springY, [-0.5, 0.5], [-2.5, 2.5]);
   const equations = [
     { className: "equation-one", text: "E = mc²", delay: 0.15 },
     { className: "equation-two", text: "v = λf", delay: 0.4 },
@@ -18,6 +29,22 @@ function EinsteinPortrait() {
       className="einstein-artwork"
       role="img"
       aria-label={tr("پرترهٔ حکاکی‌شدهٔ آلبرت اینشتین با رنگ‌های زرشکی و کرم", "An engraved-style portrait of Albert Einstein in burgundy and parchment tones")}
+      onPointerMove={(event) => {
+        if (reduceMotion || event.pointerType !== "mouse") return;
+        const bounds = event.currentTarget.getBoundingClientRect();
+        const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+        const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+        pointerX.set(x - 0.5);
+        pointerY.set(y - 0.5);
+        event.currentTarget.style.setProperty("--light-x", `${(x * 100).toFixed(1)}%`);
+        event.currentTarget.style.setProperty("--light-y", `${(y * 100).toFixed(1)}%`);
+      }}
+      onPointerLeave={(event) => {
+        pointerX.set(0);
+        pointerY.set(0);
+        event.currentTarget.style.setProperty("--light-x", "52%");
+        event.currentTarget.style.setProperty("--light-y", "38%");
+      }}
     >
       <span className="philosophy-art-glow" aria-hidden="true" />
       <span className="philosophy-orbit" aria-hidden="true" />
@@ -40,25 +67,69 @@ function EinsteinPortrait() {
           {text}
         </motion.span>
       ))}
-      <motion.img
-        className="philosophy-portrait"
-        src={einsteinPortrait}
-        alt=""
-        aria-hidden="true"
-        draggable={false}
-        decoding="async"
-        initial={reduceMotion ? false : { opacity: 0, y: 30, scale: 0.9, rotate: -2.5 }}
-        animate={reduceMotion
-          ? { opacity: 1, y: 0, scale: 1, rotate: 0 }
-          : { opacity: 1, y: [0, -5, 0], scale: [1, 1.014, 1], rotate: [0, 0.28, 0] }}
-        transition={reduceMotion ? { duration: 0.01 } : {
-          opacity: { duration: 0.85, ease: [0.22, 1, 0.36, 1] },
-          y: { duration: 7.2, repeat: Infinity, ease: "easeInOut" },
-          scale: { duration: 8.5, repeat: Infinity, ease: "easeInOut" },
-          rotate: { duration: 8.5, repeat: Infinity, ease: "easeInOut" },
+      <motion.div
+        className="einstein-portrait-wrap"
+        style={{
+          x: reduceMotion ? 0 : depthX,
+          y: reduceMotion ? 0 : depthY,
+          rotateX: reduceMotion ? 0 : rotateX,
+          rotateY: reduceMotion ? 0 : rotateY,
+          transformOrigin: "50% 55%",
+          transformStyle: "preserve-3d",
+          willChange: reduceMotion ? "auto" : "transform",
         }}
-        style={{ transformOrigin: "50% 55%", willChange: reduceMotion ? "auto" : "transform" }}
-      />
+      >
+        <motion.div
+          className="einstein-idle-motion"
+          animate={reduceMotion
+            ? { rotateX: 0, rotateY: 0, y: 0 }
+            : { rotateY: [-1.6, 1.6, -1.6], rotateX: [0.45, -0.45, 0.45], y: [0, -1.8, 0] }}
+          transition={reduceMotion ? { duration: 0.01 } : {
+            rotateX: { duration: 17, repeat: Infinity, ease: "easeInOut" },
+            rotateY: { duration: 19, repeat: Infinity, ease: "easeInOut" },
+            y: { duration: 11, repeat: Infinity, ease: "easeInOut" },
+          }}
+          style={{ transformStyle: "preserve-3d", willChange: reduceMotion ? "auto" : "transform" }}
+        >
+          <div className="einstein-depth-stack" aria-hidden="true">
+            {portraitDepthLayers.map((index) => (
+              <img
+                key={index}
+                className="einstein-depth-layer"
+                src={einsteinPortrait}
+                alt=""
+                draggable={false}
+                decoding="async"
+                style={{
+                  transform: `translate3d(${index * 0.22}px, ${index * 0.28}px, ${-index * 1.15}px)`,
+                  filter: `brightness(${0.48 + index * 0.036}) sepia(0.18) saturate(1.08)`,
+                }}
+              />
+            ))}
+          </div>
+          <div className="einstein-portrait-front" style={{ "--einstein-mask": `url("${einsteinPortrait}")` } as CSSProperties}>
+            <motion.img
+              className="philosophy-portrait"
+              src={einsteinPortrait}
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+              decoding="async"
+              initial={reduceMotion ? false : { opacity: 0, y: 16, scale: 0.97, rotate: -1.1 }}
+              animate={reduceMotion
+                ? { opacity: 1, y: 0, scale: 1, rotate: 0 }
+                : { opacity: 1, y: [0, -2, 0], scale: [1, 1.009, 1], rotate: [0, 0.16, 0] }}
+              transition={reduceMotion ? { duration: 0.01 } : {
+                opacity: { duration: 1, ease: [0.22, 1, 0.36, 1] },
+                y: { duration: 10, repeat: Infinity, ease: "easeInOut" },
+                scale: { duration: 10, repeat: Infinity, ease: "easeInOut" },
+                rotate: { duration: 12, repeat: Infinity, ease: "easeInOut" },
+              }}
+              style={{ transformOrigin: "50% 55%", willChange: reduceMotion ? "auto" : "transform" }}
+            />
+          </div>
+        </motion.div>
+      </motion.div>
     </div>
   );
 }

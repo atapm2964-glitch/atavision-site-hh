@@ -48,7 +48,7 @@ export default function CopyButton({ value, label, children, className, dir }: C
         <span className="relative h-4 w-4 shrink-0" aria-hidden="true">
           <AnimatePresence mode="wait" initial={false}>
             <motion.span key={status} initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} className="absolute inset-0">
-              {status === "copied" ? <Check className="h-4 w-4 text-emerald-500" /> : status === "error" ? <AlertCircle className="h-4 w-4 text-rose-500" /> : <Copy className="muted h-4 w-4" />}
+              {status === "copied" ? <Check className="h-4 w-4 text-accent-700 dark:text-accent-300" /> : status === "error" ? <AlertCircle className="h-4 w-4 text-brand-500" /> : <Copy className="muted h-4 w-4" />}
             </motion.span>
           </AnimatePresence>
         </span>

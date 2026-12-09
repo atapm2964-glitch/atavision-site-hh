@@ -54,7 +54,7 @@ export default function Download() {
                     <div className="flex flex-wrap items-center gap-2 sm:flex-col sm:items-end">
                       <span className="rounded-lg border px-2.5 py-1 font-mono text-[11px] font-bold hairline" dir="ltr">{p.tag}</span>
                       {recommended && (
-                        <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                        <span className="rounded-full border border-accent-500/30 bg-accent-500/15 px-2.5 py-1 text-[11px] font-bold text-brand-600 dark:text-accent-300">
                           {tr("پیشنهاد برای دستگاه شما", "Recommended for your device")}
                         </span>
                       )}
@@ -112,8 +112,8 @@ export default function Download() {
         </div>
 
         <Reveal className="mt-6">
-          <div className="flex items-start gap-4 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5 text-sm leading-8">
-            <TriangleAlert className="mt-1 h-5 w-5 shrink-0 text-amber-500" />
+          <div className="flex items-start gap-4 rounded-2xl border border-accent-500/35 bg-accent-500/10 p-5 text-sm leading-8">
+            <TriangleAlert className="mt-1 h-5 w-5 shrink-0 text-brand-600 dark:text-accent-300" />
             <p>
               {tr("مهم: ZIP رسمی 88.0.0.13 تنها بستهٔ تأییدشدهٔ این سایت است. فایل‌های 88.0.0.3 از Drive انتشار جزئی‌اند: APK و EXE با بازسازی وب به‌روز نشده‌اند، EXE روی Windows اجرا/آزمایش نشده و بستهٔ آیفون PWA است نه IPA. پیوندها صفحهٔ فایل را در Drive باز می‌کنند؛ پیش از نصب، ناشر و فایل را جداگانه بررسی کن.", "Important: the official 88.0.0.13 ZIP is the only fully verified release on this site. The 88.0.0.3 Drive files are a partial release: the APK and EXE were not updated with the website refresh, the EXE was not run/tested on Windows, and the iPhone package is a PWA, not an IPA. Links open Drive file pages; verify the publisher and files independently before installing.")}
             </p>
