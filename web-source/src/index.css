@@ -1390,3 +1390,26 @@ body {
   .liquid-card, .liquid-card .liquid-card-glint { transition: none !important; }
   .card.liquid-card:hover { transform: none; }
 }
+
+/* A single rAF-throttled ambient lens follows a fine pointer across the full page. */
+:root { --ambient-pointer: rgba(141, 41, 41, .13); }
+.dark { --ambient-pointer: rgba(229, 201, 165, .13); }
+.aurora::after {
+  position: absolute;
+  top: var(--pointer-y, 34%);
+  left: var(--pointer-x, 50%);
+  width: min(70vw, 760px);
+  min-width: 360px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ambient-pointer), transparent 68%);
+  content: "";
+  filter: blur(20px);
+  opacity: .88;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: top 140ms ease-out, left 140ms ease-out;
+  mix-blend-mode: screen;
+}
+@media (pointer: coarse) { .aurora::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .aurora::after { display: none; transition: none; } }
