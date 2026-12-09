@@ -502,11 +502,16 @@ Dark theme; activate for System
         self.assertIn("onPointerMove={onMove}", component)
         self.assertIn('setProperty("--tilt-x"', component)
         self.assertIn('setProperty("--shine-angle"', component)
+        self.assertIn('setProperty("--glint-strength"', component)
+        self.assertIn('setProperty("--depth-burst"', component)
+        self.assertIn("Math.atan2", component)
+        self.assertIn("Math.hypot(x - previous.x, y - previous.y)", component)
         self.assertIn('pointerType !== "mouse"', component)
         self.assertIn(".card.liquid-card:hover", css)
         self.assertIn(".liquid-card-glint", css)
+        self.assertIn("var(--glint-strength, .24)", css)
         self.assertIn("@supports (translate: 0 0 1px)", css)
-        self.assertIn("translate: 0 0 18px", css)
+        self.assertIn("calc(18px + var(--depth-burst, 0px))", css)
         self.assertIn("@media (pointer: coarse)", css)
 
     def test_page_wide_liquid_ambient_tracks_pointer_with_frame_throttling(self):

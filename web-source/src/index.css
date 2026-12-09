@@ -1369,13 +1369,13 @@ body {
   z-index: 0;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(var(--shine-angle, 135deg), transparent 22%, color-mix(in srgb, var(--color-brand-300) 18%, transparent) 43%, color-mix(in srgb, var(--glass-edge) 72%, transparent) 49%, color-mix(in srgb, var(--color-accent-300) 30%, transparent) 53%, transparent 74%);
+  background: radial-gradient(150px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.34), transparent 74%), linear-gradient(var(--shine-angle, 135deg), transparent 22%, rgba(200,121,114,.18) 43%, var(--glass-edge) 49%, rgba(246,231,207,.3) 53%, transparent 74%), linear-gradient(180deg, var(--glass-shine), transparent 30%);
   opacity: 0;
   pointer-events: none;
   transform: translateZ(1px);
   transition: opacity 360ms ease;
 }
-.liquid-card:hover .liquid-card-glint { opacity: .42; }
+.liquid-card:hover .liquid-card-glint { opacity: var(--glint-strength, .24); }
 .spot::before {
   background:
     radial-gradient(140px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--glass-edge) 74%, transparent), transparent 78%),
@@ -1424,8 +1424,8 @@ body {
 /* Content planes lift at different Z-depths inside the tilted glass card. */
 @supports (translate: 0 0 1px) {
   .liquid-card > :not(.liquid-card-glint) { translate: 0 0 0; transition: translate 480ms var(--ease-ui); }
-  .liquid-card:hover > :not(.liquid-card-glint):nth-child(odd) { translate: 0 0 10px; }
-  .liquid-card:hover > :not(.liquid-card-glint):nth-child(even) { translate: 0 0 18px; }
+  .liquid-card:hover > :not(.liquid-card-glint):nth-child(odd) { translate: 0 0 calc(10px + var(--depth-burst, 0px)); }
+  .liquid-card:hover > :not(.liquid-card-glint):nth-child(even) { translate: 0 0 calc(18px + var(--depth-burst, 0px)); }
 }
 @media (pointer: coarse), (prefers-reduced-motion: reduce) {
   .liquid-card > :not(.liquid-card-glint) { translate: none !important; transition: none !important; }
