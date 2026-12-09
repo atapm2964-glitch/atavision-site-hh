@@ -1,4 +1,8 @@
 
+/* Place the interactive professor after the original hero art and formula strip. */
+.professor-mascot-section{position:relative;isolation:isolate;overflow:hidden;padding:1.5rem 1rem 2.5rem;background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--color-brand-500) 9%,transparent),transparent 62%)}
+.professor-mascot-mount{width:min(100%,32rem);margin-inline:auto}
+
 /* ===== Interactive 3D professor mascot ===== */
 .mascot-stage{position:relative;width:100%;max-width:28rem;height:560px;margin-inline:auto;display:flex;align-items:center;justify-content:center;perspective:1100px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mascot-glow{position:absolute;left:50%;top:48%;width:92%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--color-brand-500) 55%,transparent),color-mix(in srgb,var(--color-accent-400) 20%,transparent) 62%,transparent);filter:blur(10px);animation:hero-breathe 7s ease-in-out infinite alternate}

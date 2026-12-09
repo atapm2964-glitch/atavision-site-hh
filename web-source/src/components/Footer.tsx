@@ -5,7 +5,7 @@ import { Container, Reveal, SectionHeading } from "./ui";
 import { Logo } from "./Header";
 import { faqs, SITE_URL, VERSION } from "../data";
 import { cn } from "../utils/cn";
-import { tr } from "../utils/i18n";
+import { isEnglish, tr } from "../utils/i18n";
 
 export function About() {
   return (
@@ -16,7 +16,7 @@ export function About() {
           <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-accent-500/20 blur-3xl" />
           <div className="relative grid items-center gap-10 md:grid-cols-[1fr_auto]">
             <div>
-              <div className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-brand-600 dark:text-brand-300" dir="ltr">ABOUT / ATAVISION</div>
+              <div className={cn("mb-4 text-xs font-bold text-brand-600 dark:text-brand-300", isEnglish() ? "uppercase tracking-[0.16em]" : "tracking-normal")} dir={isEnglish() ? "ltr" : "rtl"}>{tr("دربارهٔ عطاویژن", "ABOUT / ATAVISION")}</div>
               <h2 className="mb-5 text-[clamp(1.8rem,4vw,2.6rem)] font-black">{tr("دربارهٔ عطاویژن", "About AtaVision")}</h2>
               <p className="muted max-w-2xl text-lg leading-9">
                 {tr("عطاویژن برنامه‌ای تعاملی برای مرور فیزیک پایه‌های دهم تا دوازدهم است. پس از دریافت ZIP رسمی، فایل HTML مستقل و پیش‌نمایش‌های همراه آن بدون اینترنت باز می‌شوند؛ دریافت ZIP و بازکردن پیوند پایگاه کتاب‌ها به اینترنت نیاز دارد.", "AtaVision is an interactive physics learning experience for grades 10–12. After downloading the official ZIP, the standalone HTML app and its previews work offline; downloading the ZIP and opening the textbook portal require internet access.")}

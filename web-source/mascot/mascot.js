@@ -152,10 +152,8 @@
   var chips = [["E = mc²", "4%", "10%", 14, 0], ["F = ma", "74%", "6%", 18, 1.2], ["v = λf", "2%", "62%", 12, 2.1], ["ΔE", "86%", "56%", 16, 0.6], ["∇·E = ρ/ε₀", "62%", "86%", 10, 1.8]];
 
   function mount() {
-    var section = document.getElementById("top");
-    var grid = section && section.querySelector(".grid");
-    var phone = grid && grid.lastElementChild;
-    if (!phone || phone.getAttribute("data-mascot")) return !!(phone && phone.getAttribute("data-mascot"));
+    var target = document.getElementById("professor-mascot");
+    if (!target || target.getAttribute("data-mascot")) return !!(target && target.getAttribute("data-mascot"));
 
     var m = build();
     var stage = div("mascot-stage");
@@ -176,10 +174,8 @@
     stage.appendChild(bubble);
     stage.appendChild(div("mascot-hint", fa ? "ماوس را حرکت بده یا روی من بزن" : "Move your pointer, or tap me"));
 
-    phone.style.display = "none";
-    phone.setAttribute("aria-hidden", "true");
-    phone.setAttribute("data-mascot", "1");
-    grid.appendChild(stage);
+    target.setAttribute("data-mascot", "1");
+    target.appendChild(stage);
     run(stage, m, bubble);
     return true;
   }

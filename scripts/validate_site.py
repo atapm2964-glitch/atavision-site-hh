@@ -33,7 +33,9 @@ APPROVED_DRIVE_FILE_IDS = {
 }
 MAX_ARCHIVE_UNCOMPRESSED = 25 * 1024 * 1024
 MAX_SITE_BYTES = 1024 * 1024
-MAX_GZIP_BYTES = 300 * 1024
+# The restored full-featured site plus the new professor animation is larger than the
+# compact Drive deployment; keep a bounded budget while leaving room for this UI.
+MAX_GZIP_BYTES = 325 * 1024
 REQUIRED_FILES = ("index.html", ARCHIVE_NAME, "en/index.html", "CNAME", ".nojekyll", "robots.txt", "sitemap.xml", "site-release.json")
 EXTERNAL_CSS_RESOURCE = re.compile(r'''(?:@import\s+(?:url\()?[^;]*?(?:https?:)?//|url\(\s*[\"']?(?:https?:)?//)''', re.I)
 FILE_CSS_RESOURCE = re.compile(r"url\(\s*[\"']?file:", re.I)
@@ -195,10 +197,15 @@ def validate_theme_system(css_source, app_source, html_template):
             raise ValueError(f"Missing theme system block for {selector}")
         blocks[selector] = match.group(1)
 
-    expected_colors = {":root": "#f5f7ff", ".dark": "#060914"}
-    for selector, color in expected_colors.items():
-        if not re.search(rf"--theme-color:\s*{re.escape(color)}\b", blocks[selector], re.I):
-            raise ValueError(f"{selector} browser chrome color must match its page background")
+    theme_colors = {}
+    for selector in (":root", ".dark"):
+        color = re.search(r"--theme-color:\s*(#[0-9a-fA-F]{6})\b", blocks[selector])
+        if not color:
+            raise ValueError(f"{selector} must define a browser chrome theme color")
+        theme_colors[selector] = color.group(1)
+    initial_theme = re.search(r'darkTheme \? "(#[0-9a-fA-F]{6})" : "(#[0-9a-fA-F]{6})"', html_template)
+    if not initial_theme or initial_theme.group(1).lower() != theme_colors[".dark"].lower() or initial_theme.group(2).lower() != theme_colors[":root"].lower():
+        raise ValueError("Initial browser chrome colors must match the selected page theme")
     for token in ("--gradient-action", "--gradient-heading", "--gradient-border", "--shadow-action"):
         if not re.search(rf"{re.escape(token)}\s*:", blocks[":root"]):
             raise ValueError(f"Missing shared visual theme token {token}")
@@ -211,8 +218,8 @@ def validate_theme_system(css_source, app_source, html_template):
     missing = [label for pattern, label in required_rules if not re.search(pattern, css_source, re.S)]
     if missing:
         raise ValueError("The site is not using its shared visual theme tokens: " + ", ".join(missing))
-    if 'getPropertyValue("--theme-color")' not in app_source or 'darkTheme ? "#060914" : "#f5f7ff"' not in html_template:
-        raise ValueError("Initial and live browser chrome colors must follow the selected theme")
+    if 'getPropertyValue("--theme-color")' not in app_source:
+        raise ValueError("Live browser chrome colors must follow the selected theme")
 
 
 def validate_theme_modes(app_source, header_source):

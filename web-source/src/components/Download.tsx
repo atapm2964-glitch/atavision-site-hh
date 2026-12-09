@@ -41,7 +41,7 @@ export default function Download() {
             return (
               <Reveal key={p.key} delay={(i % 2) * 0.08}>
                 <Spot className={cn("flex h-full flex-col rounded-3xl p-7", recommended && "gborder")}>
-                  <div className="mb-5 flex items-start justify-between">
+                  <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div className="flex items-center gap-4">
                       <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-accent-500 text-white shadow-lg shadow-brand-500/30">
                         <Icon className="h-7 w-7" strokeWidth={1.7} />
@@ -51,7 +51,7 @@ export default function Download() {
                         <h3 className="text-xl font-black">{p.title}</h3>
                       </div>
                     </div>
-                    <div className="flex flex-col items-end gap-2">
+                    <div className="flex flex-wrap items-center gap-2 sm:flex-col sm:items-end">
                       <span className="rounded-lg border px-2.5 py-1 font-mono text-[11px] font-bold hairline" dir="ltr">{p.tag}</span>
                       {recommended && (
                         <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
