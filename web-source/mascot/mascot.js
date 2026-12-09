@@ -168,7 +168,7 @@
   function startAvatarMotion(stage,m){
     var yaw=new MotionSpring(150,15),pitch=new MotionSpring(150,15),hop=new MotionSpring(260,13),hair=new MotionSpring(90,5),smile=new MotionSpring(80,14),surprise=new MotionSpring(200,12),gazeX=new MotionSpring(260,28),gazeY=new MotionSpring(260,28),expression=new MotionSpring(58,13);
     var look={x:0,y:0},lastMove=0,last=0,prevYaw=0,blink=0,blinkAt=performance.now()/1000+1.7,blinkTime=-1,talkingUntil=0,raf=0,visible=true,expressionTimer=0;
-    function fit(){var scale=Math.min(1.45,stage.clientWidth/410,stage.clientHeight/530);stage.style.setProperty("--mascot-scale",scale.toFixed(3));}
+    function fit(){var scale=Math.min(1.5,stage.clientWidth/410,stage.clientHeight/600);stage.style.setProperty("--mascot-scale",scale.toFixed(3));}
     fit();window.addEventListener("resize",fit);
     function aimPointer(event){if(reduce)return;var bounds=stage.getBoundingClientRect(),cx=bounds.left+bounds.width*.5,cy=bounds.top+bounds.height*.4;look.x=avatarClamp((event.clientX-cx)/Math.max(320,bounds.width*.84),-1,1);look.y=avatarClamp((event.clientY-cy)/Math.max(260,bounds.height*.62),-1,1);lastMove=performance.now()/1000;}
     window.addEventListener("pointermove",aimPointer,{passive:true});window.addEventListener("pointerdown",aimPointer,{passive:true});
@@ -224,8 +224,11 @@ var w=20+grin*5,y=345,curve=6+grin*14;if(open>.05){var h=6+open*20;return "M"+(2
     var orbitDepth = node("span", "professor-scene-orbit professor-scene-orbit-depth");
     orbitDepth.setAttribute("aria-hidden", "true");
     scene.appendChild(orbitDepth);
+    var orbitVertical = node("span", "professor-scene-orbit professor-scene-orbit-vertical");
+    orbitVertical.setAttribute("aria-hidden", "true");
+    scene.appendChild(orbitVertical);
 
-    [["E = mc²", "formula-chip formula-chip-one"], ["F = ma", "formula-chip formula-chip-two"], ["v = fλ", "formula-chip formula-chip-three"]].forEach(function (item) {
+    [["E = mc²", "formula-chip formula-chip-one"], ["F = ma", "formula-chip formula-chip-two"], ["v = fλ", "formula-chip formula-chip-three"], ["P = W / t", "formula-chip formula-chip-four"], ["p = mv", "formula-chip formula-chip-five"]].forEach(function (item) {
       var chip = node("span", "professor-formula " + item[1], item[0]);
       chip.setAttribute("aria-hidden", "true");
       scene.appendChild(chip);
