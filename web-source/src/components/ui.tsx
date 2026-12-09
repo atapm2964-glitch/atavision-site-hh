@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m as mComponent } from "motion/react";
 import { useRef, type PointerEvent, type ReactNode } from "react";
 import { cn } from "../utils/cn";
 import { fa } from "../data";
@@ -16,7 +16,7 @@ export function Reveal({
   className?: string;
 }) {
   return (
-    <motion.div
+    <mComponent.div
       className={className}
       initial={{ opacity: 0, y: Math.min(y, 20), scale: 0.985 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -24,7 +24,7 @@ export function Reveal({
       transition={{ duration: 0.58, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
-    </motion.div>
+    </mComponent.div>
   );
 }
 
@@ -109,7 +109,7 @@ export function SectionHeading({
 
 export function Container({ children, className, id }: { children: ReactNode; className?: string; id?: string }) {
   return (
-    <section id={id} className={cn("mx-auto w-full max-w-6xl px-5 py-20 md:py-28", className)}>
+    <section id={id} className={cn("site-container mx-auto w-full max-w-6xl px-5", className)}>
       {children}
     </section>
   );

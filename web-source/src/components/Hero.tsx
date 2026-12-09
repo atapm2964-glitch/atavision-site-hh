@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
+import { m as mComponent, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import type { CSSProperties } from "react";
 import einsteinPortrait from "../assets/einstein-ai-portrait.webp";
 import { ArrowLeft, Sparkles } from "lucide-react";
@@ -50,7 +50,7 @@ function EinsteinPortrait() {
       <span className="philosophy-orbit" aria-hidden="true" />
       <span className="philosophy-orbit philosophy-orbit-two" aria-hidden="true" />
       {equations.map(({ className, text, delay }) => (
-        <motion.span
+        <mComponent.span
           key={className}
           className={`philosophy-equation ${className}`}
           aria-hidden="true"
@@ -65,9 +65,9 @@ function EinsteinPortrait() {
           }}
         >
           {text}
-        </motion.span>
+        </mComponent.span>
       ))}
-      <motion.div
+      <mComponent.div
         className="einstein-portrait-wrap"
         style={{
           x: reduceMotion ? 0 : depthX,
@@ -79,7 +79,7 @@ function EinsteinPortrait() {
           willChange: reduceMotion ? "auto" : "transform",
         }}
       >
-        <motion.div
+        <mComponent.div
           className="einstein-idle-motion"
           animate={reduceMotion
             ? { rotateX: 0, rotateY: 0, y: 0 }
@@ -108,7 +108,7 @@ function EinsteinPortrait() {
             ))}
           </div>
           <div className="einstein-portrait-front" style={{ "--einstein-mask": `url("${einsteinPortrait}")` } as CSSProperties}>
-            <motion.img
+            <mComponent.img
               className="philosophy-portrait"
               src={einsteinPortrait}
               alt=""
@@ -128,8 +128,8 @@ function EinsteinPortrait() {
               style={{ transformOrigin: "50% 55%", willChange: reduceMotion ? "auto" : "transform" }}
             />
           </div>
-        </motion.div>
-      </motion.div>
+        </mComponent.div>
+      </mComponent.div>
     </div>
   );
 }
@@ -157,7 +157,7 @@ function PhonePreview() {
       onPointerLeave={() => { mx.set(0); my.set(0); }}
     >
       <span className="phone-halo" aria-hidden="true" />
-      <motion.div
+      <mComponent.div
         className="phone-float"
         style={{ rotateY: reduceMotion ? 0 : rotateY, rotateX: reduceMotion ? 0 : rotateX, transformStyle: "preserve-3d" }}
         animate={reduceMotion ? { y: 0 } : { y: [0, -5, 0] }}
@@ -186,7 +186,7 @@ function PhonePreview() {
             <div className="phone-bottom-nav"><b>{tr("فصل‌ها", "Chapters")}</b><span>{tr("تمرین", "Practice")}</span><span>{tr("آزمون", "Quiz")}</span></div>
           </div>
         </div>
-      </motion.div>
+      </mComponent.div>
       <span className="phone-float-chip phone-chip-formula" dir="ltr"><b aria-hidden="true">↗</b> F = 24 N</span>
       <span className="phone-float-chip phone-chip-offline"><b aria-hidden="true">◌</b> {tr("آفلاین", "Offline")}</span>
       <span className="phone-float-chip phone-chip-practice"><b aria-hidden="true">✓</b> {tr("تمرین حل شد", "Practice complete")}</span>
@@ -223,7 +223,7 @@ export default function Hero() {
     <>
       <section id="top" className="philosophy-hero-section">
         <div className="mx-auto max-w-6xl px-5">
-          <motion.div
+          <mComponent.div
             className="philosophy-hero-frame"
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
@@ -274,7 +274,7 @@ export default function Hero() {
                 ))}
               </dl>
             </div>
-          </motion.div>
+          </mComponent.div>
         </div>
       </section>
       <FormulaMarquee />

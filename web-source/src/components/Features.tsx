@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m as mComponent } from "motion/react";
 import { ClipboardCheck, DatabaseBackup, FlaskConical, Image as ImageIcon, Moon, Sun, WifiOff, BookOpen } from "lucide-react";
 import { Container, Counter, Reveal, SectionHeading, Spot } from "./ui";
 import { cn } from "../utils/cn";
@@ -22,7 +22,7 @@ function MiniWave() {
         </linearGradient>
       </defs>
       {[0, 1, 2].map((i) => (
-        <motion.path
+        <mComponent.path
           key={i}
           d="M0 45 Q 25 5 50 45 T 100 45 T 150 45 T 200 45 T 250 45 T 300 45 T 350 45 T 400 45"
           fill="none"

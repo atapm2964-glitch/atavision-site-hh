@@ -1,4 +1,4 @@
-import { AnimatePresence, LayoutGroup, motion } from "motion/react";
+import { AnimatePresence, m as mComponent } from "motion/react";
 import { ArrowLeft, Search, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Container, SectionHeading, Spot } from "./ui";
@@ -76,8 +76,7 @@ export default function Chapters() {
         </div>
       </div>
 
-      <LayoutGroup id="chapter-filter">
-        <div className="mx-auto mb-5 flex w-fit max-w-full gap-1.5 overflow-x-auto rounded-2xl border p-1.5 hairline" style={{ background: "var(--card)" }} role="group" aria-label={tr("فیلتر فصل‌ها بر اساس رشته", "Filter chapters by study track")}>
+      <div className="mx-auto mb-5 flex w-fit max-w-full gap-1.5 overflow-x-auto rounded-2xl border p-1.5 hairline" style={{ background: "var(--card)" }} role="group" aria-label={tr("فیلتر فصل‌ها بر اساس رشته", "Filter chapters by study track")}>
           {filters.map((x) => (
             <button
               key={x.id}
@@ -88,32 +87,30 @@ export default function Chapters() {
               className={cn("relative rounded-xl px-5 py-2.5 text-sm font-bold transition-colors", f === x.id ? "text-white" : "muted hover:text-current")}
             >
               {f === x.id && (
-                <motion.span layoutId="chapter-pill" className="absolute inset-0 rounded-xl bg-gradient-to-l from-brand-600 to-accent-500 shadow-lg shadow-brand-500/30" transition={{ type: "spring", stiffness: 380, damping: 30 }} />
+                <span aria-hidden="true" className="selection-lens-enter absolute inset-0 rounded-xl bg-gradient-to-l from-brand-600 to-accent-500 shadow-lg shadow-brand-500/30" />
               )}
               <span className="relative">{x.label}</span>
             </button>
           ))}
-        </div>
-      </LayoutGroup>
+      </div>
       <p className="muted mb-5 text-center text-sm" role="status" aria-live="polite" aria-atomic="true">
         {tr("فیلتر", "Filter")} {activeFilter}: {fa(list.length, 0)} {tr("فصل نمایش داده می‌شود", "chapters shown")}
       </p>
 
-      <motion.div id="chapter-list" layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout">
+      <div id="chapter-list" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <AnimatePresence>
           {list.length === 0 ? (
-            <motion.div key="no-results" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="card col-span-full rounded-3xl px-6 py-10 text-center">
+            <mComponent.div key="no-results" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="card col-span-full rounded-3xl px-6 py-10 text-center">
               <p className="text-lg font-bold">{tr("موردی پیدا نشد", "No matching topics")}</p>
               <p className="muted mt-2 text-sm">{tr("عبارت دیگری را امتحان کن یا جست‌وجو را پاک کن.", "Try another term or clear your search.")}</p>
               <button type="button" onClick={() => { setQuery(""); setF("all"); }} className="mt-4 rounded-xl px-4 py-2 font-bold text-brand-600 hover:bg-brand-500/10 dark:text-accent-300">
                 {tr("پاک‌کردن فیلترها", "Clear filters")}
               </button>
-            </motion.div>
+            </mComponent.div>
           ) : list.map((c) => {
             const Icon = c.icon;
             return (
-              <motion.div
-                layout
+              <mComponent.div
                 key={c.title}
                 initial={{ opacity: 0, scale: 0.92 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -138,11 +135,11 @@ export default function Chapters() {
                     </a>
                   </div>
                 </Spot>
-              </motion.div>
+              </mComponent.div>
             );
           })}
         </AnimatePresence>
-      </motion.div>
+      </div>
     </Container>
   );
 }

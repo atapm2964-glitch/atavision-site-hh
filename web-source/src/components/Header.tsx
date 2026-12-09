@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
+import { AnimatePresence, m as mComponent, useScroll, useSpring } from "motion/react";
 import { Atom, Menu, Monitor, Moon, Search, Sun, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../utils/cn";
@@ -113,7 +113,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
                 onClick={() => setActiveSection(n.href)}
                 className={cn("glass-nav-link muted relative isolate rounded-lg px-3.5 py-2 text-sm font-semibold transition hover:text-brand-500", activeSection === n.href && "text-brand-600 dark:text-brand-300")}
               >
-                {activeSection === n.href && <motion.span layoutId="glass-nav-lens" className="glass-nav-indicator" aria-hidden="true" transition={{ type: "spring", stiffness: 520, damping: 38 }} />}
+                {activeSection === n.href && <span className="glass-nav-indicator selection-lens-enter" aria-hidden="true" />}
                 <span className="relative z-[1]">{n.label}</span>
               </a>
             ))}
@@ -139,7 +139,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
               className="card flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition hover:scale-105 sm:h-10 sm:w-10"
             >
               <AnimatePresence mode="wait" initial={false}>
-                <motion.span
+                <mComponent.span
                   key={themeMode}
                   initial={{ rotate: -90, opacity: 0, scale: 0.5 }}
                   animate={{ rotate: 0, opacity: 1, scale: 1 }}
@@ -147,7 +147,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
                   transition={{ duration: 0.2 }}
                 >
                   {themeMode === "system" ? <Monitor className="h-[18px] w-[18px]" /> : themeMode === "dark" ? <Moon className="h-[18px] w-[18px]" /> : <Sun className="h-[18px] w-[18px]" />}
-                </motion.span>
+                </mComponent.span>
               </AnimatePresence>
             </button>
             <a href="#download" className="btn-primary hidden rounded-xl px-5 py-2.5 text-sm font-bold lg:inline-flex">
@@ -166,7 +166,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
             </button>
           </div>
         </div>
-        <motion.div
+        <mComponent.div
           id="mobile-navigation"
           role="navigation"
           aria-label={tr("ناوبری همراه", "Mobile navigation")}
@@ -202,11 +202,11 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
               {tr("دریافت برنامه", "Get the app")}
             </a>
           </div>
-        </motion.div>
+        </mComponent.div>
       </div>
-      <motion.div
+      <mComponent.div
         style={{ scaleX, transformOrigin: isEnglish() ? "0% 50%" : "100% 50%" }}
-        className={cn("pointer-events-none fixed inset-x-0 top-0 h-[3px] bg-gradient-to-r from-brand-500 via-accent-400 to-accent-glow", !isEnglish() && "bg-gradient-to-l")}
+        className={cn("pointer-events-none fixed inset-x-0 top-0 h-[3px] from-brand-500 via-accent-400 to-accent-glow", isEnglish() ? "bg-gradient-to-r" : "bg-gradient-to-l")}
       />
       <CommandSearch open={searchOpen} onOpenChange={setSearchOpen} />
     </header>

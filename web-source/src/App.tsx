@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MotionConfig } from "motion/react";
+import { domAnimation, LazyMotion, MotionConfig } from "motion/react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Features from "./components/Features";
@@ -115,7 +115,8 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user" transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}>
-      <>
+      <LazyMotion features={domAnimation} strict>
+        <>
         <a
           href="#main"
           className="sr-only z-[60] rounded-xl bg-brand-600 px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:right-4 focus:top-4"
@@ -156,7 +157,8 @@ export default function App() {
         </main>
         <Footer />
         <BackToTop />
-      </>
+        </>
+      </LazyMotion>
     </MotionConfig>
   );
 }
