@@ -8,7 +8,7 @@
     radial-gradient(ellipse at 50% 8%, color-mix(in srgb, var(--color-brand-500) 12%, transparent), transparent 58%),
     var(--bg);
 }
-.professor-mascot-mount { width: min(100%, 46rem); margin-inline: auto; }
+.professor-mascot-mount { width: min(100%, 54rem); margin-inline: auto; }
 .professor-shell {
   position: relative;
   overflow: hidden;
@@ -54,7 +54,7 @@
   --light-y: 40%;
   position: relative;
   display: grid;
-  min-height: clamp(30rem, 78vw, 44rem);
+  min-height: clamp(38rem, 88vw, 56rem);
   margin: .35rem auto 0;
   place-items: end center;
   perspective: 850px;
@@ -123,6 +123,8 @@
 @keyframes professor-orbit { to { transform: translateX(-50%) rotateX(69deg) rotateZ(360deg); } }
 .professor-scene-orbit-depth { bottom: 16%; width: min(68%, 25rem); aspect-ratio: 2.25; border-style: dashed; opacity: .52; transform: translateX(-50%) rotateX(72deg) rotateY(24deg); animation: professor-orbit-depth 27s linear infinite reverse; }
 @keyframes professor-orbit-depth { to { transform: translateX(-50%) rotateX(72deg) rotateY(384deg) rotateZ(360deg); } }
+.professor-scene-orbit-vertical { bottom: 20%; width: min(58%, 21rem); aspect-ratio: .88; border-style: dotted; opacity: .36; transform: translateX(-50%) rotateY(68deg) rotateX(12deg); animation: professor-orbit-vertical 31s linear infinite; }
+@keyframes professor-orbit-vertical { to { transform: translateX(-50%) rotateY(428deg) rotateX(12deg); } }
 .professor-formula {
   position: absolute;
   z-index: 2;
@@ -141,14 +143,16 @@
 .formula-chip-one { top: 19%; left: 5%; }
 .formula-chip-two { top: 39%; right: 2%; animation-delay: -2s; }
 .formula-chip-three { top: 65%; left: 4%; animation-delay: -4s; }
+.formula-chip-four { top: 84%; right: 4%; animation-delay: -1s; }
+.formula-chip-five { top: 47%; left: 2%; animation-delay: -3s; }
 @keyframes professor-formula-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
 .professor-figure {
   position: relative;
   z-index: 3;
   display: block;
-  width: min(92%, 32rem);
-  height: 40rem;
-  min-height: 30rem;
+  width: min(97%, 38rem);
+  height: 50rem;
+  min-height: 40rem;
   margin: 0;
   padding: 0;
   overflow: visible;
@@ -160,7 +164,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .professor-figure-motion { position: relative; display: flex; width: 100%; height: 100%; align-items: flex-end; justify-content: center; perspective: 650px; transform-style: preserve-3d; transform-origin: 50% 82%; animation: professor-idle 5.6s cubic-bezier(.42,0,.58,1) infinite; will-change: transform; }
-.mascot-char { position: absolute; bottom: 0; left: 50%; width: 400px; height: 520px; flex: none; transform: translateX(-50%) scale(var(--mascot-scale, 1)); transform-origin: bottom center; transform-style: preserve-3d; filter: drop-shadow(0 18px 24px color-mix(in srgb, var(--color-brand-700) 24%, transparent)); transition: filter 260ms ease; }
+.mascot-char { position: absolute; bottom: 0; left: 50%; width: 400px; height: 520px; flex: none; transform: translateX(-50%) scale(var(--mascot-scale, 1)) scaleY(1.12); transform-origin: bottom center; transform-style: preserve-3d; filter: drop-shadow(0 18px 24px color-mix(in srgb, var(--color-brand-700) 24%, transparent)); transition: filter 260ms ease; }
 .mascot-body, .mascot-head { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
 .mascot-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .professor-figure:hover .mascot-char, .professor-figure.is-engaged .mascot-char { filter: drop-shadow(0 24px 30px color-mix(in srgb, var(--color-brand-700) 34%, transparent)) saturate(1.04); }
@@ -239,8 +243,8 @@
 .professor-chat-footnote { margin-top: .55rem; }
 @media (max-width: 640px) {
   .professor-shell { padding: 1rem .8rem; border-radius: 1.4rem; }
-  .professor-scene { min-height: 34rem; perspective: 700px; }
-  .professor-figure { width: min(94%, 27rem); height: 31rem; min-height: 28rem; }
+  .professor-scene { min-height: 43rem; perspective: 620px; }
+  .professor-figure { width: min(97%, 31rem); height: 40rem; min-height: 36rem; }
   .formula-chip-one { left: 1%; }
   .formula-chip-two { right: 0; }
   .formula-chip-three { left: 0; }
@@ -256,7 +260,7 @@
   .professor-figure-motion,
   .professor-figure::after { animation: none !important; }
   .professor-figure-motion { transform: none !important; }
-  .mascot-char { transform: translateX(-50%) scale(var(--mascot-scale, 1)); transition: none !important; }
+  .mascot-char { transform: translateX(-50%) scale(var(--mascot-scale, 1)) scaleY(1.12); transition: none !important; }
   .mascot-head, .mascot-body { transform: none !important; }
   .professor-suggestion { transition: none !important; }
 }
