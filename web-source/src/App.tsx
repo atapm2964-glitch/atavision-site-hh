@@ -11,7 +11,7 @@ import Chapters from "./components/Chapters";
 import Download from "./components/Download";
 import Books from "./components/Books";
 import Footer, { About, BackToTop, Faq } from "./components/Footer";
-import { Container, SectionHeading } from "./components/ui";
+import { Container, DeferredMount, SectionHeading } from "./components/ui";
 import { isEnglish, tr } from "./utils/i18n";
 
 export type ThemeMode = "system" | "light" | "dark";
@@ -146,7 +146,9 @@ export default function App() {
               }
               desc={tr("چند نمونه از مدل‌های برنامه را همین‌جا امتحان کن؛ کمیت‌ها را تغییر بده و نتیجه را همان لحظه ببین.", "Try interactive physics models: adjust the variables and see the results update instantly.")}
             />
-            <Lab />
+            <DeferredMount activationEvent="atavision:open-lab" minHeight="clamp(32rem, 70vh, 46rem)">
+              <Lab />
+            </DeferredMount>
           </Container>
           <FormulaLibrary />
           <Chapters />
