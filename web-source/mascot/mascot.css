@@ -1,23 +1,266 @@
-
-/* Place the interactive professor after the original hero art and formula strip. */
-.professor-mascot-section{position:relative;isolation:isolate;overflow:hidden;padding:1.5rem 1rem 2.5rem;background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--color-brand-500) 9%,transparent),transparent 62%)}
-.professor-mascot-mount{width:min(100%,32rem);margin-inline:auto}
-
-/* ===== Interactive 3D professor mascot ===== */
-.mascot-stage{position:relative;width:100%;max-width:28rem;height:560px;margin-inline:auto;display:flex;align-items:center;justify-content:center;perspective:1100px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.mascot-glow{position:absolute;left:50%;top:48%;width:92%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--color-brand-500) 55%,transparent),color-mix(in srgb,var(--color-accent-400) 20%,transparent) 62%,transparent);filter:blur(10px);animation:hero-breathe 7s ease-in-out infinite alternate}
-.mascot-ring{position:absolute;left:50%;top:50%;width:104%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1.5px dashed var(--border-strong);transform:rotateX(74deg);opacity:.8}
-.mascot-ring::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--color-accent-400);box-shadow:0 0 18px 4px var(--color-accent-400);animation:mascot-orbit 9s linear infinite;transform-origin:0 calc(var(--r,230px) + 6px)}
-@keyframes mascot-orbit{to{transform:rotate(360deg)}}
-.mascot-char{position:relative;width:400px;height:520px;flex:none;margin-top:44px;transform:scale(var(--ms,1));transform-style:preserve-3d}
-.mascot-body,.mascot-head{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
-.mascot-layer{position:absolute;inset:0;overflow:visible;pointer-events:none}
-.mascot-shadow{position:absolute;left:50%;bottom:14px;width:62%;height:26px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(2,6,23,.55),transparent);filter:blur(4px)}
-.mascot-chip{position:absolute;padding:.55rem .9rem;border-radius:1rem;font:700 .95rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr;color:var(--text);background:var(--card);border:1px solid var(--border);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 14px 36px -16px rgba(30,27,100,.55);animation:mascot-float 6s ease-in-out infinite;translate:calc(var(--px,0) * var(--d,10) * -1px) calc(var(--py,0) * var(--d,10) * -1px);pointer-events:none}
-@keyframes mascot-float{0%,100%{margin-top:0}50%{margin-top:-10px}}
-.mascot-bubble{position:absolute;z-index:5;left:50%;top:2%;max-width:78%;padding:.7rem 1.1rem;border-radius:1.2rem;font-weight:700;font-size:.95rem;line-height:1.7;text-align:center;color:#0b1020;background:#fff;box-shadow:0 18px 40px -14px rgba(30,27,100,.6);opacity:0;transform:translate(-50%,8px) scale(.9);transition:opacity .28s,transform .28s var(--ease-ui);pointer-events:none}
-.mascot-bubble::after{content:"";position:absolute;left:50%;bottom:-7px;width:16px;height:16px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:3px}
-.mascot-bubble.on{opacity:1;transform:translate(-50%,0) scale(1)}
-.mascot-hint{position:absolute;bottom:-4px;left:50%;translate:-50% 0;font-size:.75rem;color:var(--muted);white-space:nowrap;opacity:.85}
-@media (max-width:640px){.mascot-stage{height:470px}.mascot-chip{font-size:.8rem;padding:.45rem .7rem}}
-@media (prefers-reduced-motion:reduce){.mascot-glow,.mascot-chip,.mascot-ring::after{animation:none}}
+/* Professor Vision: a photorealistic, theme-aware guide with a local, privacy-first chat. */
+.professor-mascot-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(2.5rem, 7vw, 5rem) 1rem;
+  background:
+    radial-gradient(ellipse at 50% 8%, color-mix(in srgb, var(--color-brand-500) 12%, transparent), transparent 58%),
+    var(--bg);
+}
+.professor-mascot-mount { width: min(100%, 46rem); margin-inline: auto; }
+.professor-shell {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.1rem, 4vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: 2rem;
+  background:
+    radial-gradient(ellipse at 50% 34%, color-mix(in srgb, var(--color-accent-400) 16%, transparent), transparent 52%),
+    color-mix(in srgb, var(--bg-2) 88%, transparent);
+  box-shadow: 0 24px 72px -42px color-mix(in srgb, var(--color-brand-600) 44%, transparent), inset 0 1px 0 color-mix(in srgb, var(--bg-2) 80%, transparent);
+}
+.professor-intro { position: relative; z-index: 2; max-width: 40rem; margin: 0 auto; text-align: center; }
+.professor-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--color-brand-500);
+  font-size: .75rem;
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.professor-kicker::before { width: .48rem; height: .48rem; border-radius: 50%; background: var(--color-accent-500); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent-400) 22%, transparent); content: ""; }
+.dark .professor-kicker { color: var(--color-accent-300); }
+.professor-title { margin: .65rem 0 .45rem; color: var(--text); font-size: clamp(1.65rem, 4vw, 2.35rem); font-weight: 950; letter-spacing: -.035em; }
+.professor-description { max-width: 38rem; margin: 0 auto; color: var(--muted); font-size: .98rem; line-height: 1.9; }
+.professor-local-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-top: .9rem;
+  padding: .35rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--bg-2) 74%, transparent);
+  font-size: .7rem;
+  font-weight: 750;
+}
+.professor-scene {
+  --look-x: 0;
+  --look-y: 0;
+  --light-x: 50%;
+  --light-y: 40%;
+  position: relative;
+  display: grid;
+  min-height: clamp(22rem, 72vw, 35rem);
+  margin: .35rem auto 0;
+  place-items: end center;
+  perspective: 1200px;
+  touch-action: pan-y;
+  isolation: isolate;
+}
+.professor-scene::before {
+  position: absolute;
+  z-index: -1;
+  inset: 7% 9% 4%;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 54%, transparent);
+  border-radius: 48% 48% 44% 44% / 45% 45% 38% 38%;
+  background:
+    radial-gradient(ellipse at var(--light-x) var(--light-y), color-mix(in srgb, var(--color-accent-300) 22%, transparent), transparent 42%),
+    radial-gradient(ellipse at 50% 80%, color-mix(in srgb, var(--color-brand-500) 18%, transparent), transparent 60%);
+  box-shadow: inset 0 0 70px color-mix(in srgb, var(--color-accent-400) 12%, transparent), 0 30px 80px -48px color-mix(in srgb, var(--color-brand-600) 65%, transparent);
+  content: "";
+}
+.professor-scene-glow {
+  position: absolute;
+  z-index: -1;
+  inset: 12% 14% 5%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--color-accent-400) 25%, transparent), color-mix(in srgb, var(--color-brand-500) 9%, transparent) 48%, transparent 74%);
+  filter: blur(22px);
+  pointer-events: none;
+}
+.professor-scene-ring {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  bottom: 9%;
+  width: min(82%, 29rem);
+  aspect-ratio: 1.95;
+  border: 1px solid color-mix(in srgb, var(--color-accent-500) 54%, transparent);
+  border-radius: 50%;
+  transform: translateX(-50%) rotateX(69deg);
+  box-shadow: 0 0 26px color-mix(in srgb, var(--color-accent-400) 17%, transparent);
+  pointer-events: none;
+}
+.professor-scene-orbit {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 10%;
+  width: min(82%, 29rem);
+  aspect-ratio: 1.95;
+  border: 0;
+  border-radius: 50%;
+  transform: translateX(-50%) rotateX(69deg);
+  animation: professor-orbit 18s linear infinite;
+  pointer-events: none;
+}
+.professor-scene-orbit::before {
+  position: absolute;
+  top: 46%;
+  left: -5px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--bg-2);
+  border-radius: 50%;
+  background: var(--color-accent-500);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--color-accent-400) 80%, transparent);
+  content: "";
+}
+@keyframes professor-orbit { to { transform: translateX(-50%) rotateX(69deg) rotateZ(360deg); } }
+.professor-formula {
+  position: absolute;
+  z-index: 2;
+  padding: .45rem .72rem;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  color: var(--color-brand-600);
+  background: color-mix(in srgb, var(--bg-2) 84%, transparent);
+  box-shadow: 0 10px 30px -16px color-mix(in srgb, var(--text) 40%, transparent);
+  font: 800 .83rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  direction: ltr;
+  pointer-events: none;
+  animation: professor-formula-float 7s ease-in-out infinite;
+}
+.dark .professor-formula { color: var(--color-accent-300); }
+.formula-chip-one { top: 19%; left: 5%; }
+.formula-chip-two { top: 39%; right: 2%; animation-delay: -2s; }
+.formula-chip-three { top: 65%; left: 4%; animation-delay: -4s; }
+@keyframes professor-formula-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+.professor-figure {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: min(80%, 25rem);
+  height: 31rem;
+  min-height: 21rem;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  outline-offset: 5px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.professor-figure-motion { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; animation: professor-idle 6.8s ease-in-out infinite; }
+.professor-avatar-mesh { position: absolute; inset: 0; display: none; width: 100%; height: 100%; filter: drop-shadow(0 22px 28px color-mix(in srgb, var(--color-brand-600) 27%, transparent)); pointer-events: none; }
+.professor-figure.has-3d-model .professor-avatar-mesh { display: block; }
+.professor-figure.has-3d-model .professor-figure-image { opacity: 0; }
+.professor-figure-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: perspective(1100px) rotateY(calc(var(--look-x) * 4deg)) rotateX(calc(var(--look-y) * -2deg)) translateZ(8px);
+  transform-origin: 50% 75%;
+  filter: drop-shadow(0 22px 28px color-mix(in srgb, var(--color-brand-600) 27%, transparent));
+  transition: transform 360ms cubic-bezier(.2,.8,.2,1), filter 360ms ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.professor-figure:hover .professor-figure-image,
+.professor-figure.is-engaged .professor-figure-image { filter: drop-shadow(0 28px 36px color-mix(in srgb, var(--color-brand-600) 34%, transparent)) brightness(1.025); }
+.professor-figure.is-speaking .professor-figure-motion { animation: professor-answer 900ms ease-in-out 1; }
+@keyframes professor-idle { 0%, 100% { transform: translateY(0) rotateZ(0); } 50% { transform: translateY(-7px) rotateZ(-.35deg); } }
+@keyframes professor-answer { 0%, 100% { transform: translateY(0) rotateZ(0); } 32% { transform: translateY(-12px) rotateZ(-1.2deg); } 66% { transform: translateY(-3px) rotateZ(.7deg); } }
+.professor-speech-bubble {
+  position: absolute;
+  z-index: 5;
+  top: 2%;
+  left: 50%;
+  width: max-content;
+  max-width: min(84%, 29rem);
+  padding: .75rem 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 1.1rem;
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg-2) 96%, transparent);
+  box-shadow: 0 16px 38px -20px color-mix(in srgb, var(--text) 38%, transparent);
+  font-size: .9rem;
+  font-weight: 800;
+  line-height: 1.7;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 8px) scale(.97);
+  transition: opacity 220ms ease, transform 220ms ease;
+  pointer-events: none;
+}
+.professor-speech-bubble::after {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-right: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--bg-2);
+  content: "";
+  transform: translateX(-50%) rotate(45deg);
+}
+.professor-speech-bubble.is-visible { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.professor-chat {
+  position: relative;
+  z-index: 4;
+  width: min(100%, 40rem);
+  margin: 0 auto;
+  padding: clamp(.85rem, 2.8vw, 1.2rem);
+  border: 1px solid var(--border-strong);
+  border-radius: 1.35rem;
+  background: color-mix(in srgb, var(--card-solid) 96%, transparent);
+  box-shadow: 0 18px 48px -30px color-mix(in srgb, var(--color-brand-600) 52%, transparent);
+}
+.professor-chat[hidden] { display: none; }
+.professor-chat-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding-bottom: .75rem; border-bottom: 1px solid var(--border); }
+.professor-chat-title-group { display: grid; gap: .15rem; }
+.professor-chat-title { color: var(--text); font-size: 1rem; }
+.professor-chat-subtitle,.professor-chat-footnote { margin: 0; color: var(--muted); font-size: .75rem; line-height: 1.7; }
+.professor-chat-close { padding: .35rem .65rem; border: 1px solid var(--border); border-radius: .7rem; color: var(--muted); background: var(--bg); font: inherit; font-size: .75rem; cursor: pointer; }
+.professor-chat-log { display: grid; max-height: 17rem; gap: .55rem; overflow-y: auto; padding: .8rem .1rem; overscroll-behavior: contain; }
+.professor-message { width: fit-content; max-width: 92%; margin: 0; padding: .58rem .8rem; border: 1px solid var(--border); border-radius: 1rem; color: var(--text); background: var(--bg); font-size: .88rem; line-height: 1.8; white-space: pre-wrap; }
+.professor-message-user { justify-self: start; border-color: color-mix(in srgb, var(--color-brand-500) 28%, var(--border)); background: color-mix(in srgb, var(--color-brand-500) 8%, var(--bg-2)); }
+.professor-message-assistant { justify-self: end; border-color: color-mix(in srgb, var(--color-accent-500) 42%, var(--border)); background: color-mix(in srgb, var(--color-accent-400) 13%, var(--bg-2)); }
+.professor-suggestions { display: flex; flex-wrap: wrap; gap: .45rem; padding: .1rem 0 .7rem; }
+.professor-suggestion { padding: .42rem .72rem; border: 1px solid var(--border-strong); border-radius: 99px; color: var(--color-brand-600); background: var(--bg-2); font: inherit; font-size: .75rem; font-weight: 750; cursor: pointer; transition: background 160ms ease, transform 160ms ease; }
+.dark .professor-suggestion { color: var(--color-accent-300); }
+.professor-suggestion:hover { background: color-mix(in srgb, var(--color-accent-400) 18%, var(--bg-2)); transform: translateY(-1px); }
+.professor-chat-form { display: flex; align-items: stretch; gap: .5rem; }
+.professor-chat-input { min-width: 0; flex: 1; padding: .72rem .85rem; border: 1px solid var(--border-strong); border-radius: .8rem; outline: none; color: var(--text); background: var(--bg); font: inherit; font-size: .9rem; }
+.professor-chat-input:focus-visible { border-color: var(--color-brand-500); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-500) 17%, transparent); }
+.professor-chat-submit { padding: .65rem 1.05rem; border: 1px solid transparent; border-radius: .8rem; color: var(--bg-2); background: var(--gradient-action); font: inherit; font-size: .86rem; font-weight: 850; cursor: pointer; }
+.professor-chat-submit:hover { filter: brightness(1.08); }
+.professor-chat-footnote { margin-top: .55rem; }
+@media (max-width: 640px) {
+  .professor-shell { padding: 1rem .8rem; border-radius: 1.4rem; }
+  .professor-scene { min-height: 26rem; }
+  .professor-figure { width: min(86%, 21rem); height: 25rem; }
+  .formula-chip-one { left: 1%; }
+  .formula-chip-two { right: 0; }
+  .formula-chip-three { left: 0; }
+  .professor-formula { padding: .38rem .56rem; font-size: .7rem; }
+  .professor-speech-bubble { top: 1%; max-width: 90%; font-size: .82rem; }
+  .professor-chat-form { flex-direction: column; }
+  .professor-chat-submit { min-height: 2.7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .professor-scene-orbit::before,
+  .professor-formula,
+  .professor-figure-motion { animation: none !important; }
+  .professor-figure-image { transform: none !important; transition: none !important; }
+  .professor-suggestion { transition: none !important; }
+}
