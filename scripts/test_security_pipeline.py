@@ -477,6 +477,17 @@ Dark theme; activate for System
         used = set(re.findall(r"\\b(brand|accent)-(\\d+)\\b", components))
         self.assertFalse(used - defined, f"Undefined Tailwind brand/accent tokens: {sorted(used - defined)}")
 
+    def test_liquid_glass_theme_has_light_dark_surfaces_fallbacks_and_motion_safety(self):
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        for token in ("--glass-surface", "--glass-raised", "--glass-edge", "--glass-shine", "--glass-shadow"):
+            self.assertIn(token, css)
+        self.assertRegex(css, r"\.dark\s*\{\s*--glass-surface:")
+        self.assertIn("saturate(1.28)", css)
+        self.assertIn("@supports not ((backdrop-filter:", css)
+        self.assertIn("@media (prefers-reduced-motion: reduce)", css)
+        self.assertIn(".philosophy-header-panel", css)
+        self.assertIn(".study-path-card", css)
+
 
 if __name__ == "__main__":
     unittest.main()
