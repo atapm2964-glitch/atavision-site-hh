@@ -44,6 +44,34 @@ export default function App() {
   }, [dark]);
 
   useEffect(() => {
+    const finePointer = window.matchMedia("(pointer: fine)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let x = 50;
+    let y = 34;
+    let frame = 0;
+    const paint = () => {
+      frame = 0;
+      document.documentElement.style.setProperty("--pointer-x", `${x.toFixed(1)}%`);
+      document.documentElement.style.setProperty("--pointer-y", `${y.toFixed(1)}%`);
+    };
+    const queuePaint = () => { if (!frame) frame = window.requestAnimationFrame(paint); };
+    const onPointerMove = (event: PointerEvent) => {
+      if (!finePointer.matches || reducedMotion.matches || event.pointerType !== "mouse") return;
+      x = Math.max(0, Math.min(100, event.clientX / window.innerWidth * 100));
+      y = Math.max(0, Math.min(100, event.clientY / window.innerHeight * 100));
+      queuePaint();
+    };
+    const onPointerLeave = () => { x = 50; y = 34; queuePaint(); };
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerleave", onPointerLeave, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerleave", onPointerLeave);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  useEffect(() => {
     const systemTheme = window.matchMedia?.("(prefers-color-scheme: dark)");
     const onSystemChange = (event: MediaQueryListEvent) => setSystemDark(event.matches);
     const onStorage = (event: StorageEvent) => {

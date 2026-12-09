@@ -499,6 +499,16 @@ Dark theme; activate for System
         self.assertIn(".liquid-card-glint", css)
         self.assertIn("@media (pointer: coarse)", css)
 
+    def test_page_wide_liquid_ambient_tracks_pointer_with_frame_throttling(self):
+        app = (ROOT / "web-source/src/App.tsx").read_text(encoding="utf-8")
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        self.assertIn('window.requestAnimationFrame(paint)', app)
+        self.assertIn('"--pointer-x"', app)
+        self.assertIn('"--pointer-y"', app)
+        self.assertIn('reducedMotion.matches', app)
+        self.assertIn(".aurora::after", css)
+        self.assertIn("--ambient-pointer", css)
+
 
 if __name__ == "__main__":
     unittest.main()
