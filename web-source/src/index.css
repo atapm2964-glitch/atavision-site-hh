@@ -801,3 +801,22 @@ body { background-attachment: scroll; }
 .performance-lite .liquid-card,
 .performance-lite .card:hover,
 .performance-lite .study-path-card:hover { transform: none !important; }
+
+/* Keep long card collections in the layout, but defer off-screen paint and layout work. */
+@supports (content-visibility: auto) {
+  .formula-library-grid {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1250px;
+  }
+  #chapter-list {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 2600px;
+  }
+  @media (max-width: 640px) {
+    .formula-library-grid { contain-intrinsic-size: auto 2800px; }
+    #chapter-list { contain-intrinsic-size: auto 7200px; }
+  }
+}
+.performance-lite .animate-bob,
+.performance-lite .animate-wave-move,
+.performance-lite .physics-pulse { animation: none !important; }

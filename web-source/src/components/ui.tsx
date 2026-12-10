@@ -15,13 +15,14 @@ export function Reveal({
   y?: number;
   className?: string;
 }) {
+  const performanceLite = document.documentElement.classList.contains("performance-lite");
   return (
     <mComponent.div
       className={className}
-      initial={{ opacity: 0, y: Math.min(y, 20), scale: 0.985 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      initial={performanceLite ? false : { opacity: 0, y: Math.min(y, 20), scale: 0.985 }}
+      whileInView={performanceLite ? undefined : { opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.16, margin: "-40px" }}
-      transition={{ duration: 0.58, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: performanceLite ? 0 : 0.58, delay: performanceLite ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </mComponent.div>

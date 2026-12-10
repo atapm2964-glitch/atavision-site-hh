@@ -10,12 +10,16 @@ import { isEnglish, tr } from "../utils/i18n";
 function useTime(speed = 1) {
   const [t, setT] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [systemReducedMotion, setSystemReducedMotion] = useState(() => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
+  const [systemReducedMotion, setSystemReducedMotion] = useState(() =>
+    (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false)
+    || document.documentElement.classList.contains("performance-lite")
+  );
   const elapsedRef = useRef(0);
   const stageRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    let reducedMotion = motionPreference?.matches ?? false;
+    const performanceLite = document.documentElement.classList.contains("performance-lite");
+    let reducedMotion = (motionPreference?.matches ?? false) || performanceLite;
     if (reducedMotion) {
       elapsedRef.current = 0.8;
       setT(0.8);
@@ -58,8 +62,8 @@ function useTime(speed = 1) {
       else stop();
     };
     const onMotionPreferenceChange = (event: MediaQueryListEvent) => {
-      reducedMotion = event.matches;
-      setSystemReducedMotion(event.matches);
+      reducedMotion = event.matches || performanceLite;
+      setSystemReducedMotion(reducedMotion);
       if (reducedMotion) {
         stop();
         elapsedRef.current = 0.8;
@@ -229,6 +233,7 @@ function Formula({ children }: { children: ReactNode }) {
 
 /* ---------- 1. Density ---------- */
 function Density() {
+  const performanceLite = document.documentElement.classList.contains("performance-lite");
   const [m, setM] = useState(120);
   const [v, setV] = useState(150);
   const rho = m / v;
@@ -261,8 +266,8 @@ function Density() {
                 key={i}
                 className="absolute bottom-2 h-1.5 w-1.5 rounded-full bg-white/50"
                 style={{ left: `${l}%` }}
-                animate={{ y: [0, -150], opacity: [0, 0.8, 0] }}
-                transition={{ duration: 3 + i * 0.7, repeat: Infinity, delay: i * 0.6, ease: "easeOut" }}
+                animate={performanceLite ? false : { y: [0, -150], opacity: [0, 0.8, 0] }}
+                transition={performanceLite ? undefined : { duration: 3 + i * 0.7, repeat: Infinity, delay: i * 0.6, ease: "easeOut" }}
               />
             ))}
           </div>
@@ -359,7 +364,7 @@ function Coulomb() {
                 )}
                 <mComponent.g animate={{ x: c.x }} transition={{ type: "spring", stiffness: 120, damping: 18 }}>
                   {c.q !== 0 && (
-                    <circle cy="110" r={rad(c.q)} fill="none" stroke={color(c.q)[0]} strokeOpacity=".5" style={{ animation: "pulse-ring 2.2s ease-out infinite", transformOrigin: "center", transformBox: "fill-box" }} />
+                    <circle className="physics-pulse" cy="110" r={rad(c.q)} fill="none" stroke={color(c.q)[0]} strokeOpacity=".5" style={{ animation: "pulse-ring 2.2s ease-out infinite", transformOrigin: "center", transformBox: "fill-box" }} />
                   )}
                   <mComponent.circle cy="110" animate={{ r: rad(c.q) }} fill={`url(#cg${g})`} />
                   <text y="119" textAnchor="middle" className="fill-white text-[28px] font-black">

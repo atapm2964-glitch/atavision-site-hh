@@ -464,6 +464,8 @@ Dark theme; activate for System
         hero = (ROOT / "web-source/src/components/Hero.tsx").read_text(encoding="utf-8")
         features = (ROOT / "web-source/src/components/Features.tsx").read_text(encoding="utf-8")
         lab = (ROOT / "web-source/src/components/Lab.tsx").read_text(encoding="utf-8")
+        ui = (ROOT / "web-source/src/components/ui.tsx").read_text(encoding="utf-8")
+        footer = (ROOT / "web-source/src/components/Footer.tsx").read_text(encoding="utf-8")
         self.assertNotIn("window.addEventListener(\"pointermove\"", app)
         self.assertNotIn("window.addEventListener(\"scroll\"", app)
         self.assertNotIn('className="aurora"', app)
@@ -476,6 +478,12 @@ Dark theme; activate for System
         self.assertIn('href="#download"', hero)
         self.assertIn('href="#lab"', hero)
         self.assertNotIn("repeat: Infinity", features)
+        self.assertNotIn("repeat: Infinity", footer)
+        self.assertIn("content-visibility: auto", css)
+        self.assertIn("contain-intrinsic-size: auto 7200px", css)
+        self.assertIn('initial={performanceLite ? false', ui)
+        self.assertIn('animate={performanceLite ? false', lab)
+        self.assertIn('className="physics-pulse"', lab)
         self.assertIn("1000 / 30", lab)
 
     def test_below_fold_lab_mount_is_deferred_but_search_activation_is_replayed(self):
