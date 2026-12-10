@@ -84,7 +84,7 @@ class SecurityPipelineTests(unittest.TestCase):
         source = (ROOT / "web-source/src/components/ui.tsx").read_text(encoding="utf-8")
         self.assertIn("return <span>{fa(to, 0) + suffix}</span>;", source)
         self.assertNotIn("animate(0, to", source)
-        self.assertIn("Physics learning · grades 10–12", (ROOT / "web-source/src/components/Hero.tsx").read_text(encoding="utf-8"))
+        self.assertIn('"Physics for grades 10–12"', (ROOT / "web-source/src/components/Hero.tsx").read_text(encoding="utf-8"))
         self.assertIn("<Counter to={26} />", (ROOT / "web-source/src/components/Features.tsx").read_text(encoding="utf-8"))
 
     def test_only_reviewed_drive_file_links_are_allowed(self):
@@ -216,7 +216,7 @@ Dark theme; activate for System
     def test_english_and_persian_pages_share_the_same_app_bundle(self):
         persian = self.audit('<script>window.app = true;</script>')
         english = self.audit('<script>window.app = true;</script>')
-        markers = "Physics learning · grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Offline access Download official ZIP Open HTML package 88.0.0.3 in Google Drive Open APK in Google Drive Open PWA package in Google Drive Open EXE in Google Drive not a fully verified release not an IPA was not run/tested on Windows Skip to main content Search chapters No matching topics Verify a downloaded ZIP on this device the file is never uploaded or sent Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law"
+        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Offline access Download official ZIP Open HTML package 88.0.0.3 in Google Drive Open APK in Google Drive Open PWA package in Google Drive Open EXE in Google Drive not a fully verified release not an IPA was not run/tested on Windows Skip to main content Search chapters No matching topics Verify a downloaded ZIP on this device the file is never uploaded or sent Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law"
         validate_bilingual_app(persian, english, markers)
 
     def test_english_page_rejects_different_or_incomplete_app(self):
@@ -392,16 +392,16 @@ Dark theme; activate for System
         hero = (ROOT / "web-source/src/components/Hero.tsx").read_text(encoding="utf-8")
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         finalizer = (ROOT / "scripts/finalize_site.py").read_text(encoding="utf-8")
-        self.assertNotIn("EinsteinPortrait", hero)
-        self.assertNotIn("einstein-ai-portrait", hero)
-        self.assertNotIn("PhonePreview", hero)
+        self.assertIn("EinsteinPortrait", hero)
+        self.assertIn("einstein-ai-portrait", hero)
+        self.assertIn("PhonePreview", hero)
         self.assertNotIn("professor-mascot", app + hero + css)
         self.assertNotIn("mascot/mascot", finalizer)
         self.assertNotIn("professor-vision-3d", finalizer)
         self.assertFalse((ROOT / "web-source/mascot").exists())
         self.assertFalse((ROOT / "web-source/public/professor-vision-3d.webp").exists())
-        self.assertFalse((ROOT / "web-source/src/assets/einstein-ai-portrait.webp").exists())
-        self.assertIn("Physics learning · grades 10–12", hero)
+        self.assertTrue((ROOT / "web-source/src/assets/einstein-ai-portrait.webp").is_file())
+        self.assertIn('"Physics for grades 10–12"', hero)
         self.assertIn('id="top"', hero)
         self.assertIn('href="#download"', hero)
         self.assertIn('href="#lab"', hero)
@@ -472,8 +472,10 @@ Dark theme; activate for System
         self.assertNotIn('className="noise"', app)
         self.assertNotIn(".aurora", css)
         self.assertNotIn(".noise", css)
-        self.assertNotIn("animation: einstein-orbit", css)
-        self.assertNotIn("motion/react", hero)
+        self.assertIn("animation: einstein-orbit-base", css)
+        self.assertIn("animation: phone-sample-float", css)
+        self.assertIn("motion/react", hero)
+        self.assertIn("repeat: Infinity", hero)
         self.assertIn('id="top"', hero)
         self.assertIn('href="#download"', hero)
         self.assertIn('href="#lab"', hero)

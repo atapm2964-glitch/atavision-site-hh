@@ -274,7 +274,7 @@ def validate_bilingual_app(persian_audit, english_audit, english_html):
     if not persian_scripts or persian_scripts != english_scripts:
         raise ValueError("The English page must reuse the same application bundle as the Persian page")
     required_copy = (
-        "Physics learning · grades 10–12", "Interactive models", "Coulomb's law",
+        "Physics for grades 10–12", "Interactive models", "Coulomb's law",
         "TEXTBOOK CODES", "Offline access", "Download official ZIP", "Skip to main content",
         "Search chapters", "No matching topics", "Verify a downloaded ZIP on this device",
         "the file is never uploaded or sent", "Ohm's law", "Current", "Power",
@@ -746,8 +746,8 @@ def main():
     if release.get("sourceTreeSha256") != source_tree:
         raise ValueError("The source-tree fingerprint is stale; rebuild the release manifest")
     published_html = site_bytes.decode("utf-8")
-    if any(marker in published_html for marker in ("professor-mascot", "professor-vision-3d.webp", "einstein-ai-portrait.webp", "Interactive 3D professor mascot")):
-        raise ValueError("Professor Vision portrait, mascot, and their scripts must not be present on the public landing page")
+    if any(marker in published_html for marker in ("professor-mascot", "professor-vision-3d.webp", "Interactive 3D professor mascot")):
+        raise ValueError("Professor Vision mascot and its scripts must not be present on the public landing page")
     if release.get("publishedBytes") != len(site_bytes) or hashlib.sha256(site_bytes).hexdigest() != release.get("publishedSha256"):
         raise ValueError("index.html does not match its checked-in size and SHA-256")
     if site_bytes != built_index:
