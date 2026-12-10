@@ -7,7 +7,6 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "web-source/dist/index.html"
@@ -15,8 +14,6 @@ PUBLISHED = ROOT / "index.html"
 RELEASE = ROOT / "site-release.json"
 EXECUTABLE_TYPES = {"", "text/javascript", "application/javascript", "application/ecmascript", "text/ecmascript", "module"}
 SOURCE = ROOT / "web-source"
-PORTRAIT_SOURCE = SOURCE / "public/professor-vision-3d.webp"
-PORTRAIT_PUBLISHED = ROOT / "professor-vision-3d.webp"
 
 
 def source_tree_hash():
@@ -149,28 +146,6 @@ def enrich_document(document, lang):
     return document
 
 
-MASCOT_MARK = "/* ===== Interactive 3D professor mascot ===== */"
-
-
-def inject_mascot(document):
-    """Add the hero mascot (CSS + one inline script). Safe to run repeatedly."""
-    css = (SOURCE / "mascot/mascot.css").read_text(encoding="utf-8").strip()
-    js = (SOURCE / "mascot/mascot.js").read_text(encoding="utf-8").strip()
-    if "</script" in js.lower() or "</style" in css.lower():
-        raise SystemExit("Mascot sources must not close their own tags")
-    document = re.sub(r"[ \t]*<script data-mascot>.*?</script>[ \t]*\r?\n?", "", document, flags=re.S)
-    document = re.sub(re.escape(MASCOT_MARK) + r".*?(?=</style>)", "", document, flags=re.S)
-    marker = css.replace("/* ===== Interactive 3D professor mascot ===== */", "").strip()
-    index = document.index("</style>")
-    # Vite/Tailwind may leave a different count of trailing CSS newlines across runners.
-    # Normalize that boundary so finalization remains byte-for-byte reproducible in CI.
-    document = document[:index].rstrip() + "\n\n" + MASCOT_MARK + "\n" + marker + "\n" + document[index:]
-    body_end = document.rindex("</body>")
-    before_body = document[:body_end].rstrip()
-    after_body = document[body_end + len("</body>"):]
-    return before_body + "\n<script data-mascot>\n" + js + "\n</script>\n</body>" + after_body
-
-
 class InlineScriptHashes(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=False)
@@ -257,16 +232,14 @@ def main():
         raise SystemExit("Vite output is missing; run npm run build in web-source first")
     if not english.is_file():
         raise SystemExit("English page is missing")
-    if not PORTRAIT_SOURCE.is_file():
-        raise SystemExit("The local Professor Vision portrait asset is missing")
-    shutil.copyfile(PORTRAIT_SOURCE, PORTRAIT_PUBLISHED)
-
-    base_document = inject_mascot(DIST.read_text(encoding="utf-8"))
+    base_document = DIST.read_text(encoding="utf-8")
     DIST.write_text(enrich_document(base_document, "fa"), encoding="utf-8")
     english.write_text(enrich_document(english_variant(base_document), "en"), encoding="utf-8")
     encoded, parser = finalize_document(DIST)
     english_encoded, english_parser = finalize_document(english)
     release = json.loads(RELEASE.read_text(encoding="utf-8"))
+    for key in ("professorPortraitFile", "professorPortraitBytes", "professorPortraitSha256"):
+        release.pop(key, None)
     source_data = (SOURCE / "src/data.ts").read_text(encoding="utf-8")
     version_match = re.search(r'export const VERSION = "([^"]+)"', source_data)
     if not version_match:
@@ -274,10 +247,6 @@ def main():
     release["siteVersion"] = version_match.group(1)
     release["publishedFile"] = "index.html"
     release["sourceTreeSha256"] = source_tree_hash()
-    portrait_bytes = PORTRAIT_PUBLISHED.read_bytes()
-    release["professorPortraitFile"] = PORTRAIT_PUBLISHED.name
-    release["professorPortraitBytes"] = len(portrait_bytes)
-    release["professorPortraitSha256"] = hashlib.sha256(portrait_bytes).hexdigest()
     release["publishedBytes"] = len(encoded)
     release["publishedSha256"] = hashlib.sha256(encoded).hexdigest()
     release["englishPublishedBytes"] = len(english_encoded)

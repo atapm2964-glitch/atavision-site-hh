@@ -36,9 +36,7 @@ MAX_SITE_BYTES = 1024 * 1024
 # The full-featured site now includes the layered liquid-glass surface system;
 # keep compression tightly bounded while accounting for the richer visual layer.
 MAX_GZIP_BYTES = 330 * 1024
-PORTRAIT_NAME = "professor-vision-3d.webp"
-MAX_PORTRAIT_BYTES = 100 * 1024
-REQUIRED_FILES = ("index.html", ARCHIVE_NAME, "en/index.html", "CNAME", ".nojekyll", "robots.txt", "sitemap.xml", "site-release.json", PORTRAIT_NAME)
+REQUIRED_FILES = ("index.html", ARCHIVE_NAME, "en/index.html", "CNAME", ".nojekyll", "robots.txt", "sitemap.xml", "site-release.json")
 EXTERNAL_CSS_RESOURCE = re.compile(r'''(?:@import\s+(?:url\()?[^;]*?(?:https?:)?//|url\(\s*[\"']?(?:https?:)?//)''', re.I)
 FILE_CSS_RESOURCE = re.compile(r"url\(\s*[\"']?file:", re.I)
 EXTERNAL_SRCSET_RESOURCE = re.compile(r"(?:^|,\s*)(?:(?:https?:)?//|file:)", re.I)
@@ -276,7 +274,7 @@ def validate_bilingual_app(persian_audit, english_audit, english_html):
     if not persian_scripts or persian_scripts != english_scripts:
         raise ValueError("The English page must reuse the same application bundle as the Persian page")
     required_copy = (
-        "Physics for grades 10–12", "Interactive models", "Coulomb's law",
+        "Physics learning · grades 10–12", "Interactive models", "Coulomb's law",
         "TEXTBOOK CODES", "Offline access", "Download official ZIP", "Skip to main content",
         "Search chapters", "No matching topics", "Verify a downloaded ZIP on this device",
         "the file is never uploaded or sent", "Ohm's law", "Current", "Power",
@@ -747,17 +745,9 @@ def main():
         raise ValueError("The source archive fingerprints do not match the supplied Drive package")
     if release.get("sourceTreeSha256") != source_tree:
         raise ValueError("The source-tree fingerprint is stale; rebuild the release manifest")
-    portrait = (ROOT / PORTRAIT_NAME).read_bytes()
-    portrait_source = (ROOT / "web-source/public" / PORTRAIT_NAME).read_bytes()
-    portrait_sha256 = hashlib.sha256(portrait).hexdigest()
-    if (
-        len(portrait) > MAX_PORTRAIT_BYTES
-        or portrait != portrait_source
-        or release.get("professorPortraitFile") != PORTRAIT_NAME
-        or release.get("professorPortraitBytes") != len(portrait)
-        or release.get("professorPortraitSha256") != portrait_sha256
-    ):
-        raise ValueError("The local Professor Vision image is missing, oversized, or out of sync with its release checksum")
+    published_html = site_bytes.decode("utf-8")
+    if any(marker in published_html for marker in ("professor-mascot", "professor-vision-3d.webp", "einstein-ai-portrait.webp", "Interactive 3D professor mascot")):
+        raise ValueError("Professor Vision portrait, mascot, and their scripts must not be present on the public landing page")
     if release.get("publishedBytes") != len(site_bytes) or hashlib.sha256(site_bytes).hexdigest() != release.get("publishedSha256"):
         raise ValueError("index.html does not match its checked-in size and SHA-256")
     if site_bytes != built_index:

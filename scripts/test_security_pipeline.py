@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from check_inline_js import validate_authored_source, validate_inline_script
-from finalize_site import finalize_document, inject_mascot
+from finalize_site import finalize_document
 from validate_site import DocumentAudit, composite_rgba_over_hex, validate_bilingual_app, validate_blank_target_rel, validate_csp, validate_english_focus_contrast, validate_displayed_download_facts, validate_lab_controls, validate_no_external_css, validate_no_remote_resources, validate_referrer_policy, validate_react_skip_link, validate_no_inline_handlers, validate_reduced_motion, validate_safe_url_attributes, validate_skip_link, validate_smooth_motion, validate_theme_contrast, validate_theme_modes, validate_theme_system, validate_drive_platform_links
 
 
@@ -27,14 +27,6 @@ class SecurityPipelineTests(unittest.TestCase):
 
     def tearDown(self):
         self.temp.cleanup()
-
-    def test_mascot_style_injection_normalizes_vite_trailing_newlines(self):
-        source = '<html><head><style>.app-styles{color:red}' + "\n\n\n" + '</style></head><body></body></html>'
-        first = inject_mascot(source)
-        second = inject_mascot(first)
-        marker = '/* ===== Interactive 3D professor mascot ===== */'
-        self.assertIn('.app-styles{color:red}\n\n' + marker, first)
-        self.assertEqual(first, second)
 
     def audit(self, html):
         parser = DocumentAudit()
@@ -92,7 +84,7 @@ class SecurityPipelineTests(unittest.TestCase):
         source = (ROOT / "web-source/src/components/ui.tsx").read_text(encoding="utf-8")
         self.assertIn("return <span>{fa(to, 0) + suffix}</span>;", source)
         self.assertNotIn("animate(0, to", source)
-        self.assertIn("[26, tr(\"فصل آموزشی\", \"chapters\")]", (ROOT / "web-source/src/components/Hero.tsx").read_text(encoding="utf-8"))
+        self.assertIn("Physics learning · grades 10–12", (ROOT / "web-source/src/components/Hero.tsx").read_text(encoding="utf-8"))
         self.assertIn("<Counter to={26} />", (ROOT / "web-source/src/components/Features.tsx").read_text(encoding="utf-8"))
 
     def test_only_reviewed_drive_file_links_are_allowed(self):
@@ -224,7 +216,7 @@ Dark theme; activate for System
     def test_english_and_persian_pages_share_the_same_app_bundle(self):
         persian = self.audit('<script>window.app = true;</script>')
         english = self.audit('<script>window.app = true;</script>')
-        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Offline access Download official ZIP Open HTML package 88.0.0.3 in Google Drive Open APK in Google Drive Open PWA package in Google Drive Open EXE in Google Drive not a fully verified release not an IPA was not run/tested on Windows Skip to main content Search chapters No matching topics Verify a downloaded ZIP on this device the file is never uploaded or sent Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law"
+        markers = "Physics learning · grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Offline access Download official ZIP Open HTML package 88.0.0.3 in Google Drive Open APK in Google Drive Open PWA package in Google Drive Open EXE in Google Drive not a fully verified release not an IPA was not run/tested on Windows Skip to main content Search chapters No matching topics Verify a downloaded ZIP on this device the file is never uploaded or sent Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law"
         validate_bilingual_app(persian, english, markers)
 
     def test_english_page_rejects_different_or_incomplete_app(self):
@@ -395,87 +387,24 @@ Dark theme; activate for System
         with self.assertRaisesRegex(ValueError, "keyboard-accessible main"):
             validate_react_skip_link(source, "App.tsx")
 
-    def test_professor_guide_is_accessible_local_bilingual_and_reduced_motion_aware(self):
-        source = (ROOT / "web-source/mascot/mascot.js").read_text(encoding="utf-8")
-        css = (ROOT / "web-source/mascot/mascot.css").read_text(encoding="utf-8")
-        self.assertIn('figure.type = "button"', source)
-        self.assertIn('submit.type = "submit"', source)
-        self.assertIn('event.key === "Escape"', source)
-        self.assertIn('prefers-reduced-motion: reduce', source)
-        self.assertIn('aria-live", "polite"', source)
-        self.assertIn('Einstein-inspired Professor Vision', source)
-        self.assertIn('function buildAnimatedAvatar()', source)
-        self.assertIn('function startAvatarMotion(stage,m)', source)
-        self.assertIn('var pupL = el("g"', source)
-        self.assertIn('window.addEventListener("pointermove",aimPointer', source)
-        self.assertIn('look.x=avatarClamp((event.clientX-cx)', source)
-        self.assertIn('gazeX=new MotionSpring(260,28)', source)
-        self.assertIn('expression=new MotionSpring(58,13)', source)
-        self.assertIn('m.pupL.setAttribute("transform"', source)
-        self.assertIn('m.pupR.setAttribute("transform"', source)
-        self.assertIn('new MotionSpring(150,15)', source)
-        self.assertIn('function beginOrbit(event)', source)
-        self.assertIn('function endOrbit(event)', source)
-        self.assertIn('consumeDrag:function()', source)
-        self.assertIn('touch-action: none', css)
-        self.assertIn('cursor: grabbing', css)
-        self.assertIn('avatarMotion.react()', source)
-        self.assertIn('"#7a263b"', source)
-        self.assertIn('"#bd9958"', source)
-        self.assertIn('.mascot-head, .mascot-body', css)
-        self.assertIn('professor-scene-orbit-depth', source)
-        self.assertIn('professor-scene-orbit-vertical', source)
-        self.assertIn('@keyframes professor-orbit-vertical', css)
-        self.assertIn('perspective: 650px', css)
-        self.assertIn('width: min(97%, 38rem)', css)
-        self.assertIn('height: 50rem', css)
-        self.assertIn('height: 40rem; min-height: 36rem', css)
-        self.assertIn('scaleY(1.12)', css)
-        self.assertIn('@media (min-width: 900px) and (max-height: 850px)', css)
-        self.assertIn('min-height: min(56rem, 84vh)', css)
-        self.assertIn('height: min(50rem, 78vh)', css)
-        self.assertIn('min-height: clamp(38rem, 88vw, 56rem)', css)
-        self.assertIn('professor-scene-orbit-vertical', source)
-        self.assertIn('Math.min(1.5,stage.clientWidth/410', source)
-        self.assertIn('yaw.t=tx*42;pitch.t=-ty*25', source)
-        self.assertTrue((ROOT / "web-source/public/professor-vision-3d.webp").is_file())
-        self.assertIn('function normalize(text)', source)
-        self.assertIn('professor-figure-motion', source)
-        self.assertIn('professor-figure.is-speaking', css)
-        self.assertIn('@keyframes professor-idle', css)
-        self.assertIn('@keyframes professor-answer', css)
-        self.assertIn('@keyframes professor-shadow', css)
-        self.assertNotIn('getContext("webgl"', source)
-        self.assertIn('"force-example"', source)
-        self.assertIn('"energy-example"', source)
-        self.assertIn('"momentum-example"', source)
-        self.assertIn('"kinematics-example"', source)
-        self.assertIn('var travelDistance = valueFor', source)
-        self.assertIn('var momentumMass = valueFor', source)
-        self.assertIn('var normalForce = valueFor', source)
-        self.assertIn('LOCAL GUIDE · NO CHAT HISTORY SAVED', source)
-        self.assertIn('var fa = !/^\\/en(?:\\/|$)/.test(window.location.pathname);', source)
-        self.assertIn('var(--color-brand-500)', css)
-        self.assertIn('var(--color-accent-400)', css)
-        self.assertIn('@media (prefers-reduced-motion: reduce)', css)
-        self.assertNotIn('fetch(', source)
-        self.assertNotIn('XMLHttpRequest', source)
-
-    def test_einstein_hero_keeps_pointer_parallax_without_duplicate_layers_or_idle_loops(self):
+    def test_professor_vision_section_and_assets_are_removed_from_landing_source(self):
+        app = (ROOT / "web-source/src/App.tsx").read_text(encoding="utf-8")
         hero = (ROOT / "web-source/src/components/Hero.tsx").read_text(encoding="utf-8")
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
-        self.assertIn("useSpring(pointerX", hero)
-        self.assertEqual(hero.count("src={einsteinPortrait}"), 1)
-        self.assertNotIn("portraitDepthLayers", hero)
-        self.assertNotIn("repeat: Infinity", hero)
-        self.assertIn('style.setProperty("--light-x"', hero)
-        self.assertIn('style={{ "--einstein-mask":', hero)
-        self.assertIn('event.pointerType !== "mouse"', hero)
-        self.assertIn("rotateY: reduceMotion ? 0 : rotateY", hero)
-        self.assertNotIn(".einstein-depth-layer", css)
-        self.assertNotIn("phone-chip-drift", css)
-        self.assertNotIn("phone-sample-float", css)
-        self.assertIn("radial-gradient(ellipse at var(--light-x", css)
+        finalizer = (ROOT / "scripts/finalize_site.py").read_text(encoding="utf-8")
+        self.assertNotIn("EinsteinPortrait", hero)
+        self.assertNotIn("einstein-ai-portrait", hero)
+        self.assertNotIn("PhonePreview", hero)
+        self.assertNotIn("professor-mascot", app + hero + css)
+        self.assertNotIn("mascot/mascot", finalizer)
+        self.assertNotIn("professor-vision-3d", finalizer)
+        self.assertFalse((ROOT / "web-source/mascot").exists())
+        self.assertFalse((ROOT / "web-source/public/professor-vision-3d.webp").exists())
+        self.assertFalse((ROOT / "web-source/src/assets/einstein-ai-portrait.webp").exists())
+        self.assertIn("Physics learning · grades 10–12", hero)
+        self.assertIn('id="top"', hero)
+        self.assertIn('href="#download"', hero)
+        self.assertIn('href="#lab"', hero)
 
     def test_section_status_accents_stay_in_the_burgundy_parchment_palette(self):
         sources = "\n".join(path.read_text(encoding="utf-8") for path in (ROOT / "web-source/src/components").glob("*.tsx"))
@@ -542,8 +471,10 @@ Dark theme; activate for System
         self.assertNotIn(".aurora", css)
         self.assertNotIn(".noise", css)
         self.assertNotIn("animation: einstein-orbit", css)
-        self.assertIn("overflow-x: auto", css)
-        self.assertIn('role="region" tabIndex={0}', hero)
+        self.assertNotIn("motion/react", hero)
+        self.assertIn('id="top"', hero)
+        self.assertIn('href="#download"', hero)
+        self.assertIn('href="#lab"', hero)
         self.assertNotIn("repeat: Infinity", features)
         self.assertIn("1000 / 30", lab)
 

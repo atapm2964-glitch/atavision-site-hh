@@ -12,8 +12,6 @@ export function About() {
     <Container>
       <Reveal>
         <div className="gborder card relative overflow-hidden rounded-[2rem] p-8 md:p-14">
-          <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand-500/25 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-accent-500/20 blur-3xl" />
           <div className="relative grid items-center gap-10 md:grid-cols-[1fr_auto]">
             <div>
               <div className={cn("mb-4 text-xs font-bold text-brand-600 dark:text-brand-300", isEnglish() ? "uppercase tracking-[0.16em]" : "tracking-normal")} dir={isEnglish() ? "ltr" : "rtl"}>{tr("دربارهٔ عطاویژن", "ABOUT / ATAVISION")}</div>
@@ -29,17 +27,11 @@ export function About() {
                 </div>
               </div>
             </div>
-            <mComponent.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-              className="mx-auto flex h-40 w-40 items-center justify-center rounded-full border-2 border-dashed border-brand-400/40 md:h-48 md:w-48"
-            >
-              <div className="flex h-28 w-28 items-center justify-center rounded-3xl bg-gradient-to-br from-brand-500 to-accent-500 shadow-2xl shadow-brand-500/40 md:h-32 md:w-32">
-                <mComponent.div animate={{ rotate: -360 }} transition={{ duration: 30, repeat: Infinity, ease: "linear" }}>
-                  <Atom className="h-14 w-14 text-white" strokeWidth={1.5} />
-                </mComponent.div>
+            <div className="mx-auto flex h-40 w-40 items-center justify-center rounded-full border-2 border-dashed border-brand-400/40 md:h-48 md:w-48">
+              <div className="flex h-28 w-28 items-center justify-center rounded-3xl bg-gradient-to-br from-brand-500 to-accent-500 shadow-xl shadow-brand-500/30 md:h-32 md:w-32">
+                <Atom className="h-14 w-14 text-white" strokeWidth={1.5} />
               </div>
-            </mComponent.div>
+            </div>
           </div>
         </div>
       </Reveal>
