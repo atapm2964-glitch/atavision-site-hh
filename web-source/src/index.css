@@ -250,11 +250,6 @@ input[type="range"]::-moz-range-thumb {
   50% { translate: 0 -5px; }
 }
 @keyframes wave-move { to { stroke-dashoffset: -120; } }
-@keyframes feature-wave-travel { to { transform: translateX(-100%); } }
-.feature-wave-track {
-  transform-box: view-box;
-  animation: feature-wave-travel 8s linear infinite;
-}
 @keyframes bob {
   0%, 100% { transform: translateY(0) rotate(-1.5deg); }
   50% { transform: translateY(-5px) rotate(1.5deg); }
@@ -840,8 +835,7 @@ input[type="range"]::-moz-range-thumb {
   .philosophy-orbit,
   .phone-wave path,
   .phone-sample,
-  .phone-float-chip,
-  .feature-wave-track { animation: none !important; will-change: auto; }
+  .phone-float-chip { animation: none !important; will-change: auto; }
   .philosophy-primary-action, .philosophy-secondary-action { transition: none; }
 }
 

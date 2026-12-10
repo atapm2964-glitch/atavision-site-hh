@@ -458,16 +458,14 @@ Dark theme; activate for System
         self.assertIn("calc(18px + var(--depth-burst, 0px))", css)
         self.assertIn("@media (pointer: coarse)", css)
 
-    def test_feature_wave_animates_and_respects_reduced_motion(self):
+    def test_feature_wave_matches_the_previous_motion_and_respects_reduced_motion(self):
         features = (ROOT / "web-source/src/components/Features.tsx").read_text(encoding="utf-8")
-        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
-        self.assertIn('className="feature-wave-track"', features)
-        self.assertIn("[0, 400].map", features)
-        self.assertIn("@keyframes feature-wave-travel", css)
-        self.assertIn("animation: feature-wave-travel 8s linear infinite", css)
-        reduced_motion = css.split(".phone-float-chip,", 1)[1].split("}", 1)[0]
-        self.assertIn(".feature-wave-track", reduced_motion)
-        self.assertIn("animation: none !important", reduced_motion)
+        app = (ROOT / "web-source/src/App.tsx").read_text(encoding="utf-8")
+        self.assertIn('import { m as mComponent } from "motion/react";', features)
+        self.assertIn("animate={{ x: [0, -100] }}", features)
+        self.assertIn('transition={{ duration: 3 + i, repeat: Infinity, ease: "linear" }}', features)
+        self.assertIn("style={{ translateY: i * 4 - 4 }}", features)
+        self.assertIn('<MotionConfig reducedMotion="user"', app)
 
     def test_static_ambient_layers_avoid_always_on_work(self):
         app = (ROOT / "web-source/src/App.tsx").read_text(encoding="utf-8")
@@ -490,7 +488,7 @@ Dark theme; activate for System
         self.assertIn('id="top"', hero)
         self.assertIn('href="#download"', hero)
         self.assertIn('href="#lab"', hero)
-        self.assertNotIn("repeat: Infinity", features)
+        self.assertEqual(features.count("repeat: Infinity"), 1)
         self.assertNotIn("repeat: Infinity", footer)
         self.assertIn("content-visibility: auto", css)
         self.assertIn("contain-intrinsic-size: auto 7200px", css)

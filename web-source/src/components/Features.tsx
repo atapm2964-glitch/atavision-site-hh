@@ -1,3 +1,4 @@
+import { m as mComponent } from "motion/react";
 import { ClipboardCheck, DatabaseBackup, FlaskConical, Image as ImageIcon, Moon, Sun, WifiOff, BookOpen } from "lucide-react";
 import { Container, Counter, Reveal, SectionHeading, Spot } from "./ui";
 import { cn } from "../utils/cn";
@@ -20,23 +21,19 @@ function MiniWave() {
           <stop offset="1" stopColor="#e5c9a5" />
         </linearGradient>
       </defs>
-      <g className="feature-wave-track">
-        {[0, 400].map((offset) => (
-          <g key={offset} transform={`translate(${offset} 0)`}>
-            {[0, 1, 2].map((i) => (
-              <path
-                key={i}
-                d="M0 45 Q 25 5 50 45 T 100 45 T 150 45 T 200 45 T 250 45 T 300 45 T 350 45 T 400 45"
-                fill="none"
-                stroke="url(#fw)"
-                strokeWidth={3 - i * 0.8}
-                strokeOpacity={1 - i * 0.3}
-                transform={`translate(0 ${i * 4 - 4})`}
-              />
-            ))}
-          </g>
-        ))}
-      </g>
+      {[0, 1, 2].map((i) => (
+        <mComponent.path
+          key={i}
+          d="M0 45 Q 25 5 50 45 T 100 45 T 150 45 T 200 45 T 250 45 T 300 45 T 350 45 T 400 45"
+          fill="none"
+          stroke="url(#fw)"
+          strokeWidth={3 - i * 0.8}
+          strokeOpacity={1 - i * 0.3}
+          animate={{ x: [0, -100] }}
+          transition={{ duration: 3 + i, repeat: Infinity, ease: "linear" }}
+          style={{ translateY: i * 4 - 4 }}
+        />
+      ))}
     </svg>
   );
 }
