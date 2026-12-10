@@ -458,6 +458,17 @@ Dark theme; activate for System
         self.assertIn("calc(18px + var(--depth-burst, 0px))", css)
         self.assertIn("@media (pointer: coarse)", css)
 
+    def test_feature_wave_animates_and_respects_reduced_motion(self):
+        features = (ROOT / "web-source/src/components/Features.tsx").read_text(encoding="utf-8")
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        self.assertIn('className="feature-wave-track"', features)
+        self.assertIn("[0, 400].map", features)
+        self.assertIn("@keyframes feature-wave-travel", css)
+        self.assertIn("animation: feature-wave-travel 8s linear infinite", css)
+        reduced_motion = css.split(".phone-float-chip,", 1)[1].split("}", 1)[0]
+        self.assertIn(".feature-wave-track", reduced_motion)
+        self.assertIn("animation: none !important", reduced_motion)
+
     def test_static_ambient_layers_avoid_always_on_work(self):
         app = (ROOT / "web-source/src/App.tsx").read_text(encoding="utf-8")
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
