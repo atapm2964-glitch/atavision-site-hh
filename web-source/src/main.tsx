@@ -10,8 +10,7 @@ const deviceCapabilities = navigator as Navigator & {
 };
 const constrainedDevice = (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4)
   || (deviceCapabilities.deviceMemory !== undefined && deviceCapabilities.deviceMemory <= 4)
-  || deviceCapabilities.connection?.saveData === true
-  || window.matchMedia("(pointer: coarse)").matches;
+  || deviceCapabilities.connection?.saveData === true;
 if (constrainedDevice) document.documentElement.classList.add("performance-lite");
 import ErrorBoundary from "./components/ErrorBoundary";
 

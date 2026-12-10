@@ -221,10 +221,33 @@ input[type="range"]::-moz-range-thumb {
   border: 5px solid var(--color-brand-500);
 }
 
+/* Formula row stays user-scrollable instead of running a perpetual marquee. */
+.marquee { display: flex; width: max-content; }
+
 /* Keyframes */
 @keyframes pulse-ring {
   0% { transform: scale(0.85); opacity: 0.8; }
   100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes einstein-glow {
+  0%, 100% { transform: scale(0.92); opacity: 0.62; }
+  50% { transform: scale(1.08); opacity: 0.96; }
+}
+@keyframes einstein-orbit-base {
+  from { transform: rotate(-18deg); }
+  to { transform: rotate(342deg); }
+}
+@keyframes einstein-orbit {
+  from { transform: rotate(25deg); }
+  to { transform: rotate(385deg); }
+}
+@keyframes phone-sample-float {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -6px); }
+}
+@keyframes phone-chip-drift {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
 }
 @keyframes wave-move { to { stroke-dashoffset: -120; } }
 @keyframes bob {
@@ -271,6 +294,569 @@ input[type="range"]::-moz-range-thumb {
   background: var(--card-solid);
   border-color: var(--border);
 }
+.philosophy-hero-section {
+  position: relative;
+  padding: 7.2rem 0 2.5rem;
+  overflow: hidden;
+}
+.philosophy-hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 36rem;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 0%, rgba(141, 41, 41, 0.15), transparent 68%);
+}
+.philosophy-hero-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 32px;
+  background:
+    radial-gradient(ellipse at 80% 0%, color-mix(in srgb, var(--color-accent-400) 14%, transparent), transparent 42%),
+    var(--bg-2);
+  box-shadow: 0 26px 72px rgba(19, 10, 10, 0.16);
+}
+@media (min-width: 960px) {
+  .philosophy-hero-frame {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: stretch;
+  }
+  .philosophy-art {
+    height: auto;
+    min-height: 570px;
+  }
+  .philosophy-hero-copy {
+    display: flex;
+    max-width: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(2rem, 4vw, 3.7rem) clamp(1.5rem, 3vw, 3rem);
+  }
+  .philosophy-title { font-size: clamp(3rem, 5vw, 4.8rem); }
+  .philosophy-description { max-width: 560px; }
+  .philosophy-stats { gap: clamp(1rem, 3vw, 2.8rem); }
+}
+.dark .philosophy-hero-frame { box-shadow: 0 28px 80px rgba(0, 0, 0, 0.34); }
+.philosophy-art {
+  position: relative;
+  display: grid;
+  min-height: 460px;
+  height: clamp(460px, 43vw, 560px);
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 55%, rgba(178, 69, 57, 0.34), transparent 40%),
+    linear-gradient(145deg, #531a1d 0%, #351416 52%, #241113 100%);
+}
+.philosophy-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.19;
+  background-image: radial-gradient(rgba(247, 218, 190, 0.62) 0.7px, transparent 0.9px);
+  background-size: 17px 17px;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+.philosophy-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(29, 10, 11, 0.25), transparent 30%, transparent 70%, rgba(29, 10, 11, 0.25));
+}
+.philosophy-art-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: min(100%, 1080px);
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.35rem, 2vw, 1.25rem);
+  margin-inline: auto;
+  perspective: 1100px;
+}
+.einstein-artwork {
+  position: relative;
+  display: grid;
+  width: min(53%, 380px);
+  aspect-ratio: 440 / 520;
+  flex: 0 1 auto;
+  place-items: center;
+  perspective: 1150px;
+  touch-action: pan-y;
+}
+.einstein-artwork::after {
+  position: absolute;
+  z-index: 1;
+  inset: 5% 3%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at var(--light-x, 52%) var(--light-y, 38%), rgba(255, 239, 219, 0.2), rgba(229, 201, 165, 0.07) 23%, transparent 56%);
+  content: "";
+  mix-blend-mode: screen;
+  opacity: 0.68;
+  pointer-events: none;
+  transition: opacity 600ms ease;
+}
+.einstein-artwork:hover::after { opacity: 0.94; }
+.einstein-portrait-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  transform-style: preserve-3d;
+}
+.einstein-portrait-front {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  transform: translateZ(0.75px);
+  transform-style: preserve-3d;
+}
+.einstein-portrait-front::after {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: radial-gradient(ellipse at var(--light-x, 52%) var(--light-y, 38%), rgba(255, 244, 226, 0.34), rgba(229, 201, 165, 0.12) 28%, transparent 62%);
+  content: "";
+  -webkit-mask-image: var(--einstein-mask);
+  mask-image: var(--einstein-mask);
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+  mix-blend-mode: screen;
+  opacity: 0.46;
+  pointer-events: none;
+}
+.philosophy-art-glow {
+  position: absolute;
+  z-index: 0;
+  width: min(62vw, 420px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(230, 183, 140, 0.18);
+  filter: blur(30px);
+  animation: einstein-glow 6.4s ease-in-out infinite;
+}
+.philosophy-orbit {
+  position: absolute;
+  z-index: 1;
+  width: min(72%, 720px);
+  height: min(72%, 340px);
+  border: 1px solid rgba(242, 223, 192, 0.2);
+  border-radius: 50%;
+  transform: rotate(-18deg);
+  animation: einstein-orbit-base 72s linear infinite;
+}
+.philosophy-orbit-two {
+  width: min(56%, 560px);
+  height: min(90%, 420px);
+  border-style: dashed;
+  border-color: rgba(242, 223, 192, 0.13);
+  transform: rotate(25deg);
+  animation: einstein-orbit 54s linear infinite reverse;
+}
+.philosophy-portrait {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.23)) drop-shadow(0 0 12px rgba(229, 201, 165, 0.1));
+  backface-visibility: hidden;
+}
+.philosophy-phone-stage {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  height: 100%;
+  flex: 0 1 40%;
+  place-items: center;
+  transform-style: preserve-3d;
+}
+.phone-halo {
+  position: absolute;
+  width: min(82%, 320px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(229, 201, 165, 0.24), rgba(141, 41, 41, 0.2) 48%, transparent 72%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+.phone-float {
+  position: relative;
+  z-index: 2;
+  transform-style: preserve-3d;
+}
+.philosophy-phone-shell {
+  position: relative;
+  width: clamp(170px, 19vw, 224px);
+  height: auto;
+  max-height: 88%;
+  aspect-ratio: 1 / 2;
+  min-height: 0;
+  padding: 9px;
+  overflow: hidden;
+  border: 1px solid rgba(238, 219, 199, 0.42);
+  border-radius: 2.15rem;
+  background: linear-gradient(145deg, #f4dfc1, #815d4d 18%, #271d20 35%, #151116 100%);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.42), inset 0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+.phone-camera {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  left: 50%;
+  width: 56px;
+  height: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: #140d0e;
+  transform: translateX(-50%);
+}
+.philosophy-phone-screen {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 35px 13px 12px;
+  border: 1px solid rgba(245, 225, 217, 0.16);
+  border-radius: 1.62rem;
+  color: #fff6e9;
+  background: linear-gradient(165deg, #4b2020 0%, #2d1718 48%, #1b1112 100%);
+  box-shadow: inset 0 0 24px rgba(10, 4, 5, 0.58);
+}
+.phone-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  color: rgba(255, 236, 214, 0.68);
+  font-size: clamp(0.48rem, 0.75vw, 0.62rem);
+  white-space: nowrap;
+}
+.philosophy-phone-screen h2 {
+  margin: 0.9rem 0 0;
+  font-size: clamp(0.9rem, 1.3vw, 1.08rem);
+  font-weight: 800;
+}
+.phone-water-model {
+  position: relative;
+  height: 34%;
+  min-height: 100px;
+  margin-top: 0.7rem;
+  overflow: hidden;
+  border: 1px solid rgba(245, 225, 217, 0.17);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, rgba(255, 247, 236, 0.055), rgba(141, 41, 41, 0.12));
+}
+.phone-waterline {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 55%;
+  background: linear-gradient(180deg, rgba(229, 201, 165, 0.34), rgba(141, 41, 41, 0.56));
+}
+.phone-waterline::before {
+  position: absolute;
+  top: -4px;
+  right: 0;
+  left: 0;
+  height: 7px;
+  content: "";
+  border-top: 1px solid rgba(245, 220, 183, 0.92);
+  border-radius: 50%;
+}
+.phone-wave {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(55% - 5px);
+  left: 0;
+  width: 100%;
+  height: 10px;
+  overflow: visible;
+}
+.phone-wave path {
+  fill: none;
+  stroke: rgba(245, 220, 183, 0.92);
+  stroke-width: 1.6;
+  stroke-dasharray: 60 60;
+  animation: wave-move 3s linear infinite;
+}
+.phone-sample {
+  position: absolute;
+  top: 36%;
+  left: 50%;
+  display: grid;
+  width: 34px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgba(255, 239, 219, 0.36);
+  border-radius: 10px;
+  color: #fff8ee;
+  background: linear-gradient(145deg, #b65b51, #681e22);
+  box-shadow: 0 8px 18px rgba(31, 10, 11, 0.38);
+  font-size: 0.63rem;
+  font-weight: 800;
+  transform: translateX(-50%);
+  animation: phone-sample-float 3.8s ease-in-out infinite;
+}
+.phone-reading-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+  text-align: center;
+}
+.phone-reading-grid > div {
+  min-width: 0;
+  padding: 0.45rem 0.2rem;
+  border-radius: 0.7rem;
+  background: rgba(255, 246, 232, 0.075);
+}
+.phone-reading-grid small,
+.phone-reading-grid strong { display: block; }
+.phone-reading-grid small { color: rgba(255, 236, 214, 0.62); font-size: 0.55rem; }
+.phone-reading-grid strong { margin-top: 0.15rem; color: #f0c996; font-size: 0.78rem; }
+.phone-progress-lines { display: grid; gap: 0.45rem; margin-top: 0.8rem; }
+.phone-progress-lines i {
+  display: block;
+  height: 5px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #b65b51 62%, rgba(255, 246, 232, 0.12) 62%);
+}
+.phone-progress-lines i + i { background: linear-gradient(90deg, #e5c9a5 38%, rgba(255, 246, 232, 0.12) 38%); }
+.phone-bottom-nav {
+  display: flex;
+  justify-content: space-around;
+  gap: 0.2rem;
+  margin-top: auto;
+  padding: 0.55rem 0.2rem;
+  border-radius: 0.8rem;
+  color: rgba(255, 236, 214, 0.68);
+  background: rgba(255, 246, 232, 0.075);
+  font-size: 0.53rem;
+  white-space: nowrap;
+}
+.phone-bottom-nav b { color: #f0c996; }
+.phone-float-chip {
+  position: absolute;
+  z-index: 4;
+  display: inline-flex;
+  animation: phone-chip-drift 5.4s ease-in-out infinite;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.9rem;
+  color: #fff8ed;
+  background: rgba(27, 20, 23, 0.83);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(10px);
+  font-size: clamp(0.62rem, 0.9vw, 0.78rem);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.phone-float-chip b { color: #e5c9a5; }
+.phone-chip-formula { top: 20%; right: -4%; animation-delay: -1.2s; }
+.phone-chip-offline { bottom: 22%; left: -4%; animation-delay: -2.8s; }
+.phone-chip-practice { right: -4%; bottom: 5%; animation-delay: -4s; }
+.philosophy-equation {
+  position: absolute;
+  z-index: 3;
+  color: rgba(244, 223, 192, 0.75);
+  font: 600 clamp(0.85rem, 1.8vw, 1.25rem)/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.03em;
+  direction: ltr;
+}
+.equation-one { inset-block-start: 24%; inset-inline-start: 15%; }
+.equation-two { inset-block-start: 38%; inset-inline-end: 13%; }
+.equation-three { inset-block-end: 22%; inset-inline-start: 21%; }
+.philosophy-hero-copy {
+  max-width: 880px;
+  margin-inline: auto;
+  padding: clamp(1.8rem, 5vw, 3.75rem) clamp(1.25rem, 7vw, 5.5rem) clamp(2rem, 5vw, 3.5rem);
+  text-align: center;
+}
+.philosophy-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 1rem;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.philosophy-eyebrow-dot {
+  display: grid;
+  width: 1.65rem;
+  height: 1.65rem;
+  place-items: center;
+  color: #f4dfc1;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #782728, #381617);
+}
+.philosophy-eyebrow-dot svg { width: 0.85rem; height: 0.85rem; }
+.philosophy-title {
+  margin: 1.1rem 0 0;
+  color: var(--text);
+  font-size: clamp(2.7rem, 7vw, 5.3rem);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+.philosophy-title span { color: var(--color-brand-500); }
+.dark .philosophy-title span { color: #e2b18f; }
+.philosophy-description {
+  max-width: 700px;
+  margin: 1.15rem auto 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 2vw, 1.17rem);
+  line-height: 2;
+}
+.philosophy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.6rem;
+}
+.philosophy-primary-action,
+.philosophy-secondary-action {
+  display: inline-flex;
+  min-height: 3.2rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 0.9rem;
+  font-weight: 800;
+  transition: transform var(--duration-standard) var(--ease-ui), background var(--duration-standard), border-color var(--duration-standard);
+}
+.philosophy-primary-action {
+  color: #fff9f2;
+  background: linear-gradient(110deg, #681e22, #8d2929 62%, #a8433a);
+  box-shadow: 0 10px 28px rgba(104, 30, 34, 0.28);
+}
+.philosophy-primary-action:hover,
+.philosophy-secondary-action:hover { transform: translateY(-2px); }
+.philosophy-primary-action svg { width: 1.1rem; height: 1.1rem; }
+.philosophy-secondary-action {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: var(--card);
+}
+.philosophy-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem 1.2rem;
+  margin-top: 1.35rem;
+}
+.philosophy-quick-links a {
+  color: var(--muted);
+  font-size: 0.83rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: color var(--duration-fast), text-decoration-color var(--duration-fast);
+}
+.philosophy-quick-links a:hover { color: var(--color-brand-500); text-decoration-color: currentColor; }
+.philosophy-stats {
+  display: flex;
+  justify-content: center;
+  gap: clamp(1.5rem, 7vw, 5rem);
+  margin: 1.8rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.philosophy-stats div { min-width: 5rem; }
+.philosophy-stats dt { color: var(--color-brand-500); font-size: 1.8rem; font-weight: 900; line-height: 1.25; }
+.dark .philosophy-stats dt { color: #e2b18f; }
+.philosophy-stats dd { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.78rem; font-weight: 600; }
+.formula-strip {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 1.05rem 0;
+  border-block: 1px solid var(--border);
+  scrollbar-width: none;
+}
+.formula-strip::-webkit-scrollbar { display: none; }
+.formula-item { display: flex; flex-shrink: 0; align-items: center; gap: 2rem; padding-inline-end: 2rem; }
+.formula-item span { color: var(--muted); font: 600 1rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.formula-item i { width: 0.38rem; height: 0.38rem; border-radius: 50%; background: var(--color-accent-500); }
+
+@media (max-width: 700px) {
+  .philosophy-hero-section { padding-top: 6.4rem; }
+  .philosophy-hero-frame { border-radius: 20px; }
+  .philosophy-art { height: clamp(300px, 84vw, 390px); min-height: 300px; }
+  .philosophy-art-stage { width: 100%; gap: 0.25rem; }
+  .einstein-artwork { width: min(58%, 330px); flex: 0 1 58%; }
+  .philosophy-phone-stage { position: relative; width: auto; height: 100%; flex: 0 1 40%; }
+  .philosophy-phone-shell { width: clamp(118px, 24vw, 165px); max-height: 78%; }
+  .philosophy-phone-screen { padding: 29px 9px 9px; }
+  .phone-camera { top: 11px; width: 45px; height: 11px; }
+  .phone-water-model { min-height: 75px; }
+  .phone-chip-formula { inset-inline-end: -3%; top: 17%; }
+  .phone-chip-offline { inset-inline-start: -7%; bottom: 18%; }
+  .phone-chip-practice { inset-inline-end: -5%; bottom: 5%; }
+  .philosophy-orbit { width: 88%; height: 64%; }
+  .philosophy-orbit-two { width: 67%; height: 90%; }
+  .equation-one { inset-inline-start: 7%; }
+  .equation-two { inset-inline-end: 6%; }
+  .equation-three { inset-inline-start: 9%; }
+  .philosophy-hero-copy { padding-inline: 1.2rem; }
+  .philosophy-stats { gap: 1.15rem; }
+  .philosophy-stats div { min-width: 4.6rem; }
+  .philosophy-stats dt { font-size: 1.55rem; }
+  .philosophy-stats dd { font-size: 0.7rem; }
+}
+@media (max-width: 380px) {
+  .philosophy-hero-section > div { padding-inline: 0.85rem; }
+  .philosophy-actions > a { width: 100%; }
+  .philosophy-stats { gap: 0.65rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .philosophy-equation,
+  .philosophy-art-glow,
+  .philosophy-orbit,
+  .phone-wave path,
+  .phone-sample,
+  .phone-float-chip { animation: none !important; will-change: auto; }
+  .philosophy-primary-action, .philosophy-secondary-action { transition: none; }
+}
+
+/* Prevent narrow-grid children, labels, and header controls from forcing page overflow. */
+.philosophy-hero-copy,
+.philosophy-hero-frame,
+.philosophy-header-panel,
+.philosophy-header-panel > div,
+#download .card { min-width: 0; }
+.philosophy-hero-copy { overflow-wrap: break-word; }
+.philosophy-header-panel .group > span:last-child { min-width: 0; }
+@media (max-width: 420px) {
+  .philosophy-hero-section > div { padding-inline: 0.85rem; }
+  .philosophy-hero-copy { padding-inline: 1rem; }
+  .philosophy-quick-links { column-gap: 0.8rem; }
+  .philosophy-equation { font-size: 0.78rem; }
+  .philosophy-stats { gap: 0.55rem; }
+  .philosophy-stats div { min-width: 0; flex: 1 1 0; }
+  .philosophy-stats dd { line-height: 1.5; }
+}
+
 /* ---------- Guided learning path ---------- */
 .study-path-section { scroll-margin-top: 6rem; }
 .study-path-grid {
@@ -638,11 +1224,39 @@ body {
 }
 .philosophy-header-panel nav a { transition: color var(--duration-fast), background var(--duration-fast), box-shadow var(--duration-fast); }
 .philosophy-header-panel nav a[aria-current="location"] { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent-500) 30%, transparent); }
-.btn-primary {
+.philosophy-hero-frame {
+  background:
+    radial-gradient(ellipse at 84% 0%, color-mix(in srgb, var(--color-accent-400) 22%, transparent), transparent 38%),
+    linear-gradient(145deg, var(--glass-shine), transparent 42%), var(--glass-surface);
+  border-color: color-mix(in srgb, var(--glass-edge) 56%, var(--border));
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-edge);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  backdrop-filter: blur(24px) saturate(1.2);
+}
+.philosophy-hero-frame::before {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glass-edge) 22%, color-mix(in srgb, var(--color-accent-400) 70%, white) 50%, var(--glass-edge) 78%, transparent);
+  content: "";
+  pointer-events: none;
+}
+.dark .philosophy-hero-frame { background: radial-gradient(ellipse at 84% 0%, rgba(201,159,121,.12), transparent 38%), linear-gradient(145deg, var(--glass-shine), transparent 42%), var(--glass-surface); }
+.philosophy-hero-copy { background: linear-gradient(135deg, color-mix(in srgb, var(--glass-surface) 46%, transparent), transparent 70%); }
+.philosophy-secondary-action {
+  border-color: color-mix(in srgb, var(--glass-edge) 54%, var(--border-strong));
+  background: linear-gradient(145deg, var(--glass-shine), transparent 70%), var(--glass-surface);
+  box-shadow: inset 0 1px 0 var(--glass-edge), 0 8px 22px -18px var(--text);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  backdrop-filter: blur(16px) saturate(1.25);
+}
+.philosophy-primary-action, .btn-primary {
   border: 1px solid color-mix(in srgb, var(--color-accent-300) 44%, transparent);
   box-shadow: var(--shadow-action), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 0 rgba(30,8,10,.2);
 }
-.btn-primary:hover { box-shadow: var(--shadow-action-hover), inset 0 1px 0 rgba(255,255,255,.48); }
+.philosophy-primary-action:hover, .btn-primary:hover { box-shadow: var(--shadow-action-hover), inset 0 1px 0 rgba(255,255,255,.48); }
+.phone-float-chip { border-color: color-mix(in srgb, white 60%, var(--color-accent-400)); box-shadow: 0 16px 40px rgba(13,5,6,.28), inset 0 1px 0 rgba(255,255,255,.9); }
 .study-path-card {
   border: 1px solid color-mix(in srgb, var(--glass-edge) 44%, var(--border));
   background: linear-gradient(145deg, var(--glass-shine), transparent 42%), color-mix(in srgb, var(--glass-surface) 88%, transparent);
@@ -660,13 +1274,15 @@ body {
 }
 .site-search-dialog { background: var(--glass-raised); border-color: var(--glass-edge); box-shadow: 0 32px 100px rgba(10,6,7,.46), inset 0 1px 0 var(--glass-edge); }
 .site-search-results a:hover, .site-search-results a:focus-visible { box-shadow: inset 0 1px 0 var(--glass-edge); }
+.formula-strip { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--glass-surface) 58%, transparent) 18%, color-mix(in srgb, var(--glass-surface) 58%, transparent) 82%, transparent); }
 @media (max-width: 640px) {
   :root { --glass-blur: 16px; }
   .card, .study-path-card { -webkit-backdrop-filter: blur(16px) saturate(1.18); backdrop-filter: blur(16px) saturate(1.18); }
   .philosophy-header-panel { -webkit-backdrop-filter: blur(22px) saturate(1.35); backdrop-filter: blur(22px) saturate(1.35); }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .card, .study-path-card, .philosophy-header-panel, .formula-library-search,
+  .card, .study-path-card, .philosophy-header-panel, .philosophy-hero-frame,
+  .philosophy-secondary-action, .phone-float-chip, .formula-library-search,
   .site-search-field, .formula-expression, .formula-save, .formula-copy, .formula-lab-link {
     background-color: var(--card-solid);
   }
@@ -775,14 +1391,19 @@ body { background-attachment: scroll; }
   -webkit-backdrop-filter: blur(10px) saturate(1.18);
   backdrop-filter: blur(10px) saturate(1.18);
 }
+.philosophy-hero-frame {
+  -webkit-backdrop-filter: blur(8px) saturate(1.1);
+  backdrop-filter: blur(8px) saturate(1.1);
+}
+.philosophy-secondary-action,
 .formula-library-search, .site-search-field, .formula-expression,
 .formula-save, .formula-copy, .formula-lab-link, .formula-filter:not(.is-active) {
   -webkit-backdrop-filter: blur(6px) saturate(1.08);
   backdrop-filter: blur(6px) saturate(1.08);
 }
 @media (max-width: 640px) {
-  .card, .study-path-card, .philosophy-header-panel,
-  .formula-library-search, .site-search-field,
+  .card, .study-path-card, .philosophy-header-panel, .philosophy-hero-frame,
+  .philosophy-secondary-action, .formula-library-search, .site-search-field,
   .formula-expression, .formula-save, .formula-copy, .formula-lab-link,
   .formula-filter:not(.is-active) {
     -webkit-backdrop-filter: none;
@@ -790,7 +1411,8 @@ body { background-attachment: scroll; }
   }
 }
 .performance-lite .card, .performance-lite .study-path-card,
-.performance-lite .philosophy-header-panel, .performance-lite .formula-library-search,
+.performance-lite .philosophy-header-panel, .performance-lite .philosophy-hero-frame,
+.performance-lite .philosophy-secondary-action, .performance-lite .formula-library-search,
 .performance-lite .site-search-field, .performance-lite .formula-expression,
 .performance-lite .formula-save, .performance-lite .formula-copy,
 .performance-lite .formula-lab-link, .performance-lite .formula-filter:not(.is-active) {
