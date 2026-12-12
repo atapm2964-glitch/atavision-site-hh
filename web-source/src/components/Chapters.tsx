@@ -5,6 +5,7 @@ import { Container, SectionHeading, Spot } from "./ui";
 import { chapters, fa, type Track } from "../data";
 import { cn } from "../utils/cn";
 import { isEnglish, tr } from "../utils/i18n";
+import { LotusOrnament } from "./HeritageAssets";
 
 const normalizeSearch = (value: string) => value
   .normalize("NFKC")
@@ -119,8 +120,9 @@ export default function Chapters() {
               >
                 <Spot as="article" className="group flex h-full flex-col rounded-3xl p-6 hover:-translate-y-1.5">
                   <div className="mb-5 flex items-start justify-between">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500/20 to-accent-500/20 text-brand-600 transition duration-500 group-hover:scale-110 group-hover:rotate-6 dark:text-accent-300">
-                      <Icon className="h-7 w-7" strokeWidth={1.7} />
+                    <div className="chapter-icon-frame flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500/20 to-accent-500/20 text-brand-600 transition duration-500 group-hover:scale-110 group-hover:rotate-6 dark:text-accent-300">
+                      <LotusOrnament className="chapter-icon-rosette" />
+                      <Icon className="relative z-[1] h-7 w-7" strokeWidth={1.7} />
                     </div>
                     <span className="gradient-text select-none text-5xl font-black opacity-40">{fa(c.gradeNo, 0)}</span>
                   </div>

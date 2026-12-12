@@ -2,7 +2,8 @@ import { m as mComponent, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { cn } from "../utils/cn";
 import { fa } from "../data";
-import { isEnglish } from "../utils/i18n";
+import { isEnglish, tr } from "../utils/i18n";
+import { ColumnFrieze } from "./HeritageAssets";
 
 export function Reveal({
   children,
@@ -180,7 +181,10 @@ export function DeferredMount({
 
   return (
     <div ref={host} aria-busy={!ready} style={{ minHeight }}>
-      {ready ? children : <div className="deferred-lab-placeholder" aria-hidden="true" />}
+      {ready ? children : <div className="deferred-lab-placeholder" role="status" aria-live="polite">
+        <ColumnFrieze className="deferred-lab-architecture" />
+        <span>{tr("آزمایشگاه در حال آماده‌سازی است…", "Preparing the physics lab…")}</span>
+      </div>}
     </div>
   );
 }

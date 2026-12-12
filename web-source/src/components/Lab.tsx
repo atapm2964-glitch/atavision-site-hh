@@ -1,10 +1,12 @@
 import { m as mComponent, AnimatePresence } from "motion/react";
-import { Scale, Zap, Gauge, Waves, CircleHelp, RotateCcw, Pause, Play, Rocket, Ruler, ArrowLeftRight } from "lucide-react";
+import { CircleHelp, RotateCcw, Pause, Play, ArrowLeftRight } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "../utils/cn";
 import CopyButton from "./CopyButton";
 import { fa } from "../data";
 import { isEnglish, tr } from "../utils/i18n";
+import { ElectricityIcon, ForceIcon, MeasurementIcon, MotionIcon, OpticsIcon, QuizIcon, WaveIcon, EightfoldLattice, ColumnFrieze } from "./HeritageAssets";
+import { HeritageMark } from "./Heritage";
 
 /* ---------- shared bits ---------- */
 function useTime(speed = 1) {
@@ -607,6 +609,103 @@ function Wave() {
   );
 }
 
+/* ---------- Mathematical demonstration: rotational symmetry ---------- */
+function SymmetryDemo() {
+  const [angle, setAngle] = useState(20);
+  const [reflected, setReflected] = useState(false);
+  const remainder = angle % 45;
+  const alignmentError = Math.min(remainder, 45 - remainder);
+  const isAligned = alignmentError === 0;
+  const petal = "M160 54C169 68 177 80 177 91C177 103 169 113 160 119C151 113 143 103 143 91C143 80 151 68 160 54Z";
+  return (
+    <div className="grid items-center gap-8 md:grid-cols-2">
+      <div className="space-y-6">
+        <Slider label={tr("زاویهٔ چرخش", "Rotation angle")} unit="°" value={angle} min={0} max={360} step={1} digits={0} onChange={setAngle} />
+        <label className="lab-toggle-row">
+          <input type="checkbox" checked={reflected} onChange={(event) => setReflected(event.target.checked)} />
+          <span>{tr("بازتاب نسبت به محور عمودی", "Reflect across the vertical axis")}</span>
+        </label>
+        <div className="grid grid-cols-2 gap-3">
+          <Stat label={tr("نظم چرخشی", "Rotational order")} value="8" unit="45° / step" />
+          <Stat label={tr("خطای هم‌پوشانی", "Alignment offset")} value={fa(alignmentError, 0)} unit="°" tone="accent" />
+        </div>
+        <Formula>Δθ = min(θ mod 45°, 45° − (θ mod 45°))</Formula>
+        <p className="muted text-sm leading-7" role="status" aria-live="polite">
+          {isAligned
+            ? tr("در این زاویه، نقشِ هشت‌پَر با دورانِ یکی از گام‌های ۴۵ درجه بر خودش منطبق می‌شود.", "At this angle, the eight-part rosette maps onto itself by an integer 45° rotation.")
+            : tr(`این نقش در نزدیک‌ترین گامِ ۴۵ درجه، ${fa(alignmentError, 0)} درجه جابه‌جایی دارد؛ انطباق کامل نیست.`, `The nearest 45° symmetry step is offset by ${fa(alignmentError, 0)}°; the outlines do not fully align.`)}
+        </p>
+        <p className="muted text-xs leading-6">{tr("نمایش ریاضیِ تقارن است، نه آزمایش فیزیکی. نقش، هندسهٔ معاصر عطاویژن است.", "A mathematical symmetry demonstration, not a physics experiment. The pattern is contemporary AtaVision geometry.")}</p>
+      </div>
+      <Stage className="geometry-demo-stage">
+        <svg viewBox="0 0 320 260" className="mx-auto block w-full max-w-sm" role="img" aria-label={tr("دو خط‌نگارهٔ هشت‌پر برای مقایسهٔ دوران و بازتاب", "Two eight-part rosette outlines compare rotation and reflection")}>
+          <circle cx="160" cy="130" r="92" fill="none" stroke="var(--heritage-bronze)" strokeOpacity=".22" strokeDasharray="3 7" />
+          <g fill="none" stroke="var(--color-brand-500)" strokeOpacity=".3" strokeWidth="2">
+            {Array.from({ length: 8 }, (_, index) => <path key={`reference-${index}`} d={petal} transform={`rotate(${index * 45} 160 130)`} />)}
+          </g>
+          <g transform={`translate(160 130) scale(${reflected ? -1 : 1} 1) rotate(${angle}) translate(-160 -130)`} fill="color-mix(in srgb, var(--color-brand-500) 9%, transparent)" stroke="var(--heritage-bronze)" strokeWidth="2.2">
+            {Array.from({ length: 8 }, (_, index) => <path key={`active-${index}`} d={petal} transform={`rotate(${index * 45} 160 130)`} />)}
+          </g>
+          <circle cx="160" cy="130" r="4" fill="var(--color-brand-500)" />
+          <path d="M160 28V232M58 130H262" stroke="var(--heritage-bronze)" strokeOpacity=".28" strokeDasharray="4 6" />
+          <text x="160" y="250" textAnchor="middle" className="fill-current text-xs font-semibold">θ = {fa(angle, 0)}°</text>
+        </svg>
+      </Stage>
+    </div>
+  );
+}
+
+/* ---------- Optics demonstration: specular reflection at a plane mirror ---------- */
+function OpticsReflection() {
+  const [incidentAngle, setIncidentAngle] = useState(35);
+  const radians = incidentAngle * Math.PI / 180;
+  const reach = 102;
+  const hitX = 180;
+  const mirrorY = 188;
+  const dx = reach * Math.sin(radians);
+  const dy = reach * Math.cos(radians);
+  const incoming = { x: hitX - dx, y: mirrorY - dy };
+  const outgoing = { x: hitX + dx, y: mirrorY - dy };
+  const incidentBase = { x: hitX - 14 * Math.sin(radians), y: mirrorY - 14 * Math.cos(radians) };
+  const incidentSide = { x: 5 * Math.cos(radians), y: -5 * Math.sin(radians) };
+  const reflectedTip = { x: hitX + reach * .58 * Math.sin(radians), y: mirrorY - reach * .58 * Math.cos(radians) };
+  const reflectedBase = { x: reflectedTip.x - 14 * Math.sin(radians), y: reflectedTip.y + 14 * Math.cos(radians) };
+  const reflectedSide = { x: 5 * Math.cos(radians), y: 5 * Math.sin(radians) };
+  return (
+    <div className="grid items-center gap-8 md:grid-cols-2">
+      <div className="space-y-6">
+        <Slider label={tr("زاویهٔ تابش نسبت به خط عمود", "Incident angle from the normal")} unit="°" value={incidentAngle} min={10} max={70} step={1} digits={0} onChange={setIncidentAngle} />
+        <div className="grid grid-cols-2 gap-3">
+          <Stat label={tr("زاویهٔ تابش", "Angle of incidence")} value={fa(incidentAngle, 0)} unit="°" />
+          <Stat label={tr("زاویهٔ بازتاب", "Angle of reflection")} value={fa(incidentAngle, 0)} unit="°" tone="accent" />
+        </div>
+        <Formula>θᵢ = θᵣ　　(measured from the normal)</Formula>
+        <p className="muted text-sm leading-7">{tr(
+          "در بازتاب آینه‌ای از سطح تخت، زاویهٔ تابش و بازتاب نسبت به خط عمود برابرند. شکل، پرتوهای هندسی را نشان می‌دهد و شدت یا رفتار مواد را مدل نمی‌کند.",
+          "For ideal specular reflection at a plane mirror, the incident and reflected angles are equal when measured from the normal. This is a ray diagram; it does not model intensity or material behavior."
+        )}</p>
+      </div>
+      <Stage className="optics-demo-stage">
+        <svg viewBox="0 0 360 250" className="mx-auto block w-full max-w-sm" role="img" aria-label={tr("پرتوی تابشی و بازتابی با زاویه‌های برابر نسبت به خط عمود بر آینه", "Incident and reflected rays with equal angles from the mirror normal")}>
+          <path d="M54 188H306" stroke="var(--heritage-bronze)" strokeWidth="5" strokeLinecap="round" />
+          <path d="M65 199L82 188L65 177M295 199L278 188L295 177" fill="none" stroke="var(--heritage-bronze)" strokeWidth="2" />
+          <path d={`M${incoming.x} ${incoming.y}L${hitX} ${mirrorY}`} stroke="var(--color-brand-500)" strokeWidth="4" strokeLinecap="round" />
+          <path d={`M${hitX} ${mirrorY}L${outgoing.x} ${outgoing.y}`} stroke="var(--color-accent-400)" strokeWidth="4" strokeLinecap="round" />
+          <path d={`M${incidentBase.x+incidentSide.x} ${incidentBase.y+incidentSide.y}L${hitX} ${mirrorY}L${incidentBase.x-incidentSide.x} ${incidentBase.y-incidentSide.y}`} fill="none" stroke="var(--color-brand-500)" strokeWidth="3" strokeLinejoin="round" />
+          <path d={`M${reflectedBase.x+reflectedSide.x} ${reflectedBase.y+reflectedSide.y}L${reflectedTip.x} ${reflectedTip.y}L${reflectedBase.x-reflectedSide.x} ${reflectedBase.y-reflectedSide.y}`} fill="none" stroke="var(--color-accent-400)" strokeWidth="3" strokeLinejoin="round" />
+          <path d="M180 36V188" stroke="var(--muted)" strokeOpacity=".7" strokeDasharray="5 6" />
+          <path d={`M180 160 A28 28 0 0 0 ${180-dx/reach*28} ${160-dy/reach*28}`} fill="none" stroke="var(--color-brand-500)" strokeWidth="2" />
+          <path d={`M180 160 A28 28 0 0 1 ${180+dx/reach*28} ${160-dy/reach*28}`} fill="none" stroke="var(--color-accent-400)" strokeWidth="2" />
+          <circle cx="180" cy="188" r="5" fill="var(--heritage-bronze)" />
+          <text x="85" y="56" className="fill-current text-sm font-bold">θᵢ</text>
+          <text x="260" y="56" className="fill-current text-sm font-bold">θᵣ</text>
+          <text x="190" y="45" className="muted text-[11px]">{tr("خط عمود", "normal")}</text>
+        </svg>
+      </Stage>
+    </div>
+  );
+}
+
 function Ohm() {
   const [voltage, setVoltage] = useState(12);
   const [resistance, setResistance] = useState(6);
@@ -796,7 +895,7 @@ function QuickQuiz() {
   };
 
   return (
-    <div className="gborder card rounded-[2rem] p-6 md:p-9">
+    <div className="gborder card phase5-quiz-card rounded-[2rem] p-6 md:p-9">
       <div className="mb-6 flex items-center gap-3">
         <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-300"><CircleHelp aria-hidden="true" className="h-5 w-5" /></span>
         <div><h3 className="font-black">{tr("آزمون کوتاه فیزیک", "Quick physics quiz")}</h3><p className="muted mt-1 text-xs">{tr("چهار پرسش کوتاه؛ امتیاز فقط در همین صفحه نگه داشته می‌شود.", "Four quick questions; your score stays on this page only.")}</p></div>
@@ -806,6 +905,7 @@ function QuickQuiz() {
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-500/15 text-brand-600 dark:text-accent-300"><CircleHelp aria-hidden="true" className="h-7 w-7" /></div>
           <h3 className="text-2xl font-black">{tr("آفرین!", "Nice work!")}</h3>
           <p className="muted mt-2" role="status" aria-live="polite">{tr("امتیاز تو: ", "Your score: ")}<b className="text-current">{fa(score, 0)} / {fa(quizQuestions.length, 0)}</b></p>
+          <span className="phase5-learning-badge"><HeritageMark />{tr("کاوشگر دانش · نشان پایان آزمون", "Knowledge explorer · quiz completion badge")}</span>
           <button type="button" onClick={restart} className="btn-primary mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold"><RotateCcw aria-hidden="true" className="h-4 w-4" />{tr("شروع دوباره", "Try again")}</button>
         </div>
       ) : (
@@ -838,15 +938,17 @@ function QuickQuiz() {
 }
 
 const tabs = [
-  { id: "density", label: tr("چگالی", "Density"), Icon: Scale, C: Density },
-  { id: "coulomb", label: tr("نیروی کولن", "Coulomb's law"), Icon: Zap, C: Coulomb },
-  { id: "newton", label: tr("قانون دوم نیوتن", "Newton's second law"), Icon: Gauge, C: Newton },
-  { id: "projectile", label: tr("پرتابه", "Projectile"), Icon: Rocket, C: Projectile },
-  { id: "wave", label: tr("موج", "Wave"), Icon: Waves, C: Wave },
-  { id: "ohm", label: tr("قانون اهم", "Ohm's law"), Icon: Zap, C: Ohm },
-  { id: "converter", label: tr("تبدیل یکا", "Unit converter"), Icon: Ruler, C: UnitConverter },
-  { id: "pendulum", label: tr("آونگ", "Pendulum"), Icon: Waves, C: Pendulum },
-  { id: "quiz", label: tr("آزمون کوتاه", "Quick quiz"), Icon: CircleHelp, C: QuickQuiz },
+  { id: "density", label: tr("چگالی", "Density"), Icon: MeasurementIcon, C: Density },
+  { id: "coulomb", label: tr("نیروی کولن", "Coulomb's law"), Icon: ElectricityIcon, C: Coulomb },
+  { id: "newton", label: tr("قانون دوم نیوتن", "Newton's second law"), Icon: ForceIcon, C: Newton },
+  { id: "projectile", label: tr("پرتابه", "Projectile"), Icon: MotionIcon, C: Projectile },
+  { id: "wave", label: tr("موج", "Wave"), Icon: WaveIcon, C: Wave },
+  { id: "ohm", label: tr("قانون اهم", "Ohm's law"), Icon: ElectricityIcon, C: Ohm },
+  { id: "converter", label: tr("تبدیل یکا", "Unit converter"), Icon: MeasurementIcon, C: UnitConverter },
+  { id: "pendulum", label: tr("آونگ", "Pendulum"), Icon: MotionIcon, C: Pendulum },
+  { id: "quiz", label: tr("آزمون کوتاه", "Quick quiz"), Icon: QuizIcon, C: QuickQuiz },
+  { id: "symmetry", label: tr("تقارن هندسی", "Geometric symmetry"), Icon: EightfoldLattice, C: SymmetryDemo },
+  { id: "optics", label: tr("بازتاب نور", "Light reflection"), Icon: OpticsIcon, C: OpticsReflection },
 ] as const;
 
 export default function Lab() {
@@ -880,7 +982,13 @@ export default function Lab() {
   };
 
   return (
-    <div className="gborder card relative rounded-[2rem] shadow-2xl shadow-brand-500/10">
+    <div className="gborder card phase5-lab-shell relative rounded-[2rem] shadow-2xl shadow-brand-500/10">
+      {/* Compact laboratory identity detail; all interaction remains the existing physics UI. */}
+      <div className="phase5-lab-identity">
+        <span className="phase5-lab-seal" aria-hidden="true"><HeritageMark /></span>
+        <span className="phase5-lab-title">{tr("کارگاه فیزیک عطاویژن", "ATAVISION PHYSICS STUDIO")}</span>
+        <span className="phase5-lab-mode">{tr("مدل‌های تعاملی · آفلاین‌پذیر", "INTERACTIVE MODELS · OFFLINE-READY")}</span>
+      </div>
       {/* window chrome */}
       <div className="flex items-center justify-between border-b px-5 py-3.5 hairline">
         <div className="flex gap-1.5" dir="ltr">
@@ -892,7 +1000,8 @@ export default function Lab() {
         <span className="w-12" />
       </div>
       <div className="p-5 md:p-9">
-        <div role="tablist" aria-label={tr("انتخاب فعالیت آزمایشگاه", "Choose a lab activity")} className="mx-auto mb-10 flex w-fit max-w-full flex-wrap justify-center gap-1.5 rounded-2xl border p-1.5 hairline" style={{ background: "var(--card)" }}>
+        <ColumnFrieze className="lab-architecture-divider mx-auto mb-4" />
+        <div role="tablist" aria-label={tr("انتخاب فعالیت آزمایشگاه", "Choose a lab activity")} className="lab-tablist mx-auto mb-10 flex w-fit max-w-full flex-wrap justify-center gap-1.5 rounded-2xl border p-1.5 hairline" style={{ background: "var(--card)" }}>
             {tabs.map(({ id, label, Icon }, index) => (
               <button
                 key={id}
@@ -909,7 +1018,7 @@ export default function Lab() {
                 {tab === id && (
                   <span aria-hidden="true" className="selection-lens-enter absolute inset-0 rounded-xl bg-gradient-to-l from-brand-600 to-accent-500 shadow-lg shadow-brand-500/30" />
                 )}
-                <Icon className="relative h-4 w-4" />
+                <Icon className="lab-tab-icon relative h-4 w-4" />
                 <span className="relative">{label}</span>
               </button>
             ))}
