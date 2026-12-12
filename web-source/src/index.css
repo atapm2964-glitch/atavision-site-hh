@@ -3000,6 +3000,7 @@ button:disabled, input:disabled, select:disabled, textarea:disabled,
 }
 
 @media (pointer: coarse) and (max-width: 640px) {
+  .philosophy-header-panel #mobile-menu-toggle,
   .philosophy-header-panel > div:first-child > div:last-child > button {
     width: 2.75rem;
     min-width: 2.75rem;
