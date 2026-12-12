@@ -593,7 +593,11 @@ event.key !== "theme"'''
     def test_document_horizontal_overflow_is_clipped_without_disabling_inner_scrollers(self):
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         html_rules = css.split("html {", 1)[1].split("}", 1)[0]
+        body_rules = css.split("body {", 1)[1].split("}", 1)[0]
+        self.assertIn("overflow-x: hidden;", html_rules)
         self.assertIn("overflow-x: clip;", html_rules)
+        self.assertIn("overflow-x: hidden;", body_rules)
+        self.assertIn("overflow-x: clip;", body_rules)
         self.assertIn(".formula-library-filters { display: flex; gap: 0.45rem; overflow-x: auto;", css)
         self.assertIn(".formula-expression { display: block; margin-top: 0.8rem; padding: 0.8rem 0.7rem; overflow-x: auto;", css)
 
@@ -629,6 +633,10 @@ event.key !== "theme"'''
         self.assertIn("site-header-shell", (ROOT / "web-source/src/components/LegacyHeader.tsx").read_text(encoding="utf-8"))
         self.assertIn("scroll-padding-top: 6rem", css)
         self.assertIn("scroll-margin-top: 6rem", css)
+        self.assertIn(".site-header-shell.fixed {", css)
+        self.assertIn("padding-inline-start: max(0.5rem, env(safe-area-inset-left));", css)
+        multipage = (ROOT / "web-source/src/multipage.css").read_text(encoding="utf-8")
+        self.assertIn(".multipage-shell { min-height: 55vh; padding-block: 7.2rem 4.5rem; }", multipage)
 
     def test_desktop_navigation_is_centered_independently_of_rtl_side_controls(self):
         header = (ROOT / "web-source/src/components/LegacyHeader.tsx").read_text(encoding="utf-8")

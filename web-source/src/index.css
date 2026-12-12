@@ -215,6 +215,7 @@
 
 html {
   zoom: 88%;
+  overflow-x: hidden;
   overflow-x: clip;
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
@@ -227,6 +228,7 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  overflow-x: clip;
   transition: background 0.4s, color 0.4s;
 }
 ::selection {
@@ -3065,6 +3067,7 @@ button:disabled, input:disabled, select:disabled, textarea:disabled,
 body {
   margin: 0;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 :focus-visible {
   border-radius: 8px;
@@ -3471,12 +3474,12 @@ html { scroll-padding-top: 6rem; }
 #lab-simulations,
 .multipage-chapter-card { scroll-margin-top: 6rem; }
 
-.site-header-shell {
+.site-header-shell.fixed {
   padding-top: max(0.5rem, env(safe-area-inset-top));
   padding-inline-start: max(0.5rem, env(safe-area-inset-left));
   padding-inline-end: max(0.5rem, env(safe-area-inset-right));
 }
-.site-header-shell .philosophy-header-panel {
+.site-header-shell.fixed .philosophy-header-panel {
   border-radius: 1.25rem;
   -webkit-backdrop-filter: blur(24px) saturate(1.4);
   backdrop-filter: blur(24px) saturate(1.4);
