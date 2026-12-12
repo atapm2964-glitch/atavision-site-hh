@@ -470,19 +470,34 @@ Dark theme; activate for System
         self.assertIn("style={{ translateY: i * 4 - 4 }}", features)
         self.assertIn('<MotionConfig reducedMotion="user"', app)
 
-    def test_reference_hero_motion_is_preserved_on_constrained_devices(self):
+    def test_reference_marquee_shimmer_and_atmosphere_are_restored(self):
+        hero = (ROOT / "web-source/src/components/Hero.tsx").read_text(encoding="utf-8")
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        self.assertIn('{[false, true].map((duplicate)', hero)
+        self.assertIn('aria-hidden={duplicate || undefined}', hero)
+        self.assertIn("animation: marquee 40s linear infinite", css)
+        self.assertIn("animation: shimmer 8s linear infinite", css)
+        self.assertIn("animation: aurora-drift 26s ease-in-out infinite alternate", css)
+        self.assertIn("prefers-reduced-motion: reduce", css)
+
+    def test_reference_motion_is_preserved_on_constrained_devices(self):
         hero = (ROOT / "web-source/src/components/Hero.tsx").read_text(encoding="utf-8")
         features = (ROOT / "web-source/src/components/Features.tsx").read_text(encoding="utf-8")
+        ui = (ROOT / "web-source/src/components/ui.tsx").read_text(encoding="utf-8")
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         self.assertIn("const staticFrame = reduced;", hero)
+        self.assertIn("const gap = 30;", hero)
+        self.assertIn("240 - (x / Math.max(width, 1)) * 62", hero)
         self.assertNotIn('Boolean(reduceMotion || document.documentElement.classList.contains("performance-lite"))', hero)
         self.assertNotIn("reduced || performanceLite", features)
         self.assertIn("const freezeMotion = Boolean(reduced);", features)
+        self.assertIn("const freezeMotion = Boolean(useReducedMotion());", ui)
+        self.assertNotIn("performanceLite ||", ui)
         self.assertNotIn(".performance-lite .phone-float-chip", css)
         self.assertNotIn(".performance-lite .animate-wave-move", css)
         self.assertIn("@media (prefers-reduced-motion: reduce)", css)
 
-    def test_static_ambient_layers_avoid_always_on_work(self):
+    def test_reference_ambient_motion_is_bounded_and_respects_reduced_motion(self):
         app = (ROOT / "web-source/src/App.tsx").read_text(encoding="utf-8")
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         hero = (ROOT / "web-source/src/components/Hero.tsx").read_text(encoding="utf-8")
@@ -498,6 +513,10 @@ Dark theme; activate for System
         self.assertNotIn(".noise", css)
         self.assertIn("animation: einstein-orbit-base", css)
         self.assertIn("animation: phone-sample-float", css)
+        self.assertIn("@keyframes shimmer", css)
+        self.assertIn("@keyframes marquee", css)
+        self.assertIn("@keyframes aurora-drift", css)
+        self.assertIn("body::before", css)
         self.assertIn("motion/react", hero)
         self.assertIn("repeat: Infinity", hero)
         self.assertIn('id="top"', hero)
@@ -507,7 +526,7 @@ Dark theme; activate for System
         self.assertNotIn("repeat: Infinity", footer)
         self.assertIn("content-visibility: auto", css)
         self.assertIn("contain-intrinsic-size: auto 7200px", css)
-        self.assertIn('initial={performanceLite ? false', ui)
+        self.assertIn('initial={freezeMotion ? false', ui)
         self.assertIn('animate={performanceLite ? false', lab)
         self.assertIn('className="physics-pulse"', lab)
         self.assertIn("1000 / 30", lab)

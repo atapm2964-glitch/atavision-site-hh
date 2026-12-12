@@ -15,13 +15,11 @@ export function Reveal({
   y?: number;
   className?: string;
 }) {
-  const performanceLite = document.documentElement.classList.contains("performance-lite");
-  const freezeMotion = performanceLite || Boolean(useReducedMotion());
+  const freezeMotion = Boolean(useReducedMotion());
   return (
     <mComponent.div
       className={className}
-      initial={performanceLite ? false : freezeMotion ? false : { opacity: 0, y: Math.min(y, 28) }}
-      animate={performanceLite ? false : undefined}
+      initial={freezeMotion ? false : { opacity: 0, y: Math.min(y, 28) }}
       whileInView={freezeMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.16, margin: "-70px" }}
       transition={{ duration: freezeMotion ? 0 : 0.58, delay: freezeMotion ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
