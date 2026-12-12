@@ -7,7 +7,7 @@ import { tr } from "../utils/i18n";
 
 function IconBox({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-accent-500 text-white shadow-lg shadow-brand-500/30">
+    <div className="brand-icon-box flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-lg">
       {children}
     </div>
   );
@@ -20,8 +20,8 @@ function MiniWave() {
     <svg viewBox="0 0 400 90" className="mt-6 w-full" aria-hidden>
       <defs>
         <linearGradient id="fw" x1="0" x2="1">
-          <stop offset="0" stopColor="#2585ff" />
-          <stop offset="1" stopColor="#55e0f6" />
+          <stop offset="0" stopColor="var(--color-brand-500)" />
+          <stop offset="1" stopColor="var(--color-accent-500)" />
         </linearGradient>
       </defs>
       {[0, 1, 2].map((i) => (
@@ -147,8 +147,8 @@ export default function Features() {
         <Reveal delay={0.08} className="md:col-span-3">
           <Spot className="flex h-full items-center justify-between gap-5 rounded-3xl p-7">
             <div>
-              <h3 className="text-lg font-black">{tr("دو طیف سرمه‌ای", "Two navy tones")}</h3>
-              <p className="muted mt-2 text-sm leading-7">{tr("میان سرمه‌ای روشن‌تر و سرمه‌ای عمیق‌تر جابه‌جا شو.", "Switch between a lighter navy and a deeper navy appearance.")}</p>
+              <h3 className="text-lg font-black">{tr("تم روشن و تیره", "Light and dark themes")}</h3>
+              <p className="muted mt-2 text-sm leading-7">{tr("میان کرم و زیتونی روشن، یا مشکی و سبز جنگلی انتخاب کن.", "Choose warm cream and olive, or absolute black and forest green.")}</p>
             </div>
             <div className="flex shrink-0 gap-2">
               {[Sun, Moon].map((I, i) => (

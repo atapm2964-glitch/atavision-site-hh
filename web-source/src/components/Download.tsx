@@ -43,7 +43,7 @@ export default function Download() {
                 <Spot className={cn("flex h-full flex-col rounded-3xl p-7", recommended && "gborder")}>
                   <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div className="flex items-center gap-4">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-accent-500 text-white shadow-lg shadow-brand-500/30">
+                      <div className="brand-icon-box flex h-14 w-14 items-center justify-center rounded-2xl text-white shadow-lg">
                         <Icon className="h-7 w-7" strokeWidth={1.7} />
                       </div>
                       <div>

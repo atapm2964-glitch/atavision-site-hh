@@ -2,6 +2,7 @@ import { m as mComponent, useMotionValue, useReducedMotion, useSpring, useTransf
 import { useEffect, useRef, type CSSProperties } from "react";
 import einsteinPortrait from "../assets/einstein-ai-portrait.webp";
 import { ArrowLeft, Sparkles } from "lucide-react";
+import { HeritageColonnade } from "./Heritage";
 import { Counter } from "./ui";
 import { faDigits, formulas, VERSION } from "../data";
 import { isEnglish, tr } from "../utils/i18n";
@@ -33,8 +34,8 @@ function WaveField() {
           const boost = pointer.active ? Math.max(0, 1 - Math.hypot(x - pointer.x, y - pointer.y) / 170) : 0;
           const radius = 1 + (wave + 1) * 0.95 + boost * 2.6;
           const alpha = 0.1 + (wave + 1) * 0.24 + boost * 0.55;
-          const hue = 240 - (x / Math.max(width, 1)) * 62;
-          context.fillStyle = `hsla(${hue}, ${darkTheme ? 88 : 72}%, ${darkTheme ? 70 : 46}%, ${Math.min(alpha, 0.95)})`;
+          const hue = 82 + (x / Math.max(width, 1)) * 30;
+          context.fillStyle = `hsla(${hue}, ${darkTheme ? 34 : 25}%, ${darkTheme ? 68 : 38}%, ${Math.min(alpha, 0.78)})`;
           context.beginPath();
           context.arc(x, y, radius, 0, Math.PI * 2);
           context.fill();
@@ -106,7 +107,7 @@ function EinsteinPortrait() {
     <div
       className="einstein-artwork"
       role="img"
-      aria-label={tr("پرترهٔ آلبرت اینشتین با جلوهٔ سرمه‌ای", "An engraved-style portrait of Albert Einstein with a navy finish")}
+      aria-label={tr("پرترهٔ آلبرت اینشتین با پرداخت تک‌رنگ زیتونی", "An engraved-style portrait of Albert Einstein with a restrained olive tint")}
       onPointerMove={(event) => {
         if (freezeMotion || event.pointerType !== "mouse") return;
         const bounds = event.currentTarget.getBoundingClientRect();
@@ -304,6 +305,7 @@ export default function Hero() {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="philosophy-art">
+              <HeritageColonnade />
               <WaveField />
               <div className="philosophy-art-stage" dir="ltr">
                 <EinsteinPortrait />

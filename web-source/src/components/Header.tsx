@@ -1,5 +1,6 @@
 import { AnimatePresence, m as mComponent, useScroll, useSpring } from "motion/react";
-import { Atom, Menu, Monitor, Moon, Search, Sun, X } from "lucide-react";
+import { Menu, Monitor, Moon, Search, Sun, X } from "lucide-react";
+import { HeritageMark } from "./Heritage";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../utils/cn";
 import { isEnglish, tr } from "../utils/i18n";
@@ -18,7 +19,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <a href="#top" className={cn("group flex min-w-0 items-center gap-1.5 sm:gap-2.5", className)} aria-label={tr("عطاویژن - صفحهٔ اصلی", "AtaVision home")}>
       <span className="site-logo-mark relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 shadow-lg shadow-brand-500/40 transition-transform duration-500 group-hover:rotate-[20deg] sm:h-10 sm:w-10">
-        <Atom className="h-5 w-5 text-white sm:h-6 sm:w-6" strokeWidth={1.8} />
+        <HeritageMark animated className="h-6 w-6 text-white sm:h-7 sm:w-7" />
       </span>
       <span className="text-base font-black tracking-tight sm:text-xl">
         {isEnglish() ? <>Ata<span className="gradient-text">Vision</span></> : <>عطا<span className="gradient-text">ویژن</span></>}
