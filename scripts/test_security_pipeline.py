@@ -551,6 +551,17 @@ Current theme: Dark. Activate to switch to System
         self.assertIn('aria-busy={!ready}', ui)
         self.assertIn('"IntersectionObserver" in window', ui)
 
+    def test_mobile_hero_and_header_are_contained_within_narrow_viewports(self):
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        mobile_rules = css.split("/* Mobile viewport guards are kept separate", 1)[-1]
+        self.assertIn("width: calc(100% - 1.5rem)", mobile_rules)
+        self.assertIn("max-width: calc(100vw - 1rem)", mobile_rules)
+        self.assertIn("width: calc(100% - 1rem)", mobile_rules)
+        self.assertIn("flex: 0 1 56%", mobile_rules)
+        self.assertIn("flex: 0 1 42%", mobile_rules)
+        self.assertIn(".phone-chip-formula,\n  .phone-chip-practice {\n    right: 0;", mobile_rules)
+        self.assertIn(".phone-chip-offline {\n    left: 0;", mobile_rules)
+
     def test_only_arabic_and_basic_latin_font_subsets_are_bundled(self):
         fonts = (ROOT / "web-source/src/fonts.css").read_text(encoding="utf-8")
         self.assertIn("vazirmatn-arabic-wght-normal.woff2", fonts)
