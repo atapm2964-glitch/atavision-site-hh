@@ -252,7 +252,8 @@ def validate_navigation_and_scroll_progress(app_source, legacy_app_source, progr
     )):
         raise ValueError("The scroll progress indicator must update accessibly and efficiently")
     if any(fragment not in css_source for fragment in (
-        ".site-header-shell .philosophy-header-panel",
+        ".site-header-shell.fixed .philosophy-header-panel",
+        "padding-inline-start: max(0.5rem, env(safe-area-inset-left));",
         ".scroll-progress {",
         'html[dir="rtl"] .scroll-progress__fill',
         "overflow-x: clip;",
