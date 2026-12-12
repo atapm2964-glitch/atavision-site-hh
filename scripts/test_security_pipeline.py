@@ -406,9 +406,12 @@ Dark theme; activate for System
         self.assertIn('href="#download"', hero)
         self.assertIn('href="#lab"', hero)
 
-    def test_section_status_accents_stay_in_the_burgundy_parchment_palette(self):
+    def test_section_status_accents_stay_in_the_midnight_glass_palette(self):
         sources = "\n".join(path.read_text(encoding="utf-8") for path in (ROOT / "web-source/src/components").glob("*.tsx"))
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         self.assertNotRegex(sources, r"(?:emerald|orange|amber|rose)-(?:50|100|200|300|400|500|600|700|800|900)")
+        self.assertIn("--color-brand-500: #2585ff", css)
+        self.assertIn("--color-accent-400: #55e0f6", css)
 
     def test_all_brand_and_accent_utilities_have_defined_theme_tokens(self):
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
@@ -466,6 +469,18 @@ Dark theme; activate for System
         self.assertIn('transition={{ duration: 3 + i, repeat: Infinity, ease: "linear" }}', features)
         self.assertIn("style={{ translateY: i * 4 - 4 }}", features)
         self.assertIn('<MotionConfig reducedMotion="user"', app)
+
+    def test_reference_hero_motion_is_preserved_on_constrained_devices(self):
+        hero = (ROOT / "web-source/src/components/Hero.tsx").read_text(encoding="utf-8")
+        features = (ROOT / "web-source/src/components/Features.tsx").read_text(encoding="utf-8")
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        self.assertIn("const staticFrame = reduced;", hero)
+        self.assertNotIn('Boolean(reduceMotion || document.documentElement.classList.contains("performance-lite"))', hero)
+        self.assertNotIn("reduced || performanceLite", features)
+        self.assertIn("const freezeMotion = Boolean(reduced);", features)
+        self.assertNotIn(".performance-lite .phone-float-chip", css)
+        self.assertNotIn(".performance-lite .animate-wave-move", css)
+        self.assertIn("@media (prefers-reduced-motion: reduce)", css)
 
     def test_static_ambient_layers_avoid_always_on_work(self):
         app = (ROOT / "web-source/src/App.tsx").read_text(encoding="utf-8")
