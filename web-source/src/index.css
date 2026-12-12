@@ -40,8 +40,9 @@
   --light-error: #A64039;
   --light-info: #556B2F;
   --light-control-border: #8E8978;
+  --heritage-stone: #D9CEB8;
 
-  --dark-background: #000000;
+  --dark-background: #090D09;
   --dark-background-secondary: #111811;
   --dark-surface: #192219;
   --dark-surface-secondary: #283A27;
@@ -58,6 +59,7 @@
   --dark-info: #91A96C;
   --dark-control-border: #59654F;
   --heritage-bronze: #A9956D;
+  --heritage-gold: #C6B38A;
 
   --glass-blur: 8px;
   --glass-surface: rgba(255, 255, 255, 0.76);
@@ -137,14 +139,15 @@
   color-scheme: light;
 }
 .dark {
-  --heritage-bronze: #B6A178;
+  --heritage-bronze: #9C8759;
+  --heritage-gold: #B6A178;
   --glass-surface: rgba(25, 34, 25, 0.84);
   --glass-raised: rgba(40, 58, 39, 0.94);
   --glass-edge: rgba(185, 184, 168, 0.2);
   --glass-shine: rgba(243, 235, 221, 0.09);
   --glass-shadow: 0 18px 48px -34px rgba(0, 0, 0, 0.68);
   --gradient-border: linear-gradient(140deg, color-mix(in srgb, var(--dark-primary-hover) 42%, transparent), transparent 42%, transparent 62%, color-mix(in srgb, var(--dark-secondary) 34%, transparent));
-  --bg: #000000;
+  --bg: #090D09;
   --bg-2: #111811;
   --card: rgba(243, 235, 221, 0.07);
   --card-solid: #192219;
@@ -186,7 +189,7 @@
   --glow-b: rgba(145, 169, 108, 0.065);
   --glow-c: rgba(85, 107, 47, 0.05);
   --glow-depth: rgba(85, 107, 47, 0.035);
-  --theme-color: #000000;
+  --theme-color: #090D09;
   --logo-mark: var(--dark-secondary);
   --wave-hue: 92;
   --wave-saturation: 34%;
@@ -2273,5 +2276,285 @@ button:disabled, input:disabled, select:disabled, textarea:disabled,
     stroke-dashoffset: 0;
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Phase 2: a curated Iranian heritage layer, clearly secondary to the learning UI. */
+.heritage-nav-mark { width: 1rem; height: 1rem; flex: 0 0 auto; color: var(--heritage-bronze); }
+.philosophy-header-panel nav a[href="#heritage"] { display: inline-flex; align-items: center; gap: 0.35rem; }
+@media (min-width: 1024px) and (max-width: 1160px) {
+  .philosophy-header-panel nav a[href="#heritage"] { display: none; }
+}
+.heritage-experience {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(4.5rem, 8vw, 7.5rem);
+}
+.heritage-experience::before {
+  position: absolute;
+  z-index: -1;
+  inset: 4% -12% 0;
+  content: "";
+  pointer-events: none;
+  opacity: 0.64;
+  background:
+    radial-gradient(ellipse at 12% 45%, color-mix(in srgb, var(--heritage-stone) 22%, transparent), transparent 45%),
+    radial-gradient(ellipse at 90% 65%, color-mix(in srgb, var(--heritage-bronze) 10%, transparent), transparent 38%);
+}
+.dark .heritage-experience::before {
+  background:
+    radial-gradient(ellipse at 12% 45%, color-mix(in srgb, var(--color-brand-500) 14%, transparent), transparent 45%),
+    radial-gradient(ellipse at 90% 65%, color-mix(in srgb, var(--heritage-gold) 9%, transparent), transparent 38%);
+}
+.heritage-intro {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2.25rem);
+  max-width: 58rem;
+  margin: 0 auto 2.6rem;
+}
+.heritage-intro-mark {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  margin-top: 0.7rem;
+  color: var(--color-brand-600);
+  border: 1px solid color-mix(in srgb, var(--heritage-bronze) 36%, var(--border));
+  border-radius: 1.15rem;
+  background: linear-gradient(145deg, var(--glass-shine), transparent 62%), color-mix(in srgb, var(--card-solid) 76%, transparent);
+  box-shadow: inset 0 1px 0 var(--glass-shine), var(--shadow-card);
+}
+.dark .heritage-intro-mark { color: var(--dark-primary-hover); }
+.heritage-intro-mark .heritage-mark { width: 2.25rem; height: 2.25rem; }
+.heritage-intro .section-heading { max-width: none; margin: 0; text-align: start; }
+.heritage-intro .section-heading-title { max-width: 42rem; }
+.heritage-intro .section-heading-description { max-width: 45rem; }
+.heritage-story-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1rem;
+}
+.heritage-story-card {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  border-color: color-mix(in srgb, var(--heritage-bronze) 23%, var(--border));
+  background: linear-gradient(145deg, var(--glass-shine), transparent 40%), var(--card);
+}
+.heritage-story-card:hover { border-color: color-mix(in srgb, var(--heritage-bronze) 46%, var(--border-strong)); }
+.heritage-visual-pane {
+  position: relative;
+  display: grid;
+  min-height: 13.5rem;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  color: var(--color-brand-600);
+  border-bottom: 1px solid color-mix(in srgb, var(--heritage-bronze) 30%, var(--divider));
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--glass-shine) 78%, transparent), transparent 55%),
+    color-mix(in srgb, var(--heritage-stone) 34%, var(--bg-2));
+}
+.dark .heritage-visual-pane {
+  color: var(--dark-primary-hover);
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--heritage-gold) 8%, transparent), transparent 58%),
+    color-mix(in srgb, var(--dark-surface) 80%, var(--dark-background));
+}
+.heritage-visual-pane::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  opacity: 0.24;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(0deg, transparent 0 21px, color-mix(in srgb, var(--heritage-bronze) 14%, transparent) 21.5px 22px);
+  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+}
+.heritage-visual-pane::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 90%, color-mix(in srgb, var(--heritage-bronze) 13%, transparent), transparent 66%);
+}
+.heritage-visual-kicker {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.8rem;
+  display: inline-flex;
+  max-width: calc(100% - 1.6rem);
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36rem 0.55rem;
+  overflow: hidden;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--card-solid) 82%, transparent);
+  font-size: 0.61rem;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.heritage-visual-kicker svg { width: 0.85rem; height: 0.85rem; flex: 0 0 auto; color: var(--heritage-bronze); }
+.heritage-scene-svg { position: relative; z-index: 1; display: block; width: min(100% - 1rem, 27rem); height: 11rem; overflow: visible; }
+.heritage-scene-ground, .heritage-landscape-lines, .heritage-geometry-lines {
+  stroke: currentColor;
+  stroke-width: 1.35;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.heritage-scene-ground { opacity: 0.84; }
+.heritage-landscape-lines { opacity: 0.83; }
+.heritage-geometry-lines { opacity: 0.78; }
+.heritage-geometry-core { fill: var(--heritage-bronze); }
+.heritage-visual-caption {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: 0.8rem;
+  inset-block-end: 0.6rem;
+  color: var(--muted);
+  font: 700 0.57rem/1.4 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: 0.11em;
+}
+.heritage-story-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.2rem 1.25rem 1.25rem;
+}
+.heritage-story-copy h3 { margin: 0; font-size: clamp(1.05rem, 1.7vw, 1.25rem); font-weight: 900; line-height: 1.65; }
+.heritage-story-copy p { flex: 1; margin: 0.6rem 0 1rem; font-size: 0.87rem; line-height: 1.9; }
+.heritage-source-link {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--color-brand-600);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 34%, transparent);
+  text-underline-offset: 0.22em;
+}
+.dark .heritage-source-link { color: var(--dark-primary-hover); }
+.heritage-source-link:hover { text-decoration-color: currentColor; }
+.heritage-period-note {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding-inline: 0.65rem;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--glass-surface) 78%, transparent);
+  font-size: 0.69rem;
+  font-weight: 700;
+}
+.heritage-landscape-band {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1.1rem;
+  padding: 0.95rem 1.2rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--heritage-bronze) 28%, var(--border));
+  border-radius: 1.25rem;
+  background: linear-gradient(110deg, color-mix(in srgb, var(--heritage-stone) 18%, var(--card-solid)), var(--glass-surface));
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+}
+.dark .heritage-landscape-band { background: linear-gradient(110deg, color-mix(in srgb, var(--dark-surface-secondary) 45%, var(--dark-background)), var(--glass-surface)); }
+.heritage-landscape-symbol {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--heritage-bronze);
+  border: 1px solid color-mix(in srgb, var(--heritage-bronze) 36%, var(--border));
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--glass-shine) 62%, transparent);
+}
+.heritage-landscape-symbol svg { width: 1.25rem; height: 1.25rem; }
+.heritage-landscape-band p { display: flex; min-width: 0; flex-direction: column; gap: 0.12rem; margin: 0; }
+.heritage-landscape-band p strong { font-size: 0.81rem; font-weight: 900; }
+.heritage-landscape-band p span { color: var(--muted); font-size: 0.75rem; line-height: 1.7; }
+.heritage-landscape-tags { color: var(--text-secondary); font-size: 0.68rem; font-weight: 800; white-space: nowrap; }
+.heritage-sources-note {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1rem;
+  padding-inline: 0.25rem;
+  color: var(--muted);
+  font-size: 0.73rem;
+  line-height: 1.7;
+}
+.heritage-sources-note p { flex: 1; margin: 0; }
+.heritage-sources-mark { width: 1.2rem; height: 1.2rem; flex: 0 0 auto; color: var(--heritage-bronze); }
+.heritage-experience.is-visible .heritage-persepolis-svg,
+.heritage-experience.is-visible .heritage-pasargadae-landscape {
+  animation: heritage-scene-reveal 1.25s 100ms var(--ease-ui) both;
+}
+.heritage-experience.is-visible .heritage-pattern-svg { animation: heritage-pattern-form 1.05s 180ms var(--ease-ui) both; }
+.heritage-experience.is-visible .heritage-intro-mark .heritage-mark--animated { animation-delay: 100ms; }
+@keyframes heritage-scene-reveal {
+  from { clip-path: inset(100% 0 0); opacity: 0.38; translate: 0 8px; }
+  to { clip-path: inset(0); opacity: 1; translate: 0 0; }
+}
+@keyframes heritage-pattern-form {
+  from { opacity: 0; transform: scale(.92) rotate(-2deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+.heritage-footer-architecture {
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(6rem, 13vw, 10rem);
+  opacity: 0.58;
+  pointer-events: none;
+}
+.heritage-footer-architecture .heritage-colonnade { inset-inline: 0; width: 100%; height: 100%; opacity: 0.18; }
+@media (max-width: 900px) {
+  .heritage-story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .heritage-story-card:last-child { grid-column: 1 / -1; }
+  .heritage-story-card:last-child .heritage-visual-pane { min-height: 11rem; }
+  .heritage-pattern-svg { max-width: 23rem; }
+}
+@media (max-width: 640px) {
+  .heritage-intro { grid-template-columns: 2.7rem minmax(0, 1fr); gap: 0.75rem; margin-bottom: 1.6rem; }
+  .heritage-intro-mark { width: 2.7rem; height: 2.7rem; margin-top: 0.45rem; border-radius: 0.9rem; }
+  .heritage-intro-mark .heritage-mark { width: 1.85rem; height: 1.85rem; }
+  .heritage-story-grid { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
+  .heritage-story-card:last-child { grid-column: auto; }
+  .heritage-visual-pane { min-height: 12rem; }
+  .heritage-story-card:last-child .heritage-visual-pane { min-height: 12rem; }
+  .heritage-scene-svg { height: 10rem; }
+  .heritage-landscape-band { grid-template-columns: auto minmax(0, 1fr); gap: 0.7rem; padding: 0.85rem; }
+  .heritage-landscape-tags { grid-column: 2; white-space: normal; }
+  .heritage-sources-note { align-items: flex-start; flex-wrap: wrap; }
+  .heritage-sources-note p { flex-basis: calc(100% - 2rem); }
+  .heritage-sources-note > .heritage-source-link { margin-inline-start: 1.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heritage-experience.is-visible .heritage-persepolis-svg,
+  .heritage-experience.is-visible .heritage-pasargadae-landscape,
+  .heritage-experience.is-visible .heritage-pattern-svg {
+    animation: none !important;
+    clip-path: none;
+    opacity: 1;
+    transform: none;
+    translate: none;
   }
 }

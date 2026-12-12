@@ -12,6 +12,7 @@ const nav = [
   { href: "#chapters", label: tr("فصل‌ها", "Chapters") },
   { href: "#download", label: tr("دریافت", "Download") },
   { href: "#books", label: tr("کتاب‌ها", "Textbooks") },
+  { href: "#heritage", label: tr("میراث بصری", "Heritage") },
   { href: "#faq", label: tr("پرسش‌ها", "FAQ") },
 ];
 
@@ -115,6 +116,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
                 className={cn("glass-nav-link muted relative isolate rounded-lg px-3.5 py-2 text-sm font-semibold transition hover:text-brand-500", activeSection === n.href && "text-brand-600 dark:text-brand-300")}
               >
                 {activeSection === n.href && <span className="glass-nav-indicator selection-lens-enter" aria-hidden="true" />}
+                {n.href === "#heritage" && <HeritageMark className="heritage-nav-mark relative z-[1]" />}
                 <span className="relative z-[1]">{n.label}</span>
               </a>
             ))}
@@ -194,9 +196,10 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
                 href={n.href}
                 aria-current={activeSection === n.href ? "location" : undefined}
                 onClick={() => { setActiveSection(n.href); setOpen(false); }}
-                className={cn("rounded-xl px-4 py-3 font-semibold transition hover:bg-brand-500/10", activeSection === n.href && "bg-brand-500/10 text-brand-600 dark:text-brand-300")}
+                className={cn("flex items-center gap-2 rounded-xl px-4 py-3 font-semibold transition hover:bg-brand-500/10", activeSection === n.href && "bg-brand-500/10 text-brand-600 dark:text-brand-300")}
               >
-                {n.label}
+                {n.href === "#heritage" && <HeritageMark className="heritage-nav-mark" />}
+                <span>{n.label}</span>
               </a>
             ))}
             <a href="#download" onClick={() => setOpen(false)} className="btn-primary mt-2 rounded-xl px-5 py-3 text-center font-bold">

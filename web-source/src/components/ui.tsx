@@ -87,11 +87,13 @@ export function SectionHeading({
   title,
   desc,
   align = "center",
+  id,
 }: {
   eyebrow: string;
   title: ReactNode;
   desc?: string;
   align?: "center" | "start";
+  id?: string;
 }) {
   return (
     <Reveal className={cn("section-heading mb-14 max-w-2xl", align === "center" ? "mx-auto text-center" : "")}>
@@ -102,7 +104,7 @@ export function SectionHeading({
         <span className="h-1.5 w-1.5 rounded-full bg-accent-400" />
         {eyebrow}
       </div>
-      <h2 className="section-heading-title text-[clamp(1.9rem,4.5vw,3rem)] font-black leading-[1.35] tracking-tight">{title}</h2>
+      <h2 id={id} className="section-heading-title text-[clamp(1.9rem,4.5vw,3rem)] font-black leading-[1.35] tracking-tight">{title}</h2>
       {desc && <p className="section-heading-description muted mt-5 text-base leading-9 md:text-lg">{desc}</p>}
     </Reveal>
   );

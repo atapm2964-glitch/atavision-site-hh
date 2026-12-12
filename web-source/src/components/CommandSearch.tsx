@@ -6,6 +6,7 @@ import {
   BookOpenCheck,
   Download,
   HelpCircle,
+  Landmark,
   Layers3,
   Rocket,
   Search,
@@ -59,6 +60,7 @@ const sectionResults: SearchResult[] = [
   { id: "formulas", title: tr("کتابخانهٔ فرمول‌ها", "Formula library"), detail: tr("جست‌وجو، توضیح نمادها و نشان‌کردن رابطه‌ها", "Search, symbol notes, and saved expressions"), href: "#formulas", terms: "formulas library formula فرمول رابطه", icon: Zap },
   { id: "download", title: tr("دریافت نسخهٔ آفلاین", "Download the offline app"), detail: tr("نسخهٔ رسمی و اطلاعات پلتفرم‌ها", "Verified release and platform details"), href: "#download", terms: "download zip html apk ios windows دریافت دانلود", icon: Download },
   { id: "books", title: tr("کد کتاب‌های فیزیک", "Physics textbook codes"), detail: tr("کد کتاب‌های پایه‌های دهم تا دوازدهم", "Textbook codes for grades 10–12"), href: "#books", terms: "textbooks codes books کتاب کد کتاب درسی", icon: BookOpen },
+  { id: "heritage", title: tr("ریشه‌های بصری و معماری ایرانی", "Iranian visual heritage"), detail: tr("ارجاع‌های مستند به تخت جمشید و پاسارگاد", "Documented references to Persepolis and Pasargadae"), href: "#heritage", terms: "heritage Persian Iran Achaemenid Persepolis Pasargadae میراث ایرانی هخامنشی تخت جمشید پاسارگاد", icon: Landmark },
   { id: "faq", title: tr("راهنما و پرسش‌های رایج", "Help and FAQs"), detail: tr("پاسخ به نکته‌های دریافت و اجرا", "Answers about downloading and using the app"), href: "#faq", terms: "help faq support راهنما سوال پرسش", icon: HelpCircle },
 ];
 

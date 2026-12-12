@@ -1,34 +1,39 @@
-# AtaVision Phase 2 — audit & refinement report
+# AtaVision — Persian heritage visual expansion
 
 **Branch:** `arena/a4d168f8-atavision-site-hh`  
-**Scope:** review/refinement for approval only; no production deployment or hosting changes were made.
+**Delivery:** review-only workspace changes. No production deployment, production upload, DNS, or hosting changes.
 
-## Changes
+## What changed
 
-- Replaced the React-atom favicon and touch icon with a restrained eight-petal rosette consistent with the existing AtaVision mark.
-- Reworked Persian and English social preview artwork from the old blue/React palette to forest green, olive, and warm cream while retaining each language's original copy and composition.
-- Kept the existing React/Vite app, content, navigation, study tools, theme system, and downloadable release intact; no runtime dependency was added.
+- Added an optional bilingual **Visual Heritage** section after the learning/download content, keeping physics central. It is reachable from the header, hero quick links, and site command search.
+- Added original inline SVG studies: a Persepolis-inspired abstract colonnade/facade with volute and floral-capital cues; a free-form Pasargadae landscape and stepped/gabled outline; and a separately labelled contemporary Iranian geometric study. Added a restrained non-cartographic landscape band and a low-opacity architectural footer silhouette.
+- Kept Achaemenid references distinct from broader Iranian visual dialogue. Historical notes link to Encyclopaedia Iranica; the Pasargadae text retains the caveat that architectural origins are debated. Artwork is labelled as abstract, not a specific archaeological reconstruction.
+- Applied the compact rosette to the heritage navigation state and section introduction. Existing favicon, touch icon, and language-specific social artwork remain in the Olive Cream identity.
+- Added named heritage palette roles for muted stone/bronze/gold and aligned dark surfaces/browser chrome to `#090D09`; metallic accents remain secondary.
+- Added one-shot, scroll-triggered linework and geometry reveals. Reduced-motion users receive static artwork. No runtime dependency was added.
 
-## Audit notes
+## Motion behavior
 
-Reviewed the app composition, shared theme and responsive/animation CSS, motion/reduced-motion patterns, bilingual direction handling, navigation/search, chapter and formula filters, saved-formula persistence, copy fallback, archive verifier, download disclosures, and representative section interactions. A static scan of JSX fragment links found no missing targets. Existing site structure and behavior were retained rather than redesigned.
-
-The codebase already centralizes its Olive Cream semantic tokens and includes reduced-motion handling, keyboard skip navigation, visible focus styling, local-only formula saving, and honest platform-release caveats. These were preserved. Automated project contrast/reduced-motion/security checks passed; this does **not** constitute a complete WCAG conformance determination.
+- **Persepolis / Pasargadae linework:** once as the heritage section enters view (`useInView`, 72px margin); 1.25s duration, 100ms delay, shared easing; clipped/soft and 8px low to fully revealed at rest.
+- **Geometry study:** same one-shot trigger; 1.05s duration, 180ms delay; 92% scale and slight rotation to full size/alignment.
+- **Section emblem:** existing 1.15s rosette draw with a small per-petal stagger; starts only as the section enters view.
+- No scroll lock, continuous heritage loop, garden-water animation, or blocking loading screen was added. A loader would delay the existing single-file app. No calligraphy or invented inscription/quotation was added; functional text stays in the readable interface font.
 
 ## Verification performed
 
-- `npm run build` — passed (Vite production build; 2,695 modules transformed).
+- `npm run build` — passed (Vite production build; 2,696 modules transformed; 757.17 kB HTML output, 283.71 kB gzip before finalization).
 - `npx tsc --noEmit` — passed.
-- `python -m unittest discover -s scripts -p 'test_*.py'` — 59 tests passed.
+- `python -m unittest discover -s scripts -p 'test_*.py'` — 59 tests passed, including the expanded heritage/palette assertions.
 - `python scripts/finalize_site.py` — generated the local Persian and English review artifacts and release hashes.
-- `python scripts/validate_site.py` — passed, including offline ZIP CRC/manifest/previews/self-contained checks, source and output hashes, CSP, links, accessibility metadata, and transfer-size budgets.
+- `python scripts/validate_site.py` — passed, including offline ZIP CRC/manifest/previews/self-contained checks, source/output hashes, CSP, links, accessibility metadata, and transfer budgets (763,163 bytes; 284,262 gzip bytes, both within configured limits).
 - `python scripts/check_inline_js.py` — passed; 26 shipped inline scripts parsed and no prohibited dynamic-code, authored-HTML, or network APIs were found.
 - `git diff --check` — passed.
 
-## Not performed / remaining QA
+## Remaining review points
 
-- No browser automation or hands-on browser session was available/performed in this audit. Therefore small/large viewport layout, Persian RTL and English LTR rendering, both themes, keyboard-only flows, screen-reader announcements, copy/download actions, and persistent state were **not runtime-verified**.
-- No device-level performance or assistive-technology audit was performed. Review the live preview across target viewport sizes and themes before approval.
-- The social cards and touch icon remain delivered as raster PNGs; the repository has no editable vector masters or regeneration workflow for those images.
+- No browser automation or hands-on browser/device session was performed. Desktop/tablet/mobile layout, both themes, Persian RTL and English LTR rendering, keyboard-only interaction, source-link navigation, and reduced-motion behavior still need runtime review.
+- No screen-reader or device-performance audit was performed; these checks do not certify full WCAG 2.2 AA conformance.
+- Social cards and the touch icon remain raster PNGs without editable vector masters or a regeneration workflow.
+- The verified 88.0.0.13 offline ZIP was not modified or replaced.
 
-The local review preview is available on port 5184. No files were uploaded, deployed, or applied to the live site.
+Design provenance and historical caveats are recorded in `web-source/ACHAEMENID-DESIGN-NOTES.md`. This work is in the local review workspace only; it has not been pushed or deployed.
