@@ -1,11 +1,12 @@
 import { AnimatePresence, m as mComponent } from "motion/react";
-import { Menu, Monitor, Moon, Search, Sun, X } from "lucide-react";
+import { Menu, Monitor, Moon, Search, Sun, Type, X } from "lucide-react";
 import { HeritageMark } from "./Heritage";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../utils/cn";
 import { isEnglish, tr } from "../utils/i18n";
 import CommandSearch from "./CommandSearch";
 import { getMediaQueryList, subscribeMediaQuery } from "../utils/media";
+import { parseReadingSize, READING_SIZE_STORAGE_KEY, type ReadingSize } from "../utils/reading-preferences.mjs";
 
 const nav = [
   { href: "#lab", label: tr("آزمایشگاه", "Lab") },
@@ -40,6 +41,12 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
       : tr("تم فعلی: تیره. برای بازگشت به سیستم فعال کن", "Current theme: Dark. Activate to switch to System");
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [readingSize, setReadingSize] = useState<ReadingSize>(() => {
+    try { return parseReadingSize(window.localStorage.getItem(READING_SIZE_STORAGE_KEY)); }
+    catch { return "normal"; }
+  });
+  const [readingMenuOpen, setReadingMenuOpen] = useState(false);
+  const readingMenuRef = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const languageHref = `${isEnglish() ? "/" : "/en/"}${window.location.hash}`;
@@ -59,6 +66,41 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.readingSize = readingSize;
+    try { window.localStorage.setItem(READING_SIZE_STORAGE_KEY, readingSize); }
+    catch { /* The current tab still honors the selected reading size. */ }
+  }, [readingSize]);
+
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === READING_SIZE_STORAGE_KEY || event.key === null) {
+        setReadingSize(parseReadingSize(event.key === null ? null : event.newValue));
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
+  useEffect(() => {
+    if (!readingMenuOpen) return;
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      if (event.target instanceof Node && !readingMenuRef.current?.contains(event.target)) setReadingMenuOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setReadingMenuOpen(false);
+        readingMenuRef.current?.querySelector("button")?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", closeOnOutsidePointer);
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsidePointer);
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [readingMenuOpen]);
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 12);
@@ -145,6 +187,41 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
             <a href={languageHref} lang={isEnglish() ? "fa" : "en"} dir="ltr" className="muted rounded-lg px-1.5 py-2 text-[11px] font-bold hover:text-brand-500 sm:px-2 sm:text-xs">
               {isEnglish() ? "فارسی" : "English"}
             </a>
+            <div ref={readingMenuRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setReadingMenuOpen((current) => !current)}
+                aria-label={tr("تنظیم اندازهٔ نوشته", "Adjust text size")}
+                aria-expanded={readingMenuOpen}
+                aria-controls="reading-size-options"
+                title={tr("اندازهٔ نوشته", "Text size")}
+                className="reading-size-trigger card flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition hover:scale-105 sm:h-10 sm:w-10"
+              >
+                <Type aria-hidden="true" className="h-[18px] w-[18px]" />
+              </button>
+              <div id="reading-size-options" hidden={!readingMenuOpen} className="absolute end-0 top-full z-[70] mt-3 w-64 max-w-[calc(100vw-2rem)] rounded-2xl border p-4 shadow-2xl card hairline" role="group" aria-label={tr("اندازهٔ نوشتهٔ سراسر سایت", "Site-wide text size")}>
+                  <p className="mb-3 text-sm font-black">{tr("اندازهٔ نوشته", "Text size")}</p>
+                  <div className="grid grid-cols-3 gap-2">
+                    {([
+                      ["normal", tr("معمولی", "Default"), "A"],
+                      ["large", tr("بزرگ", "Large"), "A+"],
+                      ["larger", tr("بزرگ‌تر", "Larger"), "A++"],
+                    ] as const).map(([value, label, sample]) => (
+                      <button
+                        key={value}
+                        type="button"
+                        aria-pressed={readingSize === value}
+                        onClick={() => { setReadingSize(value); setReadingMenuOpen(false); }}
+                        className={cn("flex min-h-12 flex-col items-center justify-center rounded-xl border px-2 py-1 text-xs font-bold transition hover:border-brand-400", readingSize === value ? "border-brand-500 bg-brand-500/10 text-brand-600 dark:text-accent-300" : "hairline muted")}
+                      >
+                        <span className="font-black" dir="ltr">{sample}</span>
+                        <span>{label}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <p className="muted mt-3 text-xs leading-5">{tr("این تنظیم روی متن تمام بخش‌های سایت اثر می‌گذارد.", "This changes text size across the whole site.")}</p>
+                </div>
+            </div>
             <button
               type="button"
               onClick={toggle}

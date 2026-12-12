@@ -8,12 +8,13 @@ import {
   SAVED_FORMULAS_STORAGE_KEY,
   serializeSavedFormulas,
 } from "./saved-formulas.mjs";
+import { normalizeReadingSize, READING_SIZE_STORAGE_KEY } from "./reading-preferences.mjs";
 
 export const STUDY_LOG_STORAGE_KEY = "atavision-study-log-v1";
 export const FOCUS_COUNT_STORAGE_KEY = "atavision-focus-count-v1";
 export const THEME_STORAGE_KEY = "theme";
 export const STUDY_BACKUP_FORMAT = "atavision-study-backup";
-export const STUDY_BACKUP_VERSION = 2;
+export const STUDY_BACKUP_VERSION = 3;
 export const MAX_STUDY_BACKUP_BYTES = 128 * 1024;
 
 const TASK_IDS = new Set(["formula", "model", "practice"]);
@@ -47,7 +48,7 @@ function normalizeTheme(value) {
   return value === "light" || value === "dark" || value === "system" ? value : "system";
 }
 
-export function createStudyBackup({ dailyLog, focusCount, chapterProgress, savedFormulas, theme }, validChapterIds, now = new Date()) {
+export function createStudyBackup({ dailyLog, focusCount, chapterProgress, savedFormulas, theme, readingSize }, validChapterIds, now = new Date()) {
   const exportedAt = now.toISOString();
   const fallbackDate = exportedAt.slice(0, 10);
   return JSON.stringify({
@@ -59,6 +60,7 @@ export function createStudyBackup({ dailyLog, focusCount, chapterProgress, saved
     chapterProgress: parseChapterProgress(JSON.stringify(chapterProgress ?? {}), validChapterIds),
     savedFormulas: normalizeSavedFormulas(savedFormulas),
     theme: normalizeTheme(theme),
+    readingSize: normalizeReadingSize(readingSize),
   }, null, 2);
 }
 
@@ -72,22 +74,27 @@ export function parseStudyBackup(serialized, validChapterIds) {
   } catch {
     throw new TypeError("Backup file is not valid JSON.");
   }
-  if (!isRecord(value) || value.format !== STUDY_BACKUP_FORMAT || ![1, STUDY_BACKUP_VERSION].includes(value.version)) {
+  if (!isRecord(value) || value.format !== STUDY_BACKUP_FORMAT || ![1, 2, STUDY_BACKUP_VERSION].includes(value.version)) {
     throw new TypeError("Backup format or version is not supported.");
   }
   const exportedAt = typeof value.exportedAt === "string" ? Date.parse(value.exportedAt) : Number.NaN;
   if (!Number.isFinite(exportedAt) || !Array.isArray(value.dailyLog) || !isRecord(value.focusCount)) {
     throw new TypeError("Backup file is missing required progress data.");
   }
-  if (value.version === STUDY_BACKUP_VERSION && (!Array.isArray(value.savedFormulas) || typeof value.theme !== "string")) {
+  if (value.version >= 2 && (!Array.isArray(value.savedFormulas) || typeof value.theme !== "string")) {
     throw new TypeError("Backup file is missing site preferences.");
+  }
+  if (value.version >= 3 && typeof value.readingSize !== "string") {
+    throw new TypeError("Backup file is missing reading preferences.");
   }
   const dailyLog = normalizeDailyLog(value.dailyLog);
   const focusCount = normalizeFocusCount(value.focusCount, new Date(exportedAt).toISOString().slice(0, 10));
   const chapterProgress = parseChapterProgress(JSON.stringify(value.chapterProgress ?? {}), validChapterIds);
   const common = { format: STUDY_BACKUP_FORMAT, version: value.version, exportedAt: new Date(exportedAt).toISOString(), dailyLog, focusCount, chapterProgress };
   if (value.version === 1) return common;
-  return { ...common, savedFormulas: normalizeSavedFormulas(value.savedFormulas), theme: normalizeTheme(value.theme) };
+  const withSitePreferences = { ...common, savedFormulas: normalizeSavedFormulas(value.savedFormulas), theme: normalizeTheme(value.theme) };
+  if (value.version === 2) return withSitePreferences;
+  return { ...withSitePreferences, readingSize: normalizeReadingSize(value.readingSize) };
 }
 
 export function applyStudyBackup(storage, backup, validChapterIds) {
@@ -100,6 +107,7 @@ export function applyStudyBackup(storage, backup, validChapterIds) {
     values.set(SAVED_FORMULAS_STORAGE_KEY, serializeSavedFormulas(backup.savedFormulas));
     values.set(THEME_STORAGE_KEY, normalizeTheme(backup.theme));
   }
+  if (backup.version >= 3) values.set(READING_SIZE_STORAGE_KEY, normalizeReadingSize(backup.readingSize));
   const previous = new Map([...values.keys()].map((key) => [key, storage.getItem(key)]));
   try {
     for (const [key, value] of values) storage.setItem(key, value);

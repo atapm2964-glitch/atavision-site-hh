@@ -22,6 +22,7 @@ import {
   SAVED_FORMULAS_STORAGE_KEY,
   serializeSavedFormulas,
 } from "../src/utils/saved-formulas.mjs";
+import { normalizeReadingSize, parseReadingSize, READING_SIZE_STORAGE_KEY } from "../src/utils/reading-preferences.mjs";
 
 const ids = new Set(["e10c1", "g12c5"]);
 
@@ -79,6 +80,7 @@ test("study backup round-trips only approved local data and current schema", () 
     chapterProgress: { e10c1: "reviewed", obsolete: "in-progress" },
     savedFormulas: ["density", "unknown", "density", "spring"],
     theme: "dark",
+    readingSize: "larger",
   }, ids, new Date("2025-02-04T10:00:00.000Z"));
   const backup = parseStudyBackup(backupText, ids);
   assert.equal(backup.format, STUDY_BACKUP_FORMAT);
@@ -87,6 +89,7 @@ test("study backup round-trips only approved local data and current schema", () 
   assert.deepEqual(backup.chapterProgress, { e10c1: "reviewed" });
   assert.deepEqual(backup.savedFormulas, ["density", "spring"]);
   assert.equal(backup.theme, "dark");
+  assert.equal(backup.readingSize, "larger");
 });
 
 test("saved formula preferences accept known ids only and serialize deterministically", () => {
@@ -118,6 +121,37 @@ test("version 1 study backups restore progress without overwriting newer prefere
   assert.equal(values.get(THEME_STORAGE_KEY), "dark");
 });
 
+test("reading-size preferences use only the supported accessible scale settings", () => {
+  assert.equal(normalizeReadingSize("large"), "large");
+  assert.equal(normalizeReadingSize("larger"), "larger");
+  assert.equal(normalizeReadingSize("unexpected"), "normal");
+  assert.equal(parseReadingSize(null), "normal");
+  assert.equal(READING_SIZE_STORAGE_KEY, "atavision-reading-size-v1");
+});
+
+test("version 2 backups restore theme and saved formulas without changing version 3 text size", () => {
+  const values = new Map([[READING_SIZE_STORAGE_KEY, "larger"]]);
+  const storage = {
+    getItem: (key) => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value),
+    removeItem: (key) => values.delete(key),
+  };
+  const oldVersion = JSON.parse(createStudyBackup({
+    dailyLog: [],
+    focusCount: { date: "2025-02-04", count: 1 },
+    chapterProgress: {},
+    savedFormulas: ["wave"],
+    theme: "light",
+  }, ids));
+  oldVersion.version = 2;
+  delete oldVersion.readingSize;
+  const backup = parseStudyBackup(JSON.stringify(oldVersion), ids);
+  applyStudyBackup(storage, backup, ids);
+  assert.equal(values.get(SAVED_FORMULAS_STORAGE_KEY), '["wave"]');
+  assert.equal(values.get(THEME_STORAGE_KEY), "light");
+  assert.equal(values.get(READING_SIZE_STORAGE_KEY), "larger");
+});
+
 test("study backup rejects invalid JSON, unsupported formats, and oversized payloads", () => {
   assert.throws(() => parseStudyBackup("{bad", ids), /valid JSON/);
   assert.throws(() => parseStudyBackup(JSON.stringify({ format: "other", version: 1 }), ids), /not supported/);
@@ -141,12 +175,15 @@ test("restoring a study backup rolls back previous values if storage fails", () 
     [STUDY_LOG_STORAGE_KEY, "old-log"],
     [FOCUS_COUNT_STORAGE_KEY, "old-focus"],
     [CHAPTER_PROGRESS_STORAGE_KEY, "old-chapters"],
+    [SAVED_FORMULAS_STORAGE_KEY, "old-formulas"],
+    [THEME_STORAGE_KEY, "old-theme"],
+    [READING_SIZE_STORAGE_KEY, "normal"],
   ]);
   let failOnce = true;
   const storage = {
     getItem: (key) => values.get(key) ?? null,
     setItem: (key, value) => {
-      if (key === CHAPTER_PROGRESS_STORAGE_KEY && failOnce) {
+      if (key === THEME_STORAGE_KEY && failOnce) {
         failOnce = false;
         throw new Error("quota");
       }
@@ -158,11 +195,17 @@ test("restoring a study backup rolls back previous values if storage fails", () 
     dailyLog: [{ date: "2025-02-03", checks: ["model"] }],
     focusCount: { date: "2025-02-03", count: 2 },
     chapterProgress: { e10c1: "in-progress" },
+    savedFormulas: ["density"],
+    theme: "dark",
+    readingSize: "larger",
   }, ids), ids);
   assert.throws(() => applyStudyBackup(storage, backup, ids), /quota/);
   assert.equal(values.get(STUDY_LOG_STORAGE_KEY), "old-log");
   assert.equal(values.get(FOCUS_COUNT_STORAGE_KEY), "old-focus");
   assert.equal(values.get(CHAPTER_PROGRESS_STORAGE_KEY), "old-chapters");
+  assert.equal(values.get(SAVED_FORMULAS_STORAGE_KEY), "old-formulas");
+  assert.equal(values.get(THEME_STORAGE_KEY), "old-theme");
+  assert.equal(values.get(READING_SIZE_STORAGE_KEY), "normal");
 });
 
 test("serialized prototype keys cannot override object behavior", () => {
