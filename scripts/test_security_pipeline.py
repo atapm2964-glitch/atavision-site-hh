@@ -556,6 +556,16 @@ Current theme: Dark. Activate to switch to System
         self.assertIn('aria-busy={!ready}', ui)
         self.assertIn('"IntersectionObserver" in window', ui)
 
+    def test_persian_mobile_menu_button_is_first_in_rtl_header_row(self):
+        header = (ROOT / "web-source/src/components/LegacyHeader.tsx").read_text(encoding="utf-8")
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        self.assertEqual(header.count('id="mobile-menu-toggle"'), 1)
+        self.assertLess(header.index('id="mobile-menu-toggle"'), header.index("<Logo />"))
+        self.assertIn('aria-controls="mobile-navigation"', header)
+        self.assertIn('aria-expanded={open}', header)
+        self.assertIn(".philosophy-header-panel #mobile-menu-toggle", css)
+        self.assertIn("@media (pointer: coarse) and (max-width: 640px)", css)
+
     def test_mobile_hero_and_header_are_contained_within_narrow_viewports(self):
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         mobile_rules = css.split("/* Mobile viewport guards are kept separate", 1)[-1]

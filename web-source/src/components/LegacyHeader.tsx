@@ -105,6 +105,17 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
         )}
       >
         <div className="flex h-14 items-center justify-between gap-1 px-2 sm:gap-2 sm:px-3 md:px-4">
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            onClick={() => setOpen((current) => !current)}
+            aria-label={open ? tr("بستن منو", "Close menu") : tr("بازکردن منو", "Open menu")}
+            aria-controls="mobile-navigation"
+            aria-expanded={open}
+            className="card flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-10 sm:w-10 lg:hidden"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
           <Logo />
           <nav className="hidden items-center gap-1 lg:flex" aria-label={tr("ناوبری اصلی", "Main navigation")}>
             {nav.map((n) => (
@@ -156,17 +167,6 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
             <a href="#download" className="btn-primary hidden rounded-xl px-5 py-2.5 text-sm font-bold lg:inline-flex">
               {tr("دریافت برنامه", "Get the app")}
             </a>
-            <button
-              id="mobile-menu-toggle"
-              type="button"
-              onClick={() => setOpen((current) => !current)}
-              aria-label={open ? tr("بستن منو", "Close menu") : tr("بازکردن منو", "Open menu")}
-              aria-controls="mobile-navigation"
-              aria-expanded={open}
-              className="card flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-10 sm:w-10 lg:hidden"
-            >
-              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
           </div>
         </div>
         <mComponent.div
