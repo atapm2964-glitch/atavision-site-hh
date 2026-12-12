@@ -1,4 +1,4 @@
-name: Build and publish AtaVision multi-page site
+name: Build and validate AtaVision single-page release
 
 on:
   pull_request:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   validate:
-    name: Build and validate site targets
+    name: Build and validate published HTML and platform routes
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -28,7 +28,7 @@ jobs:
         run: |
           npm ci --ignore-scripts
           npm audit --audit-level=low
-      - name: Type-check and build source website
+      - name: Type-check and build single-page and route targets
         working-directory: web-source
         run: |
           npx tsc --noEmit
@@ -38,11 +38,11 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - name: Finalize legacy compatibility page for security checks
+      - name: Finalize the committed Persian and English single-page files
         run: |
           python3 scripts/finalize_site.py
           git diff --exit-code -- index.html en/index.html site-release.json professor-vision-3d.webp
-      - name: Verify source, route output, security pipeline and inline JavaScript
+      - name: Verify published files, route output, security pipeline and inline JavaScript
         run: |
           before="$(sha256sum AtaVision-88.0.0.13-Offline-Release.zip index.html en/index.html site-release.json | sha256sum | cut -d ' ' -f 1)"
           python3 -B -m unittest discover -s scripts -p 'test_*.py'
@@ -50,25 +50,3 @@ jobs:
           python3 scripts/check_inline_js.py
           after="$(sha256sum AtaVision-88.0.0.13-Offline-Release.zip index.html en/index.html site-release.json | sha256sum | cut -d ' ' -f 1)"
           test "$before" = "$after"
-      - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
-        with:
-          path: platform-dist
-
-  deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: validate
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    concurrency:
-      group: github-pages
-      cancel-in-progress: false
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
