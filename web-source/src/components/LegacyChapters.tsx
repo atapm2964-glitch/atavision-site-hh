@@ -6,17 +6,35 @@ import { curriculum, type CurriculumChapter } from "../curriculum";
 import { cn } from "../utils/cn";
 import { isEnglish, tr } from "../utils/i18n";
 import { LotusOrnament } from "./HeritageAssets";
+import {
+  CHAPTER_PROGRESS_STORAGE_KEY,
+  parseChapterProgress,
+  serializeChapterProgress,
+  type ChapterProgressMap,
+  type ChapterProgressStatus,
+} from "../utils/chapter-progress.mjs";
+import { normalizeSearch } from "../utils/search.mjs";
 
 type TrackFilter = "all" | CurriculumChapter["track"];
 type GradeFilter = "all" | CurriculumChapter["grade"];
+type ProgressFilter = "all" | "not-started" | ChapterProgressStatus;
 
-const normalizeSearch = (value: string) => value
-  .normalize("NFKC")
-  .replace(/[يى]/g, "ی")
-  .replace(/ك/g, "ک")
-  .replace(/[\u064B-\u065F\u0670]/g, "")
-  .toLocaleLowerCase()
-  .trim();
+const chapterIds = new Set(curriculum.map(({ id }) => id));
+const progressFilters: { id: ProgressFilter; label: string }[] = [
+  { id: "all", label: tr("همهٔ وضعیت‌ها", "All progress") },
+  { id: "not-started", label: tr("شروع‌نشده", "Not started") },
+  { id: "in-progress", label: tr("در حال مطالعه", "In progress") },
+  { id: "reviewed", label: tr("مرور‌شده", "Reviewed") },
+];
+
+function readChapterProgress(): ChapterProgressMap {
+  if (typeof window === "undefined") return {};
+  try {
+    return parseChapterProgress(window.localStorage.getItem(CHAPTER_PROGRESS_STORAGE_KEY), chapterIds);
+  } catch {
+    return {};
+  }
+}
 
 const trackFilters: { id: TrackFilter; label: string }[] = [
   { id: "all", label: tr("هر دو رشته", "Both tracks") },
@@ -44,19 +62,54 @@ const labLabels: Record<string, { fa: string; en: string }> = {
 export default function Chapters() {
   const [track, setTrack] = useState<TrackFilter>("all");
   const [grade, setGrade] = useState<GradeFilter>("all");
+  const [progressFilter, setProgressFilter] = useState<ProgressFilter>("all");
+  const [progress, setProgress] = useState<ChapterProgressMap>(readChapterProgress);
   const [query, setQuery] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
+  const progressCounts = useMemo(() => curriculum.reduce((counts, chapter) => {
+    const status = progress[chapter.id] ?? "not-started";
+    counts[status] += 1;
+    return counts;
+  }, { "not-started": 0, "in-progress": 0, reviewed: 0 }), [progress]);
+  const studiedCount = progressCounts["in-progress"] + progressCounts.reviewed;
+  const studyPercent = Math.round(studiedCount / curriculum.length * 100);
   const list = useMemo(() => {
     const term = normalizeSearch(query);
     return curriculum.filter((chapter) => {
-      const title = isEnglish() ? chapter.titleEn : chapter.titleFa;
-      const scope = isEnglish() ? chapter.scopeEn : chapter.scopeFa;
-      const trackLabel = chapter.track === "science" ? trackFilters[1].label : trackFilters[2].label;
+      const trackTerms = chapter.track === "science" ? "علوم تجربی Science" : "ریاضی‌فیزیک Mathematics";
+      const gradeFa = chapter.grade === 10 ? "دهم" : chapter.grade === 11 ? "یازدهم" : "دوازدهم";
+      const chapterStatus = progress[chapter.id] ?? "not-started";
+      const searchText = normalizeSearch([
+        chapter.titleFa, chapter.titleEn, ...chapter.scopeFa, ...chapter.scopeEn,
+        trackTerms, gradeFa, `پایهٔ ${chapter.grade}`, `Grade ${chapter.grade}`, chapter.grade,
+      ].join(" "));
       return (track === "all" || chapter.track === track)
         && (grade === "all" || chapter.grade === grade)
-        && (!term || normalizeSearch(`${title} ${scope.join(" ")} ${chapter.grade} ${trackLabel}`).includes(term));
+        && (progressFilter === "all" || chapterStatus === progressFilter)
+        && (!term || searchText.includes(term));
     });
-  }, [grade, query, track]);
+  }, [grade, progress, progressFilter, query, track]);
+
+  useEffect(() => {
+    try {
+      if (Object.keys(progress).length) {
+        window.localStorage.setItem(CHAPTER_PROGRESS_STORAGE_KEY, serializeChapterProgress(progress, chapterIds));
+      } else {
+        window.localStorage.removeItem(CHAPTER_PROGRESS_STORAGE_KEY);
+      }
+    } catch {
+      // Progress remains available in this tab if browser storage is blocked.
+    }
+  }, [progress]);
+
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== CHAPTER_PROGRESS_STORAGE_KEY && event.key !== null) return;
+      setProgress(parseChapterProgress(event.newValue, chapterIds));
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
 
   useEffect(() => {
     const onSearchChapter = (event: Event) => {
@@ -64,12 +117,22 @@ export default function Chapters() {
       if (!term) return;
       setTrack("all");
       setGrade("all");
+      setProgressFilter("all");
       setQuery(term);
       requestAnimationFrame(() => searchRef.current?.focus({ preventScroll: true }));
     };
     window.addEventListener("atavision:search-chapter", onSearchChapter);
     return () => window.removeEventListener("atavision:search-chapter", onSearchChapter);
   }, []);
+
+  const setChapterStatus = (chapterId: string, status: ProgressFilter) => {
+    setProgress((current) => {
+      const next = { ...current };
+      if (status === "all" || status === "not-started") delete next[chapterId];
+      else next[chapterId] = status;
+      return next;
+    });
+  };
 
   return (
     <Container id="chapters" className="scroll-mt-24">
@@ -81,6 +144,27 @@ export default function Chapters() {
           "Chapter names and topic outlines follow the official 88.0.0.13 offline package. This is a study map, not a complete textbook or a guarantee about later editions."
         )}
       />
+
+      <section className="card mx-auto mb-5 max-w-3xl rounded-2xl p-4 sm:p-5" aria-labelledby="chapter-progress-title">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 id="chapter-progress-title" className="font-black">{tr("پیشرفت مرور فصل‌ها", "Chapter review progress")}</h3>
+            <p className="muted mt-1 text-xs leading-6">{tr("وضعیت‌ها فقط در این مرورگر ذخیره می‌شوند و بین زبانه‌های همین دستگاه همگام‌اند.", "Progress is saved in this browser and synchronized across tabs on this device.")}</p>
+          </div>
+          <div className="text-end">
+            <strong className="text-2xl font-black text-brand-600 dark:text-brand-300" aria-label={tr(`${fa(studiedCount, 0)} از ${fa(curriculum.length, 0)} فصل`, `${studiedCount} of ${curriculum.length} chapters`)}>{fa(studyPercent, 0)}٪</strong>
+            <span className="muted ms-2 text-xs">{tr("ثبت‌شده", "tracked")}</span>
+          </div>
+        </div>
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-brand-500/10" role="progressbar" aria-label={tr("پیشرفت وضعیت فصل‌ها", "Chapter progress")} aria-valuemin={0} aria-valuemax={curriculum.length} aria-valuenow={studiedCount} aria-valuetext={tr(`${fa(studiedCount, 0)} از ${fa(curriculum.length, 0)} فصل در حال مطالعه یا مرور شده`, `${studiedCount} of ${curriculum.length} chapters in progress or reviewed`)}>
+          <div className="h-full rounded-full bg-gradient-to-r from-brand-600 to-accent-500 transition-[width] duration-500" style={{ width: `${studyPercent}%` }} />
+        </div>
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+          <span className="muted">{tr("شروع‌نشده", "Not started")}: <b>{fa(progressCounts["not-started"], 0)}</b></span>
+          <span className="text-brand-600 dark:text-brand-300">{tr("در حال مطالعه", "In progress")}: <b>{fa(progressCounts["in-progress"], 0)}</b></span>
+          <span className="text-accent-700 dark:text-accent-300">{tr("مرورشده", "Reviewed")}: <b>{fa(progressCounts.reviewed, 0)}</b></span>
+        </div>
+      </section>
 
       <div className="mx-auto mb-4 w-full max-w-xl">
         <label htmlFor="chapter-search" className="sr-only">{tr("جست‌وجو در فصل‌ها", "Search chapters")}</label>
@@ -104,8 +188,14 @@ export default function Chapters() {
       <div className="mx-auto mb-3 flex w-fit max-w-full flex-wrap justify-center gap-1.5 rounded-2xl border p-1.5 hairline" style={{ background: "var(--card)" }} role="group" aria-label={tr("فیلتر فصل‌ها بر اساس پایه", "Filter chapters by grade")}>
         {gradeFilters.map((option) => <button key={option.id} type="button" aria-pressed={grade === option.id} onClick={() => setGrade(option.id)} className={cn("rounded-xl px-4 py-2 text-sm font-bold transition-colors", grade === option.id ? "bg-brand-600 text-white shadow-sm" : "muted hover:text-current")}>{option.label}</button>)}
       </div>
-      <div className="mx-auto mb-4 flex w-fit max-w-full flex-wrap justify-center gap-1.5 rounded-2xl border p-1.5 hairline" style={{ background: "var(--card)" }} role="group" aria-label={tr("فیلتر فصل‌ها بر اساس رشته", "Filter chapters by study track")}>
+      <div className="mx-auto mb-3 flex w-fit max-w-full flex-wrap justify-center gap-1.5 rounded-2xl border p-1.5 hairline" style={{ background: "var(--card)" }} role="group" aria-label={tr("فیلتر فصل‌ها بر اساس رشته", "Filter chapters by study track")}>
         {trackFilters.map((option) => <button key={option.id} type="button" aria-pressed={track === option.id} onClick={() => setTrack(option.id)} className={cn("rounded-xl px-4 py-2 text-sm font-bold transition-colors", track === option.id ? "bg-brand-600 text-white shadow-sm" : "muted hover:text-current")}>{option.label}</button>)}
+      </div>
+      <div className="mx-auto mb-4 flex w-fit max-w-full flex-wrap justify-center gap-1.5 rounded-2xl border p-1.5 hairline" style={{ background: "var(--card)" }} role="group" aria-label={tr("فیلتر فصل‌ها بر اساس وضعیت مطالعه", "Filter chapters by study progress")}>
+        {progressFilters.map((option) => {
+          const count = option.id === "all" ? curriculum.length : progressCounts[option.id];
+          return <button key={option.id} type="button" aria-pressed={progressFilter === option.id} onClick={() => setProgressFilter(option.id)} className={cn("rounded-xl px-3 py-2 text-xs font-bold transition-colors sm:text-sm", progressFilter === option.id ? "bg-brand-600 text-white shadow-sm" : "muted hover:text-current")}>{option.label}<span className="ms-1 opacity-75">{fa(count, 0)}</span></button>;
+        })}
       </div>
       <p className="muted mb-5 text-center text-sm" role="status" aria-live="polite" aria-atomic="true">
         {fa(list.length, 0)} {tr("فصل نمایش داده می‌شود", "chapters shown")}
@@ -117,6 +207,8 @@ export default function Chapters() {
             const title = isEnglish() ? chapter.titleEn : chapter.titleFa;
             const scope = isEnglish() ? chapter.scopeEn : chapter.scopeFa;
             const trackLabel = chapter.track === "science" ? trackFilters[1].label : trackFilters[2].label;
+            const status = progress[chapter.id] ?? "not-started";
+            const statusId = `chapter-status-${chapter.id}`;
             const topicId = `chapter-topics-${chapter.id}`;
             return (
               <article id={chapter.id} key={chapter.id} className="scroll-mt-28">
@@ -129,6 +221,14 @@ export default function Chapters() {
                     <span className="rounded-full bg-brand-500/10 px-3 py-1 text-xs font-bold text-brand-600 dark:text-brand-300">{tr(`پایهٔ ${chapter.grade}`, `Grade ${chapter.grade}`)} · {trackLabel}</span>
                   </div>
                   <h3 className="mt-4 text-lg font-black leading-8">{title}</h3>
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-brand-500/5 p-2.5">
+                    <label htmlFor={statusId} className="text-xs font-bold">{tr("وضعیت مرور", "Review status")}</label>
+                    <select id={statusId} value={status} onChange={(event) => setChapterStatus(chapter.id, event.target.value as ProgressFilter)} aria-label={tr(`وضعیت مطالعهٔ ${title}`, `Study status for ${title}`)} className="min-h-10 max-w-full rounded-lg border bg-transparent px-2 text-xs font-bold hairline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
+                      <option value="not-started">{tr("شروع‌نشده", "Not started")}</option>
+                      <option value="in-progress">{tr("در حال مطالعه", "In progress")}</option>
+                      <option value="reviewed">{tr("مرورشده", "Reviewed")}</option>
+                    </select>
+                  </div>
                   <details className="group mt-3 border-t pt-3 hairline">
                     <summary aria-controls={topicId} className="flex cursor-pointer list-none items-center justify-between gap-3 py-1 text-sm font-bold marker:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
                       <span>{tr("ریزموضوع‌ها", "Topics")} · {fa(scope.length, 0)}</span>

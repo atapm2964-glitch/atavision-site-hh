@@ -21,6 +21,7 @@ import type { LucideIcon } from "lucide-react";
 import { curriculum } from "../curriculum";
 import { isEnglish, tr } from "../utils/i18n";
 import { gradePath, labPath, pathFor } from "../routing";
+import { normalizeSearch } from "../utils/search.mjs";
 
 type SearchResult = {
   id: string;
@@ -32,14 +33,6 @@ type SearchResult = {
   labTab?: string;
   chapterQuery?: string;
 };
-
-const normalize = (value: string) => value
-  .normalize("NFKC")
-  .replace(/[يى]/g, "ی")
-  .replace(/ك/g, "ک")
-  .replace(/[\u064B-\u065F\u0670]/g, "")
-  .toLocaleLowerCase()
-  .trim();
 
 const labResults: SearchResult[] = [
   { id: "density", title: tr("مدل چگالی", "Density model"), detail: tr("جرم، حجم و شناوری", "Mass, volume, and buoyancy"), href: labPath("density"), terms: "density rho mass volume چگالی جرم حجم شناوری", icon: Scale, labTab: "density" },
@@ -67,18 +60,19 @@ const sectionResults: SearchResult[] = [
 ];
 
 const chapterResults: SearchResult[] = curriculum.map((chapter) => {
-  const track = chapter.track === "science"
-    ? tr("علوم تجربی", "Science")
-    : tr("ریاضی‌فیزیک", "mathematics");
+  const trackFa = chapter.track === "science" ? "علوم تجربی" : "ریاضی‌فیزیک";
+  const trackEn = chapter.track === "science" ? "Science" : "Mathematics";
+  const track = isEnglish() ? trackEn : trackFa;
+  const gradeFa = chapter.grade === 10 ? "دهم" : chapter.grade === 11 ? "یازدهم" : "دوازدهم";
   const title = isEnglish() ? chapter.titleEn : chapter.titleFa;
-  const topics = (isEnglish() ? chapter.scopeEn : chapter.scopeFa).join(" ");
+  const allSearchTerms = [chapter.titleFa, chapter.titleEn, ...chapter.scopeFa, ...chapter.scopeEn, trackFa, trackEn, gradeFa, `پایهٔ ${chapter.grade}`, `Grade ${chapter.grade}`, chapter.grade].join(" ");
   return {
     id: `chapter-${chapter.id}`,
     title,
     detail: `${tr("پایهٔ", "Grade ")} ${chapter.grade} · ${track}`,
     href: `${gradePath(chapter.grade)}#${chapter.id}`,
     chapterQuery: title,
-    terms: `${title} ${topics} ${chapter.grade} ${track}`,
+    terms: `${allSearchTerms} ${chapter.grade} ${track}`,
     icon: BookOpen,
   };
 });
@@ -101,7 +95,7 @@ export default function CommandSearch({ open, onOpenChange, singlePage = false }
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
-  const normalizedQuery = normalize(query);
+  const normalizedQuery = normalizeSearch(query);
   const pageResults = useMemo(() => singlePage
     ? results.map((item) => ({
       ...item,
@@ -110,7 +104,7 @@ export default function CommandSearch({ open, onOpenChange, singlePage = false }
     : results, [singlePage]);
   const filtered = useMemo(() => {
     if (!normalizedQuery) return pageResults.slice(0, 8);
-    return pageResults.filter((item) => normalize(`${item.title} ${item.detail} ${item.terms}`).includes(normalizedQuery)).slice(0, 10);
+    return pageResults.filter((item) => normalizeSearch(`${item.title} ${item.detail} ${item.terms}`).includes(normalizedQuery)).slice(0, 10);
   }, [normalizedQuery, pageResults]);
 
   useEffect(() => {
