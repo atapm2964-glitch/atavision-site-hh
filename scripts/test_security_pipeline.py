@@ -169,24 +169,20 @@ tr("سرعت پویانمایی", "Animation speed");
         with self.assertRaisesRegex(ValueError, "playback-speed"):
             validate_smooth_motion(ui, app, css, lab.replace(" * speed", ""))
 
-    def test_theme_cycle_exposes_system_light_and_dark_accessibly(self):
+    def test_saved_and_system_theme_preferences_work_without_a_fixed_header(self):
         app = '''export type ThemeMode = "system" | "light" | "dark";
-themeMode === "system" ? "light" : themeMode === "light" ? "dark" : "system"
-window.localStorage.setItem("theme", next)
+window.localStorage.getItem("theme")
+window.matchMedia?.("(prefers-color-scheme: dark)")
 setSystemDark(event.matches)
 event.key !== "theme"'''
-        header = '''aria-label={themeAction}
-Current theme: System. Activate to switch to Light
-Current theme: Light. Activate to switch to Dark
-Current theme: Dark. Activate to switch to System
-<Monitor className=
-<Moon className=
-<Sun className='''
+        header = "No fixed header or progress strip is rendered."
         validate_theme_modes(app, header)
-        with self.assertRaisesRegex(ValueError, "system, light, and dark"):
-            validate_theme_modes(app.replace('"system"', '"dark"'), header)
-        with self.assertRaisesRegex(ValueError, "bilingual header"):
-            validate_theme_modes(app, header.replace("Current theme: System. Activate to switch to Light", "Theme"))
+        with self.assertRaisesRegex(ValueError, "Saved and system theme preferences"):
+            validate_theme_modes(app.replace('window.localStorage.getItem("theme")', ""), header)
+        with self.assertRaisesRegex(ValueError, "fixed navigation panel"):
+            validate_theme_modes(app + "<Header ", header)
+        with self.assertRaisesRegex(ValueError, "scroll-progress strip"):
+            validate_theme_modes(app, header + " h-[3px]")
 
     def test_shared_visual_tokens_drive_components_and_browser_chrome(self):
         css = (
@@ -620,6 +616,22 @@ Current theme: Dark. Activate to switch to System
         mobile = css.split("/* Mobile viewport guards are kept separate", 1)[-1]
         self.assertIn("--mobile-page-gutter: 0.75rem;", mobile)
         self.assertNotRegex(restored, r"\.philosophy-hero-section > div\s*\{[^}]*padding-inline")
+
+    def test_fixed_header_and_scroll_progress_strip_are_removed_from_all_apps(self):
+        app = (ROOT / "web-source/src/App.tsx").read_text(encoding="utf-8")
+        legacy_app = (ROOT / "web-source/src/LegacyApp.tsx").read_text(encoding="utf-8")
+        header = (ROOT / "web-source/src/components/Header.tsx").read_text(encoding="utf-8")
+        legacy_header = (ROOT / "web-source/src/components/LegacyHeader.tsx").read_text(encoding="utf-8")
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        self.assertNotIn("components/Header", app)
+        self.assertNotIn("components/LegacyHeader", legacy_app)
+        self.assertNotIn("<Header ", app + legacy_app)
+        for source in (header, legacy_header):
+            self.assertNotIn("h-[3px]", source)
+            self.assertNotIn("useScroll", source)
+            self.assertNotIn("scrollYProgress", source)
+        self.assertIn("html { scroll-padding-top: 1rem; }", css)
+        self.assertIn(".philosophy-hero-section { padding-block-start: 2rem; }", css)
 
     def test_desktop_navigation_is_centered_independently_of_rtl_side_controls(self):
         header = (ROOT / "web-source/src/components/LegacyHeader.tsx").read_text(encoding="utf-8")

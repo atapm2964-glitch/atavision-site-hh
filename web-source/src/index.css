@@ -3458,3 +3458,11 @@ input[type="range"]::-moz-range-thumb {
     padding-inline: 0;
   }
 }
+
+/* The fixed header and scroll-progress strip are removed; reclaim their reserved offsets. */
+html { scroll-padding-top: 1rem; }
+.philosophy-hero-section { padding-block-start: 2rem; }
+.study-path-section,
+.formula-library-section,
+#lab-simulations,
+.multipage-chapter-card { scroll-margin-top: 1rem; }

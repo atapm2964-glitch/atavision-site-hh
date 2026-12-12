@@ -1,4 +1,4 @@
-import { AnimatePresence, m as mComponent, useScroll, useSpring } from "motion/react";
+import { AnimatePresence, m as mComponent } from "motion/react";
 import { ChevronDown, Menu, Monitor, Moon, Search, Sun, X } from "lucide-react";
 import { HeritageMark } from "./Heritage";
 import { useEffect, useRef, useState } from "react";
@@ -44,8 +44,6 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 24, restDelta: 0.001 });
   const english = isEnglish();
   const current = pageKeyForPath();
   const languageHref = pathFor(current ?? "home", !english);
@@ -99,7 +97,6 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
         </nav>
       </div>
     </div>
-    <mComponent.div style={{ scaleX, transformOrigin: english ? "0% 50%" : "100% 50%" }} className={cn("pointer-events-none fixed inset-x-0 top-0 h-[3px] from-brand-500 via-accent-400 to-accent-glow", english ? "bg-gradient-to-r" : "bg-gradient-to-l")} />
     <CommandSearch open={searchOpen} onOpenChange={setSearchOpen} />
   </header>;
 }
