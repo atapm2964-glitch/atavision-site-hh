@@ -1,0 +1,128 @@
+"""Structural regression checks for the generated static multi-page site."""
+import html
+import json
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "web-source"
+OUTPUT = ROOT / "platform-dist"
+
+
+def localized_path(route, language):
+    path = route["path"]
+    return ("/en" + path if path != "/" else "/en/") if language == "en" else path
+
+
+class MultiPageArchitectureTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.routes = json.loads((SOURCE / "src/site-routes.json").read_text(encoding="utf-8"))
+
+    def test_required_independent_routes_have_unique_localized_metadata(self):
+        expected = {"home", "physics", "grade-10", "grade-11", "grade-12", "laboratory", "exams", "formulas", "resources", "about", "contact"}
+        self.assertEqual({route["key"] for route in self.routes}, expected)
+        for language in ("fa", "en"):
+            titles = [route["title"][language] for route in self.routes]
+            descriptions = [route["description"][language] for route in self.routes]
+            self.assertEqual(len(titles), len(set(titles)))
+            self.assertEqual(len(descriptions), len(set(descriptions)))
+            self.assertTrue(all(title.strip() and description.strip() for title, description in zip(titles, descriptions)))
+
+    def test_generated_route_documents_are_directly_addressable_and_distinct(self):
+        if not OUTPUT.exists():
+            self.skipTest("Run npm run build:platform before route-output checks")
+        for route in self.routes:
+            for language in ("fa", "en"):
+                web_path = localized_path(route, language)
+                relative = web_path.lstrip("/")
+                html_path = OUTPUT / relative / "index.html" if relative else OUTPUT / "index.html"
+                document = html_path.read_text(encoding="utf-8")
+                self.assertIn(f'<title>{html.escape(route["title"][language])}</title>', document)
+                self.assertIn(f'<link rel="canonical" href="https://atavision.ir{web_path}" />', document)
+                expected_fa = f'https://atavision.ir{localized_path(route, "fa")}'
+                expected_en = f'https://atavision.ir{localized_path(route, "en")}'
+                self.assertIn(f'<link rel="alternate" hreflang="fa-IR" href="{expected_fa}" />', document)
+                self.assertIn(f'<link rel="alternate" hreflang="en" href="{expected_en}" />', document)
+                self.assertIn(f'<link rel="alternate" hreflang="x-default" href="{expected_fa}" />', document)
+                self.assertIn("name=\"description\"", document)
+                self.assertIn(f'<html lang="{language}" dir="{"ltr" if language == "en" else "rtl"}"', document)
+                self.assertRegex(document, r'<script[^>]+src="/assets/[^\"]+\.js"')
+                self.assertIn("application/ld+json", document)
+        self.assertTrue((OUTPUT / "physics/grade-10/index.html").is_file())
+        self.assertTrue((OUTPUT / "laboratory/index.html").is_file())
+        self.assertTrue((OUTPUT / "en/physics/grade-12/index.html").is_file())
+
+    def test_local_bundles_and_seo_files_exist(self):
+        self.assertTrue((ROOT / "platform-dist/CNAME").is_file())
+        self.assertEqual((ROOT / "platform-dist/CNAME").read_text(encoding="utf-8").strip(), "atavision.ir")
+        self.assertTrue((ROOT / "platform-dist/.nojekyll").is_file())
+
+        if not OUTPUT.exists():
+            self.skipTest("Run npm run build:platform before route-output checks")
+        html = (OUTPUT / "index.html").read_text(encoding="utf-8")
+        for url in re.findall(r'(?:src|href)="(/assets/[^\"]+)"', html):
+            self.assertTrue((OUTPUT / url.lstrip("/")).is_file(), url)
+        sitemap = (OUTPUT / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertEqual(sitemap.count("<loc>"), len(self.routes) * 2)
+        self.assertIn("hreflang=\"fa-IR\"", sitemap)
+        self.assertIn("hreflang=\"en\"", sitemap)
+        self.assertIn("Sitemap: https://atavision.ir/sitemap.xml", (OUTPUT / "robots.txt").read_text())
+        not_found = (OUTPUT / "404.html").read_text(encoding="utf-8")
+        self.assertIn('<title>صفحه پیدا نشد | عطاویژن</title>', not_found)
+        self.assertIn('name="robots" content="noindex,follow"', not_found)
+        self.assertNotRegex(not_found, r'<link[^>]+rel="(?:canonical|alternate)"')
+
+    def test_curriculum_map_uses_existing_edition_outline_and_supported_lab_ids(self):
+        source = (SOURCE / "src/curriculum.ts").read_text(encoding="utf-8")
+        self.assertIn("official 88.0.0.13 offline edition", source)
+        self.assertIn('id:"e10c1"', source)
+        self.assertIn('id:"g10c5"', source)
+        self.assertIn('id:"e11c3"', source)
+        self.assertIn('id:"g12c6"', source)
+        self.assertEqual(len(re.findall(r'\{ id:"(?:e|g)(?:10|11|12)c\d+"', source)), 26)
+        valid_models = {"density", "converter", "newton", "projectile", "pendulum", "wave", "optics", "coulomb", "ohm"}
+        referenced = set(re.findall(r'experiments:\[([^\]]*)\]', source))
+        self.assertTrue(referenced)
+        for group in referenced:
+            for model in re.findall(r'"([a-z]+)"', group):
+                self.assertIn(model, valid_models)
+
+    def test_visible_feature_copy_matches_current_web_capabilities(self):
+        features = (SOURCE / "src/components/Features.tsx").read_text(encoding="utf-8")
+        hero = (SOURCE / "src/components/Hero.tsx").read_text(encoding="utf-8")
+        search = (SOURCE / "src/components/CommandSearch.tsx").read_text(encoding="utf-8")
+        self.assertIn("chapter-specific quizzes are not offered", features)
+        self.assertIn("study check-ins stay in that browser", features)
+        self.assertNotIn("JSON backup", features)
+        self.assertNotIn("Practice complete", hero)
+        self.assertNotIn("F = 24 N", hero)
+        self.assertIn("120 g / 150 cm³", hero)
+        self.assertIn("ρ = m / V", hero)
+        self.assertIn("curriculum.map", search)
+        self.assertNotIn('id: "faq"', search)
+
+    def test_formula_and_model_copy_discloses_scientific_conditions(self):
+        formulas = (SOURCE / "src/formula-notes.ts").read_text(encoding="utf-8")
+        lab = (SOURCE / "src/components/Lab.tsx").read_text(encoding="utf-8")
+        data = (SOURCE / "src/data.ts").read_text(encoding="utf-8")
+        self.assertIn("K = ½ m v²", data)
+        self.assertIn("ΣF = m · a", data)
+        self.assertIn("p = F⊥ / A", data)
+        self.assertIn("For two point charges in vacuum", formulas)
+        self.assertIn("g = 9.81 m/s²", lab)
+        self.assertIn("Positions are normalized for display", lab)
+        self.assertIn("reference water density of 1 g/cm³", lab)
+
+    def test_contact_is_honest_and_offline_archive_contract_stays_separate(self):
+        pages = (SOURCE / "src/pages/Pages.tsx").read_text(encoding="utf-8")
+        self.assertIn("No public contact channel is listed", pages)
+        self.assertNotIn("mailto:", pages)
+        self.assertNotIn("tel:", pages)
+        self.assertIn("KaTeX", pages)
+        self.assertIn("not inside that archive", (ROOT / "MULTIPAGE-ARCHITECTURE.md").read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()

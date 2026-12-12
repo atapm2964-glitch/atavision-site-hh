@@ -1,4 +1,4 @@
-name: Build and validate AtaVision source
+name: Build and validate AtaVision single-page release
 
 on:
   pull_request:
@@ -12,12 +12,12 @@ permissions:
 
 jobs:
   validate:
-    name: Build reference design and validate Pages output
+    name: Build and validate published HTML and platform routes
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Node.js for inline-script syntax checks
+      - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
@@ -28,20 +28,21 @@ jobs:
         run: |
           npm ci --ignore-scripts
           npm audit --audit-level=low
-      - name: Type-check and build source website
+      - name: Type-check and build single-page and route targets
         working-directory: web-source
         run: |
           npx tsc --noEmit
           npm run build
+          npm run build:platform
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - name: Finalize static page with restrictive CSP
+      - name: Finalize the committed Persian and English single-page files
         run: |
           python3 scripts/finalize_site.py
           git diff --exit-code -- index.html en/index.html site-release.json professor-vision-3d.webp
-      - name: Verify published files, security pipeline and inline JavaScript
+      - name: Verify published files, route output, security pipeline and inline JavaScript
         run: |
           before="$(sha256sum AtaVision-88.0.0.13-Offline-Release.zip index.html en/index.html site-release.json | sha256sum | cut -d ' ' -f 1)"
           python3 -B -m unittest discover -s scripts -p 'test_*.py'

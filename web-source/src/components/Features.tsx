@@ -1,6 +1,6 @@
 import { m as mComponent } from "motion/react";
 import { useReducedMotion } from "motion/react";
-import { ClipboardCheck, DatabaseBackup, FlaskConical, Image as ImageIcon, Moon, Sun, WifiOff, BookOpen } from "lucide-react";
+import { ClipboardCheck, CheckCircle2, FlaskConical, Image as ImageIcon, Moon, Sun, WifiOff, BookOpen } from "lucide-react";
 import { Container, Counter, Reveal, SectionHeading, Spot } from "./ui";
 import { cn } from "../utils/cn";
 import { tr } from "../utils/i18n";
@@ -55,17 +55,19 @@ function MiniWave() {
   );
 }
 
-export default function Features() {
+export default function Features({ edition = "web" }: { edition?: "web" | "single-file" }) {
   return (
     <Container id="features">
       <SectionHeading
         eyebrow={tr("امکانات برنامه", "INSIDE THE APPLICATION")}
         title={
           <>
-            {tr("هرچه برای مرور فیزیک لازم داری، ", "Everything you need to study physics, ")}<span className="gradient-text">{tr("در یک برنامه", "in one app")}</span>
+            {tr("ابزارهایی برای مرور فیزیک، ", "Tools for reviewing physics, ")}<span className="gradient-text">{edition === "web" ? tr("در نسخهٔ وب", "in the web edition") : tr("در نسخهٔ تک‌فایلی", "in the single-file build")}</span>
           </>
         }
-        desc={tr("برنامه شامل فصل‌ها، تمرین‌ها، آزمون‌ها و ابزار مطالعه است. داده‌های برنامه روی دستگاه ذخیره می‌شوند.", "Explore chapters, practice, quizzes, and study tools. Your app data stays on your device.")}
+        desc={edition === "web"
+          ? tr("نقشهٔ فصل‌ها، مدل‌های آزمایشگاه و یک آزمون عمومی در نسخهٔ وب در دسترس‌اند. اگر ذخیره‌سازی مرورگر فعال باشد، گام‌های مطالعه فقط در همان مرورگر می‌مانند.", "The web edition provides chapter maps, laboratory models, and one general quiz. When browser storage is available, study check-ins stay in that browser.")
+          : tr("این ساخت تک‌فایلی، کد و دارایی‌های محلی برنامه را در یک HTML می‌گنجاند؛ دریافت ZIP و بازکردن پیوندهای بیرونی به اینترنت نیاز دارد.", "This single-file build embeds the app code and local assets in one HTML document. Downloading the ZIP and opening external links require internet access.")}
       />
 
       <div className="grid auto-rows-[minmax(190px,auto)] gap-4 md:grid-cols-6">
@@ -76,7 +78,7 @@ export default function Features() {
             </IconBox>
             <h3 className="mt-5 text-xl font-black">{tr("مدل‌های تعاملی", "Interactive models")}</h3>
             <p className="muted mt-2 max-w-md text-sm leading-8">
-              {tr("جرم، حجم، بار، فاصله و شتاب را تغییر بده و اثرش را همان لحظه روی نمودار و مدل ببین؛ نه فقط فرمول، بلکه شهود.", "Adjust mass, volume, charge, distance, and acceleration; see how each change affects the model and graph in real time.")}
+              {tr("در مدل‌های مربوط، جرم، حجم، بار یا شتاب را تغییر بده و نتیجهٔ عددی و نمایش همان مدل را ببین.", "Change mass, volume, charge, or acceleration in the relevant models and inspect each model's calculated result and visualization.")}
             </p>
             <MiniWave />
           </Spot>
@@ -89,10 +91,10 @@ export default function Features() {
             </IconBox>
             <div className="mt-6">
               <div className="gradient-text text-6xl font-black leading-none">
-                <Counter to={26} />
+                <Counter to={edition === "web" ? 26 : 11} />
               </div>
-              <div className="mt-2 font-bold">{tr("فصل آموزشی", "chapters")}</div>
-              <div className="muted mt-1 text-xs leading-6">{tr("۱۱ فصل علوم تجربی و ۱۵ فصل ریاضی‌فیزیک", "11 experimental-science and 15 mathematics-track chapters")}</div>
+              <div className="mt-2 font-bold">{edition === "web" ? tr("عنوان فصل در نقشه", "chapter entries in the map") : tr("فعالیت در آزمایشگاه", "activities in the lab")}</div>
+              <div className="muted mt-1 text-xs leading-6">{edition === "web" ? tr("شمارِ عنوان‌های نقشهٔ فصلِ دو رشته", "Chapter-map entries across both study tracks") : tr("شامل آزمون کوتاه و نمایش تقارن هندسی", "Including a short quiz and geometric-symmetry demo")}</div>
             </div>
           </Spot>
         </Reveal>
@@ -102,8 +104,8 @@ export default function Features() {
             <IconBox>
               <ClipboardCheck className="h-6 w-6" />
             </IconBox>
-            <h3 className="mt-5 text-lg font-black">{tr("تمرین و آزمون", "Practice and quizzes")}</h3>
-            <p className="muted mt-2 text-sm leading-8">{tr("پس از مرور هر فصل، خودت را بسنج.", "Check your understanding after each chapter.")}</p>
+            <h3 className="mt-5 text-lg font-black">{tr("آزمون عمومی کوتاه", "Short general quiz")}</h3>
+            <p className="muted mt-2 text-sm leading-8">{tr("یک آزمون عمومی چهارپرسشی با توضیح پاسخ‌ها در دسترس است؛ آزمون فصل‌به‌فصل ارائه نمی‌شود.", "One general four-question quiz with answer explanations is available; chapter-specific quizzes are not offered.")}</p>
           </Spot>
         </Reveal>
 
@@ -112,18 +114,20 @@ export default function Features() {
             <IconBox>
               <WifiOff className="h-6 w-6" />
             </IconBox>
-            <h3 className="mt-5 text-lg font-black">{tr("اجرای آفلاین", "Offline access")}</h3>
-            <p className="muted mt-2 text-sm leading-8">{tr("بخش‌های آموزشی پس از دریافت فایل‌های لازم، بدون اینترنت اجرا می‌شوند.", "The learning experience works offline after the required files are downloaded.")}</p>
+            <h3 className="mt-5 text-lg font-black">{edition === "web" ? tr("بستهٔ آفلاین", "Offline package") : tr("پیوندهای بیرونی", "External links")}</h3>
+            <p className="muted mt-2 text-sm leading-8">{edition === "web"
+              ? tr("فایل HTML مستقلِ بستهٔ رسمی پس از دریافت بدون اینترنت باز می‌شود؛ مسیرهای تازهٔ وب برای اجرا به میزبانی نیاز دارند.", "The official standalone HTML opens offline after download. The new web routes require a hosted site to run.")
+              : tr("این فایل HTML را می‌توان پس از دریافت بدون اینترنت باز کرد؛ دریافت ZIP، Google Drive و درگاه کتاب‌های درسی به اتصال نیاز دارند.", "This HTML file can be opened offline after download. The ZIP, Google Drive, and textbook portal links require a connection.")}</p>
           </Spot>
         </Reveal>
 
         <Reveal delay={0.12} className="md:col-span-2">
           <Spot className="h-full rounded-3xl p-7">
             <IconBox>
-              <DatabaseBackup className="h-6 w-6" />
+              <CheckCircle2 className="h-6 w-6" />
             </IconBox>
-            <h3 className="mt-5 text-lg font-black">{tr("پشتیبان JSON", "JSON backup")}</h3>
-            <p className="muted mt-2 text-sm leading-8">{tr("داده‌هایت را به‌سادگی بین دستگاه‌ها منتقل کن.", "Move your saved data between devices with a simple export.")}</p>
+            <h3 className="mt-5 text-lg font-black">{tr("ثبت گام‌های مطالعه", "Study check-ins")}</h3>
+            <p className="muted mt-2 text-sm leading-8">{tr("سه گام روزانه را علامت بزن؛ با دسترسی به ذخیره‌سازی مرورگر، سابقهٔ تا ۹۰ روز نگه داشته می‌شود.", "Check off three daily goals; up to 90 days of history is retained when browser storage is available.")}</p>
           </Spot>
         </Reveal>
 
@@ -134,14 +138,16 @@ export default function Features() {
             </IconBox>
             <div>
               <div className="flex items-baseline gap-2">
-                <span className="gradient-text text-4xl font-black">
-                  <Counter to={88} />
-                </span>
-                  <span className="font-bold">{tr("پیش‌نمایش تصویری", "image previews")}</span>
-              </div>
-              <p className="muted mt-1 text-sm leading-7">
-                {tr("۸۸ تصویر WebP با ابعاد ", "88 WebP images at ")}<span dir="ltr" className="font-mono">{tr("۹۶۰ × ۶۰۰", "960 × 600")}</span>{tr(". نسخهٔ اصلی ۱۶K در بسته نیست.", ". Full-resolution 16K originals are not included.")}
-              </p>
+                  <span className="gradient-text text-4xl font-black">
+                    <Counter to={88} />
+                  </span>
+                  <span className="font-bold">{tr("پیش‌نمایش در ZIP رسمی", "previews in the official ZIP")}</span>
+                </div>
+                <p className="muted mt-1 text-sm leading-7">
+                  {edition === "web"
+                    ? <>{tr("این بسته ۸۸ تصویر WebP با ابعاد ", "The ZIP contains 88 WebP images at ")}<span dir="ltr" className="font-mono">{tr("۹۶۰ × ۶۰۰", "960 × 600")}</span>{tr(" دارد؛ نسخه‌های اصلی ۱۶K در ZIP نیستند.", "; full-resolution 16K originals are not in that ZIP.")}</>
+                    : tr("بستهٔ ZIP رسمی این ۸۸ پیش‌نمایش را دارد؛ این ساخت تک‌فایلی، مجموعهٔ پیش‌نمایش‌ها را در خود ندارد.", "The official ZIP contains these 88 previews; this single-file build does not include the preview set.")}
+                </p>
             </div>
           </Spot>
         </Reveal>
@@ -150,7 +156,7 @@ export default function Features() {
           <Spot className="flex h-full items-center justify-between gap-5 rounded-3xl p-7">
             <div>
               <h3 className="text-lg font-black">{tr("تم روشن و تیره", "Light and dark themes")}</h3>
-              <p className="muted mt-2 text-sm leading-7">{tr("میان کرم و زیتونی روشن، یا مشکی و سبز جنگلی انتخاب کن.", "Choose warm cream and olive, or absolute black and forest green.")}</p>
+              <p className="muted mt-2 text-sm leading-7">{tr("میان زمینهٔ کرم و زیتونی، یا زمینهٔ نزدیک به مشکی با سبز انتخاب کن.", "Choose a cream-and-olive theme or a near-black theme with green accents.")}</p>
             </div>
             <div className="flex shrink-0 gap-2">
               {[Sun, Moon].map((I, i) => (

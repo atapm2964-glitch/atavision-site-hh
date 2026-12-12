@@ -3,14 +3,15 @@ import { Container, Reveal, SectionHeading, Spot } from "./ui";
 import { faDigits } from "../data";
 import { cn } from "../utils/cn";
 import { isEnglish, tr } from "../utils/i18n";
+import { gradePath, pathFor } from "../routing";
 
 const steps = [
   {
     number: "01",
     icon: BookOpenCheck,
     title: tr("فصل مناسب را پیدا کن", "Find your chapter"),
-    description: tr("رشته‌ات را انتخاب کن و نمونه‌فصل‌های پایهٔ دهم تا دوازدهم را مرور کن.", "Choose your study track and browse sample topics from grades 10–12."),
-    href: "#chapters",
+    description: tr("پایه و رشته‌ات را انتخاب کن و نقشهٔ فصل‌های دهم تا دوازدهم را ببین.", "Choose a grade and study track to browse the chapter maps for grades 10–12."),
+    href: gradePath(10),
     action: tr("دیدن فصل‌ها", "Browse chapters"),
   },
   {
@@ -18,7 +19,7 @@ const steps = [
     icon: FlaskConical,
     title: tr("فرمول را تجربه کن", "Explore the models"),
     description: tr("کمیت‌ها را تغییر بده، نمودار را ببین و نتیجه را با رابطهٔ فیزیکی مقایسه کن.", "Adjust the variables, watch the model respond, and connect the result to its formula."),
-    href: "#lab",
+    href: pathFor("laboratory"),
     action: tr("رفتن به آزمایشگاه", "Open the lab"),
   },
   {
@@ -26,7 +27,7 @@ const steps = [
     icon: Download,
     title: tr("برای مطالعهٔ آفلاین آماده شو", "Take it offline"),
     description: tr("بستهٔ رسمی را دریافت کن؛ فایل HTML مستقل و پیش‌نمایش‌های همراه پس از دریافت بدون اینترنت باز می‌شوند.", "Download the official package; its standalone HTML app and included previews work offline after download."),
-    href: "#download",
+    href: pathFor("resources"),
     action: tr("مشاهدهٔ نسخه‌ها", "View downloads"),
   },
 ];

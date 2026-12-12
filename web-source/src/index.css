@@ -796,14 +796,6 @@ input[type="range"]::-moz-range-thumb {
 .phone-reading-grid strong { display: block; }
 .phone-reading-grid small { color: color-mix(in srgb, var(--text) 62%, transparent); font-size: 0.55rem; }
 .phone-reading-grid strong { margin-top: 0.15rem; color: var(--color-accent-400); font-size: 0.78rem; }
-.phone-progress-lines { display: grid; gap: 0.45rem; margin-top: 0.8rem; }
-.phone-progress-lines i {
-  display: block;
-  height: 5px;
-  border-radius: 99px;
-  background: linear-gradient(90deg, var(--bg-2) 62%, color-mix(in srgb, var(--muted) 12%, transparent) 62%);
-}
-.phone-progress-lines i + i { background: linear-gradient(90deg, var(--color-accent-400) 38%, color-mix(in srgb, var(--muted) 12%, transparent) 38%); }
 .phone-bottom-nav {
   display: flex;
   justify-content: space-around;
@@ -837,7 +829,6 @@ input[type="range"]::-moz-range-thumb {
 .phone-float-chip b { color: var(--color-accent-400); }
 .phone-chip-formula { top: 20%; right: -4%; }
 .phone-chip-offline { bottom: 22%; left: -4%; }
-.phone-chip-practice { right: -4%; bottom: 5%; }
 .philosophy-equation {
   position: absolute;
   z-index: 3;
@@ -981,7 +972,6 @@ input[type="range"]::-moz-range-thumb {
   .phone-water-model { min-height: 75px; }
   .phone-chip-formula { inset-inline-end: -3%; top: 17%; }
   .phone-chip-offline { inset-inline-start: -7%; bottom: 18%; }
-  .phone-chip-practice { inset-inline-end: -5%; bottom: 5%; }
   .philosophy-orbit { width: 88%; height: 64%; }
   .philosophy-orbit-two { width: 67%; height: 90%; }
   .equation-one { inset-inline-start: 7%; }
@@ -1850,8 +1840,6 @@ body::before {
 .focus-clock-progress { stroke: var(--color-accent-400); }
 .phone-waterline { background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent-400) 32%, transparent), color-mix(in srgb, var(--color-brand-500) 40%, transparent)); }
 .phone-sample { background: linear-gradient(145deg, var(--color-brand-500), var(--bg-2)); }
-.phone-progress-lines i { background: linear-gradient(90deg, var(--color-brand-500) 62%, rgba(255, 255, 255, 0.12) 62%); }
-.phone-progress-lines i + i { background: linear-gradient(90deg, var(--color-accent-400) 38%, rgba(255, 255, 255, 0.12) 38%); }
 
 /* Footer closes the composition with a clean hairline and low-key wordmark. */
 .site-footer {
@@ -1881,7 +1869,7 @@ body::before {
   .philosophy-hero-copy { padding: 1.8rem 1.25rem 2rem; }
   .philosophy-title { font-size: clamp(2.7rem, 11vw, 4rem); }
   .phone-float-chip { padding: 0.45rem 0.58rem; font-size: 0.62rem; }
-  .phone-chip-formula, .phone-chip-practice { right: -2%; }
+  .phone-chip-formula { right: -2%; }
   .phone-chip-offline { left: -2%; }
   .section-heading { margin-block-end: 2.3rem; }
   .card, .study-path-card { -webkit-backdrop-filter: blur(10px) saturate(1.12); backdrop-filter: blur(10px) saturate(1.12); }
@@ -2093,8 +2081,6 @@ input[type="range"]::-moz-range-thumb {
 .phone-reading-grid small { color: var(--muted); }
 .phone-reading-grid strong, .phone-bottom-nav b, .phone-float-chip b { color: var(--color-accent-600); }
 .dark .phone-reading-grid strong, .dark .phone-bottom-nav b, .dark .phone-float-chip b { color: var(--dark-primary-hover); }
-.phone-progress-lines i { background: linear-gradient(90deg, var(--color-brand-500) 62%, var(--border) 62%); }
-.phone-progress-lines i + i { background: linear-gradient(90deg, var(--color-accent-500) 38%, var(--border) 38%); }
 .phone-float-chip {
   color: var(--text);
   border-color: var(--glass-edge);
@@ -2133,7 +2119,7 @@ input[type="range"]::-moz-range-thumb {
 .dark .formula-copy:hover, .dark .formula-lab-link:hover { color: var(--dark-primary-hover); }
 .focus-clock-track { stroke: var(--divider); }
 .focus-clock-progress { stroke: var(--color-brand-500); }
-.phone-progress-lines, .focus-clock { color: var(--text); }
+.focus-clock { color: var(--text); }
 
 /* Status colors are role-based; meaning is also communicated with labels/icons, never color alone. */
 .status-success { color: var(--success); }
@@ -2165,7 +2151,7 @@ input[type="range"]::-moz-range-thumb {
   .philosophy-hero-copy { padding: 1.8rem 1.25rem 2rem; }
   .philosophy-title { font-size: clamp(2.7rem, 11vw, 4rem); }
   .phone-float-chip { padding: 0.45rem 0.58rem; font-size: 0.62rem; }
-  .phone-chip-formula, .phone-chip-practice { right: -2%; }
+  .phone-chip-formula { right: -2%; }
   .phone-chip-offline { left: -2%; }
   .section-heading { margin-block-end: 2.3rem; }
 }
@@ -2979,8 +2965,7 @@ button:disabled, input:disabled, select:disabled, textarea:disabled,
     white-space: normal;
   }
 
-  .phone-chip-formula,
-  .phone-chip-practice {
+  .phone-chip-formula {
     right: 0;
   }
 
@@ -3004,5 +2989,41 @@ button:disabled, input:disabled, select:disabled, textarea:disabled,
 
   .philosophy-phone-shell {
     width: 6rem;
+  }
+}
+
+/* Fit short landscape screens and keep frequent mobile controls comfortably tappable. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .philosophy-hero-section { padding-block-start: 5rem; }
+  .philosophy-art { height: clamp(220px, 60vh, 330px); min-height: 220px; }
+  .philosophy-hero-copy { padding-block: 1.2rem 1.5rem; }
+}
+
+@media (pointer: coarse) and (max-width: 640px) {
+  .philosophy-header-panel > div:first-child > div:last-child > button {
+    width: 2.75rem;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    min-height: 2.75rem;
+  }
+
+  .philosophy-header-panel > div:first-child > div:last-child > a:first-child {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  input[type="range"] {
+    height: 2.75rem;
+    background-size: 100% 6px;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .lab-tablist button,
+  .formula-filter,
+  .focus-timer button {
+    min-height: 2.75rem;
   }
 }

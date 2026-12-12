@@ -4,13 +4,14 @@ import { Container, Reveal, SectionHeading } from "./ui";
 import { fa, faDigits } from "../data";
 import { cn } from "../utils/cn";
 import { isEnglish, tr } from "../utils/i18n";
+import { labPath, pathFor } from "../routing";
 
 type DayLog = { date: string; checks: string[] };
 const storageKey = "atavision-study-log-v1";
 const tasks = [
-  { id: "formula", title: tr("یک فرمول را مرور کن", "Review one formula"), href: "#formulas" },
-  { id: "model", title: tr("یک مدل را آزمایش کن", "Explore one model"), href: "#lab" },
-  { id: "practice", title: tr("یک پرسش را حل کن", "Solve one practice question"), href: "#lab" },
+  { id: "formula", title: tr("یک فرمول را مرور کن", "Review one formula"), href: pathFor("formulas") },
+  { id: "model", title: tr("یک مدل را آزمایش کن", "Explore one model"), href: labPath("density") },
+  { id: "practice", title: tr("یک پرسش را حل کن", "Solve one practice question"), href: pathFor("exams") },
 ];
 const localDateKey = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 const focusCountKey = "atavision-focus-count-v1";
@@ -95,8 +96,8 @@ function FocusTimer() {
     <section className="focus-timer card gborder mt-6 grid items-center gap-5 rounded-[1.75rem] p-5 md:grid-cols-[1fr_auto_1fr] md:p-7" aria-labelledby="focus-timer-title">
       <div>
         <div className="mb-2 flex items-center gap-2 text-brand-600 dark:text-accent-300"><Target aria-hidden="true" className="h-5 w-5" /><span className="text-xs font-extrabold tracking-wide">{tr("تمرکز آفلاین", "OFFLINE FOCUS")}</span></div>
-        <h3 id="focus-timer-title" className="text-lg font-black">{tr("یک بازه برای یادگیری عمیق", "Make room for deep learning")}</h3>
-        <p className="muted mt-1 text-sm leading-6">{tr("آفلاین، خصوصی و محلی.", "Offline, private, local.")}</p>
+        <h3 id="focus-timer-title" className="text-lg font-black">{tr("زمان‌سنج تمرکز", "Focus timer")}</h3>
+        <p className="muted mt-1 text-sm leading-6">{tr("پایان زمان‌سنج اعلان یا صدای هشدار نمی‌فرستد.", "The timer does not send notifications or play an alarm when it ends.")}</p>
         <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-accent-500/10 px-3 py-1.5 text-xs font-bold"><Check aria-hidden="true" className="h-3.5 w-3.5" />{fa(completed, 0)} {tr("بازه امروز", "today")}</p>
       </div>
       <div className="focus-clock" role="timer">
@@ -175,7 +176,7 @@ export default function LearningDashboard() {
     <Container id="progress" className="site-container-compact">
       <SectionHeading
         eyebrow={tr("رد پای یادگیری تو", "YOUR LEARNING CHECK-IN")}
-        title={<>{tr("هر روز یک قدم، ", "Small steps, ")}<span className="gradient-text">{tr("پیشرفت واقعی", "real progress")}</span></>}
+        title={<>{tr("هر روز یک قدم، ", "Small steps, ")}<span className="gradient-text">{tr("پیشرفت قابل‌پیگیری", "progress you can track")}</span></>}
         desc={tr("سه کار کوچک برای امروز انتخاب کن؛ برنامه و روزهای پیوسته فقط در همین مرورگر نگه داشته می‌شوند.", "Check off three small study goals. Your plan and streak stay in this browser only.")}
       />
       <Reveal>

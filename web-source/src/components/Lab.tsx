@@ -256,6 +256,7 @@ function Density() {
           <Stat label={tr("در آب", "In water")} value={floats ? tr("شناور", "Floating") : tr("غوطه‌ور", "Sinking")} unit={floats ? "ρ < ρ water" : "ρ ≥ ρ water"} tone="accent" />
         </div>
         <Formula>ρ = m / V = {fa(m, 0)} / {fa(v, 0)} = {fa(rho, 2)}</Formula>
+        <p className="muted text-xs leading-6">{tr("شناوری با مقایسهٔ چگالی نمونه و مقدار مرجع ۱ g/cm³ برای آب سنجیده می‌شود؛ تغییر چگالی آب با دما در نظر گرفته نشده است.", "Floating is judged against a reference water density of 1 g/cm³; temperature-related changes in water density are not modeled.")}</p>
       </div>
       <Stage>
         <div className="relative mx-auto w-full max-w-xs overflow-hidden rounded-b-3xl border-x-4 border-b-4 border-brand-400/40" style={{ height: tankH }}>
@@ -329,6 +330,7 @@ function Coulomb() {
           <Stat label={tr("اندازهٔ نیرو", "Force magnitude")} value={neutral ? fa(0, 0) : fTxt} unit={F >= 1000 ? "kN" : "N"} />
           <Stat label={tr("نوع نیرو", "Force type")} value={neutral ? "—" : attract ? tr("جاذبه", "Attraction") : tr("دافعه", "Repulsion")} unit="F = k|q₁q₂| / r²" tone="accent" />
         </div>
+        <p className="muted text-xs leading-6">{tr("مدل، دو بار نقطه‌ای در خلأ و ثابت کولن k = 8.99×10⁹ N·m²/C² را فرض می‌کند.", "This model assumes two point charges in vacuum and uses k = 8.99×10⁹ N·m²/C².")}</p>
       </div>
       <Stage>
         <svg viewBox="0 0 600 240" className="w-full" role="img" aria-label={tr("نمودار نیروی کولن بین دو بار", "Coulomb force diagram between two charges")}>
@@ -442,12 +444,13 @@ function NewtonVisualization({ mA, aA, mB, aB, fA, fB, max, winner }: {
       <Stage className="space-y-5">
         {!systemReducedMotion && <AnimationControls paused={paused} speed={speed} onPausedChange={setPaused} onSpeedChange={setSpeed} />}
         <div className="text-center">
-          <div className="muted text-sm font-medium">{tr("کدام نیرو بیشتر است؟", "Which force is greater?")}</div>
+          <div className="muted text-sm font-medium">{tr("نیروی خالصِ کدام سامانه بیشتر است؟", "Which system has the greater net force?")}</div>
           <div className="gradient-text mt-1 text-4xl font-black">{winner}</div>
           <div className="muted mt-1 font-mono text-xs" dir="ltr">F = m · a</div>
         </div>
         <NewtonLane name={tr("سامانهٔ A", "System A")} mass={mA} acceleration={aA} force={fA} relativeForce={fA / max} position={pos(aA)} grad="from-brand-600 to-brand-300" />
         <NewtonLane name={tr("سامانهٔ B", "System B")} mass={mB} acceleration={aB} force={fB} relativeForce={fB / max} position={pos(aB)} grad="from-accent-600 to-accent-300" />
+        <p className="muted text-xs leading-6">{tr("هر دو حرکت از سکون و با شتاب ثابت مدل شده‌اند؛ جایگاه روی نوار برای نمایش نرمال‌سازی شده و فاصلهٔ واقعی نیست.", "Both motions start from rest with constant acceleration. Positions are normalized for display and are not to scale.")}</p>
       </Stage>
     </div>
   );
@@ -515,7 +518,7 @@ function Projectile() {
           <Stat label={tr("زمان پرواز", "Flight time")} value={fa(flightTime, 2)} unit="s" />
         </div>
         <Formula>R = v₀² sin(2θ) / g　 ·　 H = v₀² sin²(θ) / 2g</Formula>
-        <p className="muted text-xs leading-6">{tr("مدل ایده‌آل است: مقاومت هوا نادیده گرفته شده و پرتابه در همان ارتفاع آغازین فرود می‌آید.", "Idealized model: air resistance is ignored and the projectile lands at its launch height.")}</p>
+        <p className="muted text-xs leading-6">{tr("مدل ایده‌آل با g = 9.81 m/s² است: مقاومت هوا نادیده گرفته شده و پرتابه در همان ارتفاع آغازین فرود می‌آید.", "Idealized model with g = 9.81 m/s²: air resistance is ignored and the projectile lands at its launch height.")}</p>
       </div>
       <Stage>
         <svg viewBox="0 0 600 250" className="w-full" role="img" aria-label={tr(`مسیر پرتابه با زاویهٔ ${fa(angle, 0)} درجه؛ برد ${fa(range, 1)} متر و بیشینه‌ارتفاع ${fa(peak, 1)} متر`, `Projectile path at ${fa(angle, 0)} degrees; range ${fa(range, 1)} metres and peak height ${fa(peak, 1)} metres`)}>
@@ -832,7 +835,7 @@ function Pendulum() {
           <Stat label={tr("تندی بیشینه", "Maximum speed")} value={fa(maxSpeed, 2)} unit="m/s" tone="accent" />
         </div>
         <Formula>T ≈ 2π√(L / g)　 ·　 vₘₐₓ ≈ θ₀(rad)√(gL)</Formula>
-        <p className="muted text-xs leading-6">{tr("مدل آونگ ساده با زاویهٔ کوچک و بدون اتلاف انرژی است. جرم آونگ دوره را تغییر نمی‌دهد.", "Small-angle ideal model with no energy loss. The bob mass does not change the period.")}</p>
+        <p className="muted text-xs leading-6">{tr("مدل آونگ ساده، زاویهٔ کوچک و نبودِ اتلاف انرژی را فرض می‌کند؛ جرم بر دوره اثر ندارد. شتاب‌های گرانشیِ سیاره‌ها تقریبی و تا دو رقم اعشار گرد شده‌اند.", "The simple-pendulum model assumes a small angle and no energy loss; bob mass does not affect the period. Planetary gravitational accelerations are approximate and rounded to two decimal places.")}</p>
       </div>
       <div ref={stageRef}>
         <AnimationControls paused={paused} speed={speed} onPausedChange={setPaused} onSpeedChange={setSpeed} />
@@ -859,16 +862,16 @@ type QuizQuestion = { prompt: string; options: [string, string, string]; answer:
 const quizQuestions: QuizQuestion[] = isEnglish() ? [
   { prompt: "A 200 g object has a volume of 100 cm³. What is its density?", options: ["0.5 g/cm³", "2 g/cm³", "20 g/cm³"], answer: 1, explanation: "Density = mass ÷ volume = 200 ÷ 100 = 2 g/cm³." },
   { prompt: "A 12 V source is connected across a 6 Ω resistor. What current flows?", options: ["0.5 A", "2 A", "72 A"], answer: 1, explanation: "Ohm's law gives I = V ÷ R = 12 ÷ 6 = 2 A." },
-  { prompt: "If the distance between two point charges doubles, how does the Coulomb force change?", options: ["It doubles", "It becomes half", "It becomes one quarter"], answer: 2, explanation: "Coulomb force follows the inverse-square law: doubling distance makes the force one quarter as large." },
+  { prompt: "For two point charges in vacuum, if their separation doubles while both charges stay fixed, how does the Coulomb force change?", options: ["It doubles", "It becomes half", "It becomes one quarter"], answer: 2, explanation: "Coulomb force follows the inverse-square law: doubling the separation makes the force one quarter as large." },
   { prompt: "A wave has a wavelength of 2 m and a frequency of 3 Hz. What is its speed?", options: ["1.5 m/s", "5 m/s", "6 m/s"], answer: 2, explanation: "Wave speed = wavelength × frequency = 2 × 3 = 6 m/s." },
 ] : [
   { prompt: "جرم جسمی ۲۰۰ گرم و حجم آن ۱۰۰ سانتی‌متر مکعب است. چگالی چقدر است؟", options: ["۰٫۵ گرم بر سانتی‌متر مکعب", "۲ گرم بر سانتی‌متر مکعب", "۲۰ گرم بر سانتی‌متر مکعب"], answer: 1, explanation: "چگالی = جرم ÷ حجم = ۲۰۰ ÷ ۱۰۰ = ۲ گرم بر سانتی‌متر مکعب." },
   { prompt: "منبع ۱۲ ولتی به مقاومت ۶ اهم وصل است. جریان مدار چقدر است؟", options: ["۰٫۵ آمپر", "۲ آمپر", "۷۲ آمپر"], answer: 1, explanation: "طبق قانون اهم، جریان = ولتاژ ÷ مقاومت = ۱۲ ÷ ۶ = ۲ آمپر." },
-  { prompt: "اگر فاصلهٔ دو بار نقطه‌ای دو برابر شود، نیروی کولن چه تغییری می‌کند؟", options: ["دو برابر می‌شود", "نصف می‌شود", "یک‌چهارم می‌شود"], answer: 2, explanation: "نیروی کولن با مجذور فاصله نسبت وارون دارد؛ دو برابرشدن فاصله، نیرو را به یک‌چهارم می‌رساند." },
+  { prompt: "برای دو بار نقطه‌ای در خلأ، اگر فاصلهٔ آن‌ها دو برابر شود و اندازهٔ هر دو بار ثابت بماند، نیروی کولن چه تغییری می‌کند؟", options: ["دو برابر می‌شود", "نصف می‌شود", "یک‌چهارم می‌شود"], answer: 2, explanation: "نیروی کولن با مجذور فاصله نسبت وارون دارد؛ دو برابرشدن فاصله، نیرو را به یک‌چهارم می‌رساند." },
   { prompt: "طول موجی ۲ متر و بسامدی ۳ هرتز است. تندی موج چقدر است؟", options: ["۱٫۵ متر بر ثانیه", "۵ متر بر ثانیه", "۶ متر بر ثانیه"], answer: 2, explanation: "تندی موج = طول موج × بسامد = ۲ × ۳ = ۶ متر بر ثانیه." },
 ];
 
-function QuickQuiz() {
+export function QuickQuiz() {
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [score, setScore] = useState(0);
@@ -905,7 +908,7 @@ function QuickQuiz() {
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-500/15 text-brand-600 dark:text-accent-300"><CircleHelp aria-hidden="true" className="h-7 w-7" /></div>
           <h3 className="text-2xl font-black">{tr("آفرین!", "Nice work!")}</h3>
           <p className="muted mt-2" role="status" aria-live="polite">{tr("امتیاز تو: ", "Your score: ")}<b className="text-current">{fa(score, 0)} / {fa(quizQuestions.length, 0)}</b></p>
-          <span className="phase5-learning-badge"><HeritageMark />{tr("کاوشگر دانش · نشان پایان آزمون", "Knowledge explorer · quiz completion badge")}</span>
+          <span className="phase5-learning-badge">{tr("آزمون پایان یافت · امتیاز نمایش داده شد", "Quiz complete · score shown")}</span>
           <button type="button" onClick={restart} className="btn-primary mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold"><RotateCcw aria-hidden="true" className="h-4 w-4" />{tr("شروع دوباره", "Try again")}</button>
         </div>
       ) : (
@@ -952,7 +955,10 @@ const tabs = [
 ] as const;
 
 export default function Lab() {
-  const [tab, setTab] = useState<(typeof tabs)[number]["id"]>("density");
+  const [tab, setTab] = useState<(typeof tabs)[number]["id"]>(() => {
+    const requested = new URLSearchParams(window.location.search).get("experiment");
+    return tabs.find((item) => item.id === requested)?.id ?? "density";
+  });
   const Active = tabs.find((t) => t.id === tab)?.C ?? Density;
 
   useEffect(() => {

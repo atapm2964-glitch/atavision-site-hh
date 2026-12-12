@@ -275,7 +275,7 @@ def validate_bilingual_app(persian_audit, english_audit, english_html):
         raise ValueError("The English page must reuse the same application bundle as the Persian page")
     required_copy = (
         "Physics for grades 10–12", "Interactive models", "Coulomb's law",
-        "TEXTBOOK CODES", "Offline access", "Download official ZIP", "Skip to main content",
+        "TEXTBOOK CODES", "Offline package", "Download official ZIP", "Skip to main content",
         "Search chapters", "No matching topics", "Verify a downloaded ZIP on this device",
         "the file is never uploaded or sent", "Ohm's law", "Current", "Power",
         "Quick physics quiz", "Four quick questions", "Your score:", "inverse-square law",

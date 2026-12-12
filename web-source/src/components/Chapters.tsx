@@ -5,6 +5,7 @@ import { Container, SectionHeading, Spot } from "./ui";
 import { chapters, fa, type Track } from "../data";
 import { cn } from "../utils/cn";
 import { isEnglish, tr } from "../utils/i18n";
+import { pathFor } from "../routing";
 import { LotusOrnament } from "./HeritageAssets";
 
 const normalizeSearch = (value: string) => value
@@ -131,7 +132,7 @@ export default function Chapters() {
                   <p className="muted mt-2 flex-1 text-sm leading-8">{c.desc}</p>
                   <div className="mt-5 flex items-center justify-between border-t pt-4 hairline">
                     <code className="muted font-mono text-xs" dir="ltr">{c.formula}</code>
-                    <a href="#download" className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 transition-all group-hover:gap-2.5 dark:text-accent-400">
+                    <a href={pathFor("resources")} className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 transition-all group-hover:gap-2.5 dark:text-accent-400">
                       {tr("انتخاب نسخهٔ برنامه", "Choose a version")}
                       <ArrowLeft className={cn("h-4 w-4", isEnglish() && "rotate-180")} />
                     </a>

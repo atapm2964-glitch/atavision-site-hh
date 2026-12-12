@@ -59,7 +59,7 @@ const persianChapters: Chapter[] = [
     title: "حرکت و شتاب",
     desc: "کمیت‌ها و نمودارهای فصل را برای بررسی حرکت به‌کار ببر.",
     icon: Gauge,
-    formula: "Δx = ½at²",
+    formula: "Δx = v₀t + ½at²",
   },
   {
     grade: "پایهٔ دهم · ریاضی",
@@ -93,7 +93,7 @@ const persianChapters: Chapter[] = [
 const englishChapters: Chapter[] = [
   { grade: "Grade 10 · Experimental sciences", gradeNo: 10, track: "tajrobi", title: "Measuring density", desc: "Adjust mass and volume, then explore density as their ratio.", icon: Scale, formula: "ρ = m / V" },
   { grade: "Grade 11 · Experimental sciences", gradeNo: 11, track: "tajrobi", title: "Electric charge & Coulomb force", desc: "Change the charges and distance to see how electric force responds.", icon: Zap, formula: "F = k·|q₁q₂| / r²" },
-  { grade: "Grade 12 · Experimental sciences", gradeNo: 12, track: "tajrobi", title: "Motion and acceleration", desc: "Explore motion by adjusting quantities and reading the chapter graphs.", icon: Gauge, formula: "Δx = ½at²" },
+  { grade: "Grade 12 · Experimental sciences", gradeNo: 12, track: "tajrobi", title: "Motion and acceleration", desc: "Explore motion by adjusting quantities and reading the chapter graphs.", icon: Gauge, formula: "Δx = v₀t + ½at²" },
   { grade: "Grade 10 · Mathematics", gradeNo: 10, track: "riazi", title: "Measurements in physics", desc: "Review physical quantities, units, and measurement tools.", icon: Ruler, formula: "SI" },
   { grade: "Grade 11 · Mathematics", gradeNo: 11, track: "riazi", title: "Electrostatics", desc: "Change the model and compare how charges affect force.", icon: Magnet, formula: "E = F / q" },
   { grade: "Grade 12 · Mathematics", gradeNo: 12, track: "riazi", title: "Oscillations and waves", desc: "Explore selected senior-year physics concepts in the app.", icon: Waves, formula: "v = λ·f" },
@@ -219,14 +219,14 @@ export const faqs = isEnglish() ? [
 ];
 
 export const formulas = [
-  "F = m · a",
+  "ΣF = m · a",
   "ρ = m / V",
   "F = k · |q₁q₂| / r²",
   "v = λ · f",
   "T = 1 / f",
-  "E = ½ m v²",
+  "K = ½ m v²",
   "V = I · R",
-  "P = F / A",
+  "p = F⊥ / A",
   "Δx = v₀t + ½at²",
   "T = 2π √(m / k)",
 ];

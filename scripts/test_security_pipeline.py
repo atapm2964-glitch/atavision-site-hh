@@ -85,7 +85,8 @@ class SecurityPipelineTests(unittest.TestCase):
         self.assertIn("return <span>{fa(to, 0) + suffix}</span>;", source)
         self.assertNotIn("animate(0, to", source)
         self.assertIn('"Physics for grades 10–12"', (ROOT / "web-source/src/components/Hero.tsx").read_text(encoding="utf-8"))
-        self.assertIn("<Counter to={26} />", (ROOT / "web-source/src/components/Features.tsx").read_text(encoding="utf-8"))
+        features = (ROOT / "web-source/src/components/Features.tsx").read_text(encoding="utf-8")
+        self.assertIn('<Counter to={edition === "web" ? 26 : 11} />', features)
 
     def test_only_reviewed_drive_file_links_are_allowed(self):
         ids = (
@@ -216,7 +217,7 @@ Current theme: Dark. Activate to switch to System
     def test_english_and_persian_pages_share_the_same_app_bundle(self):
         persian = self.audit('<script>window.app = true;</script>')
         english = self.audit('<script>window.app = true;</script>')
-        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Offline access Download official ZIP Open HTML package 88.0.0.3 in Google Drive Open APK in Google Drive Open PWA package in Google Drive Open EXE in Google Drive not a fully verified release not an IPA was not run/tested on Windows Skip to main content Search chapters No matching topics Verify a downloaded ZIP on this device the file is never uploaded or sent Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law"
+        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Offline package Download official ZIP Open HTML package 88.0.0.3 in Google Drive Open APK in Google Drive Open PWA package in Google Drive Open EXE in Google Drive not a fully verified release not an IPA was not run/tested on Windows Skip to main content Search chapters No matching topics Verify a downloaded ZIP on this device the file is never uploaded or sent Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law"
         validate_bilingual_app(persian, english, markers)
 
     def test_english_page_rejects_different_or_incomplete_app(self):
@@ -388,10 +389,12 @@ Current theme: Dark. Activate to switch to System
             validate_react_skip_link(source, "App.tsx")
 
     def test_professor_vision_section_and_assets_are_removed_from_landing_source(self):
-        app = (ROOT / "web-source/src/App.tsx").read_text(encoding="utf-8")
-        hero = (ROOT / "web-source/src/components/Hero.tsx").read_text(encoding="utf-8")
+        app = (ROOT / "web-source/src/LegacyApp.tsx").read_text(encoding="utf-8")
+        hero = (ROOT / "web-source/src/components/LegacyHero.tsx").read_text(encoding="utf-8")
+        platform_hero = (ROOT / "web-source/src/components/Hero.tsx").read_text(encoding="utf-8")
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         finalizer = (ROOT / "scripts/finalize_site.py").read_text(encoding="utf-8")
+        self.assertIn('pathFor("laboratory")', platform_hero)
         self.assertIn("EinsteinPortrait", hero)
         self.assertIn("einstein-ai-portrait", hero)
         self.assertIn("PhonePreview", hero)
@@ -531,8 +534,8 @@ Current theme: Dark. Activate to switch to System
         self.assertIn("motion/react", hero)
         self.assertIn("repeat: Infinity", hero)
         self.assertIn('id="top"', hero)
-        self.assertIn('href="#download"', hero)
-        self.assertIn('href="#lab"', hero)
+        self.assertIn('href={pathFor("resources")}', hero)
+        self.assertIn('href={pathFor("laboratory")}', hero)
         self.assertEqual(features.count("repeat: Infinity"), 1)
         self.assertNotIn("repeat: Infinity", footer)
         self.assertIn("content-visibility: auto", css)
@@ -543,8 +546,10 @@ Current theme: Dark. Activate to switch to System
         self.assertIn("1000 / 30", lab)
 
     def test_below_fold_lab_mount_is_deferred_but_search_activation_is_replayed(self):
-        app = (ROOT / "web-source/src/App.tsx").read_text(encoding="utf-8")
+        app = (ROOT / "web-source/src/LegacyApp.tsx").read_text(encoding="utf-8")
         ui = (ROOT / "web-source/src/components/ui.tsx").read_text(encoding="utf-8")
+        platform_pages = (ROOT / "web-source/src/pages/Pages.tsx").read_text(encoding="utf-8")
+        self.assertIn("<Lab />", platform_pages)
         self.assertIn('<DeferredMount activationEvent="atavision:open-lab"', app)
         self.assertIn('rootMargin: "700px 0px"', ui)
         self.assertIn("window.dispatchEvent(new CustomEvent(activationEvent, { detail }))", ui)
@@ -559,8 +564,16 @@ Current theme: Dark. Activate to switch to System
         self.assertIn("width: calc(100% - 1rem)", mobile_rules)
         self.assertIn("flex: 0 1 56%", mobile_rules)
         self.assertIn("flex: 0 1 42%", mobile_rules)
-        self.assertIn(".phone-chip-formula,\n  .phone-chip-practice {\n    right: 0;", mobile_rules)
+        self.assertIn(".phone-chip-formula {\n    right: 0;", mobile_rules)
         self.assertIn(".phone-chip-offline {\n    left: 0;", mobile_rules)
+
+    def test_responsive_rules_cover_short_landscape_and_touch_targets(self):
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        self.assertIn("@media (orientation: landscape) and (max-height: 520px)", css)
+        self.assertIn(".philosophy-art { height: clamp(220px, 60vh, 330px); min-height: 220px; }", css)
+        self.assertIn("@media (pointer: coarse) and (max-width: 640px)", css)
+        self.assertIn("min-height: 2.75rem", css)
+        self.assertIn('input[type="range"] {\n    height: 2.75rem;', css)
 
     def test_only_arabic_and_basic_latin_font_subsets_are_bundled(self):
         fonts = (ROOT / "web-source/src/fonts.css").read_text(encoding="utf-8")
@@ -591,7 +604,7 @@ Current theme: Dark. Activate to switch to System
         self.assertIn('<span className="focus-clock-time">{time}</span>', dashboard)
         self.assertIn('aria-live="polite"', dashboard)
         self.assertIn("setCompleted((count) => count + 1)", dashboard)
-        self.assertIn("Offline, private, local.", dashboard)
+        self.assertIn("The timer does not send notifications or play an alarm when it ends.", dashboard)
         self.assertIn(".focus-clock-progress", css)
         self.assertIn("@media (prefers-reduced-motion: reduce)", css)
 
@@ -604,8 +617,10 @@ Current theme: Dark. Activate to switch to System
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         self.assertIn("<LazyMotion features={domAnimation} strict>", app)
         self.assertNotIn("from \"motion/react\"", formulas)
-        for component in (header, chapters, lab):
+        for component in (formulas, chapters, lab):
             self.assertIn("selection-lens-enter", component)
+        self.assertIn('aria-current={current === item.key ? "page" : undefined}', header)
+        self.assertIn(":focus-visible", (ROOT / "web-source/src/multipage.css").read_text(encoding="utf-8"))
         self.assertNotIn("layoutId=", header + chapters + lab)
         self.assertIn(".glass-nav-indicator, .formula-filter-lens", css)
         self.assertIn("@media (prefers-reduced-motion: reduce)", css)
@@ -617,7 +632,7 @@ Current theme: Dark. Activate to switch to System
         hero = (ROOT / "web-source/src/components/Hero.tsx").read_text(encoding="utf-8")
         footer = (ROOT / "web-source/src/components/Footer.tsx").read_text(encoding="utf-8")
         experience = (ROOT / "web-source/src/components/HeritageExperience.tsx").read_text(encoding="utf-8")
-        app = (ROOT / "web-source/src/App.tsx").read_text(encoding="utf-8")
+        app = (ROOT / "web-source/src/pages/Pages.tsx").read_text(encoding="utf-8")
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         notes = (ROOT / "web-source/ACHAEMENID-DESIGN-NOTES.md").read_text(encoding="utf-8")
         self.assertIn("not a copy of an archaeological object", heritage)
