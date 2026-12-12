@@ -6,7 +6,7 @@ import { Counter } from "./ui";
 import { faDigits, formulas, VERSION } from "../data";
 import { isEnglish, tr } from "../utils/i18n";
 
-/** Low-cost interference field from the verified reference; pauses when off-screen or motion is constrained. */
+/** Adaptive interference field: keeps reference motion, lowers pixel density on constrained devices, and pauses off-screen. */
 function WaveField() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -17,12 +17,13 @@ function WaveField() {
     const lite = document.documentElement.classList.contains("performance-lite");
     const staticFrame = reduced;
     const dpr = Math.min(window.devicePixelRatio || 1, lite ? 1 : 2);
-    const gap = lite ? 38 : 30;
+    const gap = 30;
     const pointer = { x: -9999, y: -9999, active: false };
     let width = 0, height = 0, raf = 0, visible = true;
     const draw = (time: number) => {
       context.clearRect(0, 0, width, height);
       const t = staticFrame ? 900 : time;
+      const darkTheme = document.documentElement.classList.contains("dark");
       const sx1 = width * 0.28, sy1 = height * 0.4;
       const sx2 = width * 0.82, sy2 = height * 0.68;
       for (let y = gap / 2; y < height; y += gap) {
@@ -32,8 +33,8 @@ function WaveField() {
           const boost = pointer.active ? Math.max(0, 1 - Math.hypot(x - pointer.x, y - pointer.y) / 170) : 0;
           const radius = 1 + (wave + 1) * 0.95 + boost * 2.6;
           const alpha = 0.1 + (wave + 1) * 0.24 + boost * 0.55;
-          const hue = 215 - (x / Math.max(width, 1)) * 42;
-          context.fillStyle = `hsla(${hue}, 72%, 72%, ${Math.min(alpha, 0.95)})`;
+          const hue = 240 - (x / Math.max(width, 1)) * 62;
+          context.fillStyle = `hsla(${hue}, ${darkTheme ? 88 : 72}%, ${darkTheme ? 70 : 46}%, ${Math.min(alpha, 0.95)})`;
           context.beginPath();
           context.arc(x, y, radius, 0, Math.PI * 2);
           context.fill();
@@ -220,34 +221,40 @@ function PhonePreview() {
     >
       <span className="phone-halo" aria-hidden="true" />
       <mComponent.div
-        className="phone-float"
-        style={{ rotateY: freezeMotion ? 0 : rotateY, rotateX: freezeMotion ? 0 : rotateX, transformStyle: "preserve-3d" }}
-        animate={freezeMotion ? { y: 0 } : { y: [0, -10, 0] }}
-        transition={{ duration: 6, repeat: freezeMotion ? 0 : Infinity, ease: "easeInOut" }}
+        initial={freezeMotion ? false : { opacity: 0, y: 40, scale: 0.94 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: freezeMotion ? 0 : 1, delay: freezeMotion ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="philosophy-phone-shell">
-          <div className="phone-camera" aria-hidden="true" />
-          <div className="philosophy-phone-screen" dir={isEnglish() ? "ltr" : "rtl"}>
-            <div className="phone-status-row">
-              <span>{tr("فیزیک (۱) · تجربی", "Physics (1) · Science")}</span>
-              <span dir="ltr">v{VERSION}</span>
+        <mComponent.div
+          className="phone-float"
+          style={{ rotateY: freezeMotion ? 0 : rotateY, rotateX: freezeMotion ? 0 : rotateX, transformStyle: "preserve-3d" }}
+          animate={freezeMotion ? { y: 0 } : { y: [0, -10, 0] }}
+          transition={{ duration: 6, repeat: freezeMotion ? 0 : Infinity, ease: "easeInOut" }}
+        >
+          <div className="philosophy-phone-shell">
+            <div className="phone-camera" aria-hidden="true" />
+            <div className="philosophy-phone-screen" dir={isEnglish() ? "ltr" : "rtl"}>
+              <div className="phone-status-row">
+                <span>{tr("فیزیک (۱) · تجربی", "Physics (1) · Science")}</span>
+                <span dir="ltr">v{VERSION}</span>
+              </div>
+              <h2>{tr("مدل چگالی", "Density model")}</h2>
+              <div className="phone-water-model" aria-hidden="true">
+                <div className="phone-waterline" />
+                <svg className="phone-wave" viewBox="0 0 120 10" preserveAspectRatio="none">
+                  <path d="M0 5 Q 10 0 20 5 T 40 5 T 60 5 T 80 5 T 100 5 T 120 5" />
+                </svg>
+                <div className="phone-sample">0.8</div>
+              </div>
+              <div className="phone-reading-grid">
+                <div><small>{tr("چگالی", "Density")}</small><strong>0.8</strong></div>
+                <div><small>{tr("وضعیت", "Status")}</small><strong>{tr("شناور", "Floating")}</strong></div>
+              </div>
+              <div className="phone-progress-lines" aria-hidden="true"><i /><i /></div>
+              <div className="phone-bottom-nav"><b>{tr("فصل‌ها", "Chapters")}</b><span>{tr("تمرین", "Practice")}</span><span>{tr("آزمون", "Quiz")}</span></div>
             </div>
-            <h2>{tr("مدل چگالی", "Density model")}</h2>
-            <div className="phone-water-model" aria-hidden="true">
-              <div className="phone-waterline" />
-              <svg className="phone-wave" viewBox="0 0 120 10" preserveAspectRatio="none">
-                <path d="M0 5 Q 10 0 20 5 T 40 5 T 60 5 T 80 5 T 100 5 T 120 5" />
-              </svg>
-              <div className="phone-sample">0.8</div>
-            </div>
-            <div className="phone-reading-grid">
-              <div><small>{tr("چگالی", "Density")}</small><strong>0.8</strong></div>
-              <div><small>{tr("وضعیت", "Status")}</small><strong>{tr("شناور", "Floating")}</strong></div>
-            </div>
-            <div className="phone-progress-lines" aria-hidden="true"><i /><i /></div>
-            <div className="phone-bottom-nav"><b>{tr("فصل‌ها", "Chapters")}</b><span>{tr("تمرین", "Practice")}</span><span>{tr("آزمون", "Quiz")}</span></div>
           </div>
-        </div>
+        </mComponent.div>
       </mComponent.div>
       <mComponent.span className="phone-float-chip phone-chip-formula" dir="ltr" animate={freezeMotion ? { y: 0 } : { y: [0, -8, 0] }} transition={{ duration: 5, repeat: freezeMotion ? 0 : Infinity, ease: "easeInOut", delay: 0.4 }}><b aria-hidden="true">↗</b> F = 24 N</mComponent.span>
       <mComponent.span className="phone-float-chip phone-chip-offline" animate={freezeMotion ? { y: 0 } : { y: [0, 8, 0] }} transition={{ duration: 6, repeat: freezeMotion ? 0 : Infinity, ease: "easeInOut" }}><b aria-hidden="true">◌</b> {tr("آفلاین", "Offline")}</mComponent.span>
@@ -260,11 +267,17 @@ function FormulaMarquee() {
   return (
     <div className="formula-strip" dir="ltr" role="region" tabIndex={0} aria-label={tr("فرمول‌های فیزیک", "Physics formulas")}>
       <div className="marquee">
-        {formulas.map((formula, index) => (
-          <div key={`${formula}-${index}`} className="formula-item">
-            <span>{formula}</span><i aria-hidden="true" />
-          </div>
-        ))}
+        <div className="marquee-track">
+          {[false, true].map((duplicate) => (
+            <div className="marquee-group" aria-hidden={duplicate || undefined} key={duplicate ? "copy" : "source"}>
+              {formulas.map((formula, index) => (
+                <div key={`${formula}-${index}`} className="formula-item">
+                  <span>{formula}</span><i aria-hidden="true" />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

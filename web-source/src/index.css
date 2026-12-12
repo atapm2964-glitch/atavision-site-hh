@@ -31,12 +31,13 @@
   --glow-a: rgba(37, 133, 255, 0.16);
   --glow-b: rgba(85, 224, 246, 0.12);
   --glow-c: rgba(37, 133, 255, 0.08);
+  --glow-violet: rgba(139, 122, 255, 0.09);
   --theme-color: #071426;
   --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 180ms;
   --duration-standard: 320ms;
   --gradient-action: linear-gradient(110deg, #0b62cf 0%, #0e63db 62%, #0a4da8 100%);
-  --gradient-heading: linear-gradient(100deg, #eaf4ff 0%, #a9bdd2 54%, #55e0f6 100%);
+  --gradient-heading: linear-gradient(100deg, #eaf4ff 0%, #9cc8f5 42%, #55e0f6 76%, #b6a8ff 100%);
   --shadow-card: 0 18px 48px -34px rgba(0, 5, 14, 0.72);
   --shadow-card-hover: 0 22px 52px -30px rgba(0, 5, 14, 0.78), 0 0 0 1px rgba(85, 224, 246, 0.08);
   --gradient-border: linear-gradient(140deg, color-mix(in srgb, var(--color-brand-400) 70%, transparent), transparent 40%, transparent 60%, color-mix(in srgb, var(--color-accent-500) 62%, transparent));
@@ -58,7 +59,8 @@
   --glow-b: rgba(85, 224, 246, 0.11);
   --glow-c: rgba(37, 133, 255, 0.08);
   --theme-color: #050a12;
-  --gradient-heading: linear-gradient(100deg, #eaf4ff 0%, #a9bdd2 54%, #55e0f6 100%);
+  --glow-violet: rgba(139, 122, 255, 0.075);
+  --gradient-heading: linear-gradient(100deg, #eaf4ff 0%, #9cc8f5 42%, #55e0f6 76%, #b6a8ff 100%);
   --shadow-card: 0 10px 30px -22px rgba(0, 0, 0, 0.72);
   --shadow-card-hover: 0 18px 38px -22px rgba(0, 0, 0, 0.86), 0 0 0 1px rgba(37, 133, 255, 0.035);
   --shadow-action: 0 10px 30px -8px rgba(59, 105, 170, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
@@ -221,10 +223,21 @@ input[type="range"]::-moz-range-thumb {
   border: 5px solid var(--color-brand-500);
 }
 
-/* Formula row stays user-scrollable instead of running a perpetual marquee. */
-.marquee { display: flex; width: max-content; }
+/* The original formula ribbon runs continuously and pauses when hovered or focused. */
+.marquee { width: 100%; overflow: hidden; }
+.marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+.marquee-group { display: flex; flex: 0 0 auto; }
+.formula-strip:hover .marquee-track,
+.formula-strip:focus-within .marquee-track { animation-play-state: paused; }
 
 /* Keyframes */
+@keyframes shimmer { to { background-position: 200% center; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes aurora-drift {
+  0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+  50% { transform: translate3d(2%, 1.5%, 0) scale(1.045); }
+  100% { transform: translate3d(0, -1%, 0) scale(1.02); }
+}
 @keyframes pulse-ring {
   0% { transform: scale(0.85); opacity: 0.8; }
   100% { transform: scale(1.9); opacity: 0; }
@@ -272,6 +285,8 @@ input[type="range"]::-moz-range-thumb {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+  .marquee-track { animation: none !important; transform: none !important; }
+  body::before { animation: none !important; will-change: auto; }
 }
 
 /* Locally rendered bilingual hero art, balanced in a midnight glass frame. */
@@ -1432,6 +1447,7 @@ body { background-attachment: scroll; }
 /* Keep the reference's visible hero motion on capable and constrained devices alike.
    Lite mode only removes the costly blur, not CSS/transform-based ambience. */
 .performance-lite .philosophy-art-glow { filter: none !important; }
+.performance-lite body::before { filter: none; opacity: 0.32; }
 .performance-lite .liquid-card,
 .performance-lite .card:hover,
 .performance-lite .study-path-card:hover { transform: none !important; }
@@ -1467,6 +1483,26 @@ body {
     radial-gradient(ellipse 42rem 34rem at 93% 16%, rgba(85, 224, 246, 0.055), transparent 74%),
     linear-gradient(180deg, transparent 0, rgba(5, 10, 18, 0.16) 100%);
   background-attachment: scroll;
+  isolation: isolate;
+}
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: -14vmax;
+  pointer-events: none;
+  opacity: 0.7;
+  background:
+    radial-gradient(ellipse 38rem 28rem at 17% 14%, rgba(37, 133, 255, 0.19), transparent 72%),
+    radial-gradient(ellipse 34rem 26rem at 79% 28%, rgba(85, 224, 246, 0.12), transparent 74%),
+    radial-gradient(ellipse 30rem 24rem at 55% 85%, var(--glow-violet), transparent 76%);
+  filter: blur(38px);
+  transform: translate3d(0, 0, 0);
+  animation: aurora-drift 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@media (max-width: 640px) {
+  body::before { inset: -8rem; filter: blur(24px); opacity: 0.48; }
 }
 .dark {
   --glass-surface: rgba(255, 255, 255, 0.07);
@@ -1516,8 +1552,9 @@ body {
   text-wrap: pretty;
 }
 .gradient-text {
-  background-image: linear-gradient(100deg, #eaf4ff 8%, #9cc8f5 62%, #55e0f6 100%);
-  background-size: 100% auto;
+  background-image: linear-gradient(100deg, #eaf4ff 0%, #8ebeff 34%, #55e0f6 68%, #b6a8ff 100%);
+  background-size: 200% auto;
+  animation: shimmer 8s linear infinite;
 }
 .text-brand-600 { color: #9ac7ff; }
 .text-brand-500 { color: #62aaff; }
