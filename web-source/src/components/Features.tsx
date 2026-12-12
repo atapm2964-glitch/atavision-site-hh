@@ -128,7 +128,7 @@ export default function Features({ edition = "web" }: { edition?: "web" | "singl
             </IconBox>
             <h3 className="mt-5 text-lg font-black">{tr("ثبت گام‌های مطالعه", "Study check-ins")}</h3>
             <p className="muted mt-2 text-sm leading-8">{tr("سه گام روزانه را علامت بزن؛ اگر ذخیره‌سازی مرورگر در دسترس باشد، حداکثر ۹۰ ثبت روزانه روی همین دستگاه می‌ماند.", "Check off three daily goals. If browser storage is available, up to 90 daily check-ins are kept on this device.")}</p>
-            {edition === "single-file" && <p className="muted mt-2 text-sm leading-7">{tr("وضعیت مرور هر فصل هم جداگانه در همین مرورگر ذخیره می‌شود.", "Chapter review states are stored separately in this browser too.")}</p>}
+            {edition === "single-file" && <p className="muted mt-2 text-sm leading-7">{tr("وضعیت مرور فصل‌ها، فرمول‌های نشان‌شده و تم هم در همین مرورگر ذخیره می‌شوند؛ از داشبورد می‌توانی نسخهٔ پشتیبان محلی بگیری یا بازیابی کنی.", "Chapter status, saved formulas, and theme are also stored in this browser. Use the dashboard to create or restore a local backup.")}</p>}
           </Spot>
         </Reveal>
 

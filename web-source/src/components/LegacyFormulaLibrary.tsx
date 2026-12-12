@@ -5,6 +5,11 @@ import CopyButton from "./CopyButton";
 import { fa, formulas } from "../data";
 import { cn } from "../utils/cn";
 import { tr } from "../utils/i18n";
+import {
+  parseSavedFormulas,
+  SAVED_FORMULAS_STORAGE_KEY,
+  serializeSavedFormulas,
+} from "../utils/saved-formulas.mjs";
 
 type Category = "all" | "motion" | "matter" | "electricity" | "waves" | "saved";
 type Entry = { id: string; formula: string; category: Exclude<Category, "all" | "saved">; title: string; lab?: string };
@@ -30,14 +35,11 @@ const categories: { id: Category; label: string }[] = [
   { id: "waves", label: tr("موج و نوسان", "Waves") },
   { id: "saved", label: tr("نشان‌شده‌ها", "Saved") },
 ];
-const savedKey = "atavision-saved-formulas-v1";
 const normalize = (value: string) => value.normalize("NFKC").replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/[\u064B-\u065F\u0670]/g, "").toLocaleLowerCase().trim();
 
 function readSaved(): string[] {
-  try {
-    const value: unknown = JSON.parse(window.localStorage.getItem(savedKey) ?? "[]");
-    return Array.isArray(value) ? value.filter((id): id is string => typeof id === "string" && entries.some((entry) => entry.id === id)) : [];
-  } catch { return []; }
+  try { return parseSavedFormulas(window.localStorage.getItem(SAVED_FORMULAS_STORAGE_KEY)); }
+  catch { return []; }
 }
 
 export default function FormulaLibrary() {
@@ -50,8 +52,17 @@ export default function FormulaLibrary() {
   ), [category, query, saved]);
 
   useEffect(() => {
-    try { window.localStorage.setItem(savedKey, JSON.stringify(saved)); } catch { /* Saved view remains available in this tab. */ }
+    try { window.localStorage.setItem(SAVED_FORMULAS_STORAGE_KEY, serializeSavedFormulas(saved)); } catch { /* Saved view remains available in this tab. */ }
   }, [saved]);
+
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== SAVED_FORMULAS_STORAGE_KEY && event.key !== null) return;
+      setSaved(parseSavedFormulas(event.newValue));
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
 
   const toggleSaved = (id: string) => setSaved((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
 
@@ -60,7 +71,7 @@ export default function FormulaLibrary() {
       <SectionHeading
         eyebrow={tr("برگهٔ مرور فیزیک", "YOUR PHYSICS REFERENCE")}
         title={<>{tr("فرمول‌ها را پیدا کن و ", "Find, copy, and save ")}<span className="gradient-text">{tr("نشان‌دار کن", "key formulas")}</span></>}
-        desc={tr("۱۰ رابطهٔ پرکاربرد را بر اساس مبحث مرور کن، برای استفاده کپی کن یا برای بعد نشان‌دار کن. نشان‌ها فقط روی همین دستگاه ذخیره می‌شوند.", "Browse 10 useful expressions by topic, copy one for your notes, or save it for later. Saved formulas stay on this device only.")}
+        desc={tr("۱۰ رابطهٔ پرکاربرد را بر اساس مبحث مرور کن، کپی کن یا برای بعد نشان‌دار کن. نشان‌ها روی همین دستگاه می‌مانند و در نسخهٔ پشتیبان داشبورد هم ذخیره می‌شوند.", "Browse 10 useful expressions by topic, copy one, or save it for later. Saved formulas stay on this device and are included in the dashboard backup.")}
       />
       <div className="formula-library-tools">
         <label className="formula-library-search">
