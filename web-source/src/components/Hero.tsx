@@ -1,6 +1,6 @@
 import { m as mComponent, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { useEffect, useRef, type CSSProperties } from "react";
-import einsteinPortrait from "../assets/einstein-ai-portrait.webp";
+import biruniPortrait from "../assets/al-biruni-illustration.webp";
 import { ArrowLeft, Sparkles } from "lucide-react";
 import { HeritageColonnade } from "./Heritage";
 import { Counter } from "./ui";
@@ -96,7 +96,7 @@ function WaveField() {
   return <canvas ref={canvasRef} aria-hidden="true" className="philosophy-wave-field" />;
 }
 
-function EinsteinPortrait() {
+function BiruniPortrait() {
   const reduceMotion = useReducedMotion();
   const freezeMotion = Boolean(reduceMotion);
   const pointerX = useMotionValue(0);
@@ -108,16 +108,16 @@ function EinsteinPortrait() {
   const depthX = useTransform(springX, [-0.5, 0.5], [-3.2, 3.2]);
   const depthY = useTransform(springY, [-0.5, 0.5], [-2.5, 2.5]);
   const equations = [
-    { className: "equation-one", text: "E = mc²", delay: 0.15 },
+    { className: "equation-one", text: "2πr", delay: 0.15 },
     { className: "equation-two", text: "v = λf", delay: 0.4 },
     { className: "equation-three", text: "ΣF = ma", delay: 0.65 },
   ];
 
   return (
     <div
-      className="einstein-artwork"
+      className="biruni-artwork"
       role="img"
-      aria-label={tr("پرترهٔ آلبرت اینشتین با پرداخت تک‌رنگ زیتونی", "An engraved-style portrait of Albert Einstein with a restrained olive tint")}
+      aria-label={tr("تصویرسازی تفسیری از ابوریحان بیرونی، دانشمند ایرانی؛ چهره بازآفرینی هنری است", "An interpretive illustration of Abu Rayhan al-Biruni, an Iranian scholar; this is not a verified historical likeness")}
       onPointerMove={(event) => {
         if (freezeMotion || event.pointerType !== "mouse") return;
         const bounds = event.currentTarget.getBoundingClientRect();
@@ -157,7 +157,7 @@ function EinsteinPortrait() {
         </mComponent.span>
       ))}
       <mComponent.div
-        className="einstein-portrait-wrap"
+        className="biruni-portrait-wrap"
         style={{
           x: freezeMotion ? 0 : depthX,
           y: freezeMotion ? 0 : depthY,
@@ -169,7 +169,7 @@ function EinsteinPortrait() {
         }}
       >
         <mComponent.div
-          className="einstein-idle-motion"
+          className="biruni-idle-motion"
           animate={freezeMotion
             ? { rotateX: 0, rotateY: 0, y: 0 }
             : { rotateY: [-1.6, 1.6, -1.6], rotateX: [0.45, -0.45, 0.45], y: [0, -1.8, 0] }}
@@ -180,10 +180,10 @@ function EinsteinPortrait() {
           }}
           style={{ transformStyle: "preserve-3d", willChange: freezeMotion ? "auto" : "transform" }}
         >
-          <div className="einstein-portrait-front" style={{ "--einstein-mask": `url("${einsteinPortrait}")` } as CSSProperties}>
+          <div className="biruni-portrait-front" style={{ "--biruni-mask": `url("${biruniPortrait}")` } as CSSProperties}>
             <mComponent.img
               className="philosophy-portrait"
-              src={einsteinPortrait}
+              src={biruniPortrait}
               alt=""
               aria-hidden="true"
               draggable={false}
@@ -317,7 +317,7 @@ export default function Hero() {
               <HeritageColonnade />
               <WaveField />
               <div className="philosophy-art-stage" dir="ltr">
-                <EinsteinPortrait />
+                <BiruniPortrait />
                 <PhonePreview />
               </div>
             </div>
