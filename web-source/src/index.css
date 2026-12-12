@@ -2928,7 +2928,8 @@ button:disabled, input:disabled, select:disabled, textarea:disabled,
 
   .philosophy-header-panel {
     box-sizing: border-box;
-    width: calc(100% - 0.5rem);
+    /* Match the hero frame's width inside the independently padded fixed header. */
+    width: calc(100% - 3rem);
     max-width: calc(100% - 0.5rem);
   }
 
@@ -2995,13 +2996,21 @@ button:disabled, input:disabled, select:disabled, textarea:disabled,
   }
 }
 
+@media (max-width: 420px) {
+  /* The hero wrapper gains 0.85rem gutters in this range; mirror its resulting width. */
+  .philosophy-header-panel {
+    width: calc(100% - 2.2rem);
+  }
+}
+
 @media (max-width: 380px) {
   .philosophy-hero-section > div {
     width: calc(100% - 1rem);
   }
 
   .philosophy-header-panel {
-    width: 100%;
+    /* The narrower hero uses 0.85rem wrapper gutters and a 1rem inner inset. */
+    width: calc(100% - 1.7rem);
     max-width: 100%;
   }
 
