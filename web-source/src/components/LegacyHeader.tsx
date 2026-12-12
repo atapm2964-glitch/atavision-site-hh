@@ -104,7 +104,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
           scrolled || open ? "shadow-2xl shadow-black/20" : ""
         )}
       >
-        <div className="flex h-14 items-center justify-between gap-1 px-2 sm:gap-2 sm:px-3 md:px-4">
+        <div className="legacy-header-row relative flex h-14 items-center justify-between gap-1 px-2 sm:gap-2 sm:px-3 md:px-4">
           <button
             id="mobile-menu-toggle"
             type="button"
@@ -117,7 +117,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
           <Logo />
-          <nav className="hidden items-center gap-1 lg:flex" aria-label={tr("ناوبری اصلی", "Main navigation")}>
+          <nav className="legacy-desktop-nav hidden items-center gap-1 lg:flex" aria-label={tr("ناوبری اصلی", "Main navigation")}>
             {nav.map((n) => (
               <a
                 key={n.href}

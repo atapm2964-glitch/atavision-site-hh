@@ -566,6 +566,15 @@ Current theme: Dark. Activate to switch to System
         self.assertIn(".philosophy-header-panel #mobile-menu-toggle", css)
         self.assertIn("@media (pointer: coarse) and (max-width: 640px)", css)
 
+    def test_desktop_navigation_is_centered_independently_of_rtl_side_controls(self):
+        header = (ROOT / "web-source/src/components/LegacyHeader.tsx").read_text(encoding="utf-8")
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        self.assertIn('className="legacy-desktop-nav hidden items-center gap-1 lg:flex"', header)
+        self.assertIn("@media (min-width: 1024px)", css)
+        self.assertIn(".legacy-desktop-nav {\n    position: absolute;\n    left: 50%;", css)
+        self.assertIn("transform: translateX(-50%);", css)
+        self.assertIn("max-width: calc(100% - 25rem);", css)
+
     def test_mobile_hero_and_header_are_contained_within_narrow_viewports(self):
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         mobile_rules = css.split("/* Mobile viewport guards are kept separate", 1)[-1]
