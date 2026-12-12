@@ -17,8 +17,8 @@ function MiniWave() {
     <svg viewBox="0 0 400 90" className="mt-6 w-full" aria-hidden>
       <defs>
         <linearGradient id="fw" x1="0" x2="1">
-          <stop offset="0" stopColor="#8d2929" />
-          <stop offset="1" stopColor="#e5c9a5" />
+          <stop offset="0" stopColor="#6366f1" />
+          <stop offset="1" stopColor="#22d3ee" />
         </linearGradient>
       </defs>
       {[0, 1, 2].map((i) => (
