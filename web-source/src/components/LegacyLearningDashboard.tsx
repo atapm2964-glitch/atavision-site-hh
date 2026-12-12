@@ -15,6 +15,7 @@ import {
 } from "../utils/study-backup.mjs";
 import { CHAPTER_PROGRESS_STORAGE_KEY, parseChapterProgress } from "../utils/chapter-progress.mjs";
 import { parseSavedFormulas, SAVED_FORMULAS_STORAGE_KEY } from "../utils/saved-formulas.mjs";
+import { parseReadingSize, READING_SIZE_STORAGE_KEY } from "../utils/reading-preferences.mjs";
 
 type DayLog = { date: string; checks: string[] };
 const storageKey = STUDY_LOG_STORAGE_KEY;
@@ -192,7 +193,8 @@ export default function LearningDashboard() {
       const savedFormulas = parseSavedFormulas(window.localStorage.getItem(SAVED_FORMULAS_STORAGE_KEY));
       const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
       const theme = savedTheme === "dark" || savedTheme === "light" || savedTheme === "system" ? savedTheme : "system";
-      const content = createStudyBackup({ dailyLog: log, focusCount, chapterProgress, savedFormulas, theme }, chapterIds);
+      const readingSize = parseReadingSize(window.localStorage.getItem(READING_SIZE_STORAGE_KEY));
+      const content = createStudyBackup({ dailyLog: log, focusCount, chapterProgress, savedFormulas, theme, readingSize }, chapterIds);
       const url = URL.createObjectURL(new Blob([content], { type: "application/json" }));
       const link = document.createElement("a");
       link.href = url;
@@ -211,7 +213,7 @@ export default function LearningDashboard() {
     if (!file) return;
     try {
       const backup = parseStudyBackup(await file.text(), chapterIds);
-      if (!window.confirm(tr("این نسخه، برنامهٔ روزانه، شمارش تمرکز، وضعیت فصل‌ها، نشان‌کرده‌های فرمول و تم را در همین مرورگر جایگزین می‌کند. ادامه می‌دهی؟", "This backup will replace daily goals, focus-session count, chapter progress, saved formulas, and theme in this browser only. Continue?"))) return;
+      if (!window.confirm(tr("این نسخه، برنامهٔ روزانه، شمارش تمرکز، وضعیت فصل‌ها، نشان‌کرده‌های فرمول، تم و اندازهٔ نوشته را در همین مرورگر جایگزین می‌کند. ادامه می‌دهی؟", "This backup will replace daily goals, focus-session count, chapter progress, saved formulas, theme, and text size in this browser only. Continue?"))) return;
       applyStudyBackup(window.localStorage, backup, chapterIds);
       window.location.reload();
     } catch (error) {
@@ -238,7 +240,7 @@ export default function LearningDashboard() {
           <Upload aria-hidden="true" className="h-4 w-4" />{tr("بازیابی نسخهٔ پشتیبان", "Restore backup")}
         </button>
         <input ref={backupInput} type="file" accept=".json,application/json" className="sr-only" aria-label={tr("انتخاب فایل نسخهٔ پشتیبان", "Choose a backup file")} onChange={(event) => void importBackup(event.currentTarget.files?.[0])} />
-        <p className="muted basis-full text-xs leading-5">{tr("پشتیبان شامل گام‌های روزانه، بازه‌های تمرکز، وضعیت فصل‌ها، فرمول‌های نشان‌شده و تم است؛ فایل فقط روی همین دستگاه ساخته می‌شود.", "The backup includes daily goals, focus sessions, chapter status, saved formulas, and theme. The file is created on this device only.")}</p>
+        <p className="muted basis-full text-xs leading-5">{tr("پشتیبان شامل گام‌های روزانه، بازه‌های تمرکز، وضعیت فصل‌ها، فرمول‌های نشان‌شده، تم و اندازهٔ نوشته است؛ فایل فقط روی همین دستگاه ساخته می‌شود.", "The backup includes daily goals, focus sessions, chapter status, saved formulas, theme, and text size. The file is created on this device only.")}</p>
         <p className="basis-full text-sm" role="status" aria-live="polite">{backupMessage}</p>
       </div>
       <Reveal>
