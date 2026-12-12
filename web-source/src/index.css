@@ -2914,7 +2914,7 @@ button:disabled, input:disabled, select:disabled, textarea:disabled,
 .chapter-icon-rosette { position: absolute; z-index: 0; inset: 9%; width: 82%; color: var(--heritage-bronze); opacity: .28; pointer-events: none; }
 /* Mobile viewport guards are kept separate so the desktop composition stays unchanged. */
 @media (max-width: 640px) {
-  :root { --mobile-page-gutter: 2rem; }
+  :root { --mobile-page-gutter: 0.75rem; }
 
   /* Use the same horizontal rails for the header and every major page wrapper. */
   .site-container,
@@ -3003,22 +3003,7 @@ button:disabled, input:disabled, select:disabled, textarea:disabled,
   }
 }
 
-@media (max-width: 420px) {
-  :root { --mobile-page-gutter: 1.6rem; }
-}
-
 @media (max-width: 380px) {
-  :root { --mobile-page-gutter: 1.35rem; }
-
-  .philosophy-hero-section > div {
-    width: calc(100% - 1rem);
-  }
-
-  .philosophy-header-panel {
-    width: 100%;
-    max-width: 100%;
-  }
-
   .philosophy-header-panel > div:first-child {
     padding-inline: 0.35rem;
   }
@@ -3428,4 +3413,48 @@ input[type="range"]::-moz-range-thumb {
 .philosophy-stats dd {
   line-height: 1.5;
 }
+}
+
+/* One responsive alignment grid for the header, hero and every primary section. */
+.philosophy-header-panel {
+  box-sizing: border-box;
+  width: calc(100% - 1.5rem);
+  max-width: calc(72rem - 2.5rem);
+  margin-inline: auto;
+}
+.site-container,
+#faq,
+#download > .relative.mx-auto,
+.site-footer > .relative.mx-auto,
+.site-footer > .site-footer-nav {
+  padding-inline: 1.25rem;
+}
+#faq {
+  box-sizing: border-box;
+  max-width: 72rem;
+}
+.multipage-intro { max-width: 100%; }
+
+@media (max-width: 640px) {
+  :root { --mobile-page-gutter: 0.75rem; }
+
+  .site-container,
+  #faq,
+  #download > .relative.mx-auto,
+  .site-footer > .relative.mx-auto,
+  .site-footer > .site-footer-nav {
+    padding-inline: var(--mobile-page-gutter);
+  }
+
+  .philosophy-header-panel {
+    width: calc(100% - 0.5rem);
+    max-width: calc(100% - 0.5rem);
+  }
+
+  .philosophy-hero-section > div {
+    box-sizing: border-box;
+    width: calc(100% - 1.5rem);
+    max-width: 72rem;
+    padding-inline: 0;
+  }
 }

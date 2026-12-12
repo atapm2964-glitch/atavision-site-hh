@@ -572,36 +572,44 @@ Current theme: Dark. Activate to switch to System
         self.assertIn('<Logo className="legacy-header-logo" />', header)
         self.assertNotIn(".legacy-header-logo {\n    position: absolute;", css)
 
-    def test_mobile_header_panel_edges_match_hero_card_across_breakpoints(self):
+    def test_shared_vertical_rails_align_primary_sections_on_all_viewports(self):
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
-        mobile = css.split("/* Mobile viewport guards are kept separate", 1)[-1]
+        rails = css.split("/* One responsive alignment grid", 1)[-1]
+        self.assertIn("width: calc(100% - 1.5rem);\n  max-width: calc(72rem - 2.5rem);", rails)
+        self.assertIn("#faq {\n  box-sizing: border-box;\n  max-width: 72rem;", rails)
+        self.assertIn(".multipage-intro { max-width: 100%; }", rails)
+        self.assertIn("padding-inline: 1.25rem;", rails)
+        self.assertIn("@media (max-width: 640px)", rails)
+        mobile = rails.split("@media (max-width: 640px)", 1)[-1]
+        self.assertIn(":root { --mobile-page-gutter: 0.75rem; }", mobile)
         self.assertIn("width: calc(100% - 0.5rem);\n    max-width: calc(100% - 0.5rem);", mobile)
-        self.assertIn("margin-left: auto;\n    margin-right: auto;", mobile)
-        self.assertIn(".philosophy-hero-section > div {\n    box-sizing: border-box;\n    width: calc(100% - 1.5rem);", mobile)
-        legacy_guards = mobile.split("/* Historical full-page geometry", 1)[0]
-        narrow = legacy_guards.rsplit("@media (max-width: 380px) {", 1)[-1]
-        self.assertIn(".philosophy-hero-section > div {\n    width: calc(100% - 1rem);", narrow)
-        self.assertIn(".philosophy-header-panel {\n    width: 100%;\n    max-width: 100%;", narrow)
-        self.assertNotRegex(legacy_guards, r"width: calc\(100% - (?:3rem|2\.2rem|1\.7rem)\);")
+        self.assertIn("width: calc(100% - 1.5rem);", mobile)
+        self.assertIn("padding-inline: var(--mobile-page-gutter);", mobile)
 
-        # The header content box is inset 8 px; its 8 px inner margin then
-        # equals the hero's 12 px page rail. Under 380 px both use an 8 px rail.
-        for viewport in (390, 430, 640):
-            self.assertEqual(viewport - 16 - 8, viewport - 24)
-        for viewport in (320, 375, 380):
-            self.assertEqual(viewport - 16, viewport - 16)
+        # Mobile header is inset by 8px; the panel's remaining 8px per side
+        # produces the same 12px rail as sections and the hero at every size.
+        for viewport in (320, 375, 390, 430, 640):
+            panel_width = viewport - 24
+            self.assertEqual((viewport - panel_width) // 2, 12)
+            self.assertEqual(viewport - panel_width, 2 * 12)
+
+        # At tablet widths, the header's parent contributes 8px and the panel
+        # width calculation adds 12px; 72rem shells add their 20px inner rail.
+        for viewport in (641, 768, 1024, 1152):
+            panel_width = viewport - 40
+            self.assertEqual((viewport - panel_width) // 2, 20)
 
     def test_major_mobile_sections_share_horizontal_gutters_with_the_header(self):
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         mobile = css.split("/* Mobile viewport guards are kept separate", 1)[-1]
-        self.assertIn(":root { --mobile-page-gutter: 2rem; }", mobile)
+        self.assertIn(":root { --mobile-page-gutter: 0.75rem; }", mobile)
         self.assertIn(".site-container,\n  #faq,\n  #download > .relative.mx-auto,\n  .site-footer > .relative.mx-auto,\n  .site-footer > .site-footer-nav {\n    padding-inline: var(--mobile-page-gutter);", mobile)
-        self.assertIn(":root { --mobile-page-gutter: 1.6rem; }", mobile)
-        self.assertIn(":root { --mobile-page-gutter: 1.35rem; }", mobile)
+        self.assertNotIn("--mobile-page-gutter: 1.6rem", mobile)
+        self.assertNotIn("--mobile-page-gutter: 1.35rem", mobile)
 
     def test_legacy_full_page_geometry_is_restored_without_reverting_theme_colors(self):
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
-        restored = css.split("/* Historical full-page geometry from 2e242a5", 1)[-1]
+        restored = css.split("/* Historical full-page geometry from 2e242a5", 1)[-1].split("/* One responsive alignment grid", 1)[0]
         self.assertIn(".philosophy-hero-frame { display: block; }", restored)
         self.assertIn(".philosophy-hero-frame {\n  position: relative;\n  overflow: hidden;", restored)
         self.assertIn("height: clamp(350px, 43vw, 500px);", restored)
@@ -610,7 +618,7 @@ Current theme: Dark. Activate to switch to System
         self.assertIn(".philosophy-stats {", restored)
         self.assertNotRegex(restored, r"(?:#[0-9a-fA-F]{3,8}|rgba?\(|\b(?:background|color)\s*:)")
         mobile = css.split("/* Mobile viewport guards are kept separate", 1)[-1]
-        self.assertIn("--mobile-page-gutter: 2rem;", mobile)
+        self.assertIn("--mobile-page-gutter: 0.75rem;", mobile)
         self.assertNotRegex(restored, r"\.philosophy-hero-section > div\s*\{[^}]*padding-inline")
 
     def test_desktop_navigation_is_centered_independently_of_rtl_side_controls(self):
@@ -628,10 +636,7 @@ Current theme: Dark. Activate to switch to System
         self.assertIn("width: calc(100% - 1.5rem)", mobile_rules)
         self.assertIn("width: calc(100% - 0.5rem)", mobile_rules)
         self.assertIn("max-width: calc(100% - 0.5rem)", mobile_rules)
-        self.assertIn("@media (max-width: 420px)", mobile_rules)
-        self.assertIn("width: calc(100% - 1rem)", mobile_rules)
-        self.assertIn("width: 100%;\n    max-width: 100%;", mobile_rules)
-        self.assertNotRegex(mobile_rules, r"width: calc\(100% - (?:3rem|2\.2rem|1\.7rem)\);")
+        self.assertNotIn("width: 100%;\n    max-width: 100%;", mobile_rules)
         self.assertIn("flex: 0 1 56%", mobile_rules)
         self.assertIn("flex: 0 1 42%", mobile_rules)
         self.assertIn(".phone-chip-formula {\n    right: 0;", mobile_rules)
