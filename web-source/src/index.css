@@ -2920,8 +2920,12 @@ button:disabled, input:disabled, select:disabled, textarea:disabled,
   }
 
   .philosophy-header-panel {
-    width: 100%;
-    max-width: calc(100vw - 1rem);
+    box-sizing: border-box;
+    width: calc(100% - 3rem);
+    max-width: calc(100% - 0.5rem);
+    /* Use physical auto margins so the outer panel centers identically in RTL and LTR. */
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .philosophy-header-panel > div:first-child {
@@ -2987,9 +2991,19 @@ button:disabled, input:disabled, select:disabled, textarea:disabled,
   }
 }
 
+@media (max-width: 420px) {
+  .philosophy-header-panel {
+    width: calc(100% - 2.2rem);
+  }
+}
+
 @media (max-width: 380px) {
   .philosophy-hero-section > div {
     width: calc(100% - 1rem);
+  }
+
+  .philosophy-header-panel {
+    width: calc(100% - 1.7rem);
   }
 
   .philosophy-header-panel > div:first-child {
