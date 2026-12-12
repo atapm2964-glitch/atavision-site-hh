@@ -40,8 +40,9 @@
   --light-error: #A64039;
   --light-info: #556B2F;
   --light-control-border: #8E8978;
+  --heritage-stone: #D9CEB8;
 
-  --dark-background: #000000;
+  --dark-background: #090D09;
   --dark-background-secondary: #111811;
   --dark-surface: #192219;
   --dark-surface-secondary: #283A27;
@@ -58,6 +59,7 @@
   --dark-info: #91A96C;
   --dark-control-border: #59654F;
   --heritage-bronze: #A9956D;
+  --heritage-gold: #C6B38A;
 
   --glass-blur: 8px;
   --glass-surface: rgba(255, 255, 255, 0.76);
@@ -137,14 +139,15 @@
   color-scheme: light;
 }
 .dark {
-  --heritage-bronze: #B6A178;
+  --heritage-bronze: #9C8759;
+  --heritage-gold: #B6A178;
   --glass-surface: rgba(25, 34, 25, 0.84);
   --glass-raised: rgba(40, 58, 39, 0.94);
   --glass-edge: rgba(185, 184, 168, 0.2);
   --glass-shine: rgba(243, 235, 221, 0.09);
   --glass-shadow: 0 18px 48px -34px rgba(0, 0, 0, 0.68);
   --gradient-border: linear-gradient(140deg, color-mix(in srgb, var(--dark-primary-hover) 42%, transparent), transparent 42%, transparent 62%, color-mix(in srgb, var(--dark-secondary) 34%, transparent));
-  --bg: #000000;
+  --bg: #090D09;
   --bg-2: #111811;
   --card: rgba(243, 235, 221, 0.07);
   --card-solid: #192219;
@@ -186,7 +189,7 @@
   --glow-b: rgba(145, 169, 108, 0.065);
   --glow-c: rgba(85, 107, 47, 0.05);
   --glow-depth: rgba(85, 107, 47, 0.035);
-  --theme-color: #000000;
+  --theme-color: #090D09;
   --logo-mark: var(--dark-secondary);
   --wave-hue: 92;
   --wave-saturation: 34%;
@@ -2275,3 +2278,638 @@ button:disabled, input:disabled, select:disabled, textarea:disabled,
     transform: none;
   }
 }
+
+/* Phase 2: a curated Iranian heritage layer, clearly secondary to the learning UI. */
+.heritage-nav-mark { width: 1rem; height: 1rem; flex: 0 0 auto; color: var(--heritage-bronze); }
+.philosophy-header-panel nav a[href="#heritage"] { display: inline-flex; align-items: center; gap: 0.35rem; }
+@media (min-width: 1024px) and (max-width: 1160px) {
+  .philosophy-header-panel nav a[href="#heritage"] { display: none; }
+}
+.heritage-experience {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(4.5rem, 8vw, 7.5rem);
+}
+.heritage-experience::before {
+  position: absolute;
+  z-index: -1;
+  inset: 4% -12% 0;
+  content: "";
+  pointer-events: none;
+  opacity: 0.64;
+  background:
+    radial-gradient(ellipse at 12% 45%, color-mix(in srgb, var(--heritage-stone) 22%, transparent), transparent 45%),
+    radial-gradient(ellipse at 90% 65%, color-mix(in srgb, var(--heritage-bronze) 10%, transparent), transparent 38%);
+}
+.dark .heritage-experience::before {
+  background:
+    radial-gradient(ellipse at 12% 45%, color-mix(in srgb, var(--color-brand-500) 14%, transparent), transparent 45%),
+    radial-gradient(ellipse at 90% 65%, color-mix(in srgb, var(--heritage-gold) 9%, transparent), transparent 38%);
+}
+.heritage-intro {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2.25rem);
+  max-width: 58rem;
+  margin: 0 auto 2.6rem;
+}
+.heritage-intro-mark {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  margin-top: 0.7rem;
+  color: var(--color-brand-600);
+  border: 1px solid color-mix(in srgb, var(--heritage-bronze) 36%, var(--border));
+  border-radius: 1.15rem;
+  background: linear-gradient(145deg, var(--glass-shine), transparent 62%), color-mix(in srgb, var(--card-solid) 76%, transparent);
+  box-shadow: inset 0 1px 0 var(--glass-shine), var(--shadow-card);
+}
+.dark .heritage-intro-mark { color: var(--dark-primary-hover); }
+.heritage-intro-mark .heritage-mark { width: 2.25rem; height: 2.25rem; }
+.heritage-intro .section-heading { max-width: none; margin: 0; text-align: start; }
+.heritage-intro .section-heading-title { max-width: 42rem; }
+.heritage-intro .section-heading-description { max-width: 45rem; }
+.heritage-story-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1rem;
+}
+.heritage-story-card {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  border-color: color-mix(in srgb, var(--heritage-bronze) 23%, var(--border));
+  background: linear-gradient(145deg, var(--glass-shine), transparent 40%), var(--card);
+}
+.heritage-story-card:hover { border-color: color-mix(in srgb, var(--heritage-bronze) 46%, var(--border-strong)); }
+.heritage-visual-pane {
+  position: relative;
+  display: grid;
+  min-height: 13.5rem;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  color: var(--color-brand-600);
+  border-bottom: 1px solid color-mix(in srgb, var(--heritage-bronze) 30%, var(--divider));
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--glass-shine) 78%, transparent), transparent 55%),
+    color-mix(in srgb, var(--heritage-stone) 34%, var(--bg-2));
+}
+.dark .heritage-visual-pane {
+  color: var(--dark-primary-hover);
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--heritage-gold) 8%, transparent), transparent 58%),
+    color-mix(in srgb, var(--dark-surface) 80%, var(--dark-background));
+}
+.heritage-visual-pane::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  opacity: 0.24;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(0deg, transparent 0 21px, color-mix(in srgb, var(--heritage-bronze) 14%, transparent) 21.5px 22px);
+  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+}
+.heritage-visual-pane::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 90%, color-mix(in srgb, var(--heritage-bronze) 13%, transparent), transparent 66%);
+}
+.heritage-visual-kicker {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.8rem;
+  display: inline-flex;
+  max-width: calc(100% - 1.6rem);
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36rem 0.55rem;
+  overflow: hidden;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--card-solid) 82%, transparent);
+  font-size: 0.61rem;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.heritage-visual-kicker svg { width: 0.85rem; height: 0.85rem; flex: 0 0 auto; color: var(--heritage-bronze); }
+.heritage-scene-svg { position: relative; z-index: 1; display: block; width: min(100% - 1rem, 27rem); height: 11rem; overflow: visible; }
+.heritage-scene-ground, .heritage-landscape-lines, .heritage-geometry-lines {
+  stroke: currentColor;
+  stroke-width: 1.35;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.heritage-scene-ground { opacity: 0.84; }
+.heritage-landscape-lines { opacity: 0.83; }
+.heritage-geometry-lines { opacity: 0.78; }
+.heritage-geometry-core { fill: var(--heritage-bronze); }
+.heritage-visual-caption {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: 0.8rem;
+  inset-block-end: 0.6rem;
+  color: var(--muted);
+  font: 700 0.57rem/1.4 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: 0.11em;
+}
+.heritage-story-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.2rem 1.25rem 1.25rem;
+}
+.heritage-story-copy h3 { margin: 0; font-size: clamp(1.05rem, 1.7vw, 1.25rem); font-weight: 900; line-height: 1.65; }
+.heritage-story-copy p { flex: 1; margin: 0.6rem 0 1rem; font-size: 0.87rem; line-height: 1.9; }
+.heritage-source-link {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--color-brand-600);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 34%, transparent);
+  text-underline-offset: 0.22em;
+}
+.dark .heritage-source-link { color: var(--dark-primary-hover); }
+.heritage-source-link:hover { text-decoration-color: currentColor; }
+.heritage-period-note {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding-inline: 0.65rem;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--glass-surface) 78%, transparent);
+  font-size: 0.69rem;
+  font-weight: 700;
+}
+.heritage-landscape-band {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1.1rem;
+  padding: 0.95rem 1.2rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--heritage-bronze) 28%, var(--border));
+  border-radius: 1.25rem;
+  background: linear-gradient(110deg, color-mix(in srgb, var(--heritage-stone) 18%, var(--card-solid)), var(--glass-surface));
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+}
+.dark .heritage-landscape-band { background: linear-gradient(110deg, color-mix(in srgb, var(--dark-surface-secondary) 45%, var(--dark-background)), var(--glass-surface)); }
+.heritage-landscape-symbol {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--heritage-bronze);
+  border: 1px solid color-mix(in srgb, var(--heritage-bronze) 36%, var(--border));
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--glass-shine) 62%, transparent);
+}
+.heritage-landscape-symbol svg { width: 1.25rem; height: 1.25rem; }
+.heritage-landscape-band p { display: flex; min-width: 0; flex-direction: column; gap: 0.12rem; margin: 0; }
+.heritage-landscape-band p strong { font-size: 0.81rem; font-weight: 900; }
+.heritage-landscape-band p span { color: var(--muted); font-size: 0.75rem; line-height: 1.7; }
+.heritage-landscape-tags { color: var(--text-secondary); font-size: 0.68rem; font-weight: 800; white-space: nowrap; }
+.heritage-sources-note {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1rem;
+  padding-inline: 0.25rem;
+  color: var(--muted);
+  font-size: 0.73rem;
+  line-height: 1.7;
+}
+.heritage-sources-note p { flex: 1; margin: 0; }
+.heritage-sources-mark { width: 1.2rem; height: 1.2rem; flex: 0 0 auto; color: var(--heritage-bronze); }
+.heritage-experience.is-visible .heritage-persepolis-svg,
+.heritage-experience.is-visible .heritage-pasargadae-landscape {
+  animation: heritage-scene-reveal 1.25s 100ms var(--ease-ui) both;
+}
+.heritage-experience.is-visible .heritage-pattern-svg { animation: heritage-pattern-form 1.05s 180ms var(--ease-ui) both; }
+.heritage-experience.is-visible .heritage-intro-mark .heritage-mark--animated { animation-delay: 100ms; }
+@keyframes heritage-scene-reveal {
+  from { clip-path: inset(100% 0 0); opacity: 0.38; translate: 0 8px; }
+  to { clip-path: inset(0); opacity: 1; translate: 0 0; }
+}
+@keyframes heritage-pattern-form {
+  from { opacity: 0; transform: scale(.92) rotate(-2deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+.heritage-footer-architecture {
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(6rem, 13vw, 10rem);
+  opacity: 0.58;
+  pointer-events: none;
+}
+.heritage-footer-architecture .heritage-colonnade { inset-inline: 0; width: 100%; height: 100%; opacity: 0.18; }
+@media (max-width: 900px) {
+  .heritage-story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .heritage-story-card:last-child { grid-column: 1 / -1; }
+  .heritage-story-card:last-child .heritage-visual-pane { min-height: 11rem; }
+  .heritage-pattern-svg { max-width: 23rem; }
+}
+@media (max-width: 640px) {
+  .heritage-intro { grid-template-columns: 2.7rem minmax(0, 1fr); gap: 0.75rem; margin-bottom: 1.6rem; }
+  .heritage-intro-mark { width: 2.7rem; height: 2.7rem; margin-top: 0.45rem; border-radius: 0.9rem; }
+  .heritage-intro-mark .heritage-mark { width: 1.85rem; height: 1.85rem; }
+  .heritage-story-grid { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
+  .heritage-story-card:last-child { grid-column: auto; }
+  .heritage-visual-pane { min-height: 12rem; }
+  .heritage-story-card:last-child .heritage-visual-pane { min-height: 12rem; }
+  .heritage-scene-svg { height: 10rem; }
+  .heritage-landscape-band { grid-template-columns: auto minmax(0, 1fr); gap: 0.7rem; padding: 0.85rem; }
+  .heritage-landscape-tags { grid-column: 2; white-space: normal; }
+  .heritage-sources-note { align-items: flex-start; flex-wrap: wrap; }
+  .heritage-sources-note p { flex-basis: calc(100% - 2rem); }
+  .heritage-sources-note > .heritage-source-link { margin-inline-start: 1.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heritage-experience.is-visible .heritage-persepolis-svg,
+  .heritage-experience.is-visible .heritage-pasargadae-landscape,
+  .heritage-experience.is-visible .heritage-pattern-svg {
+    animation: none !important;
+    clip-path: none;
+    opacity: 1;
+    transform: none;
+    translate: none;
+  }
+}
+
+/* Phase 4 — a quiet, responsive vocabulary of line motifs and low-contrast ground patterns. */
+.heritage-motif {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  color: var(--heritage-bronze);
+  vector-effect: non-scaling-stroke;
+}
+.heritage-palmette-divider {
+  max-width: 52rem;
+  margin: clamp(2rem, 4vw, 3.25rem) auto;
+  opacity: .42;
+}
+.heritage-architecture-stamps {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: 1rem;
+  inset-block-end: 1.65rem;
+  display: flex;
+  align-items: end;
+  gap: .4rem;
+  pointer-events: none;
+}
+.heritage-gate-stamp { width: 3.5rem; opacity: .45; }
+.heritage-stair-stamp { width: 3rem; opacity: .32; }
+.heritage-pattern-layer { position: relative; display: grid; width: 100%; place-items: center; }
+.heritage-pattern-layer .heritage-pattern-svg { grid-area: 1 / 1; }
+.heritage-garden-stamp, .heritage-lattice-stamp {
+  position: absolute;
+  z-index: 2;
+  width: 3.5rem;
+  color: var(--heritage-bronze);
+  opacity: .31;
+}
+.heritage-garden-stamp { inset-inline-start: 13%; inset-block-start: 7%; }
+.heritage-lattice-stamp { inset-inline-end: 13%; inset-block-end: 6%; width: 3rem; opacity: .38; }
+.heritage-context-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  margin-block-start: clamp(1.5rem, 3vw, 2.5rem);
+}
+.heritage-period-panel, .heritage-cylinder-panel {
+  min-width: 0;
+  padding: clamp(1.1rem, 2.5vw, 1.65rem);
+  border: 1px solid color-mix(in srgb, var(--heritage-bronze) 22%, var(--border));
+  border-radius: 1.35rem;
+  background: linear-gradient(145deg, var(--glass-shine), transparent 52%), color-mix(in srgb, var(--card) 88%, transparent);
+  box-shadow: var(--shadow-card);
+}
+.heritage-period-panel h3, .heritage-cylinder-panel h3 { margin: 0; font-size: 1.12rem; font-weight: 900; line-height: 1.6; }
+.heritage-period-panel > p, .heritage-cylinder-panel p { margin: .45rem 0 1rem; font-size: .85rem; line-height: 1.85; }
+.heritage-period-sequence {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.heritage-period-sequence li {
+  display: flex;
+  min-height: 3.15rem;
+  align-items: center;
+  gap: .55rem;
+  padding: .55rem .65rem;
+  border: 1px solid color-mix(in srgb, var(--heritage-bronze) 17%, var(--border));
+  border-radius: .85rem;
+  background: color-mix(in srgb, var(--card-solid) 52%, transparent);
+  font-size: .76rem;
+  font-weight: 750;
+  line-height: 1.45;
+}
+.heritage-period-node {
+  display: grid;
+  width: 1.55rem;
+  height: 1.55rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--heritage-bronze) 38%, var(--border));
+  border-radius: 50%;
+  color: var(--color-brand-600);
+  font: 700 .58rem/1 ui-monospace, monospace;
+}
+.dark .heritage-period-node { color: var(--dark-primary-hover); }
+.heritage-cylinder-panel { display: grid; grid-template-columns: 6rem minmax(0, 1fr); align-items: center; gap: 1.15rem; }
+.heritage-cylinder-art {
+  display: grid;
+  width: 5.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--heritage-bronze) 28%, var(--border));
+  border-radius: 1.15rem;
+  background: color-mix(in srgb, var(--heritage-stone) 15%, var(--card-solid));
+}
+.dark .heritage-cylinder-art { background: color-mix(in srgb, var(--heritage-gold) 8%, var(--dark-surface)); }
+.heritage-cylinder-art .heritage-motif { width: 3.6rem; }
+.heritage-context-kicker { display: block; margin-block-end: .35rem; color: var(--color-accent-400); font-size: .61rem; font-weight: 850; letter-spacing: .09em; }
+
+/* Six interchangeable geometric grounds: decorative only, never a text-bearing surface. */
+#features, .study-path-section, #lab, .formula-library-section, #chapters, #books {
+  position: relative;
+  isolation: isolate;
+}
+#features::before, .study-path-section::before, #lab::before,
+.formula-library-section::before, #chapters::before, #books::before {
+  position: absolute;
+  z-index: -1;
+  inset: 2.5rem -5vw;
+  content: "";
+  pointer-events: none;
+  opacity: .22;
+  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+}
+#features::before {
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--heritage-bronze) 30%, transparent) 1px, transparent 1.4px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at 84% 35%, #000, transparent 60%);
+}
+.study-path-section::before {
+  background-image: linear-gradient(color-mix(in srgb, var(--heritage-bronze) 16%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--heritage-bronze) 16%, transparent) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+}
+#lab::before {
+  background: repeating-radial-gradient(ellipse at 50% 50%, transparent 0 27px, color-mix(in srgb, var(--heritage-bronze) 19%, transparent) 28px 29px, transparent 30px 52px);
+  mask-image: radial-gradient(ellipse at center, #000, transparent 69%);
+}
+.formula-library-section::before {
+  background-image: repeating-linear-gradient(45deg, transparent 0 22px, color-mix(in srgb, var(--heritage-bronze) 15%, transparent) 22.5px 23px), repeating-linear-gradient(-45deg, transparent 0 22px, color-mix(in srgb, var(--heritage-bronze) 12%, transparent) 22.5px 23px);
+  mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
+}
+#chapters::before {
+  background-image: radial-gradient(circle at center, transparent 0 14px, color-mix(in srgb, var(--heritage-bronze) 17%, transparent) 14.5px 15.5px, transparent 16px 27px);
+  background-size: 54px 54px;
+  mask-image: radial-gradient(ellipse at 16% 50%, #000, transparent 61%);
+}
+#books::before {
+  background-image: linear-gradient(90deg, transparent 0 16px, color-mix(in srgb, var(--heritage-bronze) 16%, transparent) 16.5px 17px, transparent 17.5px 34px), linear-gradient(180deg, transparent 0 10px, color-mix(in srgb, var(--heritage-bronze) 11%, transparent) 10.5px 11px, transparent 11.5px 22px);
+  background-size: 34px 22px;
+  mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent);
+}
+@media (max-width: 700px) {
+  .heritage-context-grid { grid-template-columns: 1fr; }
+  .heritage-period-sequence { gap: .45rem; }
+  .heritage-period-sequence li { padding-inline: .45rem; font-size: .7rem; }
+  .heritage-cylinder-panel { grid-template-columns: 4.4rem minmax(0, 1fr); gap: .8rem; }
+  .heritage-cylinder-art { width: 4.1rem; border-radius: .9rem; }
+  .heritage-cylinder-art .heritage-motif { width: 2.8rem; }
+  .heritage-palmette-divider { margin-block: 1.6rem; }
+  .heritage-gate-stamp { width: 2.8rem; }
+  .heritage-stair-stamp { width: 2.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heritage-motif, .heritage-period-panel, .heritage-cylinder-panel { scroll-behavior: auto; }
+}
+.brand-icon-box { position: relative; overflow: hidden; isolation: isolate; }
+.brand-icon-box .feature-icon-ornament {
+  position: absolute;
+  z-index: 0;
+  inset: 10%;
+  width: 80%;
+  color: color-mix(in srgb, var(--primary-action-text) 74%, var(--heritage-gold));
+  opacity: .26;
+  pointer-events: none;
+}
+
+/* Phase 5 — science-first laboratory identity, sourced heritage, and reusable icon system. */
+.phase5-lab-shell {
+  border-color: color-mix(in srgb, var(--heritage-bronze) 38%, var(--border));
+  background-image: linear-gradient(145deg, color-mix(in srgb, var(--heritage-stone) 9%, transparent), transparent 31%), var(--gradient-border);
+}
+.phase5-lab-identity {
+  display: flex;
+  min-height: 3.25rem;
+  align-items: center;
+  gap: .7rem;
+  padding: .7rem clamp(1rem, 3vw, 1.6rem);
+  border-bottom: 1px solid color-mix(in srgb, var(--heritage-bronze) 25%, var(--border));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--heritage-stone) 14%, transparent), transparent 70%);
+}
+.dark .phase5-lab-identity { background: linear-gradient(90deg, color-mix(in srgb, var(--heritage-gold) 8%, transparent), transparent 74%); }
+.phase5-lab-seal { display: grid; width: 1.75rem; height: 1.75rem; flex: 0 0 auto; place-items: center; color: var(--color-brand-600); }
+.dark .phase5-lab-seal { color: var(--dark-primary-hover); }
+.phase5-lab-seal .heritage-mark { width: 1.65rem; height: 1.65rem; }
+.phase5-lab-title { font-size: .78rem; font-weight: 900; }
+.phase5-lab-mode { margin-inline-start: auto; color: var(--muted); font-size: .59rem; font-weight: 750; letter-spacing: .08em; }
+.lab-architecture-divider { width: min(100%, 42rem); height: 2rem; color: var(--heritage-bronze); opacity: .35; }
+.lab-tablist { border-color: color-mix(in srgb, var(--heritage-bronze) 24%, var(--border)) !important; }
+.lab-tab-icon { width: 1rem !important; height: 1rem !important; flex: 0 0 auto; overflow: visible; }
+.phase5-lab-shell [role="tabpanel"]:focus-visible { outline-offset: 5px; }
+.lab-toggle-row {
+  display: flex;
+  min-height: 2.8rem;
+  align-items: center;
+  gap: .7rem;
+  padding: .65rem .85rem;
+  border: 1px solid var(--border);
+  border-radius: .9rem;
+  background: color-mix(in srgb, var(--card) 84%, transparent);
+  font-size: .86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lab-toggle-row input { width: 1.05rem; height: 1.05rem; accent-color: var(--color-brand-500); }
+.geometry-demo-stage, .optics-demo-stage { border-color: color-mix(in srgb, var(--heritage-bronze) 32%, var(--border)); }
+.geometry-demo-stage::after, .optics-demo-stage::after {
+  position: absolute;
+  inset: .55rem;
+  border: 1px solid color-mix(in srgb, var(--heritage-bronze) 22%, transparent);
+  border-radius: 1.1rem;
+  content: "";
+  pointer-events: none;
+}
+.deferred-lab-placeholder {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: 2rem;
+  color: var(--muted);
+  border-color: color-mix(in srgb, var(--heritage-bronze) 40%, var(--border));
+  background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--heritage-stone) 18%, transparent), transparent 70%), linear-gradient(145deg, var(--glass-surface), transparent 72%);
+  font-size: .9rem;
+  font-weight: 750;
+}
+.dark .deferred-lab-placeholder { background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--heritage-gold) 9%, transparent), transparent 70%), linear-gradient(145deg, var(--glass-surface), transparent 72%); }
+.deferred-lab-architecture { width: min(100%, 24rem); height: 3.75rem; color: var(--heritage-bronze); opacity: .6; animation: heritage-loader-engrave 1.55s var(--ease-ui) infinite alternate; }
+@keyframes heritage-loader-engrave { from { opacity: .28; transform: translateY(3px); } to { opacity: .72; transform: translateY(0); } }
+.phase5-quiz-card { position: relative; isolation: isolate; overflow: hidden; border-color: color-mix(in srgb, var(--heritage-bronze) 25%, var(--border)); }
+.phase5-quiz-card::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--heritage-bronze) 24%, transparent) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+  opacity: .22;
+  mask-image: linear-gradient(135deg, #000, transparent 48%);
+  content: "";
+  pointer-events: none;
+}
+.phase5-learning-badge {
+  display: inline-flex;
+  min-height: 2.1rem;
+  align-items: center;
+  gap: .45rem;
+  margin-top: 1rem;
+  padding: .4rem .8rem;
+  border: 1px solid color-mix(in srgb, var(--heritage-bronze) 40%, var(--border));
+  border-radius: 999px;
+  color: var(--color-brand-600);
+  background: color-mix(in srgb, var(--card-solid) 65%, transparent);
+  font-size: .75rem;
+  font-weight: 850;
+}
+.dark .phase5-learning-badge { color: var(--dark-primary-hover); }
+.phase5-learning-badge .heritage-mark { width: 1.25rem; height: 1.25rem; animation: emblem-form 720ms var(--ease-ui) both; }
+@keyframes emblem-form { from { opacity: 0; transform: rotate(-35deg) scale(.55); } to { opacity: 1; transform: rotate(0) scale(1); } }
+
+.heritage-tomb-stamp {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: .8rem;
+  inset-block-end: 1.5rem;
+  width: 3rem;
+  color: var(--heritage-bronze);
+  opacity: .42;
+}
+.heritage-science-section { margin-block-start: clamp(2.6rem, 5vw, 4.2rem); }
+.heritage-science-heading { max-width: 48rem; margin-block-end: 1.35rem; }
+.heritage-science-heading h3, .heritage-animal-heading h3 { margin: .2rem 0 .35rem; font-size: clamp(1.3rem, 2.5vw, 1.8rem); font-weight: 900; line-height: 1.5; }
+.heritage-science-heading p, .heritage-animal-heading p { margin: 0; font-size: .85rem; line-height: 1.85; }
+.heritage-science-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.heritage-science-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--heritage-bronze) 28%, var(--border));
+  border-radius: 1.35rem;
+  background: linear-gradient(145deg, var(--glass-shine), transparent 48%), var(--card);
+  box-shadow: var(--shadow-card);
+}
+.heritage-science-visual {
+  position: relative;
+  display: grid;
+  min-height: 10.5rem;
+  place-items: center;
+  overflow: hidden;
+  padding: 1.1rem 1rem 1.6rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--heritage-bronze) 28%, var(--border));
+  color: var(--color-brand-600);
+  background: radial-gradient(ellipse at 50% 85%, color-mix(in srgb, var(--heritage-stone) 25%, transparent), transparent 66%), color-mix(in srgb, var(--bg-2) 76%, transparent);
+}
+.dark .heritage-science-visual { color: var(--dark-primary-hover); background: radial-gradient(ellipse at 50% 85%, color-mix(in srgb, var(--heritage-gold) 9%, transparent), transparent 68%), var(--dark-surface); }
+.heritage-qanat-diagram { width: min(100%, 25rem); color: inherit; }
+.heritage-observatory-diagram { width: 7.5rem; color: inherit; }
+.heritage-science-visual > span { position: absolute; inset-inline-end: .75rem; inset-block-end: .55rem; color: var(--muted); font: 700 .54rem/1.5 ui-monospace, monospace; letter-spacing: .06em; }
+.heritage-science-copy { padding: 1rem 1.15rem 1.25rem; }
+.heritage-science-copy h4 { margin: .25rem 0 .45rem; font-size: 1rem; font-weight: 900; }
+.heritage-science-copy p { margin: 0 0 .8rem; font-size: .82rem; line-height: 1.9; }
+.heritage-animal-capitals {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(12rem, .85fr);
+  align-items: center;
+  gap: 1.2rem;
+  margin-block-start: 1.2rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid color-mix(in srgb, var(--heritage-bronze) 23%, var(--border));
+  border-radius: 1.35rem;
+  background: color-mix(in srgb, var(--card) 78%, transparent);
+}
+.heritage-animal-heading { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr); align-items: center; gap: .9rem; }
+.heritage-hall-mark { width: 3.5rem; color: var(--heritage-bronze); opacity: .8; }
+.heritage-animal-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.heritage-animal-pair > div { display: grid; justify-items: center; gap: .3rem; padding: .5rem; border: 1px solid var(--border); border-radius: 1rem; background: color-mix(in srgb, var(--card-solid) 55%, transparent); }
+.heritage-animal-pair svg { width: min(100%, 5.5rem); color: var(--heritage-bronze); }
+.heritage-animal-pair span { font-size: .65rem; font-weight: 750; text-align: center; }
+.heritage-animal-capitals > .heritage-source-link { grid-column: 1 / -1; }
+
+/* Two further grounds complete the eight-system family, without external assets. */
+#progress, #download { position: relative; isolation: isolate; }
+#progress::before, #download::before { position: absolute; z-index: -1; inset: 2rem -5vw; content: ""; pointer-events: none; opacity: .2; }
+#progress::before {
+  background: repeating-conic-gradient(from 22.5deg at 80% 50%, transparent 0 44deg, color-mix(in srgb, var(--heritage-bronze) 22%, transparent) 45deg 46deg, transparent 47deg 90deg);
+  background-size: 5.4rem 5.4rem;
+  mask-image: radial-gradient(ellipse at 80% 50%, #000, transparent 64%);
+}
+#download::before {
+  background-image: linear-gradient(30deg, transparent 48%, color-mix(in srgb, var(--heritage-bronze) 17%, transparent) 49% 50%, transparent 51%), linear-gradient(150deg, transparent 48%, color-mix(in srgb, var(--heritage-bronze) 14%, transparent) 49% 50%, transparent 51%);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+}
+@media (max-width: 760px) {
+  .heritage-science-grid { grid-template-columns: 1fr; }
+  .heritage-animal-capitals { grid-template-columns: 1fr; }
+  .heritage-animal-heading { grid-template-columns: 2.6rem minmax(0, 1fr); }
+  .heritage-hall-mark { width: 2.5rem; }
+}
+@media (max-width: 520px) {
+  .phase5-lab-identity { gap: .45rem; }
+  .phase5-lab-title { font-size: .7rem; }
+  .phase5-lab-mode { max-width: 45%; font-size: .49rem; text-align: end; }
+  .lab-tablist { justify-content: start !important; width: 100% !important; }
+  .lab-tablist button { min-height: 2.7rem; padding-inline: .7rem; font-size: .72rem; }
+  .heritage-animal-heading { align-items: start; }
+  .heritage-animal-pair svg { width: 4.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deferred-lab-architecture, .phase5-learning-badge .heritage-mark { animation: none !important; }
+  .deferred-lab-architecture { opacity: .55; transform: none; }
+  .phase5-learning-badge .heritage-mark { opacity: 1; transform: none; }
+}
+.chapter-icon-frame { position: relative; overflow: hidden; isolation: isolate; }
+.chapter-icon-rosette { position: absolute; z-index: 0; inset: 9%; width: 82%; color: var(--heritage-bronze); opacity: .28; pointer-events: none; }

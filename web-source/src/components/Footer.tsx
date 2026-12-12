@@ -1,6 +1,6 @@
 import { AnimatePresence, m as mComponent } from "motion/react";
 import { ChevronUp, Plus } from "lucide-react";
-import { HeritageMark, HeritageRule, PasargadaeGlyph } from "./Heritage";
+import { HeritageColonnade, HeritageMark, HeritageRule, PasargadaeGlyph } from "./Heritage";
 import { useEffect, useState } from "react";
 import { Container, Reveal, SectionHeading } from "./ui";
 import { Logo } from "./Header";
@@ -123,6 +123,7 @@ export function BackToTop() {
 export default function Footer() {
   return (
     <footer className="site-footer relative mt-10 overflow-hidden border-t hairline">
+      <div className="heritage-footer-architecture" aria-hidden="true"><HeritageColonnade /></div>
       <Reveal className="heritage-footer-reveal"><HeritageRule /></Reveal>
       <div
         aria-hidden

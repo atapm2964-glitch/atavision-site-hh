@@ -10,6 +10,7 @@ import FormulaLibrary from "./components/FormulaLibrary";
 import Chapters from "./components/Chapters";
 import Download from "./components/Download";
 import Books from "./components/Books";
+import HeritageExperience from "./components/HeritageExperience";
 import Footer, { About, BackToTop, Faq } from "./components/Footer";
 import { Container, DeferredMount, SectionHeading } from "./components/ui";
 import { isEnglish, tr } from "./utils/i18n";
@@ -103,6 +104,7 @@ export default function App() {
           <Chapters />
           <Download />
           <Books />
+          <HeritageExperience />
           <About />
           <Faq />
         </main>

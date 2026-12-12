@@ -291,6 +291,7 @@ export default function Hero() {
     ["#chapters", tr("فصل‌ها", "Chapters")],
     ["#books", tr("کد کتاب‌ها", "Textbook codes")],
     ["#download", tr("اطلاعات دریافت", "Download details")],
+    ["#heritage", tr("ریشه‌های بصری", "Visual heritage")],
     ["#faq", tr("راهنما", "Help")],
   ];
 

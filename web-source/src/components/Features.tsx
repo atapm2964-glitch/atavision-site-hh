@@ -4,11 +4,13 @@ import { ClipboardCheck, DatabaseBackup, FlaskConical, Image as ImageIcon, Moon,
 import { Container, Counter, Reveal, SectionHeading, Spot } from "./ui";
 import { cn } from "../utils/cn";
 import { tr } from "../utils/i18n";
+import { LotusOrnament } from "./HeritageAssets";
 
 function IconBox({ children }: { children: React.ReactNode }) {
   return (
     <div className="brand-icon-box flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-lg">
-      {children}
+      <LotusOrnament className="feature-icon-ornament" />
+      <span className="relative z-[1]">{children}</span>
     </div>
   );
 }

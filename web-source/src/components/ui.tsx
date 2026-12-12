@@ -2,7 +2,8 @@ import { m as mComponent, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { cn } from "../utils/cn";
 import { fa } from "../data";
-import { isEnglish } from "../utils/i18n";
+import { isEnglish, tr } from "../utils/i18n";
+import { ColumnFrieze } from "./HeritageAssets";
 
 export function Reveal({
   children,
@@ -87,11 +88,13 @@ export function SectionHeading({
   title,
   desc,
   align = "center",
+  id,
 }: {
   eyebrow: string;
   title: ReactNode;
   desc?: string;
   align?: "center" | "start";
+  id?: string;
 }) {
   return (
     <Reveal className={cn("section-heading mb-14 max-w-2xl", align === "center" ? "mx-auto text-center" : "")}>
@@ -102,7 +105,7 @@ export function SectionHeading({
         <span className="h-1.5 w-1.5 rounded-full bg-accent-400" />
         {eyebrow}
       </div>
-      <h2 className="section-heading-title text-[clamp(1.9rem,4.5vw,3rem)] font-black leading-[1.35] tracking-tight">{title}</h2>
+      <h2 id={id} className="section-heading-title text-[clamp(1.9rem,4.5vw,3rem)] font-black leading-[1.35] tracking-tight">{title}</h2>
       {desc && <p className="section-heading-description muted mt-5 text-base leading-9 md:text-lg">{desc}</p>}
     </Reveal>
   );
@@ -178,7 +181,10 @@ export function DeferredMount({
 
   return (
     <div ref={host} aria-busy={!ready} style={{ minHeight }}>
-      {ready ? children : <div className="deferred-lab-placeholder" aria-hidden="true" />}
+      {ready ? children : <div className="deferred-lab-placeholder" role="status" aria-live="polite">
+        <ColumnFrieze className="deferred-lab-architecture" />
+        <span>{tr("آزمایشگاه در حال آماده‌سازی است…", "Preparing the physics lab…")}</span>
+      </div>}
     </div>
   );
 }
