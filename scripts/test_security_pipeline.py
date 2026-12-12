@@ -175,9 +175,9 @@ window.localStorage.setItem("theme", next)
 setSystemDark(event.matches)
 event.key !== "theme"'''
         header = '''aria-label={themeAction}
-System theme; activate for Light
-Light theme; activate for Dark
-Dark theme; activate for System
+Current theme: System. Activate to switch to Light
+Current theme: Light. Activate to switch to Dark
+Current theme: Dark. Activate to switch to System
 <Monitor className=
 <Moon className=
 <Sun className='''
@@ -185,7 +185,7 @@ Dark theme; activate for System
         with self.assertRaisesRegex(ValueError, "system, light, and dark"):
             validate_theme_modes(app.replace('"system"', '"dark"'), header)
         with self.assertRaisesRegex(ValueError, "bilingual header"):
-            validate_theme_modes(app, header.replace("System theme; activate for Light", "Theme"))
+            validate_theme_modes(app, header.replace("Current theme: System. Activate to switch to Light", "Theme"))
 
     def test_shared_visual_tokens_drive_components_and_browser_chrome(self):
         css = (
