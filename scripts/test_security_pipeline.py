@@ -590,6 +590,12 @@ event.key !== "theme"'''
             panel_width = viewport - 40
             self.assertEqual((viewport - panel_width) // 2, 20)
 
+    def test_site_keeps_default_100_percent_browser_zoom(self):
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        html = (ROOT / "web-source/index.html").read_text(encoding="utf-8")
+        self.assertNotRegex(css, r"(?im)^\s*zoom\s*:")
+        self.assertIn('name="viewport" content="width=device-width, initial-scale=1.0"', html)
+
     def test_document_horizontal_overflow_is_clipped_without_disabling_inner_scrollers(self):
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         html_rules = css.split("html {", 1)[1].split("}", 1)[0]
