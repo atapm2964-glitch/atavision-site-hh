@@ -3461,12 +3461,63 @@ input[type="range"]::-moz-range-thumb {
   }
 }
 
-/* The fixed header and scroll-progress strip are removed; reclaim their reserved offsets. */
-html { scroll-padding-top: 1rem; }
-/* Let the centered max-width containers provide identical inline gutters at every scale. */
+/* Center the fixed navigation and keep anchor targets clear of its glass panel. */
+html { scroll-padding-top: 6rem; }
+/* Let centered max-width containers provide identical inline gutters at every scale. */
 .philosophy-hero-section > div { margin-inline: auto; }
-.philosophy-hero-section { padding-block-start: 2rem; }
+.philosophy-hero-section { padding-block-start: clamp(5.5rem, 10vw, 7.2rem); }
 .study-path-section,
 .formula-library-section,
 #lab-simulations,
-.multipage-chapter-card { scroll-margin-top: 1rem; }
+.multipage-chapter-card { scroll-margin-top: 6rem; }
+
+.site-header-shell {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+  padding-inline-start: max(0.5rem, env(safe-area-inset-left));
+  padding-inline-end: max(0.5rem, env(safe-area-inset-right));
+}
+.site-header-shell .philosophy-header-panel {
+  border-radius: 1.25rem;
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+  box-shadow: 0 16px 42px color-mix(in srgb, var(--text) 13%, transparent), inset 0 1px 0 color-mix(in srgb, #fff 28%, transparent);
+}
+.scroll-progress {
+  position: fixed;
+  z-index: 100;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 4px;
+  overflow: hidden;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--color-brand-500) 14%, transparent);
+}
+.scroll-progress__fill {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-brand-600), var(--color-brand-500) 48%, var(--color-accent-400) 82%, var(--color-accent-300));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-accent-400) 62%, transparent);
+  transition: transform 100ms linear;
+  will-change: transform;
+}
+.scroll-progress__fill::after {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 0;
+  width: 0.42rem;
+  height: 0.42rem;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: var(--color-accent-300);
+  box-shadow: 0 0 10px 2px color-mix(in srgb, var(--color-accent-300) 72%, transparent);
+  content: "";
+}
+html[dir="rtl"] .scroll-progress__fill { transform-origin: right center; }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress__fill { transition: none; }
+}

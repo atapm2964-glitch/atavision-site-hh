@@ -65,7 +65,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
     return () => { document.removeEventListener("pointerdown", closeOnOutsidePointer); window.removeEventListener("keydown", closeOnEscape); };
   }, [open]);
 
-  return <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 px-2 pt-2 sm:px-3 sm:pt-3">
+  return <header ref={headerRef} className="site-header-shell fixed inset-x-0 top-0 z-50 px-2 pt-2 sm:px-3 sm:pt-3">
     <div className={cn("philosophy-header-panel mx-auto max-w-6xl rounded-2xl border transition-all duration-500 backdrop-blur-2xl", scrolled || open ? "shadow-2xl shadow-black/20" : "")}>
       <div className="flex min-h-14 items-center justify-between gap-2 px-2 sm:gap-3 sm:px-3 md:px-4">
         <Logo />

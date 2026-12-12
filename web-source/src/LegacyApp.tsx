@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { domAnimation, LazyMotion, MotionConfig } from "motion/react";
+import Header from "./components/LegacyHeader";
+import ScrollProgress from "./components/ScrollProgress";
 import Hero from "./components/LegacyHero";
 import Features from "./components/Features";
 import StudyPath from "./components/LegacyStudyPath";
@@ -59,6 +61,16 @@ export default function App() {
     };
   }, []);
 
+  const cycleTheme = () => {
+    const next: ThemeMode = themeMode === "system" ? "light" : themeMode === "light" ? "dark" : "system";
+    setThemeMode(next);
+    try {
+      window.localStorage.setItem("theme", next);
+    } catch {
+      // The current tab still changes theme when storage is unavailable.
+    }
+  };
+
   return (
     <MotionConfig reducedMotion="user" transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}>
       <LazyMotion features={domAnimation} strict>
@@ -69,6 +81,8 @@ export default function App() {
         >
           {tr("پرش به محتوای اصلی", "Skip to main content")}
         </a>
+        <ScrollProgress />
+        <Header themeMode={themeMode} toggle={cycleTheme} />
         <main id="main" tabIndex={-1}>
           <Hero />
           <Features edition="single-file" />

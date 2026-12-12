@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from check_inline_js import validate_authored_source, validate_inline_script
 from finalize_site import finalize_document
-from validate_site import DocumentAudit, composite_rgba_over_hex, validate_bilingual_app, validate_blank_target_rel, validate_csp, validate_english_focus_contrast, validate_displayed_download_facts, validate_lab_controls, validate_no_external_css, validate_no_remote_resources, validate_referrer_policy, validate_react_skip_link, validate_no_inline_handlers, validate_reduced_motion, validate_safe_url_attributes, validate_skip_link, validate_smooth_motion, validate_theme_contrast, validate_theme_modes, validate_theme_system, validate_drive_platform_links
+from validate_site import DocumentAudit, composite_rgba_over_hex, validate_bilingual_app, validate_blank_target_rel, validate_csp, validate_english_focus_contrast, validate_displayed_download_facts, validate_lab_controls, validate_no_external_css, validate_no_remote_resources, validate_referrer_policy, validate_react_skip_link, validate_no_inline_handlers, validate_reduced_motion, validate_safe_url_attributes, validate_skip_link, validate_smooth_motion, validate_theme_contrast, validate_theme_modes, validate_navigation_and_scroll_progress, validate_theme_system, validate_drive_platform_links
 
 
 class SecurityPipelineTests(unittest.TestCase):
@@ -169,20 +169,15 @@ tr("سرعت پویانمایی", "Animation speed");
         with self.assertRaisesRegex(ValueError, "playback-speed"):
             validate_smooth_motion(ui, app, css, lab.replace(" * speed", ""))
 
-    def test_saved_and_system_theme_preferences_work_without_a_fixed_header(self):
+    def test_saved_and_system_theme_preferences_work_with_restored_navigation(self):
         app = '''export type ThemeMode = "system" | "light" | "dark";
 window.localStorage.getItem("theme")
 window.matchMedia?.("(prefers-color-scheme: dark)")
 setSystemDark(event.matches)
 event.key !== "theme"'''
-        header = "No fixed header or progress strip is rendered."
-        validate_theme_modes(app, header)
+        validate_theme_modes(app)
         with self.assertRaisesRegex(ValueError, "Saved and system theme preferences"):
-            validate_theme_modes(app.replace('window.localStorage.getItem("theme")', ""), header)
-        with self.assertRaisesRegex(ValueError, "fixed navigation panel"):
-            validate_theme_modes(app + "<Header ", header)
-        with self.assertRaisesRegex(ValueError, "scroll-progress strip"):
-            validate_theme_modes(app, header + " h-[3px]")
+            validate_theme_modes(app.replace('window.localStorage.getItem("theme")', ""))
 
     def test_shared_visual_tokens_drive_components_and_browser_chrome(self):
         css = (
@@ -624,21 +619,16 @@ event.key !== "theme"'''
         self.assertIn("--mobile-page-gutter: 0.75rem;", mobile)
         self.assertNotRegex(restored, r"\.philosophy-hero-section > div\s*\{[^}]*padding-inline")
 
-    def test_fixed_header_and_scroll_progress_strip_are_removed_from_all_apps(self):
+    def test_redesigned_header_and_scroll_progress_are_mounted_in_both_apps(self):
         app = (ROOT / "web-source/src/App.tsx").read_text(encoding="utf-8")
         legacy_app = (ROOT / "web-source/src/LegacyApp.tsx").read_text(encoding="utf-8")
-        header = (ROOT / "web-source/src/components/Header.tsx").read_text(encoding="utf-8")
-        legacy_header = (ROOT / "web-source/src/components/LegacyHeader.tsx").read_text(encoding="utf-8")
+        progress = (ROOT / "web-source/src/components/ScrollProgress.tsx").read_text(encoding="utf-8")
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
-        self.assertNotIn("components/Header", app)
-        self.assertNotIn("components/LegacyHeader", legacy_app)
-        self.assertNotIn("<Header ", app + legacy_app)
-        for source in (header, legacy_header):
-            self.assertNotIn("h-[3px]", source)
-            self.assertNotIn("useScroll", source)
-            self.assertNotIn("scrollYProgress", source)
-        self.assertIn("html { scroll-padding-top: 1rem; }", css)
-        self.assertIn(".philosophy-hero-section { padding-block-start: 2rem; }", css)
+        validate_navigation_and_scroll_progress(app, legacy_app, progress, css)
+        self.assertIn("site-header-shell", (ROOT / "web-source/src/components/Header.tsx").read_text(encoding="utf-8"))
+        self.assertIn("site-header-shell", (ROOT / "web-source/src/components/LegacyHeader.tsx").read_text(encoding="utf-8"))
+        self.assertIn("scroll-padding-top: 6rem", css)
+        self.assertIn("scroll-margin-top: 6rem", css)
 
     def test_desktop_navigation_is_centered_independently_of_rtl_side_controls(self):
         header = (ROOT / "web-source/src/components/LegacyHeader.tsx").read_text(encoding="utf-8")
