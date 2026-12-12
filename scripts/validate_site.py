@@ -226,24 +226,17 @@ def validate_theme_system(css_source, app_source, html_template):
 def validate_theme_modes(app_source, header_source):
     app_requirements = (
         'export type ThemeMode = "system" | "light" | "dark"',
-        'themeMode === "system" ? "light" : themeMode === "light" ? "dark" : "system"',
-        'window.localStorage.setItem("theme", next)',
+        'window.localStorage.getItem("theme")',
+        'window.matchMedia?.("(prefers-color-scheme: dark)")',
         'setSystemDark(event.matches)',
         'event.key !== "theme"',
     )
-    header_requirements = (
-        'aria-label={themeAction}',
-        'Current theme: System. Activate to switch to Light',
-        'Current theme: Light. Activate to switch to Dark',
-        'Current theme: Dark. Activate to switch to System',
-        '<Monitor className=',
-        '<Moon className=',
-        '<Sun className=',
-    )
     if any(fragment not in app_source for fragment in app_requirements):
-        raise ValueError("Theme cycling must preserve system, light, and dark preferences across tabs")
-    if any(fragment not in header_source for fragment in header_requirements):
-        raise ValueError("The theme cycle must expose its current mode and next action in the bilingual header")
+        raise ValueError("Saved and system theme preferences must continue to be respected")
+    if "<Header " in app_source:
+        raise ValueError("The fixed navigation panel must not be mounted by the app")
+    if "h-[3px]" in header_source or "scrollYProgress" in header_source:
+        raise ValueError("The fixed scroll-progress strip must be removed from the header source")
 
 
 def is_remote_resource_url(value):
