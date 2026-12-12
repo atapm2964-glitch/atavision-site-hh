@@ -1698,13 +1698,6 @@ body::before {
   .legacy-desktop-nav { gap: 0; }
   .legacy-desktop-nav a { padding-inline: 0.5rem; }
 }
-@media (max-width: 1023px) {
-  .legacy-header-logo {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-}
 .philosophy-header-panel {
   border-radius: 1.2rem !important;
   border-color: rgba(255, 255, 255, 0.13) !important;
@@ -2927,10 +2920,8 @@ button:disabled, input:disabled, select:disabled, textarea:disabled,
   }
 
   .philosophy-header-panel {
-    box-sizing: border-box;
-    /* Match the hero frame's width inside the independently padded fixed header. */
-    width: calc(100% - 3rem);
-    max-width: calc(100% - 0.5rem);
+    width: 100%;
+    max-width: calc(100vw - 1rem);
   }
 
   .philosophy-header-panel > div:first-child {
@@ -2996,22 +2987,9 @@ button:disabled, input:disabled, select:disabled, textarea:disabled,
   }
 }
 
-@media (max-width: 420px) {
-  /* The hero wrapper gains 0.85rem gutters in this range; mirror its resulting width. */
-  .philosophy-header-panel {
-    width: calc(100% - 2.2rem);
-  }
-}
-
 @media (max-width: 380px) {
   .philosophy-hero-section > div {
     width: calc(100% - 1rem);
-  }
-
-  .philosophy-header-panel {
-    /* The narrower hero uses 0.85rem wrapper gutters and a 1rem inner inset. */
-    width: calc(100% - 1.7rem);
-    max-width: 100%;
   }
 
   .philosophy-header-panel > div:first-child {
