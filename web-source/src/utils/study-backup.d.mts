@@ -4,17 +4,20 @@ export type DailyStudyLog = { date: string; checks: string[] }[];
 export type FocusCountRecord = { date: string; count: number };
 export type StudyBackup = {
   format: "atavision-study-backup";
-  version: 1;
+  version: 1 | 2;
   exportedAt: string;
   dailyLog: DailyStudyLog;
   focusCount: FocusCountRecord;
   chapterProgress: ChapterProgressMap;
+  savedFormulas?: string[];
+  theme?: "system" | "light" | "dark";
 };
 
 export const STUDY_LOG_STORAGE_KEY: string;
 export const FOCUS_COUNT_STORAGE_KEY: string;
+export const THEME_STORAGE_KEY: "theme";
 export const STUDY_BACKUP_FORMAT: "atavision-study-backup";
-export const STUDY_BACKUP_VERSION: 1;
+export const STUDY_BACKUP_VERSION: 2;
 export const MAX_STUDY_BACKUP_BYTES: number;
 export function createStudyBackup(data: Partial<StudyBackup>, validChapterIds: ReadonlySet<string>, now?: Date): string;
 export function parseStudyBackup(serialized: string, validChapterIds: ReadonlySet<string>): StudyBackup;

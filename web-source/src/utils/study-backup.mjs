@@ -3,11 +3,17 @@ import {
   parseChapterProgress,
   serializeChapterProgress,
 } from "./chapter-progress.mjs";
+import {
+  normalizeSavedFormulas,
+  SAVED_FORMULAS_STORAGE_KEY,
+  serializeSavedFormulas,
+} from "./saved-formulas.mjs";
 
 export const STUDY_LOG_STORAGE_KEY = "atavision-study-log-v1";
 export const FOCUS_COUNT_STORAGE_KEY = "atavision-focus-count-v1";
+export const THEME_STORAGE_KEY = "theme";
 export const STUDY_BACKUP_FORMAT = "atavision-study-backup";
-export const STUDY_BACKUP_VERSION = 1;
+export const STUDY_BACKUP_VERSION = 2;
 export const MAX_STUDY_BACKUP_BYTES = 128 * 1024;
 
 const TASK_IDS = new Set(["formula", "model", "practice"]);
@@ -37,7 +43,11 @@ function normalizeFocusCount(value, fallbackDate) {
   return { date: value.date, count: value.count };
 }
 
-export function createStudyBackup({ dailyLog, focusCount, chapterProgress }, validChapterIds, now = new Date()) {
+function normalizeTheme(value) {
+  return value === "light" || value === "dark" || value === "system" ? value : "system";
+}
+
+export function createStudyBackup({ dailyLog, focusCount, chapterProgress, savedFormulas, theme }, validChapterIds, now = new Date()) {
   const exportedAt = now.toISOString();
   const fallbackDate = exportedAt.slice(0, 10);
   return JSON.stringify({
@@ -47,6 +57,8 @@ export function createStudyBackup({ dailyLog, focusCount, chapterProgress }, val
     dailyLog: normalizeDailyLog(dailyLog),
     focusCount: normalizeFocusCount(focusCount, fallbackDate),
     chapterProgress: parseChapterProgress(JSON.stringify(chapterProgress ?? {}), validChapterIds),
+    savedFormulas: normalizeSavedFormulas(savedFormulas),
+    theme: normalizeTheme(theme),
   }, null, 2);
 }
 
@@ -60,17 +72,22 @@ export function parseStudyBackup(serialized, validChapterIds) {
   } catch {
     throw new TypeError("Backup file is not valid JSON.");
   }
-  if (!isRecord(value) || value.format !== STUDY_BACKUP_FORMAT || value.version !== STUDY_BACKUP_VERSION) {
+  if (!isRecord(value) || value.format !== STUDY_BACKUP_FORMAT || ![1, STUDY_BACKUP_VERSION].includes(value.version)) {
     throw new TypeError("Backup format or version is not supported.");
   }
   const exportedAt = typeof value.exportedAt === "string" ? Date.parse(value.exportedAt) : Number.NaN;
   if (!Number.isFinite(exportedAt) || !Array.isArray(value.dailyLog) || !isRecord(value.focusCount)) {
     throw new TypeError("Backup file is missing required progress data.");
   }
+  if (value.version === STUDY_BACKUP_VERSION && (!Array.isArray(value.savedFormulas) || typeof value.theme !== "string")) {
+    throw new TypeError("Backup file is missing site preferences.");
+  }
   const dailyLog = normalizeDailyLog(value.dailyLog);
   const focusCount = normalizeFocusCount(value.focusCount, new Date(exportedAt).toISOString().slice(0, 10));
   const chapterProgress = parseChapterProgress(JSON.stringify(value.chapterProgress ?? {}), validChapterIds);
-  return { format: STUDY_BACKUP_FORMAT, version: STUDY_BACKUP_VERSION, exportedAt: new Date(exportedAt).toISOString(), dailyLog, focusCount, chapterProgress };
+  const common = { format: STUDY_BACKUP_FORMAT, version: value.version, exportedAt: new Date(exportedAt).toISOString(), dailyLog, focusCount, chapterProgress };
+  if (value.version === 1) return common;
+  return { ...common, savedFormulas: normalizeSavedFormulas(value.savedFormulas), theme: normalizeTheme(value.theme) };
 }
 
 export function applyStudyBackup(storage, backup, validChapterIds) {
@@ -79,6 +96,10 @@ export function applyStudyBackup(storage, backup, validChapterIds) {
     [FOCUS_COUNT_STORAGE_KEY, JSON.stringify(normalizeFocusCount(backup.focusCount, new Date().toISOString().slice(0, 10)))],
     [CHAPTER_PROGRESS_STORAGE_KEY, serializeChapterProgress(backup.chapterProgress, validChapterIds)],
   ]);
+  if (backup.version >= 2) {
+    values.set(SAVED_FORMULAS_STORAGE_KEY, serializeSavedFormulas(backup.savedFormulas));
+    values.set(THEME_STORAGE_KEY, normalizeTheme(backup.theme));
+  }
   const previous = new Map([...values.keys()].map((key) => [key, storage.getItem(key)]));
   try {
     for (const [key, value] of values) storage.setItem(key, value);

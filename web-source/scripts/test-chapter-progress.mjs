@@ -13,8 +13,15 @@ import {
   STUDY_BACKUP_FORMAT,
   STUDY_LOG_STORAGE_KEY,
   FOCUS_COUNT_STORAGE_KEY,
+  THEME_STORAGE_KEY,
 } from "../src/utils/study-backup.mjs";
 import { CHAPTER_PROGRESS_STORAGE_KEY } from "../src/utils/chapter-progress.mjs";
+import {
+  normalizeSavedFormulas,
+  parseSavedFormulas,
+  SAVED_FORMULAS_STORAGE_KEY,
+  serializeSavedFormulas,
+} from "../src/utils/saved-formulas.mjs";
 
 const ids = new Set(["e10c1", "g12c5"]);
 
@@ -70,12 +77,45 @@ test("study backup round-trips only approved local data and current schema", () 
     dailyLog: [{ date: "2025-02-03", checks: ["formula", "unknown", "formula"] }],
     focusCount: { date: "2025-02-03", count: 4 },
     chapterProgress: { e10c1: "reviewed", obsolete: "in-progress" },
+    savedFormulas: ["density", "unknown", "density", "spring"],
+    theme: "dark",
   }, ids, new Date("2025-02-04T10:00:00.000Z"));
   const backup = parseStudyBackup(backupText, ids);
   assert.equal(backup.format, STUDY_BACKUP_FORMAT);
   assert.deepEqual(backup.dailyLog, [{ date: "2025-02-03", checks: ["formula"] }]);
   assert.deepEqual(backup.focusCount, { date: "2025-02-03", count: 4 });
   assert.deepEqual(backup.chapterProgress, { e10c1: "reviewed" });
+  assert.deepEqual(backup.savedFormulas, ["density", "spring"]);
+  assert.equal(backup.theme, "dark");
+});
+
+test("saved formula preferences accept known ids only and serialize deterministically", () => {
+  assert.deepEqual(normalizeSavedFormulas(["wave", "nope", "wave", 5]), ["wave"]);
+  assert.deepEqual(parseSavedFormulas('{"not":"an array"}'), []);
+  assert.equal(serializeSavedFormulas(["spring", "density", "spring"]), '["density","spring"]');
+});
+
+test("version 1 study backups restore progress without overwriting newer preferences", () => {
+  const values = new Map([
+    [SAVED_FORMULAS_STORAGE_KEY, '["density"]'],
+    [THEME_STORAGE_KEY, "dark"],
+  ]);
+  const storage = {
+    getItem: (key) => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value),
+    removeItem: (key) => values.delete(key),
+  };
+  const legacy = parseStudyBackup(JSON.stringify({
+    format: STUDY_BACKUP_FORMAT,
+    version: 1,
+    exportedAt: "2025-02-04T10:00:00.000Z",
+    dailyLog: [],
+    focusCount: { date: "2025-02-04", count: 1 },
+    chapterProgress: {},
+  }), ids);
+  applyStudyBackup(storage, legacy, ids);
+  assert.equal(values.get(SAVED_FORMULAS_STORAGE_KEY), '["density"]');
+  assert.equal(values.get(THEME_STORAGE_KEY), "dark");
 });
 
 test("study backup rejects invalid JSON, unsupported formats, and oversized payloads", () => {
