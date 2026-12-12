@@ -487,12 +487,15 @@ Current theme: Dark. Activate to switch to System
         self.assertIn("animation: aurora-drift 26s ease-in-out infinite alternate", css)
         self.assertIn("prefers-reduced-motion: reduce", css)
 
-    def test_reference_motion_is_preserved_on_constrained_devices(self):
+    def test_reference_motion_and_live_reduced_motion_updates_are_supported(self):
         hero = (ROOT / "web-source/src/components/Hero.tsx").read_text(encoding="utf-8")
         features = (ROOT / "web-source/src/components/Features.tsx").read_text(encoding="utf-8")
         ui = (ROOT / "web-source/src/components/ui.tsx").read_text(encoding="utf-8")
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
-        self.assertIn("const staticFrame = reduced;", hero)
+        self.assertIn("let staticFrame = motionPreference.matches;", hero)
+        self.assertIn('motionPreference.addEventListener("change", onMotionPreferenceChange);', hero)
+        self.assertIn('motionPreference.removeEventListener("change", onMotionPreferenceChange);', hero)
+        self.assertIn("if (staticFrame) draw(900);", hero)
         self.assertIn("const gap = 30;", hero)
         self.assertIn("82 + (x / Math.max(width, 1)) * 30", hero)
         self.assertIn("darkTheme ? 34 : 25", hero)

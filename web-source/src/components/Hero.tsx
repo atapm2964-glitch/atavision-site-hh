@@ -14,9 +14,9 @@ function WaveField() {
     const canvas = canvasRef.current;
     const context = canvas?.getContext("2d", { alpha: true });
     if (!canvas || !context) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const lite = document.documentElement.classList.contains("performance-lite");
-    const staticFrame = reduced;
+    let staticFrame = motionPreference.matches;
     const dpr = Math.min(window.devicePixelRatio || 1, lite ? 1 : 2);
     const gap = 30;
     const pointer = { x: -9999, y: -9999, active: false };
@@ -56,6 +56,13 @@ function WaveField() {
       cancelAnimationFrame(raf);
       if (!staticFrame && visible) raf = requestAnimationFrame(draw);
     };
+    const onMotionPreferenceChange = (event: MediaQueryListEvent) => {
+      staticFrame = event.matches;
+      cancelAnimationFrame(raf);
+      raf = 0;
+      if (staticFrame) draw(900);
+      else start();
+    };
     const leave = () => { pointer.active = false; };
     const move = (event: PointerEvent) => {
       if (staticFrame || event.pointerType !== "mouse") return;
@@ -75,8 +82,10 @@ function WaveField() {
     intersectionObserver.observe(canvas);
     canvas.addEventListener("pointermove", move, { passive: true });
     canvas.addEventListener("pointerleave", leave, { passive: true });
+    motionPreference.addEventListener("change", onMotionPreferenceChange);
     return () => {
       cancelAnimationFrame(raf);
+      motionPreference.removeEventListener("change", onMotionPreferenceChange);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       canvas.removeEventListener("pointermove", move);
