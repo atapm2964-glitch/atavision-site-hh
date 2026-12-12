@@ -245,7 +245,7 @@ function PhonePreview() {
             <div className="phone-camera" aria-hidden="true" />
             <div className="philosophy-phone-screen" dir={isEnglish() ? "ltr" : "rtl"}>
               <div className="phone-status-row">
-                <span>{tr("فیزیک (۱) · تجربی", "Physics (1) · Science")}</span>
+                <span>{tr("فیزیک (۱) · تجربی", "Physics (1) · Science track")}</span>
                 <span dir="ltr">v{VERSION}</span>
               </div>
               <h2>{tr("مدل چگالی", "Density model")}</h2>

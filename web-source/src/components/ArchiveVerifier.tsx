@@ -58,7 +58,7 @@ export default function ArchiveVerifier() {
       case "checking": return tr("در حال محاسبهٔ SHA-256 روی دستگاه…", "Computing SHA-256 locally…");
       case "verified": return tr("تأیید شد: اندازه و SHA-256 با ZIP رسمی این انتشار مطابقت دارد.", "Verified: size and SHA-256 match this release's official ZIP.");
       case "wrong-size": return tr(`اندازه مطابقت ندارد؛ انتظار ${fa(ARCHIVE_BYTES, 0)} بایت بود، فایل انتخابی ${fa(result.actualSize, 0)} بایت است.`, `Size mismatch: expected ${fa(ARCHIVE_BYTES, 0)} bytes; the selected file is ${fa(result.actualSize, 0)} bytes.`);
-      case "mismatch": return tr("SHA-256 مطابقت ندارد. این فایل با نسخهٔ رسمی تأییدشده یکی نیست؛ آن را اجرا نکن.", "SHA-256 mismatch. This file is not the verified official release; do not open it.");
+      case "mismatch": return tr("SHA-256 مطابقت ندارد؛ این فایل با انتشار رسمیِ تأییدشده یکی نیست. آن را نسخهٔ رسمی تلقی نکن.", "SHA-256 mismatch: this file does not match the verified release. Do not treat it as the official package.");
       case "unsupported": return tr("Web Crypto در این محیط امن در دسترس نیست؛ صفحه را از طریق HTTPS باز کن و دوباره تلاش کن.", "Web Crypto is unavailable in this secure context. Open the site over HTTPS and try again.");
       case "read-error": return tr("خواندن فایل ناموفق بود؛ دوباره انتخابش کن یا اندازه و SHA-256 را دستی بررسی کن.", "The file could not be read. Select it again or compare its size and SHA-256 manually.");
     }

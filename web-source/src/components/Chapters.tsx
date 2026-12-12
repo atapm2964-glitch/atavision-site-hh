@@ -18,7 +18,7 @@ const normalizeSearch = (value: string) => value
 
 const filters: { id: "all" | Track; label: string }[] = [
   { id: "all", label: tr("همه", "All") },
-  { id: "tajrobi", label: tr("علوم تجربی", "Experimental sciences") },
+  { id: "tajrobi", label: tr("علوم تجربی", "Science") },
   { id: "riazi", label: tr("ریاضی‌فیزیک", "Mathematics") },
 ];
 
@@ -56,7 +56,7 @@ export default function Chapters() {
             {tr("نمونه‌هایی از ", "Explore selected ")}<span className="gradient-text">{tr("فصل‌ها", "chapters")}</span>
           </>
         }
-        desc={tr("فصل‌های علوم تجربی و ریاضی‌فیزیک پایه‌های دهم تا دوازدهم.", "A selection of physics topics from grades 10–12, across experimental-science and mathematics tracks.")}
+        desc={tr("فصل‌های علوم تجربی و ریاضی‌فیزیک پایه‌های دهم تا دوازدهم.", "Selected physics topics for grades 10–12 across the science and mathematics tracks.")}
       />
 
       <div className="mx-auto mb-5 w-full max-w-xl">
@@ -96,7 +96,7 @@ export default function Chapters() {
           ))}
       </div>
       <p className="muted mb-5 text-center text-sm" role="status" aria-live="polite" aria-atomic="true">
-        {tr("فیلتر", "Filter")} {activeFilter}: {fa(list.length, 0)} {tr("فصل نمایش داده می‌شود", "chapters shown")}
+        {activeFilter}: {fa(list.length, 0)} {tr("فصل نمایش داده می‌شود", "chapters shown")}
       </p>
 
       <div id="chapter-list" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

@@ -57,7 +57,7 @@ const persianChapters: Chapter[] = [
     gradeNo: 12,
     track: "tajrobi",
     title: "حرکت و شتاب",
-    desc: "کمیت‌ها و نمودارهای فصل را برای بررسی حرکت به‌کار ببر.",
+    desc: "رابطهٔ جابه‌جایی در شتاب ثابت را مرور کن و مدل پرتابه را ببین.",
     icon: Gauge,
     formula: "Δx = v₀t + ½at²",
   },
@@ -68,14 +68,14 @@ const persianChapters: Chapter[] = [
     title: "اندازه‌گیری در فیزیک",
     desc: "کمیت‌ها، یکاها و ابزار اندازه‌گیری را مرور کن.",
     icon: Ruler,
-    formula: "SI",
+    formula: "ρ = m / V",
   },
   {
     grade: "پایهٔ یازدهم · ریاضی",
     gradeNo: 11,
     track: "riazi",
     title: "الکتریسیتهٔ ساکن",
-    desc: "مدل را تغییر بده و اثر بارها بر نیرو را مقایسه کن.",
+    desc: "در مدل کولن، اثر بارها و فاصله را بر نیروی الکتریکی بررسی کن.",
     icon: Magnet,
     formula: "E = F / q",
   },
@@ -84,28 +84,28 @@ const persianChapters: Chapter[] = [
     gradeNo: 12,
     track: "riazi",
     title: "نوسان و موج",
-    desc: "مباحث پایهٔ دوازدهم را در برنامه مرور کن.",
+    desc: "مدل آونگ و موج را برای مرور نوسان و بسامد به‌کار ببر.",
     icon: Waves,
     formula: "v = λ·f",
   },
 ];
 
 const englishChapters: Chapter[] = [
-  { grade: "Grade 10 · Experimental sciences", gradeNo: 10, track: "tajrobi", title: "Measuring density", desc: "Adjust mass and volume, then explore density as their ratio.", icon: Scale, formula: "ρ = m / V" },
-  { grade: "Grade 11 · Experimental sciences", gradeNo: 11, track: "tajrobi", title: "Electric charge & Coulomb force", desc: "Change the charges and distance to see how electric force responds.", icon: Zap, formula: "F = k·|q₁q₂| / r²" },
-  { grade: "Grade 12 · Experimental sciences", gradeNo: 12, track: "tajrobi", title: "Motion and acceleration", desc: "Explore motion by adjusting quantities and reading the chapter graphs.", icon: Gauge, formula: "Δx = v₀t + ½at²" },
-  { grade: "Grade 10 · Mathematics", gradeNo: 10, track: "riazi", title: "Measurements in physics", desc: "Review physical quantities, units, and measurement tools.", icon: Ruler, formula: "SI" },
-  { grade: "Grade 11 · Mathematics", gradeNo: 11, track: "riazi", title: "Electrostatics", desc: "Change the model and compare how charges affect force.", icon: Magnet, formula: "E = F / q" },
-  { grade: "Grade 12 · Mathematics", gradeNo: 12, track: "riazi", title: "Oscillations and waves", desc: "Explore selected senior-year physics concepts in the app.", icon: Waves, formula: "v = λ·f" },
+  { grade: "Grade 10 · Science", gradeNo: 10, track: "tajrobi", title: "Measuring density", desc: "Adjust mass and volume, then explore density as their ratio.", icon: Scale, formula: "ρ = m / V" },
+  { grade: "Grade 11 · Science", gradeNo: 11, track: "tajrobi", title: "Electric charge & Coulomb force", desc: "Change the charges and distance to see how electric force responds.", icon: Zap, formula: "F = k·|q₁q₂| / r²" },
+  { grade: "Grade 12 · Science", gradeNo: 12, track: "tajrobi", title: "Motion and acceleration", desc: "Review constant-acceleration motion and explore the projectile model.", icon: Gauge, formula: "Δx = v₀t + ½at²" },
+  { grade: "Grade 10 · Mathematics", gradeNo: 10, track: "riazi", title: "Measurements in physics", desc: "Review physical quantities and SI units, including density.", icon: Ruler, formula: "ρ = m / V" },
+  { grade: "Grade 11 · Mathematics", gradeNo: 11, track: "riazi", title: "Electrostatics", desc: "Use the Coulomb model to compare how charge and separation affect electric force.", icon: Magnet, formula: "F = k·|q₁q₂| / r²" },
+  { grade: "Grade 12 · Mathematics", gradeNo: 12, track: "riazi", title: "Oscillations and waves", desc: "Explore oscillations and wave speed with the pendulum and wave models.", icon: Waves, formula: "v = λ·f" },
 ];
 export const chapters = isEnglish() ? englishChapters : persianChapters;
 
 export const books = isEnglish() ? [
-  { grade: "Grade 10 · Experimental sciences", name: "Physics (1)", code: "110214" },
+  { grade: "Grade 10 · Science", name: "Physics (1)", code: "110214" },
   { grade: "Grade 10 · Mathematics", name: "Physics (1)", code: "110209" },
-  { grade: "Grade 11 · Experimental sciences", name: "Physics (2)", code: "111244" },
+  { grade: "Grade 11 · Science", name: "Physics (2)", code: "111244" },
   { grade: "Grade 11 · Mathematics", name: "Physics (2)", code: "111209" },
-  { grade: "Grade 12 · Experimental sciences", name: "Physics (3)", code: "112244" },
+  { grade: "Grade 12 · Science", name: "Physics (3)", code: "112244" },
   { grade: "Grade 12 · Mathematics", name: "Physics (3)", code: "112209" },
 ] : [
   { grade: "دهم · تجربی", name: "فیزیک (۱)", code: "110214" },
@@ -201,7 +201,7 @@ export const faqs = isEnglish() ? [
     a: "پیوند APK جداگانهٔ 88.0.0.3 در Google Drive قرار دارد. طبق گزارش انتشار، این فایل از نسخهٔ قبلی باقی مانده و همراه بازسازی وب دوباره ساخته نشده است؛ پیش از نصب از داده‌ها پشتیبان بگیر و فایل را بررسی کن.",
   },
   {
-    q: "آیا فایل آیفون IPA یا بستهٔ PWA ارائه شده؟",
+    q: "آیا برای آیفون فایل IPA یا بستهٔ PWA وجود دارد؟",
     a: "بستهٔ PWA نسخهٔ 88.0.0.3 در Google Drive قرار دارد، اما IPA یا برنامهٔ بومی نیست؛ راه‌اندازی به HTTPS و Safari نیاز دارد و سهمیهٔ مرورگر ممکن است محتوای آفلاین را محدود کند.",
   },
   {

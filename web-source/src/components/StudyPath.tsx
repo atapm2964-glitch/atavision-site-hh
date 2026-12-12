@@ -17,8 +17,8 @@ const steps = [
   {
     number: "02",
     icon: FlaskConical,
-    title: tr("فرمول را تجربه کن", "Explore the models"),
-    description: tr("کمیت‌ها را تغییر بده، نمودار را ببین و نتیجه را با رابطهٔ فیزیکی مقایسه کن.", "Adjust the variables, watch the model respond, and connect the result to its formula."),
+    title: tr("مدل را بررسی کن", "Explore the models"),
+    description: tr("در مدل‌های مرتبط، کمیت‌ها را تغییر بده و ببین نتیجه چطور عوض می‌شود.", "Change the inputs in a model and see how its results respond."),
     href: pathFor("laboratory"),
     action: tr("رفتن به آزمایشگاه", "Open the lab"),
   },
