@@ -115,7 +115,7 @@ export function BackToTop() {
 
 export default function Footer() {
   return (
-    <footer className="relative mt-10 overflow-hidden border-t hairline">
+    <footer className="site-footer relative mt-10 overflow-hidden border-t hairline">
       <div
         aria-hidden
         className="pointer-events-none select-none text-center font-black leading-none tracking-tighter"
