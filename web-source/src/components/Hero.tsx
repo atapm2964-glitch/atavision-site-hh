@@ -15,7 +15,7 @@ function WaveField() {
     if (!canvas || !context) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const lite = document.documentElement.classList.contains("performance-lite");
-    const staticFrame = reduced || lite;
+    const staticFrame = reduced;
     const dpr = Math.min(window.devicePixelRatio || 1, lite ? 1 : 2);
     const gap = lite ? 38 : 30;
     const pointer = { x: -9999, y: -9999, active: false };
@@ -86,7 +86,7 @@ function WaveField() {
 
 function EinsteinPortrait() {
   const reduceMotion = useReducedMotion();
-  const freezeMotion = Boolean(reduceMotion || document.documentElement.classList.contains("performance-lite"));
+  const freezeMotion = Boolean(reduceMotion);
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const springX = useSpring(pointerX, { stiffness: 120, damping: 14, mass: 0.8 });
@@ -203,8 +203,7 @@ function PhonePreview() {
   const rotateY = useTransform(springX, [-0.5, 0.5], [-14, 14]);
   const rotateX = useTransform(springY, [-0.5, 0.5], [10, -10]);
   const reduceMotion = useReducedMotion();
-  const performanceLite = document.documentElement.classList.contains("performance-lite");
-  const freezeMotion = Boolean(reduceMotion || performanceLite);
+  const freezeMotion = Boolean(reduceMotion);
 
   return (
     <div

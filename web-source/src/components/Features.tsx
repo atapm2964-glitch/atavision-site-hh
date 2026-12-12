@@ -15,14 +15,13 @@ function IconBox({ children }: { children: React.ReactNode }) {
 
 function MiniWave() {
   const reduced = useReducedMotion();
-  const performanceLite = document.documentElement.classList.contains("performance-lite");
-  const freezeMotion = Boolean(reduced || performanceLite);
+  const freezeMotion = Boolean(reduced);
   return (
     <svg viewBox="0 0 400 90" className="mt-6 w-full" aria-hidden>
       <defs>
         <linearGradient id="fw" x1="0" x2="1">
-          <stop offset="0" stopColor="#1677ff" />
-          <stop offset="1" stopColor="#42d9f5" />
+          <stop offset="0" stopColor="#2585ff" />
+          <stop offset="1" stopColor="#55e0f6" />
         </linearGradient>
       </defs>
       {[0, 1, 2].map((i) => (
