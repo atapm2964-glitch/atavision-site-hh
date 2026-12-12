@@ -584,6 +584,14 @@ Current theme: Dark. Activate to switch to System
         self.assertIn(".philosophy-hero-section > div {\n    width: calc(100% - 1rem);", narrow)
         self.assertIn(".philosophy-header-panel {\n    width: calc(100% - 1.7rem);", narrow)
 
+    def test_major_mobile_sections_share_horizontal_gutters_with_the_header(self):
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        mobile = css.split("/* Mobile viewport guards are kept separate", 1)[-1]
+        self.assertIn(":root { --mobile-page-gutter: 2rem; }", mobile)
+        self.assertIn(".site-container,\n  #faq,\n  #download > .relative.mx-auto,\n  .site-footer > .relative.mx-auto,\n  .site-footer > .site-footer-nav {\n    padding-inline: var(--mobile-page-gutter);", mobile)
+        self.assertIn(":root { --mobile-page-gutter: 1.6rem; }", mobile)
+        self.assertIn(":root { --mobile-page-gutter: 1.35rem; }", mobile)
+
     def test_desktop_navigation_is_centered_independently_of_rtl_side_controls(self):
         header = (ROOT / "web-source/src/components/LegacyHeader.tsx").read_text(encoding="utf-8")
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
