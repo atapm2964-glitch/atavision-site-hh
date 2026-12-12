@@ -304,7 +304,7 @@ function Coulomb() {
   const x2 = 300 + d / 2;
   const rad = (q: number) => 18 + Math.abs(q) * 1.5;
   const arrow = Math.min(46, 14 + Math.log10(F + 1) * 12);
-  const color = (q: number) => (q > 0 ? ["#fb7185", "#e11d48"] : q < 0 ? ["#38bdf8", "#2563eb"] : ["#94a3b8", "#475569"]);
+  const color = (q: number) => (q > 0 ? ["#9cc8f3", "#4f78bd"] : q < 0 ? ["#38bdf8", "#2563eb"] : ["#94a3b8", "#475569"]);
   const sign = (q: number) => (q > 0 ? "+" : q < 0 ? "−" : "0");
   const fTxt = F >= 1000 ? fa(F / 1000, 2) : fa(F, 2);
 

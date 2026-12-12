@@ -1,4 +1,4 @@
-import { m as mComponent } from "motion/react";
+import { m as mComponent, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { cn } from "../utils/cn";
 import { fa } from "../data";
@@ -16,13 +16,15 @@ export function Reveal({
   className?: string;
 }) {
   const performanceLite = document.documentElement.classList.contains("performance-lite");
+  const freezeMotion = performanceLite || Boolean(useReducedMotion());
   return (
     <mComponent.div
       className={className}
-      initial={performanceLite ? false : { opacity: 0, y: Math.min(y, 20), scale: 0.985 }}
-      whileInView={performanceLite ? undefined : { opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.16, margin: "-40px" }}
-      transition={{ duration: performanceLite ? 0 : 0.58, delay: performanceLite ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
+      initial={performanceLite ? false : freezeMotion ? false : { opacity: 0, y: Math.min(y, 28) }}
+      animate={performanceLite ? false : undefined}
+      whileInView={freezeMotion ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.16, margin: "-70px" }}
+      transition={{ duration: freezeMotion ? 0 : 0.58, delay: freezeMotion ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </mComponent.div>

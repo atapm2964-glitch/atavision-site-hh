@@ -1,4 +1,5 @@
 import { m as mComponent } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import { ClipboardCheck, DatabaseBackup, FlaskConical, Image as ImageIcon, Moon, Sun, WifiOff, BookOpen } from "lucide-react";
 import { Container, Counter, Reveal, SectionHeading, Spot } from "./ui";
 import { cn } from "../utils/cn";
@@ -13,26 +14,41 @@ function IconBox({ children }: { children: React.ReactNode }) {
 }
 
 function MiniWave() {
+  const reduced = useReducedMotion();
+  const performanceLite = document.documentElement.classList.contains("performance-lite");
+  const freezeMotion = Boolean(reduced || performanceLite);
   return (
     <svg viewBox="0 0 400 90" className="mt-6 w-full" aria-hidden>
       <defs>
         <linearGradient id="fw" x1="0" x2="1">
-          <stop offset="0" stopColor="#6366f1" />
+          <stop offset="0" stopColor="#4f78bd" />
           <stop offset="1" stopColor="#22d3ee" />
         </linearGradient>
       </defs>
       {[0, 1, 2].map((i) => (
-        <mComponent.path
-          key={i}
-          d="M0 45 Q 25 5 50 45 T 100 45 T 150 45 T 200 45 T 250 45 T 300 45 T 350 45 T 400 45"
-          fill="none"
-          stroke="url(#fw)"
-          strokeWidth={3 - i * 0.8}
-          strokeOpacity={1 - i * 0.3}
-          animate={{ x: [0, -100] }}
-          transition={{ duration: 3 + i, repeat: Infinity, ease: "linear" }}
-          style={{ translateY: i * 4 - 4 }}
-        />
+        freezeMotion ? (
+          <path
+            key={i}
+            d="M0 45 Q 25 5 50 45 T 100 45 T 150 45 T 200 45 T 250 45 T 300 45 T 350 45 T 400 45"
+            fill="none"
+            stroke="url(#fw)"
+            strokeWidth={3 - i * 0.8}
+            strokeOpacity={1 - i * 0.3}
+            style={{ transform: `translateY(${i * 4 - 4}px)` }}
+          />
+        ) : (
+          <mComponent.path
+            key={i}
+            d="M0 45 Q 25 5 50 45 T 100 45 T 150 45 T 200 45 T 250 45 T 300 45 T 350 45 T 400 45"
+            fill="none"
+            stroke="url(#fw)"
+            strokeWidth={3 - i * 0.8}
+            strokeOpacity={1 - i * 0.3}
+            animate={{ x: [0, -100] }}
+            transition={{ duration: 3 + i, repeat: Infinity, ease: "linear" }}
+            style={{ translateY: i * 4 - 4 }}
+          />
+        )
       ))}
     </svg>
   );
@@ -132,8 +148,8 @@ export default function Features() {
         <Reveal delay={0.08} className="md:col-span-3">
           <Spot className="flex h-full items-center justify-between gap-5 rounded-3xl p-7">
             <div>
-              <h3 className="text-lg font-black">{tr("تم روشن و تیره", "Light and dark themes")}</h3>
-              <p className="muted mt-2 text-sm leading-7">{tr("ظاهر سایت با برنامه همسان است.", "The website and app share the same visual style.")}</p>
+              <h3 className="text-lg font-black">{tr("دو طیف سرمه‌ای", "Two navy tones")}</h3>
+              <p className="muted mt-2 text-sm leading-7">{tr("میان سرمه‌ای روشن‌تر و سرمه‌ای عمیق‌تر جابه‌جا شو.", "Switch between a lighter navy and a deeper navy appearance.")}</p>
             </div>
             <div className="flex shrink-0 gap-2">
               {[Sun, Moon].map((I, i) => (
