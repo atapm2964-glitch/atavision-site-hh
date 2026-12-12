@@ -580,7 +580,8 @@ Current theme: Dark. Activate to switch to System
         self.assertIn(".philosophy-hero-section > div {\n    box-sizing: border-box;\n    width: calc(100% - 1.5rem);", mobile)
         self.assertIn("@media (max-width: 420px)", mobile)
         self.assertIn("width: calc(100% - 2.2rem);", mobile)
-        narrow = css.rsplit("@media (max-width: 380px) {", 1)[-1]
+        legacy_guards = mobile.split("/* Historical full-page geometry", 1)[0]
+        narrow = legacy_guards.rsplit("@media (max-width: 380px) {", 1)[-1]
         self.assertIn(".philosophy-hero-section > div {\n    width: calc(100% - 1rem);", narrow)
         self.assertIn(".philosophy-header-panel {\n    width: calc(100% - 1.7rem);", narrow)
 
@@ -591,6 +592,20 @@ Current theme: Dark. Activate to switch to System
         self.assertIn(".site-container,\n  #faq,\n  #download > .relative.mx-auto,\n  .site-footer > .relative.mx-auto,\n  .site-footer > .site-footer-nav {\n    padding-inline: var(--mobile-page-gutter);", mobile)
         self.assertIn(":root { --mobile-page-gutter: 1.6rem; }", mobile)
         self.assertIn(":root { --mobile-page-gutter: 1.35rem; }", mobile)
+
+    def test_legacy_full_page_geometry_is_restored_without_reverting_theme_colors(self):
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        restored = css.split("/* Historical full-page geometry from 2e242a5", 1)[-1]
+        self.assertIn(".philosophy-hero-frame { display: block; }", restored)
+        self.assertIn(".philosophy-hero-frame {\n  position: relative;\n  overflow: hidden;", restored)
+        self.assertIn("height: clamp(350px, 43vw, 500px);", restored)
+        self.assertIn(".philosophy-actions > a", restored)
+        self.assertIn("@media (max-width: 700px)", restored)
+        self.assertIn(".philosophy-stats {", restored)
+        self.assertNotRegex(restored, r"(?:#[0-9a-fA-F]{3,8}|rgba?\(|\b(?:background|color)\s*:)")
+        mobile = css.split("/* Mobile viewport guards are kept separate", 1)[-1]
+        self.assertIn("--mobile-page-gutter: 2rem;", mobile)
+        self.assertNotRegex(restored, r"\.philosophy-hero-section > div\s*\{[^}]*padding-inline")
 
     def test_desktop_navigation_is_centered_independently_of_rtl_side_controls(self):
         header = (ROOT / "web-source/src/components/LegacyHeader.tsx").read_text(encoding="utf-8")
