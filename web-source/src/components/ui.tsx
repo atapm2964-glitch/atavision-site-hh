@@ -96,16 +96,16 @@ export function SectionHeading({
   align?: "center" | "start";
 }) {
   return (
-    <Reveal className={cn("mb-14 max-w-2xl", align === "center" ? "mx-auto text-center" : "")}>
+    <Reveal className={cn("section-heading mb-14 max-w-2xl", align === "center" ? "mx-auto text-center" : "")}>
       <div
-        className={cn("card mb-5 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-bold text-brand-600 dark:text-brand-300", isEnglish() ? "uppercase tracking-[0.16em]" : "tracking-normal")}
+        className={cn("section-eyebrow card mb-5 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-bold text-brand-600 dark:text-brand-300", isEnglish() ? "uppercase tracking-[0.16em]" : "tracking-normal")}
         dir={isEnglish() ? "ltr" : "rtl"}
       >
         <span className="h-1.5 w-1.5 rounded-full bg-accent-400" />
         {eyebrow}
       </div>
-      <h2 className="text-[clamp(1.9rem,4.5vw,3rem)] font-black leading-[1.35] tracking-tight">{title}</h2>
-      {desc && <p className="muted mt-5 text-base leading-9 md:text-lg">{desc}</p>}
+      <h2 className="section-heading-title text-[clamp(1.9rem,4.5vw,3rem)] font-black leading-[1.35] tracking-tight">{title}</h2>
+      {desc && <p className="section-heading-description muted mt-5 text-base leading-9 md:text-lg">{desc}</p>}
     </Reveal>
   );
 }
