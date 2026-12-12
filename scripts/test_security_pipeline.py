@@ -577,10 +577,10 @@ Current theme: Dark. Activate to switch to System
     def test_mobile_header_panel_edges_match_the_hero_card(self):
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         mobile = css.split("/* Mobile viewport guards are kept separate", 1)[-1]
-        self.assertIn(".philosophy-header-panel {\n    width: calc(100vw - 1.5rem);\n    max-width: calc(100vw - 1.5rem);", mobile)
+        self.assertIn(".philosophy-header-panel {\n    box-sizing: border-box;\n    width: calc(100% - 0.5rem);\n    max-width: calc(100% - 0.5rem);", mobile)
         self.assertIn(".philosophy-hero-section > div {\n    box-sizing: border-box;\n    width: calc(100% - 1.5rem);", mobile)
         narrow = css.rsplit("@media (max-width: 380px) {", 1)[-1]
-        self.assertIn(".philosophy-header-panel {\n    width: calc(100vw - 1rem);\n    max-width: calc(100vw - 1rem);", narrow)
+        self.assertIn(".philosophy-header-panel {\n    width: 100%;\n    max-width: 100%;", narrow)
         self.assertIn(".philosophy-hero-section > div {\n    width: calc(100% - 1rem);", narrow)
 
     def test_desktop_navigation_is_centered_independently_of_rtl_side_controls(self):
@@ -596,7 +596,7 @@ Current theme: Dark. Activate to switch to System
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         mobile_rules = css.split("/* Mobile viewport guards are kept separate", 1)[-1]
         self.assertIn("width: calc(100% - 1.5rem)", mobile_rules)
-        self.assertIn("max-width: calc(100vw - 1rem)", mobile_rules)
+        self.assertIn("max-width: calc(100% - 0.5rem)", mobile_rules)
         self.assertIn("width: calc(100% - 1rem)", mobile_rules)
         self.assertIn("flex: 0 1 56%", mobile_rules)
         self.assertIn("flex: 0 1 42%", mobile_rules)
