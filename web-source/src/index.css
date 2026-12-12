@@ -2927,8 +2927,8 @@ button:disabled, input:disabled, select:disabled, textarea:disabled,
   }
 
   .philosophy-header-panel {
-    width: 100%;
-    max-width: calc(100vw - 1rem);
+    width: calc(100vw - 1.5rem);
+    max-width: calc(100vw - 1.5rem);
   }
 
   .philosophy-header-panel > div:first-child {
@@ -2997,6 +2997,11 @@ button:disabled, input:disabled, select:disabled, textarea:disabled,
 @media (max-width: 380px) {
   .philosophy-hero-section > div {
     width: calc(100% - 1rem);
+  }
+
+  .philosophy-header-panel {
+    width: calc(100vw - 1rem);
+    max-width: calc(100vw - 1rem);
   }
 
   .philosophy-header-panel > div:first-child {
