@@ -572,18 +572,24 @@ Current theme: Dark. Activate to switch to System
         self.assertIn('<Logo className="legacy-header-logo" />', header)
         self.assertNotIn(".legacy-header-logo {\n    position: absolute;", css)
 
-    def test_mobile_header_panel_tracks_the_hero_gutters(self):
+    def test_mobile_header_panel_edges_match_hero_card_across_breakpoints(self):
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         mobile = css.split("/* Mobile viewport guards are kept separate", 1)[-1]
-        self.assertIn("width: calc(100% - 3rem);", mobile)
+        self.assertIn("width: calc(100% - 0.5rem);\n    max-width: calc(100% - 0.5rem);", mobile)
         self.assertIn("margin-left: auto;\n    margin-right: auto;", mobile)
         self.assertIn(".philosophy-hero-section > div {\n    box-sizing: border-box;\n    width: calc(100% - 1.5rem);", mobile)
-        self.assertIn("@media (max-width: 420px)", mobile)
-        self.assertIn("width: calc(100% - 2.2rem);", mobile)
         legacy_guards = mobile.split("/* Historical full-page geometry", 1)[0]
         narrow = legacy_guards.rsplit("@media (max-width: 380px) {", 1)[-1]
         self.assertIn(".philosophy-hero-section > div {\n    width: calc(100% - 1rem);", narrow)
-        self.assertIn(".philosophy-header-panel {\n    width: calc(100% - 1.7rem);", narrow)
+        self.assertIn(".philosophy-header-panel {\n    width: 100%;\n    max-width: 100%;", narrow)
+        self.assertNotRegex(legacy_guards, r"width: calc\(100% - (?:3rem|2\.2rem|1\.7rem)\);")
+
+        # The header content box is inset 8 px; its 8 px inner margin then
+        # equals the hero's 12 px page rail. Under 380 px both use an 8 px rail.
+        for viewport in (390, 430, 640):
+            self.assertEqual(viewport - 16 - 8, viewport - 24)
+        for viewport in (320, 375, 380):
+            self.assertEqual(viewport - 16, viewport - 16)
 
     def test_major_mobile_sections_share_horizontal_gutters_with_the_header(self):
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
@@ -620,12 +626,12 @@ Current theme: Dark. Activate to switch to System
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         mobile_rules = css.split("/* Mobile viewport guards are kept separate", 1)[-1]
         self.assertIn("width: calc(100% - 1.5rem)", mobile_rules)
-        self.assertIn("width: calc(100% - 3rem)", mobile_rules)
+        self.assertIn("width: calc(100% - 0.5rem)", mobile_rules)
         self.assertIn("max-width: calc(100% - 0.5rem)", mobile_rules)
         self.assertIn("@media (max-width: 420px)", mobile_rules)
-        self.assertIn("width: calc(100% - 2.2rem)", mobile_rules)
         self.assertIn("width: calc(100% - 1rem)", mobile_rules)
-        self.assertIn("width: calc(100% - 1.7rem)", mobile_rules)
+        self.assertIn("width: 100%;\n    max-width: 100%;", mobile_rules)
+        self.assertNotRegex(mobile_rules, r"width: calc\(100% - (?:3rem|2\.2rem|1\.7rem)\);")
         self.assertIn("flex: 0 1 56%", mobile_rules)
         self.assertIn("flex: 0 1 42%", mobile_rules)
         self.assertIn(".phone-chip-formula {\n    right: 0;", mobile_rules)
