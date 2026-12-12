@@ -233,9 +233,9 @@ def validate_theme_modes(app_source, header_source):
     )
     header_requirements = (
         'aria-label={themeAction}',
-        'System theme; activate for Light',
-        'Light theme; activate for Dark',
-        'Dark theme; activate for System',
+        'Current theme: System. Activate to switch to Light',
+        'Current theme: Light. Activate to switch to Dark',
+        'Current theme: Dark. Activate to switch to System',
         '<Monitor className=',
         '<Moon className=',
         '<Sun className=',

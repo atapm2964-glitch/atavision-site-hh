@@ -27,7 +27,7 @@ function readSavedTheme(): ThemeMode {
 }
 
 function readSystemTheme() {
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? true;
+  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
 }
 
 export default function App() {

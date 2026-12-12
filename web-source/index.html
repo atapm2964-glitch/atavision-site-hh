@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="theme-color" content="#050a12" />
+    <meta name="theme-color" content="#ffffff" />
     <script>
       let savedTheme = null;
       try {
@@ -10,7 +10,7 @@
       } catch {
         // Follow the system preference if browser storage is unavailable.
       }
-      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? true;
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
       const darkTheme = savedTheme === "dark" || (savedTheme !== "light" && prefersDark);
       document.documentElement.classList.toggle("dark", darkTheme);
       document.querySelector('meta[name="theme-color"]')?.setAttribute("content", darkTheme ? "#050a12" : "#071426");
