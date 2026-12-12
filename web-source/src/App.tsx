@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { domAnimation, LazyMotion, MotionConfig } from "motion/react";
+import Header from "./components/Header";
+import ScrollProgress from "./components/ScrollProgress";
 import Footer, { BackToTop } from "./components/Footer";
 import { RouteContent } from "./pages/Pages";
 import { pageKeyForPath, routes } from "./routing";
@@ -61,10 +63,22 @@ export default function App() {
     };
   }, []);
 
+  const cycleTheme = () => {
+    const next: ThemeMode = themeMode === "system" ? "light" : themeMode === "light" ? "dark" : "system";
+    setThemeMode(next);
+    try {
+      window.localStorage.setItem("theme", next);
+    } catch {
+      // The current tab still changes theme when storage is unavailable.
+    }
+  };
+
   return <MotionConfig reducedMotion="user" transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}>
     <LazyMotion features={domAnimation} strict>
       <>
         <a href="#main" className="sr-only z-[60] rounded-xl bg-brand-600 px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:right-4 focus:top-4">{tr("پرش به محتوای اصلی", "Skip to main content")}</a>
+        <ScrollProgress />
+        <Header themeMode={themeMode} toggle={cycleTheme} />
         <main id="main" tabIndex={-1}><RouteContent pageKey={pageKey} /></main>
         <Footer />
         <BackToTop />

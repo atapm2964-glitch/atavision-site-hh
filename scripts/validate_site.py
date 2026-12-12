@@ -223,7 +223,7 @@ def validate_theme_system(css_source, app_source, html_template):
         raise ValueError("Live browser chrome colors must follow the selected theme")
 
 
-def validate_theme_modes(app_source, header_source):
+def validate_theme_modes(app_source):
     app_requirements = (
         'export type ThemeMode = "system" | "light" | "dark"',
         'window.localStorage.getItem("theme")',
@@ -233,10 +233,31 @@ def validate_theme_modes(app_source, header_source):
     )
     if any(fragment not in app_source for fragment in app_requirements):
         raise ValueError("Saved and system theme preferences must continue to be respected")
-    if "<Header " in app_source:
-        raise ValueError("The fixed navigation panel must not be mounted by the app")
-    if "h-[3px]" in header_source or "scrollYProgress" in header_source:
-        raise ValueError("The fixed scroll-progress strip must be removed from the header source")
+
+
+def validate_navigation_and_scroll_progress(app_source, legacy_app_source, progress_source, css_source):
+    for source, header_import in (
+        (app_source, 'import Header from "./components/Header";'),
+        (legacy_app_source, 'import Header from "./components/LegacyHeader";'),
+    ):
+        if header_import not in source or '<Header themeMode={themeMode} toggle={cycleTheme} />' not in source:
+            raise ValueError("The redesigned navigation header must be mounted in both app versions")
+        if 'import ScrollProgress from "./components/ScrollProgress";' not in source or "<ScrollProgress />" not in source:
+            raise ValueError("The scroll progress indicator must be mounted in both app versions")
+    if any(fragment not in progress_source for fragment in (
+        'role="progressbar"',
+        'window.addEventListener("scroll", update, { passive: true })',
+        "requestAnimationFrame",
+        "aria-valuenow",
+    )):
+        raise ValueError("The scroll progress indicator must update accessibly and efficiently")
+    if any(fragment not in css_source for fragment in (
+        ".site-header-shell .philosophy-header-panel",
+        ".scroll-progress {",
+        'html[dir="rtl"] .scroll-progress__fill',
+        "overflow-x: clip;",
+    )):
+        raise ValueError("The glass header, directional progress bar, and horizontal overflow guard must remain styled")
 
 
 def is_remote_resource_url(value):
@@ -790,13 +811,15 @@ def main():
     css_source = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
     lab_source = (ROOT / "web-source/src/components/Lab.tsx").read_text(encoding="utf-8")
     app_source = (ROOT / "web-source/src/App.tsx").read_text(encoding="utf-8")
-    header_source = (ROOT / "web-source/src/components/Header.tsx").read_text(encoding="utf-8")
+    legacy_app_source = (ROOT / "web-source/src/LegacyApp.tsx").read_text(encoding="utf-8")
+    progress_source = (ROOT / "web-source/src/components/ScrollProgress.tsx").read_text(encoding="utf-8")
     ui_source = (ROOT / "web-source/src/components/ui.tsx").read_text(encoding="utf-8")
     html_template = (ROOT / "web-source/index.html").read_text(encoding="utf-8")
     validate_lab_controls(lab_source, css_source)
     validate_smooth_motion(ui_source, app_source, css_source, lab_source)
     validate_theme_system(css_source, app_source, html_template)
-    validate_theme_modes(app_source, header_source)
+    validate_theme_modes(app_source)
+    validate_navigation_and_scroll_progress(app_source, legacy_app_source, progress_source, css_source)
     validate_theme_contrast(css_source)
     validate_reduced_motion(css_source, "web-source/src/index.css")
 

@@ -95,7 +95,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
   }, [open]);
 
   return (
-    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 px-2 pt-2 sm:px-3 sm:pt-3">
+    <header ref={headerRef} className="site-header-shell fixed inset-x-0 top-0 z-50 px-2 pt-2 sm:px-3 sm:pt-3">
       <div
         className={cn(
           "philosophy-header-panel mx-auto max-w-6xl rounded-2xl border transition-all duration-500 backdrop-blur-2xl",
