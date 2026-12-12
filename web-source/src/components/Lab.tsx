@@ -139,6 +139,15 @@ function AnimationControls({
   );
 }
 
+function ResetButton({ onReset, disabled = false }: { onReset: () => void; disabled?: boolean }) {
+  return (
+    <button type="button" onClick={onReset} disabled={disabled} className="muted inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2.5 text-xs font-bold transition hover:bg-brand-500/10 hover:text-brand-600 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-current dark:hover:text-accent-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
+      <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" />
+      {tr("بازگرداندن مقدارهای آغازین", "Restore default values")}
+    </button>
+  );
+}
+
 function Slider({
   label,
   unit,
@@ -236,7 +245,8 @@ function Formula({ children }: { children: ReactNode }) {
 
 /* ---------- 1. Density ---------- */
 function Density() {
-  const performanceLite = document.documentElement.classList.contains("performance-lite");
+  const [speed, setSpeed] = useState(1);
+  const { t, stageRef, paused, setPaused, systemReducedMotion } = useTime(speed);
   const [m, setM] = useState(120);
   const [v, setV] = useState(150);
   const rho = m / v;
@@ -247,10 +257,12 @@ function Density() {
   const waterTop = 80;
   const blockTop = rho <= 1 ? waterTop + side * rho - side : tankH - side - 6;
   const hue = 84 + Math.min(1, rho / 5) * 22;
+  const buoyancyBob = floats && !systemReducedMotion ? Math.sin(t * 2 * Math.PI) * 2.5 : 0;
 
   return (
     <div className="grid items-center gap-8 md:grid-cols-2">
       <div className="space-y-6">
+        <div className="flex justify-end"><ResetButton disabled={m === 120 && v === 150} onReset={() => { setM(120); setV(150); setPaused(false); setSpeed(1); }} /></div>
         <Slider label={tr("جرم", "Mass")} unit="g" value={m} min={10} max={500} step={5} digits={0} onChange={setM} />
         <Slider label={tr("حجم", "Volume")} unit="cm³" value={v} min={10} max={500} step={5} digits={0} onChange={setV} />
         <div className="grid grid-cols-2 gap-3">
@@ -260,21 +272,24 @@ function Density() {
         <Formula>ρ = m / V = {fa(m, 0)} / {fa(v, 0)} = {fa(rho, 2)}</Formula>
         <p className="muted text-xs leading-6">{tr("وضعیت نمونه با چگالی مرجع ۱ g/cm³ برای آب سنجیده می‌شود: چگالی کمتر یعنی شناوری، چگالی بیشتر یعنی فرورفتن و برابری چگالی‌ها یعنی شناوری خنثی. تغییر چگالی آب با دما در نظر گرفته نشده است.", "The sample is compared with a reference water density of 1 g/cm³: a lower density means it floats, a higher density means it sinks, and equal densities mean neutral buoyancy. Temperature-related changes in water density are not modeled.")}</p>
       </div>
+      <div ref={stageRef}>
       <Stage>
+        {!systemReducedMotion && <AnimationControls paused={paused} speed={speed} onPausedChange={setPaused} onSpeedChange={setSpeed} />}
         <div className="relative mx-auto w-full max-w-xs overflow-hidden rounded-b-3xl border-x-4 border-b-4 border-brand-400/40" style={{ height: tankH }}>
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-b from-accent-400/40 to-brand-500/45" style={{ height: tankH - waterTop }}>
             <svg className="absolute -top-2 left-0 w-full" height="10" viewBox="0 0 200 10" preserveAspectRatio="none">
-              <path d="M0 5 Q 12 0 25 5 T 50 5 T 75 5 T 100 5 T 125 5 T 150 5 T 175 5 T 200 5" fill="none" stroke="var(--color-accent-400)" strokeWidth="2" strokeDasharray="60 60" className="animate-wave-move" />
+              <mComponent.path d="M0 5 Q 12 0 25 5 T 50 5 T 75 5 T 100 5 T 125 5 T 150 5 T 175 5 T 200 5" fill="none" stroke="var(--color-accent-400)" strokeWidth="2" strokeDasharray="60 60" strokeDashoffset={systemReducedMotion ? 0 : -t * 40} />
             </svg>
-            {[18, 46, 70, 86].map((l, i) => (
-              <mComponent.span
+            {[18, 46, 70, 86].map((l, i) => {
+              const duration = 3 + i * 0.7;
+              const progress = systemReducedMotion ? 0 : (t / duration + i * 0.17) % 1;
+              return <span
                 key={i}
-                className="absolute bottom-2 h-1.5 w-1.5 rounded-full bg-white/50"
-                style={{ left: `${l}%` }}
-                animate={performanceLite ? false : { y: [0, -150], opacity: [0, 0.8, 0] }}
-                transition={performanceLite ? undefined : { duration: 3 + i * 0.7, repeat: Infinity, delay: i * 0.6, ease: "easeOut" }}
-              />
-            ))}
+                aria-hidden="true"
+                className="absolute h-1.5 w-1.5 rounded-full bg-white/50"
+                style={{ left: `${l}%`, bottom: `${8 + progress * 135}px`, opacity: systemReducedMotion ? 0.35 : Math.sin(Math.PI * progress) * 0.8 }}
+              />;
+            })}
           </div>
           <mComponent.div
             className="absolute inset-x-0 flex justify-center"
@@ -284,20 +299,23 @@ function Density() {
             <mComponent.div
               animate={{ width: side, height: side }}
               transition={{ type: "spring", stiffness: 90, damping: 14 }}
-              className="animate-bob flex items-center justify-center rounded-xl text-sm font-black text-white shadow-2xl"
-              style={{ background: `linear-gradient(135deg, hsl(${hue} 34% 35%), hsl(${hue - 10} 44% 27%))` }}
+              className="flex items-center justify-center rounded-xl text-sm font-black text-white shadow-2xl"
+              style={{ background: `linear-gradient(135deg, hsl(${hue} 34% 35%), hsl(${hue - 10} 44% 27%))`, transform: `translateY(${buoyancyBob}px)` }}
             >
               {fa(rho, 1)}
             </mComponent.div>
           </mComponent.div>
         </div>
       </Stage>
+      </div>
     </div>
   );
 }
 
 /* ---------- 2. Coulomb ---------- */
 function Coulomb() {
+  const [speed, setSpeed] = useState(1);
+  const { t, stageRef, paused, setPaused, systemReducedMotion } = useTime(speed);
   const [q1, setQ1] = useState(6);
   const [q2, setQ2] = useState(-4);
   const [r, setR] = useState(24);
@@ -321,10 +339,12 @@ function Coulomb() {
     { x: x1, q: q1, dir: attract ? 1 : -1, id: "a" },
     { x: x2, q: q2, dir: attract ? -1 : 1, id: "b" },
   ];
+  const vectorPhase = systemReducedMotion ? 0.5 : (t % 1.8) / 1.8;
 
   return (
     <div className="grid items-center gap-8 md:grid-cols-2">
       <div className="space-y-6">
+        <div className="flex justify-end"><ResetButton disabled={q1 === 6 && q2 === -4 && r === 24} onReset={() => { setQ1(6); setQ2(-4); setR(24); setPaused(false); setSpeed(1); }} /></div>
         <Slider label={tr("بار اول (q₁)", "Charge 1 (q₁)")} unit="μC" value={q1} min={-10} max={10} digits={0} onChange={setQ1} />
         <Slider label={tr("بار دوم (q₂)", "Charge 2 (q₂)")} unit="μC" value={q2} min={-10} max={10} digits={0} onChange={setQ2} />
         <Slider label={tr("فاصله (r)", "Distance (r)")} unit="cm" value={r} min={5} max={50} digits={0} onChange={setR} />
@@ -332,9 +352,11 @@ function Coulomb() {
           <Stat label={tr("اندازهٔ نیرو", "Force magnitude")} value={neutral ? fa(0, 0) : fTxt} unit={F >= 1000 ? "kN" : "N"} />
           <Stat label={tr("نوع نیرو", "Force type")} value={neutral ? "—" : attract ? tr("جاذبه", "Attraction") : tr("دافعه", "Repulsion")} unit="F = k|q₁q₂| / r²" tone="accent" />
         </div>
-        <p className="muted text-xs leading-6">{tr("مدل، دو بار نقطه‌ای در خلأ و ثابت کولن k = 8.99×10⁹ N·m²/C² را فرض می‌کند.", "This model assumes two point charges in vacuum and uses k = 8.99×10⁹ N·m²/C².")}</p>
+        <p className="muted text-xs leading-6">{tr("مدل، دو بار نقطه‌ای در خلأ و ثابت کولن k = 8.99×10⁹ N·m²/C² را فرض می‌کند. نقطه‌های متحرک فقط جهت بردار نیرو را نشان می‌دهند؛ مسیرشان جریان بار نیست.", "This model assumes two point charges in vacuum and uses k = 8.99×10⁹ N·m²/C². Moving markers indicate force-vector direction; they do not represent charge flow.")}</p>
       </div>
+      <div ref={stageRef}>
       <Stage>
+        {!systemReducedMotion && <AnimationControls paused={paused} speed={speed} onPausedChange={setPaused} onSpeedChange={setSpeed} />}
         <svg viewBox="0 0 600 240" className="w-full" role="img" aria-label={tr("نمودار نیروی کولن بین دو بار", "Coulomb force diagram between two charges")}>
           <defs>
             {[0, 1, 2].map((i) => {
@@ -384,8 +406,13 @@ function Coulomb() {
               </g>
             );
           })}
+          {!systemReducedMotion && !neutral && charges.map((charge) => {
+            const travel = rad(charge.q) + 12 + vectorPhase * arrow;
+            return <circle key={`force-marker-${charge.id}`} cx={charge.x + charge.dir * travel} cy="110" r="4.5" fill="var(--color-accent-400)" stroke="var(--bg)" strokeWidth="2" />;
+          })}
         </svg>
       </Stage>
+      </div>
     </div>
   );
 }
@@ -471,6 +498,7 @@ function Newton() {
   return (
     <div className="grid items-center gap-8 md:grid-cols-2">
       <div className="space-y-4">
+        <div className="flex justify-end"><ResetButton disabled={mA === 12 && aA === 3 && mB === 5 && aB === 8} onReset={() => { setMA(12); setAA(3); setMB(5); setAB(8); }} /></div>
         <div className="card space-y-4 rounded-2xl p-4">
           <div className="text-sm font-black text-brand-600 dark:text-brand-300">{tr("سامانهٔ A", "System A")}</div>
           <Slider label={tr("جرم", "Mass")} unit="kg" value={mA} min={1} max={30} digits={0} onChange={setMA} />
@@ -490,6 +518,8 @@ function Newton() {
 /* ---------- 4. Projectile motion ---------- */
 function Projectile() {
   const [speed, setSpeed] = useState(25);
+  const [animationSpeed, setAnimationSpeed] = useState(1);
+  const { t, stageRef, paused, setPaused, systemReducedMotion } = useTime(animationSpeed);
   const [angle, setAngle] = useState(45);
   const radians = angle * Math.PI / 180;
   const gravity = 9.81;
@@ -508,10 +538,16 @@ function Projectile() {
     const y = 210 - height / chartMaxHeight * 160;
     return `${index === 0 ? "M" : "L"}${x} ${y}`;
   }).join(" ");
+  const animationTime = systemReducedMotion ? flightTime / 2 : t % flightTime;
+  const progress = Math.min(1, animationTime / flightTime);
+  const projectileHeight = speed * Math.sin(radians) * animationTime - 0.5 * gravity * animationTime ** 2;
+  const projectileX = 60 + range * progress / chartMaxRange * 480;
+  const projectileY = 210 - Math.max(0, projectileHeight) / chartMaxHeight * 160;
 
   return (
     <div className="grid items-center gap-8 md:grid-cols-2">
       <div className="space-y-6">
+        <div className="flex justify-end"><ResetButton disabled={speed === 25 && angle === 45} onReset={() => { setSpeed(25); setAngle(45); setPaused(false); setAnimationSpeed(1); }} /></div>
         <Slider label={tr("تندی آغازین", "Launch speed")} unit="m/s" value={speed} min={5} max={40} digits={0} onChange={setSpeed} />
         <Slider label={tr("زاویهٔ پرتاب", "Launch angle")} unit="°" value={angle} min={15} max={75} digits={0} onChange={setAngle} />
         <div className="grid grid-cols-3 gap-2">
@@ -522,7 +558,9 @@ function Projectile() {
         <Formula>R = v₀² sin(2θ) / g　 ·　 H = v₀² sin²(θ) / 2g</Formula>
         <p className="muted text-xs leading-6">{tr("مدل ایده‌آل با g = 9.81 m/s² است: مقاومت هوا نادیده گرفته شده و پرتابه در همان ارتفاع آغازین فرود می‌آید.", "Idealized model with g = 9.81 m/s²: air resistance is ignored and the projectile lands at its launch height.")}</p>
       </div>
+      <div ref={stageRef}>
       <Stage>
+        {!systemReducedMotion && <AnimationControls paused={paused} speed={animationSpeed} onPausedChange={setPaused} onSpeedChange={setAnimationSpeed} />}
         <svg viewBox="0 0 600 250" className="w-full" role="img" aria-label={tr(`مسیر پرتابه با زاویهٔ ${fa(angle, 0)} درجه؛ برد ${fa(range, 1)} متر و بیشینه‌ارتفاع ${fa(peak, 1)} متر`, `Projectile path at ${fa(angle, 0)} degrees; range ${fa(range, 1)} metres and peak height ${fa(peak, 1)} metres`)}>
           <defs>
             <linearGradient id="projectile-gradient" x1="0" x2="1">
@@ -534,6 +572,7 @@ function Projectile() {
           <line x1="60" x2="60" y1="30" y2="215" stroke="currentColor" strokeOpacity=".2" strokeDasharray="4 6" />
           <path d={trajectory} fill="none" stroke="url(#projectile-gradient)" strokeWidth="14" strokeOpacity=".16" strokeLinecap="round" />
           <path d={trajectory} fill="none" stroke="url(#projectile-gradient)" strokeWidth="4" strokeLinecap="round" />
+          <circle cx={projectileX} cy={projectileY} r="7" fill="var(--color-accent-400)" stroke="var(--bg)" strokeWidth="3" aria-hidden="true" />
           <line x1={peakX} x2={peakX} y1={peakY} y2="210" stroke="var(--color-brand-400)" strokeOpacity=".7" strokeDasharray="5 5" />
           <circle cx={peakX} cy={peakY} r="7" fill="var(--color-brand-400)" />
           <circle cx="60" cy="210" r="6" fill="var(--color-brand-500)" />
@@ -543,6 +582,7 @@ function Projectile() {
           <text x="60" y="236" textAnchor="middle" className="fill-current text-xs">0</text>
         </svg>
       </Stage>
+      </div>
     </div>
   );
 }
@@ -600,6 +640,7 @@ function Wave() {
   return (
     <div className="grid items-center gap-8 md:grid-cols-2">
       <div className="space-y-6">
+        <div className="flex justify-end"><ResetButton disabled={amplitude === 5 && wavelength === 30 && frequency === 1} onReset={() => { setAmplitude(5); setWavelength(30); setFrequency(1); }} /></div>
         <Slider label={tr("دامنه (A)", "Amplitude (A)")} unit="cm" value={amplitude} min={1} max={10} step={0.5} onChange={setAmplitude} />
         <Slider label={tr("طول موج (λ)", "Wavelength (λ)")} unit="cm" value={wavelength} min={10} max={60} digits={0} onChange={setWavelength} />
         <Slider label={tr("بسامد (f)", "Frequency (f)")} unit="Hz" value={frequency} min={0.25} max={3} step={0.25} digits={2} onChange={setFrequency} />
@@ -616,6 +657,7 @@ function Wave() {
 
 /* ---------- Mathematical demonstration: rotational symmetry ---------- */
 function SymmetryDemo() {
+  const performanceLite = document.documentElement.classList.contains("performance-lite");
   const [angle, setAngle] = useState(20);
   const [reflected, setReflected] = useState(false);
   const remainder = angle % 45;
@@ -625,6 +667,7 @@ function SymmetryDemo() {
   return (
     <div className="grid items-center gap-8 md:grid-cols-2">
       <div className="space-y-6">
+        <div className="flex justify-end"><ResetButton disabled={angle === 20 && !reflected} onReset={() => { setAngle(20); setReflected(false); }} /></div>
         <Slider label={tr("زاویهٔ چرخش", "Rotation angle")} unit="°" value={angle} min={0} max={360} step={1} digits={0} onChange={setAngle} />
         <label className="lab-toggle-row">
           <input type="checkbox" checked={reflected} onChange={(event) => setReflected(event.target.checked)} />
@@ -648,8 +691,16 @@ function SymmetryDemo() {
           <g fill="none" stroke="var(--color-brand-500)" strokeOpacity=".3" strokeWidth="2">
             {Array.from({ length: 8 }, (_, index) => <path key={`reference-${index}`} d={petal} transform={`rotate(${index * 45} 160 130)`} />)}
           </g>
-          <g transform={`translate(160 130) scale(${reflected ? -1 : 1} 1) rotate(${angle}) translate(-160 -130)`} fill="color-mix(in srgb, var(--color-brand-500) 9%, transparent)" stroke="var(--heritage-bronze)" strokeWidth="2.2">
-            {Array.from({ length: 8 }, (_, index) => <path key={`active-${index}`} d={petal} transform={`rotate(${index * 45} 160 130)`} />)}
+          <g transform={`translate(160 130) scale(${reflected ? -1 : 1} 1) translate(-160 -130)`} fill="color-mix(in srgb, var(--color-brand-500) 9%, transparent)" stroke="var(--heritage-bronze)" strokeWidth="2.2">
+            <mComponent.g
+              initial={false}
+              transform={performanceLite ? `rotate(${angle} 160 130)` : undefined}
+              animate={performanceLite ? undefined : { rotate: angle }}
+              transition={{ type: "spring", stiffness: 90, damping: 16 }}
+              style={{ transformBox: "view-box", transformOrigin: "160px 130px" }}
+            >
+              {Array.from({ length: 8 }, (_, index) => <path key={`active-${index}`} d={petal} transform={`rotate(${index * 45} 160 130)`} />)}
+            </mComponent.g>
           </g>
           <circle cx="160" cy="130" r="4" fill="var(--color-brand-500)" />
           <path d="M160 28V232M58 130H262" stroke="var(--heritage-bronze)" strokeOpacity=".28" strokeDasharray="4 6" />
@@ -663,6 +714,8 @@ function SymmetryDemo() {
 /* ---------- Optics demonstration: specular reflection at a plane mirror ---------- */
 function OpticsReflection() {
   const [incidentAngle, setIncidentAngle] = useState(35);
+  const [animationSpeed, setAnimationSpeed] = useState(1);
+  const { t, stageRef, paused, setPaused, systemReducedMotion } = useTime(animationSpeed);
   const radians = incidentAngle * Math.PI / 180;
   const reach = 102;
   const hitX = 180;
@@ -676,9 +729,20 @@ function OpticsReflection() {
   const reflectedTip = { x: hitX + reach * .58 * Math.sin(radians), y: mirrorY - reach * .58 * Math.cos(radians) };
   const reflectedBase = { x: reflectedTip.x - 14 * Math.sin(radians), y: reflectedTip.y + 14 * Math.cos(radians) };
   const reflectedSide = { x: 5 * Math.cos(radians), y: 5 * Math.sin(radians) };
+  const rayPhase = systemReducedMotion ? 0.5 : (t % 2.4) / 2.4;
+  const incomingPulse = {
+    x: incoming.x + (hitX - incoming.x) * Math.min(1, rayPhase * 2),
+    y: incoming.y + (mirrorY - incoming.y) * Math.min(1, rayPhase * 2),
+  };
+  const reflectedProgress = Math.max(0, (rayPhase - 0.5) * 2);
+  const reflectedPulse = {
+    x: hitX + (outgoing.x - hitX) * reflectedProgress,
+    y: mirrorY + (outgoing.y - mirrorY) * reflectedProgress,
+  };
   return (
     <div className="grid items-center gap-8 md:grid-cols-2">
       <div className="space-y-6">
+        <div className="flex justify-end"><ResetButton disabled={incidentAngle === 35} onReset={() => { setIncidentAngle(35); setPaused(false); setAnimationSpeed(1); }} /></div>
         <Slider label={tr("زاویهٔ تابش نسبت به خط عمود", "Incident angle from the normal")} unit="°" value={incidentAngle} min={10} max={70} step={1} digits={0} onChange={setIncidentAngle} />
         <div className="grid grid-cols-2 gap-3">
           <Stat label={tr("زاویهٔ تابش", "Angle of incidence")} value={fa(incidentAngle, 0)} unit="°" />
@@ -686,18 +750,23 @@ function OpticsReflection() {
         </div>
         <Formula>θᵢ = θᵣ　　(measured from the normal)</Formula>
         <p className="muted text-sm leading-7">{tr(
-          "در بازتاب آینه‌ای از سطح تخت، زاویهٔ تابش و بازتاب نسبت به خط عمود برابرند. شکل، پرتوهای هندسی را نشان می‌دهد و شدت یا رفتار مواد را مدل نمی‌کند.",
-          "For ideal specular reflection at a plane mirror, the incident and reflected angles are equal when measured from the normal. This is a ray diagram; it does not model intensity or material behavior."
+          "در بازتاب آینه‌ای از سطح تخت، زاویهٔ تابش و بازتاب نسبت به خط عمود برابرند. نقطهٔ متحرک فقط مسیر هندسی پرتو را نشان می‌دهد؛ فوتون، شدت نور یا رفتار مواد را مدل نمی‌کند.",
+          "For ideal specular reflection at a plane mirror, the incident and reflected angles are equal when measured from the normal. The moving marker only illustrates the geometric ray path; it does not model photons, intensity, or material behavior."
         )}</p>
       </div>
+      <div ref={stageRef}>
       <Stage className="optics-demo-stage">
-        <svg viewBox="0 0 360 250" className="mx-auto block w-full max-w-sm" role="img" aria-label={tr("پرتوی تابشی و بازتابی با زاویه‌های برابر نسبت به خط عمود بر آینه", "Incident and reflected rays with equal angles from the mirror normal")}>
+        {!systemReducedMotion && <AnimationControls paused={paused} speed={animationSpeed} onPausedChange={setPaused} onSpeedChange={setAnimationSpeed} />}
+        <svg viewBox="0 0 360 250" className="mx-auto block w-full max-w-sm" role="img" aria-label={tr("پرتوی تابشی و بازتابی با زاویه‌های برابر نسبت به خط عمود بر آینه", "Incident and reflected rays with equal angles from the normal")}>
           <path d="M54 188H306" stroke="var(--heritage-bronze)" strokeWidth="5" strokeLinecap="round" />
           <path d="M65 199L82 188L65 177M295 199L278 188L295 177" fill="none" stroke="var(--heritage-bronze)" strokeWidth="2" />
           <path d={`M${incoming.x} ${incoming.y}L${hitX} ${mirrorY}`} stroke="var(--color-brand-500)" strokeWidth="4" strokeLinecap="round" />
           <path d={`M${hitX} ${mirrorY}L${outgoing.x} ${outgoing.y}`} stroke="var(--color-accent-400)" strokeWidth="4" strokeLinecap="round" />
           <path d={`M${incidentBase.x+incidentSide.x} ${incidentBase.y+incidentSide.y}L${hitX} ${mirrorY}L${incidentBase.x-incidentSide.x} ${incidentBase.y-incidentSide.y}`} fill="none" stroke="var(--color-brand-500)" strokeWidth="3" strokeLinejoin="round" />
           <path d={`M${reflectedBase.x+reflectedSide.x} ${reflectedBase.y+reflectedSide.y}L${reflectedTip.x} ${reflectedTip.y}L${reflectedBase.x-reflectedSide.x} ${reflectedBase.y-reflectedSide.y}`} fill="none" stroke="var(--color-accent-400)" strokeWidth="3" strokeLinejoin="round" />
+          {rayPhase < 0.5
+            ? <circle cx={incomingPulse.x} cy={incomingPulse.y} r="5" fill="var(--color-accent-400)" stroke="var(--bg)" strokeWidth="2" aria-hidden="true" />
+            : <circle cx={reflectedPulse.x} cy={reflectedPulse.y} r="5" fill="var(--color-brand-400)" stroke="var(--bg)" strokeWidth="2" aria-hidden="true" />}
           <path d="M180 36V188" stroke="var(--muted)" strokeOpacity=".7" strokeDasharray="5 6" />
           <path d={`M180 160 A28 28 0 0 0 ${180-dx/reach*28} ${160-dy/reach*28}`} fill="none" stroke="var(--color-brand-500)" strokeWidth="2" />
           <path d={`M180 160 A28 28 0 0 1 ${180+dx/reach*28} ${160-dy/reach*28}`} fill="none" stroke="var(--color-accent-400)" strokeWidth="2" />
@@ -707,19 +776,44 @@ function OpticsReflection() {
           <text x="190" y="45" className="muted text-[11px]">{tr("خط عمود", "normal")}</text>
         </svg>
       </Stage>
+      </div>
     </div>
   );
 }
 
 function Ohm() {
+  const [animationSpeed, setAnimationSpeed] = useState(1);
+  const { t, stageRef, paused, setPaused, systemReducedMotion } = useTime(animationSpeed);
   const [voltage, setVoltage] = useState(12);
   const [resistance, setResistance] = useState(6);
   const current = voltage / resistance;
   const power = voltage * current;
+  const circuitPath = [[90, 107], [90, 55], [235, 55], [247, 40], [262, 70], [277, 40], [292, 70], [307, 40], [322, 70], [337, 40], [352, 70], [365, 55], [510, 55], [510, 185], [90, 185], [90, 132], [90, 107]] as const;
+  const circuitSegments = circuitPath.slice(1).map((point, index) => {
+    const start = circuitPath[index];
+    return { start, end: point, length: Math.hypot(point[0] - start[0], point[1] - start[1]) };
+  });
+  const circuitLength = circuitSegments.reduce((sum, segment) => sum + segment.length, 0);
+  const pointOnCircuit = (progress: number) => {
+    let remaining = ((progress % 1) + 1) % 1 * circuitLength;
+    for (const segment of circuitSegments) {
+      if (remaining <= segment.length) {
+        const ratio = remaining / segment.length;
+        return {
+          x: segment.start[0] + (segment.end[0] - segment.start[0]) * ratio,
+          y: segment.start[1] + (segment.end[1] - segment.start[1]) * ratio,
+        };
+      }
+      remaining -= segment.length;
+    }
+    return { x: 90, y: 107 };
+  };
+  const flowPhase = systemReducedMotion ? 0 : (t * (0.2 + current / 12 * 0.8)) % 1;
 
   return (
     <div className="grid items-center gap-8 md:grid-cols-2">
       <div className="space-y-6">
+        <div className="flex justify-end"><ResetButton disabled={voltage === 12 && resistance === 6} onReset={() => { setVoltage(12); setResistance(6); setPaused(false); setAnimationSpeed(1); }} /></div>
         <Slider label={tr("ولتاژ", "Voltage")} unit="V" value={voltage} min={1} max={24} step={1} digits={0} onChange={setVoltage} />
         <Slider label={tr("مقاومت", "Resistance")} unit="Ω" value={resistance} min={2} max={48} step={2} digits={0} onChange={setResistance} />
         <div className="grid grid-cols-2 gap-3">
@@ -728,7 +822,9 @@ function Ohm() {
         </div>
         <Formula>V = I · R　　P = V · I</Formula>
       </div>
+      <div ref={stageRef}>
       <Stage padding="p-5">
+        {!systemReducedMotion && <AnimationControls paused={paused} speed={animationSpeed} onPausedChange={setPaused} onSpeedChange={setAnimationSpeed} />}
         <svg viewBox="0 0 600 240" className="w-full" role="img" aria-label={tr("مدار ساده با باتری و مقاومت؛ ولتاژ و مقاومت قابل تنظیم‌اند", "Simple battery-and-resistor circuit; voltage and resistance are adjustable")}>
           <path d="M90 55H235 M365 55H510V185H90V145 M90 95V55" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" className="muted" />
           <path d="M235 55l12-15 15 30 15-30 15 30 15-30 15 30 15-15" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" className="text-brand-600 dark:text-accent-400" />
@@ -739,9 +835,14 @@ function Ohm() {
           <text x="40" y="126" textAnchor="middle" className="fill-current text-lg font-bold">{fa(voltage, 0)} V</text>
           <text x="485" y="125" textAnchor="middle" className="fill-current text-base font-bold">I = {fa(current, 2)} A</text>
           <path d="M425 55h44m-10-10 10 10-10 10" fill="none" stroke="currentColor" strokeWidth="3" className="text-brand-600 dark:text-accent-400" />
+          {!systemReducedMotion && Array.from({ length: 5 }, (_, index) => {
+            const point = pointOnCircuit(flowPhase + index / 5);
+            return <circle key={`current-marker-${index}`} cx={point.x} cy={point.y} r="4" fill="var(--color-accent-400)" stroke="var(--bg)" strokeWidth="1.5" aria-hidden="true" />;
+          })}
         </svg>
       </Stage>
-      <p className="muted text-sm leading-7 md:col-span-2">{tr("با ثابت‌بودن مقاومت، افزایش ولتاژ جریان را بیشتر می‌کند؛ با ثابت‌بودن ولتاژ، افزایش مقاومت جریان را کاهش می‌دهد.", "At fixed resistance, raising voltage increases current; at fixed voltage, raising resistance reduces current.")}</p>
+      </div>
+      <p className="muted text-sm leading-7 md:col-span-2">{tr("با ثابت‌بودن مقاومت، افزایش ولتاژ جریان را بیشتر می‌کند؛ با ثابت‌بودن ولتاژ، افزایش مقاومت جریان را کاهش می‌دهد. نقطه‌ها جهت قراردادی جریان را شماتیک نشان می‌دهند؛ سرعت و فاصلهٔ آن‌ها مقیاس فیزیکی ندارد.", "At fixed resistance, raising voltage increases current; at fixed voltage, raising resistance reduces current. The moving markers schematically show conventional current direction; their speed and spacing are not to scale.")}</p>
     </div>
   );
 }
@@ -785,6 +886,7 @@ function UnitConverter() {
   return (
     <div className="grid items-center gap-8 md:grid-cols-2">
       <div className="space-y-5">
+        <div className="flex justify-end"><ResetButton disabled={quantityId === "length" && fromId === "m" && toId === "km" && value === "1"} onReset={() => { setQuantityId("length"); setFromId("m"); setToId("km"); setValue("1"); }} /></div>
         <label className="block space-y-2 text-sm font-semibold"><span className="muted">{tr("کمیت فیزیکی", "Physical quantity")}</span><select className={selectClass} value={quantityId} onChange={(event) => changeQuantity(event.target.value)} aria-label={tr("انتخاب کمیت فیزیکی", "Choose a quantity")}>{quantities.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
         <label className="block space-y-2 text-sm font-semibold"><span className="muted">{tr("مقدار", "Amount")}</span><input className={selectClass} type="number" inputMode="decimal" step="any" value={value} onChange={(event) => setValue(event.target.value)} aria-label={tr("مقدار برای تبدیل", "Amount to convert")} aria-invalid={!validResult} aria-describedby={!validResult ? "unit-converter-error" : undefined} />{!validResult && <span id="unit-converter-error" className="block text-xs font-medium text-brand-600 dark:text-brand-300" role="status">{conversionError}</span>}</label>
         <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
@@ -797,7 +899,13 @@ function UnitConverter() {
       <Stage padding="p-6 md:p-8">
         <div className="text-center">
           <p className="muted text-sm">{tr("مقدار تبدیل‌شده", "Converted amount")}</p>
-          <output className="mt-3 block break-words text-3xl font-black text-brand-600 dark:text-brand-300" aria-live="polite" dir="ltr">{validResult ? <>{fa(result, 6)} <span className="text-xl">{to.symbol}</span></> : "—"}</output>
+          <output className="mt-3 block break-words text-3xl font-black text-brand-600 dark:text-brand-300" aria-live="polite" dir="ltr">
+            <AnimatePresence mode="wait" initial={false}>
+              <mComponent.span key={validResult ? `${result}-${to.id}` : "invalid-conversion"} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }}>
+                {validResult ? <>{fa(result, 6)} <span className="text-xl">{to.symbol}</span></> : "—"}
+              </mComponent.span>
+            </AnimatePresence>
+          </output>
           {validResult && <>
             <p className="muted mt-5 rounded-xl bg-brand-500/5 p-3 font-mono text-xs leading-6" dir="ltr">{fa(parsedValue, 6)} {from.symbol} × {fa(from.factor / to.factor, 8)} = {fa(result, 6)} {to.symbol}</p>
             <CopyButton value={`${result} ${to.symbol}`} label={tr("نتیجه", "result")} className="card mt-4 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold">{tr("کپی نتیجه", "Copy result")}</CopyButton>
@@ -835,6 +943,7 @@ function Pendulum() {
   return (
     <div className="grid items-center gap-8 md:grid-cols-2">
       <div className="space-y-5">
+        <div className="flex justify-end"><ResetButton disabled={length === 1 && mass === 0.5 && angle === 12 && gravityId === "earth"} onReset={() => { setLength(1); setMass(0.5); setAngle(12); setGravityId("earth"); setPaused(false); setSpeed(1); }} /></div>
         <Slider label={tr("طول نخ", "String length")} unit="m" value={length} min={0.2} max={2} step={0.05} digits={2} onChange={setLength} />
         <Slider label={tr("جرم آونگ", "Bob mass")} unit="kg" value={mass} min={0.1} max={2} step={0.1} onChange={setMass} />
         <Slider label={tr("زاویهٔ آغازین", "Initial angle")} unit="°" value={angle} min={3} max={15} digits={0} onChange={setAngle} />
@@ -929,16 +1038,20 @@ export function QuickQuiz() {
           <div className="mb-7 h-2 overflow-hidden rounded-full bg-brand-500/10" role="progressbar" aria-label={tr("پیشرفت آزمون", "Quiz progress")} aria-valuemin={1} aria-valuemax={quizQuestions.length} aria-valuenow={index + 1}>
             <div className="h-full rounded-full bg-gradient-to-r from-brand-600 to-accent-400 transition-[width] duration-300" style={{ width: `${((index + 1) / quizQuestions.length) * 100}%` }} />
           </div>
-          <h3 id="quiz-question" className="text-xl font-black leading-9 md:text-2xl">{question.prompt}</h3>
-          <div className="mt-5 grid gap-3" role="group" aria-labelledby="quiz-question">
-            {question.options.map((option, choice) => {
-              const isChosen = selected === choice;
-              const isCorrect = selected !== null && question.answer === choice;
-              return <button key={option} type="button" aria-pressed={isChosen} onClick={() => answer(choice)} className={cn("w-full rounded-2xl border p-4 text-start text-sm font-semibold transition hover:border-brand-400 hover:bg-brand-500/5", isCorrect && "border-accent-500 bg-accent-500/15 text-accent-700 dark:text-accent-300", isChosen && !isCorrect && "border-brand-500 bg-brand-500/10 text-brand-600 dark:text-accent-300")}>
-                <span dir={tr("rtl", "ltr")}>{option}</span>
-              </button>;
-            })}
-          </div>
+          <AnimatePresence mode="wait" initial={false}>
+            <mComponent.div key={index} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }}>
+              <h3 id="quiz-question" className="text-xl font-black leading-9 md:text-2xl">{question.prompt}</h3>
+              <div className="mt-5 grid gap-3" role="group" aria-labelledby="quiz-question">
+                {question.options.map((option, choice) => {
+                  const isChosen = selected === choice;
+                  const isCorrect = selected !== null && question.answer === choice;
+                  return <button key={option} type="button" aria-pressed={isChosen} onClick={() => answer(choice)} className={cn("w-full rounded-2xl border p-4 text-start text-sm font-semibold transition hover:border-brand-400 hover:bg-brand-500/5", isCorrect && "border-accent-500 bg-accent-500/15 text-accent-700 dark:text-accent-300", isChosen && !isCorrect && "border-brand-500 bg-brand-500/10 text-brand-600 dark:text-accent-300")}>
+                    <span dir={tr("rtl", "ltr")}>{option}</span>
+                  </button>;
+                })}
+              </div>
+            </mComponent.div>
+          </AnimatePresence>
           <p className="mt-4 min-h-14 text-sm leading-7" role="status" aria-live="polite" aria-atomic="true">
             {selected !== null && <><b>{selected === question.answer ? tr("درست! ", "Correct! ") : tr(`نه؛ پاسخ درست «${question.options[question.answer]}» است. `, `Not quite—the correct answer is “${question.options[question.answer]}”. `)}</b><span className="muted">{question.explanation}</span><span className="sr-only"> {tr("امتیاز فعلی", "Current score")}: {fa(score, 0)}</span></>}
           </p>

@@ -210,7 +210,7 @@ event.key !== "theme"'''
     def test_english_and_persian_pages_share_the_same_app_bundle(self):
         persian = self.audit('<script>window.app = true;</script>')
         english = self.audit('<script>window.app = true;</script>')
-        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Offline package Download official ZIP Open HTML package 88.0.0.3 in Google Drive Open APK in Google Drive Open PWA package in Google Drive Open EXE in Google Drive not a fully verified release not an IPA was not run/tested on Windows Skip to main content Search chapters No matching chapters Verify a downloaded ZIP on this device the file is never uploaded or sent Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law"
+        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Offline package Download official ZIP Open HTML package 88.0.0.3 in Google Drive Open APK in Google Drive Open PWA package in Google Drive Open EXE in Google Drive not a fully verified release not an IPA was not run/tested on Windows Skip to main content Search chapters No matching chapters Chapter review progress Review status In progress Reviewed saved in this browser Verify a downloaded ZIP on this device the file is never uploaded or sent Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law"
         validate_bilingual_app(persian, english, markers)
 
     def test_english_page_rejects_different_or_incomplete_app(self):
@@ -536,7 +536,9 @@ event.key !== "theme"'''
         self.assertIn("content-visibility: auto", css)
         self.assertIn("contain-intrinsic-size: auto 7200px", css)
         self.assertIn('initial={freezeMotion ? false', ui)
-        self.assertIn('animate={performanceLite ? false', lab)
+        self.assertIn('document.documentElement.classList.contains("performance-lite")', lab)
+        self.assertIn('const { t, stageRef, paused, setPaused, systemReducedMotion } = useTime(speed);', lab)
+        self.assertIn('const progress = systemReducedMotion ? 0 : (t / duration + i * 0.17) % 1;', lab)
         self.assertIn('className="physics-pulse"', lab)
         self.assertIn("1000 / 30", lab)
 
@@ -567,6 +569,39 @@ event.key !== "theme"'''
         self.assertIn('typeof window.matchMedia === "function"', template)
         self.assertNotIn('window.matchMedia?.("(prefers-color-scheme: dark)").matches', template)
 
+    def test_each_physics_lab_has_a_reduced_motion_aware_visual_update(self):
+        lab = (ROOT / "web-source/src/components/Lab.tsx").read_text(encoding="utf-8")
+        required_visual_cues = (
+            "animate={{ top: blockTop }}", "force-marker-", "function NewtonVisualization",
+            "projectileX", "function WaveGraph", "current-marker-", "pointOnCircuit",
+            "function Pendulum", "animate={performanceLite ? undefined : { rotate: angle }}",
+            "rayPhase", "AnimationControls", "systemReducedMotion",
+        )
+        for cue in required_visual_cues:
+            self.assertIn(cue, lab, cue)
+        self.assertGreaterEqual(lab.count("<ResetButton disabled="), 10)
+        self.assertIn('tr("بازگرداندن مقدارهای آغازین", "Restore default values")', lab)
+        self.assertIn("Moving markers indicate force-vector direction; they do not represent charge flow.", lab)
+        self.assertIn("their speed and spacing are not to scale.", lab)
+        self.assertIn("moving marker only illustrates the geometric ray path", lab)
+        self.assertIn("key={index} initial={{ opacity: 0, y: 10 }}", lab)
+        self.assertIn('key={validResult ? `${result}-${to.id}` : "invalid-conversion"}', lab)
+
+    def test_chapter_review_progress_is_local_validated_and_bilingual(self):
+        source = (ROOT / "web-source/src/components/LegacyChapters.tsx").read_text(encoding="utf-8")
+        utility = (ROOT / "web-source/src/utils/chapter-progress.mjs").read_text(encoding="utf-8")
+        workflow = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+        self.assertIn('CHAPTER_PROGRESS_STORAGE_KEY = "atavision:chapter-progress:v1"', utility)
+        self.assertIn("window.localStorage.setItem(CHAPTER_PROGRESS_STORAGE_KEY", source)
+        self.assertIn('window.addEventListener("storage", onStorage)', source)
+        self.assertIn('event.key !== CHAPTER_PROGRESS_STORAGE_KEY', source)
+        self.assertIn('id: "in-progress"', source)
+        self.assertIn('id: "reviewed"', source)
+        self.assertIn('aria-valuenow={studiedCount}', source)
+        self.assertIn('aria-label={tr(`وضعیت مطالعهٔ ${title}`, `Study status for ${title}`)}', source)
+        self.assertIn("npm run test:chapter-progress", workflow)
+        self.assertIn('"Chapter review progress"', (ROOT / "scripts/validate_site.py").read_text(encoding="utf-8"))
+
     def test_single_page_search_uses_section_anchors_and_opens_chapter_filters(self):
         search = (ROOT / "web-source/src/components/CommandSearch.tsx").read_text(encoding="utf-8")
         chapters = (ROOT / "web-source/src/components/LegacyChapters.tsx").read_text(encoding="utf-8")
@@ -582,6 +617,11 @@ event.key !== "theme"'''
         self.assertIn('id: 10, label: tr("دهم", "Grade 10")', chapters)
         self.assertIn('id: 11, label: tr("یازدهم", "Grade 11")', chapters)
         self.assertIn('id: 12, label: tr("دوازدهم", "Grade 12")', chapters)
+        self.assertIn('import { normalizeSearch } from "../utils/search.mjs";', search)
+        self.assertIn('import { normalizeSearch } from "../utils/search.mjs";', chapters)
+        self.assertIn('chapter.titleFa, chapter.titleEn', chapters)
+        self.assertIn('chapter.titleFa, chapter.titleEn', search)
+        self.assertIn('replace(/[۰-۹٠-٩]/g', (ROOT / "web-source/src/utils/search.mjs").read_text(encoding="utf-8"))
 
     def test_live_single_page_includes_an_honest_contact_section_and_anchor(self):
         app = (ROOT / "web-source/src/LegacyApp.tsx").read_text(encoding="utf-8")
