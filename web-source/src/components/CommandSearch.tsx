@@ -30,6 +30,7 @@ type SearchResult = {
   terms: string;
   icon: LucideIcon;
   labTab?: string;
+  chapterQuery?: string;
 };
 
 const normalize = (value: string) => value
@@ -61,6 +62,8 @@ const sectionResults: SearchResult[] = [
   { id: "download", title: tr("دریافت نسخهٔ آفلاین", "Offline download"), detail: tr("ZIP رسمی و توضیحات فایل‌های پلتفرمی", "Official ZIP and platform-file notes"), href: pathFor("resources"), terms: "download zip html apk ios windows دریافت دانلود", icon: Download },
   { id: "books", title: tr("کد کتاب‌های فیزیک", "Physics textbook codes"), detail: tr("کد کتاب‌های پایه‌های دهم تا دوازدهم", "Textbook codes for grades 10–12"), href: pathFor("resources"), terms: "textbooks codes books کتاب کد کتاب درسی", icon: BookOpen },
   { id: "heritage", title: tr("ریشه‌های بصری و معماری ایرانی", "Iranian visual heritage"), detail: tr("ارجاع‌های مستند به تخت جمشید و پاسارگاد", "Documented references to Persepolis and Pasargadae"), href: pathFor("about"), terms: "heritage Persian Iran Achaemenid Persepolis Pasargadae میراث ایرانی هخامنشی تخت جمشید پاسارگاد", icon: Landmark },
+  { id: "about", title: tr("دربارهٔ عطاویژن", "About AtaVision"), detail: tr("هدف آموزشی و هویت پروژه", "Educational purpose and project identity"), href: pathFor("about"), terms: "about project purpose about عطاویژن درباره", icon: BookOpen },
+  { id: "contact", title: tr("اطلاعات تماس", "Contact information"), detail: tr("وضعیت راه ارتباط عمومی", "Public contact availability"), href: pathFor("contact"), terms: "contact support email ارتباط تماس ایمیل", icon: BookOpen },
 ];
 
 const chapterResults: SearchResult[] = curriculum.map((chapter) => {
@@ -74,22 +77,41 @@ const chapterResults: SearchResult[] = curriculum.map((chapter) => {
     title,
     detail: `${tr("پایهٔ", "Grade ")} ${chapter.grade} · ${track}`,
     href: `${gradePath(chapter.grade)}#${chapter.id}`,
+    chapterQuery: title,
     terms: `${title} ${topics} ${chapter.grade} ${track}`,
     icon: BookOpen,
   };
 });
 
 const results = [...sectionResults, ...labResults, ...chapterResults];
+const singlePageTargets: Record<string, string> = {
+  start: "#start",
+  progress: "#progress",
+  features: "#features",
+  chapters: "#chapters",
+  formulas: "#formulas",
+  download: "#download",
+  books: "#books",
+  heritage: "#heritage",
+  about: "#about",
+  contact: "#contact",
+};
 
-export default function CommandSearch({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+export default function CommandSearch({ open, onOpenChange, singlePage = false }: { open: boolean; onOpenChange: (open: boolean) => void; singlePage?: boolean }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const normalizedQuery = normalize(query);
+  const pageResults = useMemo(() => singlePage
+    ? results.map((item) => ({
+      ...item,
+      href: item.chapterQuery ? "#chapters" : item.labTab ? "#lab" : singlePageTargets[item.id] ?? item.href,
+    }))
+    : results, [singlePage]);
   const filtered = useMemo(() => {
-    if (!normalizedQuery) return results.slice(0, 8);
-    return results.filter((item) => normalize(`${item.title} ${item.detail} ${item.terms}`).includes(normalizedQuery)).slice(0, 10);
-  }, [normalizedQuery]);
+    if (!normalizedQuery) return pageResults.slice(0, 8);
+    return pageResults.filter((item) => normalize(`${item.title} ${item.detail} ${item.terms}`).includes(normalizedQuery)).slice(0, 10);
+  }, [normalizedQuery, pageResults]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -134,6 +156,7 @@ export default function CommandSearch({ open, onOpenChange }: { open: boolean; o
   };
 
   const selectResult = (item: SearchResult) => {
+    if (item.chapterQuery) window.dispatchEvent(new CustomEvent("atavision:search-chapter", { detail: item.chapterQuery }));
     if (item.labTab) window.dispatchEvent(new CustomEvent("atavision:open-lab", { detail: item.labTab }));
     onOpenChange(false);
     setQuery("");

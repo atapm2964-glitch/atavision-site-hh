@@ -6,6 +6,7 @@ import Footer, { BackToTop } from "./components/Footer";
 import { RouteContent } from "./pages/Pages";
 import { pageKeyForPath, routes } from "./routing";
 import { isEnglish, tr } from "./utils/i18n";
+import { getMediaQueryList, matchesMediaQuery, subscribeMediaQuery } from "./utils/media";
 
 export type ThemeMode = "system" | "light" | "dark";
 
@@ -19,7 +20,7 @@ function readSavedTheme(): ThemeMode {
 }
 
 function readSystemTheme() {
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
+  return matchesMediaQuery("(prefers-color-scheme: dark)");
 }
 
 export default function App() {
@@ -49,16 +50,16 @@ export default function App() {
   }, [dark, english, route]);
 
   useEffect(() => {
-    const systemTheme = window.matchMedia?.("(prefers-color-scheme: dark)");
+    const systemTheme = getMediaQueryList("(prefers-color-scheme: dark)");
     const onSystemChange = (event: MediaQueryListEvent) => setSystemDark(event.matches);
     const onStorage = (event: StorageEvent) => {
       if (event.key !== "theme") return;
       setThemeMode(event.newValue === "dark" || event.newValue === "light" || event.newValue === "system" ? event.newValue : "system");
     };
-    systemTheme?.addEventListener?.("change", onSystemChange);
+    const unsubscribeSystemTheme = subscribeMediaQuery(systemTheme, onSystemChange);
     window.addEventListener("storage", onStorage);
     return () => {
-      systemTheme?.removeEventListener?.("change", onSystemChange);
+      unsubscribeSystemTheme();
       window.removeEventListener("storage", onStorage);
     };
   }, []);
