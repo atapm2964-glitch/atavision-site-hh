@@ -4,15 +4,15 @@
   "sourceArchiveSha256": "e27c3627bdf8f97662d1a3cb8183d7fbe1bc1ca41d5d426e5e8048520bda2edc",
   "sourceHtmlSha256": "80bc6b2a4273ad7bba19b97765ac615a9be33472055fceef2ad5972c49ac07c2",
   "publishedFile": "index.html",
-  "publishedBytes": 833511,
-  "publishedSha256": "36b6bc7ea6dc20cda03e26a6b222109406d5bfc61e78109a9abab2d7b1d36f89",
+  "publishedBytes": 833601,
+  "publishedSha256": "a000d0282994fe3a020250fe5d06b61418044ab7bd58b39bf91e1e3762281812",
   "publicFullResolutionArtIncluded": false,
   "privateDriveFolderLinksIncluded": false,
   "deliveryMode": "react-vite-build-from-drive-source",
   "archiveDownloadFile": "AtaVision-88.0.0.13-Offline-Release.zip",
   "archiveDownloadBytes": 3158057,
   "archiveDownloadSha256": "aa3e3a134017d448f26586dc8b914407653994abf87a57024939ecf09f667705",
-  "sourceTreeSha256": "ac14d00abb613f5fe14fd0728c3515e9efa5020f6ffc338bfd17f206e82d6e4c",
-  "englishPublishedBytes": 832212,
-  "englishPublishedSha256": "0c80d8630a24abb6132ede80b7de488b5acf70d74a9bbfcaca257ef94f3b7ed3"
+  "sourceTreeSha256": "a925d4c3892f590ddc8a1ad735bcc3ae55c148acd388947604331b7608529e23",
+  "englishPublishedBytes": 832302,
+  "englishPublishedSha256": "3040d0572bbf79c06bc0cfbb2eccbbbd91665fb7b08918c6e02e6dd9807e4361"
 }
