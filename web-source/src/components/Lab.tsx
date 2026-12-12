@@ -240,10 +240,11 @@ function Density() {
   const [v, setV] = useState(150);
   const rho = m / v;
   const floats = rho < 1;
+  const neutralBuoyancy = rho === 1;
   const side = 36 + Math.cbrt(v / 500) * 64;
   const tankH = 250;
   const waterTop = 80;
-  const blockTop = floats ? waterTop + side * rho - side : tankH - side - 6;
+  const blockTop = rho <= 1 ? waterTop + side * rho - side : tankH - side - 6;
   const hue = 84 + Math.min(1, rho / 5) * 22;
 
   return (
@@ -253,10 +254,10 @@ function Density() {
         <Slider label={tr("حجم", "Volume")} unit="cm³" value={v} min={10} max={500} step={5} digits={0} onChange={setV} />
         <div className="grid grid-cols-2 gap-3">
           <Stat label={tr("چگالی", "Density")} value={fa(rho, 2)} unit="g/cm³" />
-          <Stat label={tr("در آب", "In water")} value={floats ? tr("شناور", "Floating") : tr("غوطه‌ور", "Sinking")} unit={floats ? "ρ < ρ water" : "ρ ≥ ρ water"} tone="accent" />
+          <Stat label={tr("در آب", "In water")} value={floats ? tr("شناور", "Floating") : neutralBuoyancy ? tr("شناوری خنثی", "Neutrally buoyant") : tr("غوطه‌ور", "Sinking")} unit={floats ? "ρ < ρ water" : neutralBuoyancy ? "ρ = ρ water" : "ρ > ρ water"} tone="accent" />
         </div>
         <Formula>ρ = m / V = {fa(m, 0)} / {fa(v, 0)} = {fa(rho, 2)}</Formula>
-        <p className="muted text-xs leading-6">{tr("شناوری با مقایسهٔ چگالی نمونه و مقدار مرجع ۱ g/cm³ برای آب سنجیده می‌شود؛ تغییر چگالی آب با دما در نظر گرفته نشده است.", "Floating is judged against a reference water density of 1 g/cm³; temperature-related changes in water density are not modeled.")}</p>
+        <p className="muted text-xs leading-6">{tr("وضعیت نمونه با چگالی مرجع ۱ g/cm³ برای آب سنجیده می‌شود: چگالی کمتر یعنی شناوری، چگالی بیشتر یعنی فرورفتن و برابری چگالی‌ها یعنی شناوری خنثی. تغییر چگالی آب با دما در نظر گرفته نشده است.", "The sample is compared with a reference water density of 1 g/cm³: a lower density means it floats, a higher density means it sinks, and equal densities mean neutral buoyancy. Temperature-related changes in water density are not modeled.")}</p>
       </div>
       <Stage>
         <div className="relative mx-auto w-full max-w-xs overflow-hidden rounded-b-3xl border-x-4 border-b-4 border-brand-400/40" style={{ height: tankH }}>
@@ -760,11 +761,16 @@ function UnitConverter() {
   const [quantityId, setQuantityId] = useState("length");
   const [fromId, setFromId] = useState("m");
   const [toId, setToId] = useState("km");
-  const [value, setValue] = useState(1);
+  const [value, setValue] = useState("1");
   const quantity = quantities.find((item) => item.id === quantityId) ?? quantities[0];
   const from = quantity.units.find((unit) => unit.id === fromId) ?? quantity.units[0];
   const to = quantity.units.find((unit) => unit.id === toId) ?? quantity.units[1] ?? quantity.units[0];
-  const result = value * from.factor / to.factor;
+  const parsedValue = value.trim() === "" ? Number.NaN : Number(value);
+  const result = parsedValue * from.factor / to.factor;
+  const validResult = Number.isFinite(parsedValue) && Number.isFinite(result);
+  const conversionError = Number.isFinite(parsedValue)
+    ? tr("نتیجهٔ تبدیل از محدودهٔ عددی بیرون است.", "This conversion exceeds the numeric range.")
+    : tr("یک مقدار عددی معتبر وارد کن.", "Enter a valid number.");
   const selectClass = "card min-h-12 w-full rounded-xl border px-3 text-sm font-semibold hairline";
 
   const changeQuantity = (id: string) => {
@@ -779,7 +785,7 @@ function UnitConverter() {
     <div className="grid items-center gap-8 md:grid-cols-2">
       <div className="space-y-5">
         <label className="block space-y-2 text-sm font-semibold"><span className="muted">{tr("کمیت فیزیکی", "Physical quantity")}</span><select className={selectClass} value={quantityId} onChange={(event) => changeQuantity(event.target.value)} aria-label={tr("انتخاب کمیت فیزیکی", "Choose a quantity")}>{quantities.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
-        <label className="block space-y-2 text-sm font-semibold"><span className="muted">{tr("مقدار", "Amount")}</span><input className={selectClass} type="number" inputMode="decimal" step="any" value={value} onChange={(event) => setValue(Number(event.target.value))} aria-label={tr("مقدار برای تبدیل", "Amount to convert")} /></label>
+        <label className="block space-y-2 text-sm font-semibold"><span className="muted">{tr("مقدار", "Amount")}</span><input className={selectClass} type="number" inputMode="decimal" step="any" value={value} onChange={(event) => setValue(event.target.value)} aria-label={tr("مقدار برای تبدیل", "Amount to convert")} aria-invalid={!validResult} aria-describedby={!validResult ? "unit-converter-error" : undefined} />{!validResult && <span id="unit-converter-error" className="block text-xs font-medium text-brand-600 dark:text-brand-300" role="status">{conversionError}</span>}</label>
         <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
           <label className="block min-w-0 space-y-2 text-xs font-semibold"><span className="muted">{tr("از یکا", "From unit")}</span><select className={selectClass} value={from.id} onChange={(event) => setFromId(event.target.value)} aria-label={tr("یکای مبدأ", "Source unit")}>{quantity.units.map((unit) => <option key={unit.id} value={unit.id}>{unit.label} ({unit.symbol})</option>)}</select></label>
           <button type="button" onClick={swap} aria-label={tr("جابه‌جایی یکاهای مبدأ و مقصد", "Swap source and target units")} className="card mb-0.5 flex h-11 w-11 items-center justify-center rounded-xl transition hover:text-brand-600 dark:hover:text-accent-300"><ArrowLeftRight aria-hidden="true" className="h-4 w-4" /></button>
@@ -790,9 +796,11 @@ function UnitConverter() {
       <Stage padding="p-6 md:p-8">
         <div className="text-center">
           <p className="muted text-sm">{tr("مقدار تبدیل‌شده", "Converted amount")}</p>
-          <output className="mt-3 block break-words text-3xl font-black text-brand-600 dark:text-brand-300" aria-live="polite" dir="ltr">{fa(result, 6)} <span className="text-xl">{to.symbol}</span></output>
-          <p className="muted mt-5 rounded-xl bg-brand-500/5 p-3 font-mono text-xs leading-6" dir="ltr">{fa(value, 6)} {from.symbol} × {fa(from.factor / to.factor, 8)} = {fa(result, 6)} {to.symbol}</p>
-          <CopyButton value={`${result} ${to.symbol}`} label={tr("نتیجه", "result")} className="card mt-4 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold">{tr("کپی نتیجه", "Copy result")}</CopyButton>
+          <output className="mt-3 block break-words text-3xl font-black text-brand-600 dark:text-brand-300" aria-live="polite" dir="ltr">{validResult ? <>{fa(result, 6)} <span className="text-xl">{to.symbol}</span></> : "—"}</output>
+          {validResult && <>
+            <p className="muted mt-5 rounded-xl bg-brand-500/5 p-3 font-mono text-xs leading-6" dir="ltr">{fa(parsedValue, 6)} {from.symbol} × {fa(from.factor / to.factor, 8)} = {fa(result, 6)} {to.symbol}</p>
+            <CopyButton value={`${result} ${to.symbol}`} label={tr("نتیجه", "result")} className="card mt-4 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold">{tr("کپی نتیجه", "Copy result")}</CopyButton>
+          </> }
         </div>
       </Stage>
     </div>

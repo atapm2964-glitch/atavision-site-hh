@@ -65,7 +65,7 @@ const sectionResults: SearchResult[] = [
 
 const chapterResults: SearchResult[] = curriculum.map((chapter) => {
   const track = chapter.track === "science"
-    ? tr("علوم تجربی", "experimental sciences")
+    ? tr("علوم تجربی", "Science")
     : tr("ریاضی‌فیزیک", "mathematics");
   const title = isEnglish() ? chapter.titleEn : chapter.titleFa;
   const topics = (isEnglish() ? chapter.scopeEn : chapter.scopeFa).join(" ");

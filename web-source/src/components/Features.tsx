@@ -127,7 +127,7 @@ export default function Features({ edition = "web" }: { edition?: "web" | "singl
               <CheckCircle2 className="h-6 w-6" />
             </IconBox>
             <h3 className="mt-5 text-lg font-black">{tr("ثبت گام‌های مطالعه", "Study check-ins")}</h3>
-            <p className="muted mt-2 text-sm leading-8">{tr("سه گام روزانه را علامت بزن؛ با دسترسی به ذخیره‌سازی مرورگر، سابقهٔ تا ۹۰ روز نگه داشته می‌شود.", "Check off three daily goals; up to 90 days of history is retained when browser storage is available.")}</p>
+            <p className="muted mt-2 text-sm leading-8">{tr("سه گام روزانه را علامت بزن؛ اگر ذخیره‌سازی مرورگر در دسترس باشد، حداکثر ۹۰ ثبت روزانه روی همین دستگاه می‌ماند.", "Check off three daily goals. If browser storage is available, up to 90 daily check-ins are kept on this device.")}</p>
           </Spot>
         </Reveal>
 

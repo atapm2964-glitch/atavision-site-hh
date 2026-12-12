@@ -91,8 +91,8 @@ export default function HeritageExperience() {
               eyebrow={tr("ریشه‌ها · ارجاع، نه بازسازی", "VISUAL REFERENCES · NOT RECONSTRUCTIONS")}
               title={<>{tr("از معماری سنگی تا ", "From carved stone to ")}<span className="gradient-text">{tr("هندسهٔ دیجیتال", "digital geometry")}</span></>}
               desc={tr(
-                "لایه‌ای کوتاه و اختیاری دربارهٔ الهام‌های بصری عطاویژن؛ فیزیک و ابزارهای یادگیری همچنان در مرکز تجربه‌اند.",
-                "A compact, optional guide to AtaVision's visual references. Physics and learning remain at the heart of the experience."
+                "راهنمایی کوتاه و اختیاری دربارهٔ ارجاع‌های بصری عطاویژن؛ محور سایت همچنان آموزش فیزیک است.",
+                "A short, optional guide to AtaVision's visual references; the site remains focused on physics learning."
               )}
             />
           </div>
@@ -274,8 +274,8 @@ export default function HeritageExperience() {
         <div className="heritage-sources-note">
           <HeritageMark className="heritage-sources-mark" />
           <p>{tr(
-            "ارجاع‌های معماری از دانشنامهٔ ایرانیکا گرفته شده‌اند. هیچ پرتره، نقل‌قول، کتیبه یا نماد تاریخیِ ساختگی در این بخش به کار نرفته است.",
-            "Architectural references are grounded in Encyclopaedia Iranica. No portrait, quotation, inscription, or historical symbol is invented here."
+            "برای اطلاعات معماری، به مدخل‌های دانشنامهٔ ایرانیکا پیوند داده‌ایم؛ تصویرهای این بخش برداشت‌های معاصرند.",
+            "For architectural context, we link to relevant Encyclopaedia Iranica entries. The illustrations in this section are contemporary interpretations."
           )}</p>
           <SourceLink href="https://www.iranicaonline.org/articles/persepolis/">{tr("منبع · تخت جمشید", "Source · Persepolis")}</SourceLink>
         </div>

@@ -94,10 +94,10 @@ function FocusTimer() {
   return (
     <section className="focus-timer card gborder mt-6 grid items-center gap-5 rounded-[1.75rem] p-5 md:grid-cols-[1fr_auto_1fr] md:p-7" aria-labelledby="focus-timer-title">
       <div>
-        <div className="mb-2 flex items-center gap-2 text-brand-600 dark:text-accent-300"><Target aria-hidden="true" className="h-5 w-5" /><span className="text-xs font-extrabold tracking-wide">{tr("تمرکز آفلاین", "OFFLINE FOCUS")}</span></div>
+        <div className="mb-2 flex items-center gap-2 text-brand-600 dark:text-accent-300"><Target aria-hidden="true" className="h-5 w-5" /><span className="text-xs font-extrabold tracking-wide">{tr("بازهٔ تمرکز", "FOCUS SESSION")}</span></div>
         <h3 id="focus-timer-title" className="text-lg font-black">{tr("زمان‌سنج تمرکز", "Focus timer")}</h3>
         <p className="muted mt-1 text-sm leading-6">{tr("پایان زمان‌سنج اعلان یا صدای هشدار نمی‌فرستد.", "The timer does not send notifications or play an alarm when it ends.")}</p>
-        <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-accent-500/10 px-3 py-1.5 text-xs font-bold"><Check aria-hidden="true" className="h-3.5 w-3.5" />{fa(completed, 0)} {tr("بازه امروز", "today")}</p>
+        <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-accent-500/10 px-3 py-1.5 text-xs font-bold"><Check aria-hidden="true" className="h-3.5 w-3.5" />{fa(completed, 0)} {tr("بازهٔ تمرکز امروز", "focus sessions today")}</p>
       </div>
       <div className="focus-clock" role="timer">
         <svg viewBox="0 0 120 120" aria-hidden="true"><circle className="focus-clock-track" cx="60" cy="60" r="52" /><circle className="focus-clock-progress" cx="60" cy="60" r="52" pathLength="100" style={{ strokeDashoffset: `${100 - progress * 100}` }} /></svg>

@@ -25,7 +25,7 @@ export function About() {
                 <div className="brand-icon-box flex h-14 w-14 items-center justify-center rounded-2xl text-xl font-black text-white shadow-lg">{tr("ع", "A")}</div>
                 <div>
                   <div className="muted text-xs">{tr("طراح و توسعه‌دهنده", "Designed and developed by")}</div>
-                  <div className="gradient-text text-xl font-black">{tr("عطا حسین پور معتمد", "Ata Hosseinpour Motamed")}</div>
+                  <div className="gradient-text text-xl font-black">{tr("عطا حسین‌پور معتمد", "Ata Hosseinpour Motamed")}</div>
                 </div>
               </div>
             </div>
@@ -145,7 +145,7 @@ export default function Footer() {
       <div className="relative mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-5 py-10 md:flex-row">
         <Logo />
         <p className="muted text-center text-sm leading-8">
-          {tr("طراح و توسعه‌دهنده: ", "Designed by ")}<b className="text-current">{tr("عطا حسین پور معتمد", "Ata Hosseinpour Motamed")}</b> ·{" "}
+          {tr("طراح و توسعه‌دهنده: ", "Designed by ")}<b className="text-current">{tr("عطا حسین‌پور معتمد", "Ata Hosseinpour Motamed")}</b> ·{" "}
           <a href={SITE_URL} className="transition hover:text-brand-500" dir="ltr">atavision.ir</a>
         </p>
         <p className="muted font-mono text-xs" dir="ltr">AtaVision · v{VERSION}</p>
