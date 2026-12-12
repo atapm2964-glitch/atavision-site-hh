@@ -3462,9 +3462,8 @@ input[type="range"]::-moz-range-thumb {
 
 /* The fixed header and scroll-progress strip are removed; reclaim their reserved offsets. */
 html { scroll-padding-top: 1rem; }
-/* Keep the 88% layout scale centered, with equal visual gutters on both sides. */
-#root { position: relative; left: 6.5%; }
-body { overflow-x: visible; }
+/* Let the centered max-width containers provide identical inline gutters at every scale. */
+.philosophy-hero-section > div { margin-inline: auto; }
 .philosophy-hero-section { padding-block-start: 2rem; }
 .study-path-section,
 .formula-library-section,
