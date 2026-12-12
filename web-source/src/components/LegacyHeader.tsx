@@ -116,7 +116,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
-          <Logo />
+          <Logo className="legacy-header-logo" />
           <nav className="legacy-desktop-nav hidden items-center gap-1 lg:flex" aria-label={tr("ناوبری اصلی", "Main navigation")}>
             {nav.map((n) => (
               <a

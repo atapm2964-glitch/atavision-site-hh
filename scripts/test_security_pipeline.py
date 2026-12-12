@@ -560,11 +560,19 @@ Current theme: Dark. Activate to switch to System
         header = (ROOT / "web-source/src/components/LegacyHeader.tsx").read_text(encoding="utf-8")
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         self.assertEqual(header.count('id="mobile-menu-toggle"'), 1)
-        self.assertLess(header.index('id="mobile-menu-toggle"'), header.index("<Logo />"))
+        self.assertLess(header.index('id="mobile-menu-toggle"'), header.index('<Logo className="legacy-header-logo" />'))
         self.assertIn('aria-controls="mobile-navigation"', header)
         self.assertIn('aria-expanded={open}', header)
         self.assertIn(".philosophy-header-panel #mobile-menu-toggle", css)
         self.assertIn("@media (pointer: coarse) and (max-width: 640px)", css)
+
+    def test_mobile_brand_is_centered_independently_of_asymmetric_controls(self):
+        header = (ROOT / "web-source/src/components/LegacyHeader.tsx").read_text(encoding="utf-8")
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        self.assertIn('<Logo className="legacy-header-logo" />', header)
+        self.assertIn("@media (max-width: 1023px)", css)
+        self.assertIn(".legacy-header-logo {\n    position: absolute;\n    left: 50%;", css)
+        self.assertIn("transform: translateX(-50%);", css)
 
     def test_desktop_navigation_is_centered_independently_of_rtl_side_controls(self):
         header = (ROOT / "web-source/src/components/LegacyHeader.tsx").read_text(encoding="utf-8")

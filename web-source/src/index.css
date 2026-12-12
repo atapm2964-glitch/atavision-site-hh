@@ -1698,6 +1698,13 @@ body::before {
   .legacy-desktop-nav { gap: 0; }
   .legacy-desktop-nav a { padding-inline: 0.5rem; }
 }
+@media (max-width: 1023px) {
+  .legacy-header-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
 .philosophy-header-panel {
   border-radius: 1.2rem !important;
   border-color: rgba(255, 255, 255, 0.13) !important;
