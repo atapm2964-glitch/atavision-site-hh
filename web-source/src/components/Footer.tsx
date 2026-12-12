@@ -1,5 +1,6 @@
 import { AnimatePresence, m as mComponent } from "motion/react";
-import { Atom, ChevronUp, Plus } from "lucide-react";
+import { ChevronUp, Plus } from "lucide-react";
+import { HeritageMark, HeritageRule, PasargadaeGlyph } from "./Heritage";
 import { useEffect, useState } from "react";
 import { Container, Reveal, SectionHeading } from "./ui";
 import { Logo } from "./Header";
@@ -20,17 +21,23 @@ export function About() {
                 {tr("عطاویژن برنامه‌ای تعاملی برای مرور فیزیک پایه‌های دهم تا دوازدهم است. پس از دریافت ZIP رسمی، فایل HTML مستقل و پیش‌نمایش‌های همراه آن بدون اینترنت باز می‌شوند؛ دریافت ZIP و بازکردن پیوند پایگاه کتاب‌ها به اینترنت نیاز دارد.", "AtaVision is an interactive physics learning experience for grades 10–12. After downloading the official ZIP, the standalone HTML app and its previews work offline; downloading the ZIP and opening the textbook portal require internet access.")}
               </p>
               <div className="mt-8 flex items-center gap-4">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-accent-500 text-xl font-black text-white shadow-lg shadow-brand-500/30">{tr("ع", "A")}</div>
+                <div className="brand-icon-box flex h-14 w-14 items-center justify-center rounded-2xl text-xl font-black text-white shadow-lg">{tr("ع", "A")}</div>
                 <div>
                   <div className="muted text-xs">{tr("طراح و توسعه‌دهنده", "Designed and developed by")}</div>
                   <div className="gradient-text text-xl font-black">{tr("عطا حسین پور معتمد", "Ata Hosseinpour Motamed")}</div>
                 </div>
               </div>
             </div>
-            <div className="mx-auto flex h-40 w-40 items-center justify-center rounded-full border-2 border-dashed border-brand-400/40 md:h-48 md:w-48">
-              <div className="flex h-28 w-28 items-center justify-center rounded-3xl bg-gradient-to-br from-brand-500 to-accent-500 shadow-xl shadow-brand-500/30 md:h-32 md:w-32">
-                <Atom className="h-14 w-14 text-white" strokeWidth={1.5} />
+            <div className="mx-auto flex flex-col items-center gap-4">
+              <div className="flex h-40 w-40 items-center justify-center rounded-full border border-dashed border-brand-400/40 md:h-48 md:w-48">
+                <div className="brand-icon-box flex h-28 w-28 items-center justify-center rounded-3xl shadow-xl md:h-32 md:w-32">
+                  <HeritageMark className="h-12 w-12 text-white md:h-14 md:w-14" />
+                </div>
               </div>
+              <PasargadaeGlyph className="h-11 w-16" />
+              <p className="heritage-caption">
+                {tr("نشان معاصر با الهام از آرایه‌های گیاهی هخامنشی؛ پیکرهٔ کوچک پاسارگاد فقط برداشتی هندسی از آرامگاهِ پلکانی و شیروانی‌دارِ منسوب به کوروش است، نه بازسازی بنا.", "An original mark informed by Achaemenid floral geometry. The small Pasargadae glyph is a geometric abstraction of the stepped plinth and gabled chamber associated with Cyrus—not a reconstruction.")}
+              </p>
             </div>
           </div>
         </div>
@@ -116,6 +123,7 @@ export function BackToTop() {
 export default function Footer() {
   return (
     <footer className="site-footer relative mt-10 overflow-hidden border-t hairline">
+      <Reveal className="heritage-footer-reveal"><HeritageRule /></Reveal>
       <div
         aria-hidden
         className="pointer-events-none select-none text-center font-black leading-none tracking-tighter"

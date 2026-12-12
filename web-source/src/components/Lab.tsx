@@ -242,7 +242,7 @@ function Density() {
   const tankH = 250;
   const waterTop = 80;
   const blockTop = floats ? waterTop + side * rho - side : tankH - side - 6;
-  const hue = 8 + Math.min(1, rho / 5) * 32;
+  const hue = 84 + Math.min(1, rho / 5) * 22;
 
   return (
     <div className="grid items-center gap-8 md:grid-cols-2">
@@ -259,7 +259,7 @@ function Density() {
         <div className="relative mx-auto w-full max-w-xs overflow-hidden rounded-b-3xl border-x-4 border-b-4 border-brand-400/40" style={{ height: tankH }}>
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-b from-accent-400/40 to-brand-500/45" style={{ height: tankH - waterTop }}>
             <svg className="absolute -top-2 left-0 w-full" height="10" viewBox="0 0 200 10" preserveAspectRatio="none">
-              <path d="M0 5 Q 12 0 25 5 T 50 5 T 75 5 T 100 5 T 125 5 T 150 5 T 175 5 T 200 5" fill="none" stroke="rgba(103,232,249,.92)" strokeWidth="2" strokeDasharray="60 60" className="animate-wave-move" />
+              <path d="M0 5 Q 12 0 25 5 T 50 5 T 75 5 T 100 5 T 125 5 T 150 5 T 175 5 T 200 5" fill="none" stroke="var(--color-accent-400)" strokeWidth="2" strokeDasharray="60 60" className="animate-wave-move" />
             </svg>
             {[18, 46, 70, 86].map((l, i) => (
               <mComponent.span
@@ -280,7 +280,7 @@ function Density() {
               animate={{ width: side, height: side }}
               transition={{ type: "spring", stiffness: 90, damping: 14 }}
               className="animate-bob flex items-center justify-center rounded-xl text-sm font-black text-white shadow-2xl"
-              style={{ background: `linear-gradient(135deg, hsl(${hue} 62% 46%), hsl(${hue - 12} 72% 30%))` }}
+              style={{ background: `linear-gradient(135deg, hsl(${hue} 34% 35%), hsl(${hue - 10} 44% 27%))` }}
             >
               {fa(rho, 1)}
             </mComponent.div>
@@ -304,7 +304,11 @@ function Coulomb() {
   const x2 = 300 + d / 2;
   const rad = (q: number) => 18 + Math.abs(q) * 1.5;
   const arrow = Math.min(46, 14 + Math.log10(F + 1) * 12);
-  const color = (q: number) => (q > 0 ? ["#9cc8f3", "#4f78bd"] : q < 0 ? ["#38bdf8", "#2563eb"] : ["#94a3b8", "#475569"]);
+  const color = (q: number) => q > 0
+    ? ["var(--color-success)", "color-mix(in srgb, var(--color-success) 72%, var(--text))"]
+    : q < 0
+      ? ["var(--color-warning)", "color-mix(in srgb, var(--color-warning) 68%, var(--bg))"]
+      : ["var(--muted)", "var(--text-secondary)"];
   const sign = (q: number) => (q > 0 ? "+" : q < 0 ? "−" : "0");
   const fTxt = F >= 1000 ? fa(F / 1000, 2) : fa(F, 2);
 
@@ -337,7 +341,7 @@ function Coulomb() {
               );
             })}
             <marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-              <path d="M0 0 L10 5 L0 10 z" fill="#55e0f6" />
+              <path d="M0 0 L10 5 L0 10 z" fill="var(--color-brand-400)" />
             </marker>
           </defs>
           <mComponent.line animate={{ x1, x2 }} y1="195" y2="195" stroke="currentColor" strokeOpacity=".4" strokeDasharray="4 5" className="text-brand-400" />
@@ -355,7 +359,7 @@ function Coulomb() {
                       x1={c.dir * (rad(c.q) + 6)}
                       y1="110"
                       y2="110"
-                      stroke="#55e0f6"
+                      stroke="var(--color-brand-400)"
                       strokeWidth="5"
                       strokeLinecap="round"
                       markerEnd="url(#ah)"
@@ -515,18 +519,18 @@ function Projectile() {
         <svg viewBox="0 0 600 250" className="w-full" role="img" aria-label={tr(`مسیر پرتابه با زاویهٔ ${fa(angle, 0)} درجه؛ برد ${fa(range, 1)} متر و بیشینه‌ارتفاع ${fa(peak, 1)} متر`, `Projectile path at ${fa(angle, 0)} degrees; range ${fa(range, 1)} metres and peak height ${fa(peak, 1)} metres`)}>
           <defs>
             <linearGradient id="projectile-gradient" x1="0" x2="1">
-              <stop offset="0" stopColor="#2585ff" />
-              <stop offset="1" stopColor="#55e0f6" />
+              <stop offset="0" stopColor="var(--color-brand-500)" />
+              <stop offset="1" stopColor="var(--color-brand-400)" />
             </linearGradient>
           </defs>
           <line x1="45" x2="560" y1="210" y2="210" stroke="currentColor" strokeOpacity=".28" strokeWidth="2" />
           <line x1="60" x2="60" y1="30" y2="215" stroke="currentColor" strokeOpacity=".2" strokeDasharray="4 6" />
           <path d={trajectory} fill="none" stroke="url(#projectile-gradient)" strokeWidth="14" strokeOpacity=".16" strokeLinecap="round" />
           <path d={trajectory} fill="none" stroke="url(#projectile-gradient)" strokeWidth="4" strokeLinecap="round" />
-          <line x1={peakX} x2={peakX} y1={peakY} y2="210" stroke="#55e0f6" strokeOpacity=".7" strokeDasharray="5 5" />
-          <circle cx={peakX} cy={peakY} r="7" fill="#55e0f6" />
-          <circle cx="60" cy="210" r="6" fill="#2585ff" />
-          <circle cx={landingX} cy="210" r="6" fill="#16b8d7" />
+          <line x1={peakX} x2={peakX} y1={peakY} y2="210" stroke="var(--color-brand-400)" strokeOpacity=".7" strokeDasharray="5 5" />
+          <circle cx={peakX} cy={peakY} r="7" fill="var(--color-brand-400)" />
+          <circle cx="60" cy="210" r="6" fill="var(--color-brand-500)" />
+          <circle cx={landingX} cy="210" r="6" fill="var(--color-accent-500)" />
           <text x={peakX} y={Math.max(24, peakY - 16)} textAnchor="middle" className="fill-current text-sm font-bold">H = {fa(peak, 1)} m</text>
           <text x={(60 + landingX) / 2} y="238" textAnchor="middle" className="fill-current text-sm font-bold">R = {fa(range, 1)} m</text>
           <text x="60" y="236" textAnchor="middle" className="fill-current text-xs">0</text>
@@ -557,17 +561,17 @@ function WaveGraph({ amplitude, wavelength, frequency }: { amplitude: number; wa
         <svg viewBox="0 0 600 240" className="w-full" role="img" aria-label={tr("موج سینوسی", "Sine wave")}>
           <defs>
             <linearGradient id="wg" x1="0" x2="1">
-              <stop offset="0" stopColor="#2585ff" />
-              <stop offset=".5" stopColor="#55e0f6" />
-              <stop offset="1" stopColor="#74aeff" />
+              <stop offset="0" stopColor="var(--color-brand-500)" />
+              <stop offset=".5" stopColor="var(--color-brand-400)" />
+              <stop offset="1" stopColor="var(--color-brand-400)" />
             </linearGradient>
           </defs>
           <line x1="0" x2="600" y1={middle} y2={middle} stroke="currentColor" strokeOpacity=".25" strokeDasharray="4 6" />
           <path d={path} fill="none" stroke="url(#wg)" strokeWidth="10" strokeOpacity=".2" strokeLinecap="round" />
           <path d={path} fill="none" stroke="url(#wg)" strokeWidth="4" strokeLinecap="round" />
-          <line x1="300" x2="300" y1={middle} y2={buoyY} stroke="#55e0f6" strokeWidth="2" strokeDasharray="3 3" />
-          <circle cx="300" cy={buoyY} r="10" fill="#55e0f6" />
-          <circle cx="300" cy={buoyY} r="16" fill="none" stroke="#55e0f6" strokeOpacity=".4" />
+          <line x1="300" x2="300" y1={middle} y2={buoyY} stroke="var(--color-brand-400)" strokeWidth="2" strokeDasharray="3 3" />
+          <circle cx="300" cy={buoyY} r="10" fill="var(--color-brand-400)" />
+          <circle cx="300" cy={buoyY} r="16" fill="none" stroke="var(--color-brand-400)" strokeOpacity=".4" />
           <g transform={`translate(40 ${middle + 105})`} className="text-brand-500">
             <line x1="0" x2={wavelength * pixelsPerCm} y1="0" y2="0" stroke="currentColor" strokeWidth="2" />
             <line x1="0" x2="0" y1="-6" y2="6" stroke="currentColor" strokeWidth="2" />
@@ -736,12 +740,12 @@ function Pendulum() {
         <Stage>
           <svg viewBox="0 0 600 270" className="w-full" role="img" aria-label={tr(`آونگ با طول ${fa(length, 2)} متر در گرانش ${fa(gravity, 2)} متر بر مجذور ثانیه؛ دوره ${fa(period, 2)} ثانیه`, `Pendulum of length ${fa(length, 2)} metres at ${fa(gravity, 2)} metres per second squared; period ${fa(period, 2)} seconds`)}>
             <path d={`M${arcStartX} ${arcStartY} A${displayLength} ${displayLength} 0 0 1 ${arcEndX} ${arcEndY}`} fill="none" stroke="currentColor" strokeOpacity=".25" strokeWidth="2" strokeDasharray="4 6" />
-            <circle cx="300" cy="42" r="8" fill="#55e0f6" />
+            <circle cx="300" cy="42" r="8" fill="var(--color-brand-400)" />
             <g transform={`rotate(${swing} 300 42)`}>
               <line x1="300" y1="42" x2="300" y2={42 + displayLength} stroke="currentColor" strokeWidth="4" strokeLinecap="round" className="muted" />
-              <circle cx="300" cy={42 + displayLength} r="22" fill="url(#pendulum-bob)" stroke="#55e0f6" strokeWidth="2" />
+              <circle cx="300" cy={42 + displayLength} r="22" fill="url(#pendulum-bob)" stroke="var(--color-brand-400)" strokeWidth="2" />
             </g>
-            <defs><radialGradient id="pendulum-bob" cx="35%" cy="30%"><stop offset="0" stopColor="#55e0f6" /><stop offset="1" stopColor="#2585ff" /></radialGradient></defs>
+            <defs><radialGradient id="pendulum-bob" cx="35%" cy="30%"><stop offset="0" stopColor="var(--color-brand-400)" /><stop offset="1" stopColor="var(--color-brand-500)" /></radialGradient></defs>
             <text x="300" y="250" textAnchor="middle" className="fill-current text-sm font-bold">{tr("جرم", "Mass")} = {fa(mass, 1)} kg　·　θ = {fa(swing, 1)}°</text>
           </svg>
           <div className="mt-2 flex justify-center"><span className="rounded-full bg-brand-500/10 px-3 py-1 text-xs font-bold">{tr("طول نخ", "Length")}: {fa(length, 2)} m　·　g: {fa(gravity, 2)} m/s²</span></div>

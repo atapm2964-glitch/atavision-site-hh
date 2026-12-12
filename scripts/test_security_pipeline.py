@@ -406,12 +406,14 @@ Current theme: Dark. Activate to switch to System
         self.assertIn('href="#download"', hero)
         self.assertIn('href="#lab"', hero)
 
-    def test_section_status_accents_stay_in_the_midnight_glass_palette(self):
+    def test_section_status_accents_stay_in_the_olive_cream_palette(self):
         sources = "\n".join(path.read_text(encoding="utf-8") for path in (ROOT / "web-source/src/components").glob("*.tsx"))
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         self.assertNotRegex(sources, r"(?:emerald|orange|amber|rose)-(?:50|100|200|300|400|500|600|700|800|900)")
-        self.assertIn("--color-brand-500: #2585ff", css)
-        self.assertIn("--color-accent-400: #55e0f6", css)
+        self.assertIn("--color-brand-500: #556B2F", css)
+        self.assertIn("--color-accent-400: #71864B", css)
+        self.assertIn("--light-background: #F3EBDD", css)
+        self.assertIn("--dark-background: #000000", css)
 
     def test_all_brand_and_accent_utilities_have_defined_theme_tokens(self):
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
@@ -424,7 +426,8 @@ Current theme: Dark. Activate to switch to System
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         for token in ("--glass-surface", "--glass-raised", "--glass-edge", "--glass-shine", "--glass-shadow"):
             self.assertIn(token, css)
-        self.assertRegex(css, r"\.dark\s*\{\s*--glass-surface:")
+        self.assertRegex(css, r"\.dark\s*\{[^}]*--glass-surface:")
+        self.assertRegex(css, r":root\s*\{[^}]*--glass-surface: rgba\(255, 255, 255, 0\.76\)")
         self.assertIn("saturate(1.28)", css)
         self.assertIn("@supports not ((backdrop-filter:", css)
         self.assertIn("@media (prefers-reduced-motion: reduce)", css)
@@ -434,7 +437,7 @@ Current theme: Dark. Activate to switch to System
     def test_glass_render_cost_is_bounded_and_adapts_to_constrained_devices(self):
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         main = (ROOT / "web-source/src/main.tsx").read_text(encoding="utf-8")
-        self.assertIn(":root { --glass-blur: 8px; }", css)
+        self.assertRegex(css, r"--glass-blur:\s*8px;")
         self.assertRegex(css, r"body\s*\{\s*background-attachment:\s*scroll")
         self.assertIn("@media (max-width: 640px)", css)
         self.assertIn(".performance-lite .card", css)
@@ -487,7 +490,8 @@ Current theme: Dark. Activate to switch to System
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         self.assertIn("const staticFrame = reduced;", hero)
         self.assertIn("const gap = 30;", hero)
-        self.assertIn("240 - (x / Math.max(width, 1)) * 62", hero)
+        self.assertIn("82 + (x / Math.max(width, 1)) * 30", hero)
+        self.assertIn("darkTheme ? 34 : 25", hero)
         self.assertNotIn('Boolean(reduceMotion || document.documentElement.classList.contains("performance-lite"))', hero)
         self.assertNotIn("reduced || performanceLite", features)
         self.assertIn("const freezeMotion = Boolean(reduced);", features)
@@ -588,6 +592,29 @@ Current theme: Dark. Activate to switch to System
         self.assertIn(".glass-nav-indicator, .formula-filter-lens", css)
         self.assertIn("@media (prefers-reduced-motion: reduce)", css)
         self.assertIn(".dark .formula-filter.is-active", css)
+
+    def test_achaemenid_visual_layer_is_original_subtle_and_motion_safe(self):
+        heritage = (ROOT / "web-source/src/components/Heritage.tsx").read_text(encoding="utf-8")
+        header = (ROOT / "web-source/src/components/Header.tsx").read_text(encoding="utf-8")
+        hero = (ROOT / "web-source/src/components/Hero.tsx").read_text(encoding="utf-8")
+        footer = (ROOT / "web-source/src/components/Footer.tsx").read_text(encoding="utf-8")
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        notes = (ROOT / "web-source/ACHAEMENID-DESIGN-NOTES.md").read_text(encoding="utf-8")
+        self.assertIn("not a copy of an archaeological object", heritage)
+        self.assertIn("<HeritageMark animated", header)
+        self.assertIn("<HeritageColonnade />", hero)
+        self.assertIn("<HeritageRule />", footer)
+        self.assertIn("<PasargadaeGlyph", footer)
+        self.assertIn("Pasargadae entry", notes)
+        self.assertIn("six-tier receding plinth", notes)
+        self.assertIn("--heritage-bronze: #A9956D", css)
+        self.assertIn("--heritage-bronze: #B6A178", css)
+        self.assertIn("@media (prefers-reduced-motion: reduce)", css)
+        self.assertIn("stroke-dashoffset: 0", css)
+        self.assertIn("not a Persepolitan emblem", notes)
+        self.assertIn("does not reproduce the cylinder", notes)
+        self.assertIn("Babylonian-language and Babylonian-script", notes)
+        self.assertNotIn("Cyrus Cylinder", heritage + hero)
 
 
 if __name__ == "__main__":
