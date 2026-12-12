@@ -6,6 +6,15 @@ import {
   serializeChapterProgress,
 } from "../src/utils/chapter-progress.mjs";
 import { normalizeSearch } from "../src/utils/search.mjs";
+import {
+  applyStudyBackup,
+  createStudyBackup,
+  parseStudyBackup,
+  STUDY_BACKUP_FORMAT,
+  STUDY_LOG_STORAGE_KEY,
+  FOCUS_COUNT_STORAGE_KEY,
+} from "../src/utils/study-backup.mjs";
+import { CHAPTER_PROGRESS_STORAGE_KEY } from "../src/utils/chapter-progress.mjs";
 
 const ids = new Set(["e10c1", "g12c5"]);
 
@@ -54,6 +63,66 @@ test("search normalization supports Persian and Arabic forms, diacritics, and lo
   assert.equal(normalizeSearch("  يَك ١٢  "), "یک 12");
   assert.equal(normalizeSearch("یَک ۱۲"), "یک 12");
   assert.equal(normalizeSearch("Density   MODEL"), "density model");
+});
+
+test("study backup round-trips only approved local data and current schema", () => {
+  const backupText = createStudyBackup({
+    dailyLog: [{ date: "2025-02-03", checks: ["formula", "unknown", "formula"] }],
+    focusCount: { date: "2025-02-03", count: 4 },
+    chapterProgress: { e10c1: "reviewed", obsolete: "in-progress" },
+  }, ids, new Date("2025-02-04T10:00:00.000Z"));
+  const backup = parseStudyBackup(backupText, ids);
+  assert.equal(backup.format, STUDY_BACKUP_FORMAT);
+  assert.deepEqual(backup.dailyLog, [{ date: "2025-02-03", checks: ["formula"] }]);
+  assert.deepEqual(backup.focusCount, { date: "2025-02-03", count: 4 });
+  assert.deepEqual(backup.chapterProgress, { e10c1: "reviewed" });
+});
+
+test("study backup rejects invalid JSON, unsupported formats, and oversized payloads", () => {
+  assert.throws(() => parseStudyBackup("{bad", ids), /valid JSON/);
+  assert.throws(() => parseStudyBackup(JSON.stringify({ format: "other", version: 1 }), ids), /not supported/);
+  assert.throws(() => parseStudyBackup(" ".repeat(128 * 1024 + 1), ids), /size limit/);
+});
+
+test("study backup caps history and discards invalid calendar dates and task keys", () => {
+  const dailyLog = Array.from({ length: 100 }, (_, index) => {
+    const date = new Date(Date.UTC(2025, 0, 1 + index)).toISOString().slice(0, 10);
+    return { date, checks: ["model", "invalid"] };
+  });
+  dailyLog.push({ date: "2025-02-30", checks: ["formula"] });
+  const backup = parseStudyBackup(createStudyBackup({ dailyLog }, ids, new Date("2025-05-01T00:00:00.000Z")), ids);
+  assert.equal(backup.dailyLog.length, 90);
+  assert.equal(backup.dailyLog[0].date, "2025-01-11");
+  assert(backup.dailyLog.every((day) => day.checks.length === 1 && day.checks[0] === "model"));
+});
+
+test("restoring a study backup rolls back previous values if storage fails", () => {
+  const values = new Map([
+    [STUDY_LOG_STORAGE_KEY, "old-log"],
+    [FOCUS_COUNT_STORAGE_KEY, "old-focus"],
+    [CHAPTER_PROGRESS_STORAGE_KEY, "old-chapters"],
+  ]);
+  let failOnce = true;
+  const storage = {
+    getItem: (key) => values.get(key) ?? null,
+    setItem: (key, value) => {
+      if (key === CHAPTER_PROGRESS_STORAGE_KEY && failOnce) {
+        failOnce = false;
+        throw new Error("quota");
+      }
+      values.set(key, value);
+    },
+    removeItem: (key) => values.delete(key),
+  };
+  const backup = parseStudyBackup(createStudyBackup({
+    dailyLog: [{ date: "2025-02-03", checks: ["model"] }],
+    focusCount: { date: "2025-02-03", count: 2 },
+    chapterProgress: { e10c1: "in-progress" },
+  }, ids), ids);
+  assert.throws(() => applyStudyBackup(storage, backup, ids), /quota/);
+  assert.equal(values.get(STUDY_LOG_STORAGE_KEY), "old-log");
+  assert.equal(values.get(FOCUS_COUNT_STORAGE_KEY), "old-focus");
+  assert.equal(values.get(CHAPTER_PROGRESS_STORAGE_KEY), "old-chapters");
 });
 
 test("serialized prototype keys cannot override object behavior", () => {
