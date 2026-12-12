@@ -1685,6 +1685,19 @@ body::before {
 .dark .text-brand-600 { color: var(--color-brand-400); }
 
 /* Floating navigation: compact, quiet glass, clear active states. */
+@media (min-width: 1024px) {
+  .legacy-desktop-nav {
+    position: absolute;
+    left: 50%;
+    max-width: calc(100% - 25rem);
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1160px) {
+  .legacy-desktop-nav { gap: 0; }
+  .legacy-desktop-nav a { padding-inline: 0.5rem; }
+}
 .philosophy-header-panel {
   border-radius: 1.2rem !important;
   border-color: rgba(255, 255, 255, 0.13) !important;
