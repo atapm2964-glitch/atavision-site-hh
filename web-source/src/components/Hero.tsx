@@ -1,19 +1,98 @@
 import { m as mComponent, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
-import type { CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import einsteinPortrait from "../assets/einstein-ai-portrait.webp";
 import { ArrowLeft, Sparkles } from "lucide-react";
 import { Counter } from "./ui";
 import { faDigits, formulas, VERSION } from "../data";
 import { isEnglish, tr } from "../utils/i18n";
 
+/** Low-cost interference field from the verified reference; pauses when off-screen or motion is constrained. */
+function WaveField() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext("2d", { alpha: true });
+    if (!canvas || !context) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const lite = document.documentElement.classList.contains("performance-lite");
+    const staticFrame = reduced || lite;
+    const dpr = Math.min(window.devicePixelRatio || 1, lite ? 1 : 2);
+    const gap = lite ? 38 : 30;
+    const pointer = { x: -9999, y: -9999, active: false };
+    let width = 0, height = 0, raf = 0, visible = true;
+    const draw = (time: number) => {
+      context.clearRect(0, 0, width, height);
+      const t = staticFrame ? 900 : time;
+      const sx1 = width * 0.28, sy1 = height * 0.4;
+      const sx2 = width * 0.82, sy2 = height * 0.68;
+      for (let y = gap / 2; y < height; y += gap) {
+        for (let x = gap / 2; x < width; x += gap) {
+          const wave = (Math.sin(Math.hypot(x - sx1, y - sy1) / 36 - t / 1000 * 1.7)
+            + Math.sin(Math.hypot(x - sx2, y - sy2) / 44 - t / 1000 * 1.3)) / 2;
+          const boost = pointer.active ? Math.max(0, 1 - Math.hypot(x - pointer.x, y - pointer.y) / 170) : 0;
+          const radius = 1 + (wave + 1) * 0.95 + boost * 2.6;
+          const alpha = 0.1 + (wave + 1) * 0.24 + boost * 0.55;
+          const hue = 215 - (x / Math.max(width, 1)) * 42;
+          context.fillStyle = `hsla(${hue}, 72%, 72%, ${Math.min(alpha, 0.95)})`;
+          context.beginPath();
+          context.arc(x, y, radius, 0, Math.PI * 2);
+          context.fill();
+        }
+      }
+      if (!staticFrame && visible) raf = requestAnimationFrame(draw);
+    };
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (staticFrame) draw(900);
+    };
+    const start = () => {
+      cancelAnimationFrame(raf);
+      if (!staticFrame && visible) raf = requestAnimationFrame(draw);
+    };
+    const leave = () => { pointer.active = false; };
+    const move = (event: PointerEvent) => {
+      if (staticFrame || event.pointerType !== "mouse") return;
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = event.clientX - rect.left;
+      pointer.y = event.clientY - rect.top;
+      pointer.active = pointer.x >= 0 && pointer.x <= rect.width && pointer.y >= 0 && pointer.y <= rect.height;
+    };
+    resize();
+    start();
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(canvas);
+    const intersectionObserver = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) start(); else cancelAnimationFrame(raf);
+    });
+    intersectionObserver.observe(canvas);
+    canvas.addEventListener("pointermove", move, { passive: true });
+    canvas.addEventListener("pointerleave", leave, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      resizeObserver.disconnect();
+      intersectionObserver.disconnect();
+      canvas.removeEventListener("pointermove", move);
+      canvas.removeEventListener("pointerleave", leave);
+    };
+  }, []);
+  return <canvas ref={canvasRef} aria-hidden="true" className="philosophy-wave-field" />;
+}
+
 function EinsteinPortrait() {
   const reduceMotion = useReducedMotion();
+  const freezeMotion = Boolean(reduceMotion || document.documentElement.classList.contains("performance-lite"));
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
-  const springX = useSpring(pointerX, { stiffness: 72, damping: 20, mass: 0.8 });
-  const springY = useSpring(pointerY, { stiffness: 72, damping: 20, mass: 0.8 });
-  const rotateY = useTransform(springX, [-0.5, 0.5], [-6.8, 6.8]);
-  const rotateX = useTransform(springY, [-0.5, 0.5], [4.5, -4.5]);
+  const springX = useSpring(pointerX, { stiffness: 120, damping: 14, mass: 0.8 });
+  const springY = useSpring(pointerY, { stiffness: 120, damping: 14, mass: 0.8 });
+  const rotateY = useTransform(springX, [-0.5, 0.5], [-14, 14]);
+  const rotateX = useTransform(springY, [-0.5, 0.5], [10, -10]);
   const depthX = useTransform(springX, [-0.5, 0.5], [-3.2, 3.2]);
   const depthY = useTransform(springY, [-0.5, 0.5], [-2.5, 2.5]);
   const equations = [
@@ -26,9 +105,9 @@ function EinsteinPortrait() {
     <div
       className="einstein-artwork"
       role="img"
-      aria-label={tr("پرترهٔ حکاکی‌شدهٔ آلبرت اینشتین با رنگ‌های زرشکی و کرم", "An engraved-style portrait of Albert Einstein in burgundy and parchment tones")}
+      aria-label={tr("پرترهٔ آلبرت اینشتین با جلوهٔ سرمه‌ای", "An engraved-style portrait of Albert Einstein with a navy finish")}
       onPointerMove={(event) => {
-        if (reduceMotion || document.documentElement.classList.contains("performance-lite") || event.pointerType !== "mouse") return;
+        if (freezeMotion || event.pointerType !== "mouse") return;
         const bounds = event.currentTarget.getBoundingClientRect();
         const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
         const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
@@ -52,11 +131,11 @@ function EinsteinPortrait() {
           key={className}
           className={`philosophy-equation ${className}`}
           aria-hidden="true"
-          initial={reduceMotion ? false : { opacity: 0, y: 12, scale: 0.92 }}
-          animate={reduceMotion
+          initial={freezeMotion ? false : { opacity: 0, y: 12, scale: 0.92 }}
+          animate={freezeMotion
             ? { opacity: 0.82, y: 0, scale: 1 }
             : { opacity: [0.62, 1, 0.62], y: [0, -7, 0], scale: [0.96, 1, 0.96] }}
-          transition={reduceMotion ? { duration: 0.01 } : {
+          transition={freezeMotion ? { duration: 0.01 } : {
             opacity: { duration: 5.6, repeat: Infinity, delay, ease: "easeInOut" },
             y: { duration: 5.6, repeat: Infinity, delay, ease: "easeInOut" },
             scale: { duration: 5.6, repeat: Infinity, delay, ease: "easeInOut" },
@@ -68,26 +147,26 @@ function EinsteinPortrait() {
       <mComponent.div
         className="einstein-portrait-wrap"
         style={{
-          x: reduceMotion ? 0 : depthX,
-          y: reduceMotion ? 0 : depthY,
-          rotateX: reduceMotion ? 0 : rotateX,
-          rotateY: reduceMotion ? 0 : rotateY,
+          x: freezeMotion ? 0 : depthX,
+          y: freezeMotion ? 0 : depthY,
+          rotateX: freezeMotion ? 0 : rotateX,
+          rotateY: freezeMotion ? 0 : rotateY,
           transformOrigin: "50% 55%",
           transformStyle: "preserve-3d",
-          willChange: reduceMotion ? "auto" : "transform",
+          willChange: freezeMotion ? "auto" : "transform",
         }}
       >
         <mComponent.div
           className="einstein-idle-motion"
-          animate={reduceMotion
+          animate={freezeMotion
             ? { rotateX: 0, rotateY: 0, y: 0 }
             : { rotateY: [-1.6, 1.6, -1.6], rotateX: [0.45, -0.45, 0.45], y: [0, -1.8, 0] }}
-          transition={reduceMotion ? { duration: 0.01 } : {
+          transition={freezeMotion ? { duration: 0.01 } : {
             rotateX: { duration: 17, repeat: Infinity, ease: "easeInOut" },
             rotateY: { duration: 19, repeat: Infinity, ease: "easeInOut" },
             y: { duration: 11, repeat: Infinity, ease: "easeInOut" },
           }}
-          style={{ transformStyle: "preserve-3d", willChange: reduceMotion ? "auto" : "transform" }}
+          style={{ transformStyle: "preserve-3d", willChange: freezeMotion ? "auto" : "transform" }}
         >
           <div className="einstein-portrait-front" style={{ "--einstein-mask": `url("${einsteinPortrait}")` } as CSSProperties}>
             <mComponent.img
@@ -97,17 +176,17 @@ function EinsteinPortrait() {
               aria-hidden="true"
               draggable={false}
               decoding="async"
-              initial={reduceMotion ? false : { opacity: 0, y: 16, scale: 0.97, rotate: -1.1 }}
-              animate={reduceMotion
+              initial={freezeMotion ? false : { opacity: 0, y: 16, scale: 0.97, rotate: -1.1 }}
+              animate={freezeMotion
                 ? { opacity: 1, y: 0, scale: 1, rotate: 0 }
                 : { opacity: 1, y: [0, -2, 0], scale: [1, 1.009, 1], rotate: [0, 0.16, 0] }}
-              transition={reduceMotion ? { duration: 0.01 } : {
+              transition={freezeMotion ? { duration: 0.01 } : {
                 opacity: { duration: 1, ease: [0.22, 1, 0.36, 1] },
                 y: { duration: 10, repeat: Infinity, ease: "easeInOut" },
                 scale: { duration: 10, repeat: Infinity, ease: "easeInOut" },
                 rotate: { duration: 12, repeat: Infinity, ease: "easeInOut" },
               }}
-              style={{ transformOrigin: "50% 55%", willChange: reduceMotion ? "auto" : "transform" }}
+              style={{ transformOrigin: "50% 55%", willChange: freezeMotion ? "auto" : "transform" }}
             />
           </div>
         </mComponent.div>
@@ -119,11 +198,13 @@ function EinsteinPortrait() {
 function PhonePreview() {
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const springX = useSpring(mx, { stiffness: 115, damping: 17, mass: 0.7 });
-  const springY = useSpring(my, { stiffness: 115, damping: 17, mass: 0.7 });
-  const rotateY = useTransform(springX, [-0.5, 0.5], [-8, 8]);
-  const rotateX = useTransform(springY, [-0.5, 0.5], [6, -6]);
+  const springX = useSpring(mx, { stiffness: 120, damping: 14, mass: 0.7 });
+  const springY = useSpring(my, { stiffness: 120, damping: 14, mass: 0.7 });
+  const rotateY = useTransform(springX, [-0.5, 0.5], [-14, 14]);
+  const rotateX = useTransform(springY, [-0.5, 0.5], [10, -10]);
   const reduceMotion = useReducedMotion();
+  const performanceLite = document.documentElement.classList.contains("performance-lite");
+  const freezeMotion = Boolean(reduceMotion || performanceLite);
 
   return (
     <div
@@ -131,7 +212,7 @@ function PhonePreview() {
       role="group"
       aria-label={tr("پیش‌نمایش تعاملی از برنامه روی گوشی", "Interactive phone preview of the app")}
       onPointerMove={(event) => {
-        if (reduceMotion || document.documentElement.classList.contains("performance-lite") || event.pointerType === "touch") return;
+        if (freezeMotion || event.pointerType !== "mouse") return;
         const bounds = event.currentTarget.getBoundingClientRect();
         mx.set((event.clientX - bounds.left) / bounds.width - 0.5);
         my.set((event.clientY - bounds.top) / bounds.height - 0.5);
@@ -141,9 +222,9 @@ function PhonePreview() {
       <span className="phone-halo" aria-hidden="true" />
       <mComponent.div
         className="phone-float"
-        style={{ rotateY: reduceMotion ? 0 : rotateY, rotateX: reduceMotion ? 0 : rotateX, transformStyle: "preserve-3d" }}
-        animate={reduceMotion ? { y: 0 } : { y: [0, -5, 0] }}
-        transition={{ duration: 6.5, repeat: reduceMotion ? 0 : Infinity, ease: "easeInOut" }}
+        style={{ rotateY: freezeMotion ? 0 : rotateY, rotateX: freezeMotion ? 0 : rotateX, transformStyle: "preserve-3d" }}
+        animate={freezeMotion ? { y: 0 } : { y: [0, -10, 0] }}
+        transition={{ duration: 6, repeat: freezeMotion ? 0 : Infinity, ease: "easeInOut" }}
       >
         <div className="philosophy-phone-shell">
           <div className="phone-camera" aria-hidden="true" />
@@ -169,9 +250,9 @@ function PhonePreview() {
           </div>
         </div>
       </mComponent.div>
-      <span className="phone-float-chip phone-chip-formula" dir="ltr"><b aria-hidden="true">↗</b> F = 24 N</span>
-      <span className="phone-float-chip phone-chip-offline"><b aria-hidden="true">◌</b> {tr("آفلاین", "Offline")}</span>
-      <span className="phone-float-chip phone-chip-practice"><b aria-hidden="true">✓</b> {tr("تمرین حل شد", "Practice complete")}</span>
+      <mComponent.span className="phone-float-chip phone-chip-formula" dir="ltr" animate={freezeMotion ? { y: 0 } : { y: [0, -8, 0] }} transition={{ duration: 5, repeat: freezeMotion ? 0 : Infinity, ease: "easeInOut", delay: 0.4 }}><b aria-hidden="true">↗</b> F = 24 N</mComponent.span>
+      <mComponent.span className="phone-float-chip phone-chip-offline" animate={freezeMotion ? { y: 0 } : { y: [0, 8, 0] }} transition={{ duration: 6, repeat: freezeMotion ? 0 : Infinity, ease: "easeInOut" }}><b aria-hidden="true">◌</b> {tr("آفلاین", "Offline")}</mComponent.span>
+      <mComponent.span className="phone-float-chip phone-chip-practice" animate={freezeMotion ? { y: 0 } : { y: [0, -7, 0] }} transition={{ duration: 5.5, repeat: freezeMotion ? 0 : Infinity, ease: "easeInOut", delay: 1 }}><b aria-hidden="true">✓</b> {tr("تمرین حل شد", "Practice complete")}</mComponent.span>
     </div>
   );
 }
@@ -211,6 +292,7 @@ export default function Hero() {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="philosophy-art">
+              <WaveField />
               <div className="philosophy-art-stage" dir="ltr">
                 <EinsteinPortrait />
                 <PhonePreview />

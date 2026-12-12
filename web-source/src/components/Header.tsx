@@ -29,10 +29,10 @@ export function Logo({ className }: { className?: string }) {
 
 export default function Header({ themeMode, toggle }: { themeMode: "system" | "light" | "dark"; toggle: () => void }) {
   const themeAction = themeMode === "system"
-    ? tr("تم سیستم؛ برای تغییر به روشن فعال کن", "System theme; activate for Light")
+    ? tr("تم سیستم؛ برای سرمه‌ای روشن‌تر فعال کن", "System theme; activate for Light (lighter navy)")
     : themeMode === "light"
-      ? tr("تم روشن؛ برای تغییر به تیره فعال کن", "Light theme; activate for Dark")
-      : tr("تم تیره؛ برای بازگشت به سیستم فعال کن", "Dark theme; activate for System");
+      ? tr("سرمه‌ای روشن‌تر؛ برای سرمه‌ای عمیق‌تر فعال کن", "Light theme; activate for Dark (deeper navy)")
+      : tr("سرمه‌ای عمیق؛ برای بازگشت به تم سیستم فعال کن", "Dark theme; activate for System");
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
