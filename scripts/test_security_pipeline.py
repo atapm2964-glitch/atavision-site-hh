@@ -595,6 +595,13 @@ event.key !== "theme"'''
             panel_width = viewport - 40
             self.assertEqual((viewport - panel_width) // 2, 20)
 
+    def test_document_horizontal_overflow_is_clipped_without_disabling_inner_scrollers(self):
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        html_rules = css.split("html {", 1)[1].split("}", 1)[0]
+        self.assertIn("overflow-x: clip;", html_rules)
+        self.assertIn(".formula-library-filters { display: flex; gap: 0.45rem; overflow-x: auto;", css)
+        self.assertIn(".formula-expression { display: block; margin-top: 0.8rem; padding: 0.8rem 0.7rem; overflow-x: auto;", css)
+
     def test_major_mobile_sections_share_horizontal_gutters_with_the_header(self):
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         mobile = css.split("/* Mobile viewport guards are kept separate", 1)[-1]
