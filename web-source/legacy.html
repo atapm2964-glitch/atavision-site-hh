@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fa" dir="rtl" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#F3EBDD" />
+    <script>
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem("theme");
+      } catch {
+        // Follow the system preference if browser storage is unavailable.
+      }
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
+      const darkTheme = savedTheme === "dark" || (savedTheme !== "light" && prefersDark);
+      document.documentElement.classList.toggle("dark", darkTheme);
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", darkTheme ? "#090D09" : "#F3EBDD");
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>عطاویژن | آموزش فیزیک دهم تا دوازدهم با تمرین و آزمون | AtaVision</title>
+    <meta name="description" content="عطاویژن ۸۸.۰.۰.۱۳؛ نسخهٔ آفلاین تعاملی فیزیک دهم تا دوازدهم با تمرین، آزمون و ابزارهای مطالعه در یک فایل HTML مستقل." />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="author" content="عطا حسین پور معتمد" />
+    <link rel="canonical" href="https://atavision.ir/" />
+    <link rel="alternate" hreflang="fa-IR" href="https://atavision.ir/" />
+    <link rel="alternate" hreflang="en" href="https://atavision.ir/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://atavision.ir/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:site_name" content="عطاویژن" />
+      <meta property="og:title" content="عطاویژن | فیزیک دهم تا دوازدهم با تمرین و آزمون" />
+    <meta property="og:description" content="مدل‌های تعاملی، فصل‌ها، تمرین و آزمون در نسخهٔ آفلاین مستقل عطاویژن ۸۸.۰.۰.۱۳." />
+    <meta property="og:url" content="https://atavision.ir/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="عطاویژن | فیزیک دهم تا دوازدهم با تمرین و آزمون" />
+    <meta name="twitter:description" content="مدل‌های تعاملی، فصل‌ها، تمرین و آزمون در نسخهٔ آفلاین مستقل عطاویژن ۸۸.۰.۰.۱۳." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2216%22%20fill=%22%23556b2f%22/%3E%3Cg%20fill=%22none%22%20stroke=%22%23faf8f1%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%2232%22%20cy=%2232%22%20r=%2227%22%20opacity=%22.52%22/%3E%3Cpath%20id=%22petal%22%20d=%22M32%208.5C35.5%2013.2%2038.2%2018.4%2038.2%2022.1C38.2%2025.5%2035.5%2028.2%2032%2030.4C28.5%2028.2%2025.8%2025.5%2025.8%2022.1C25.8%2018.4%2028.5%2013.2%2032%208.5Z%22/%3E%3Cuse%20href=%22%23petal%22%20transform=%22rotate(45%2032%2032)%22/%3E%3Cuse%20href=%22%23petal%22%20transform=%22rotate(90%2032%2032)%22/%3E%3Cuse%20href=%22%23petal%22%20transform=%22rotate(135%2032%2032)%22/%3E%3Cuse%20href=%22%23petal%22%20transform=%22rotate(180%2032%2032)%22/%3E%3Cuse%20href=%22%23petal%22%20transform=%22rotate(225%2032%2032)%22/%3E%3Cuse%20href=%22%23petal%22%20transform=%22rotate(270%2032%2032)%22/%3E%3Cuse%20href=%22%23petal%22%20transform=%22rotate(315%2032%2032)%22/%3E%3Ccircle%20cx=%2232%22%20cy=%2232%22%20r=%222.2%22%20fill=%22%23faf8f1%22/%3E%3C/g%3E%3C/svg%3E" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "عطاویژن (AtaVision)",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "softwareVersion": "88.0.0.13",
+        "inLanguage": "fa",
+        "url": "https://atavision.ir/",
+        "author": { "@type": "Person", "name": "عطا حسین پور معتمد" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IRR" }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/legacy-main.tsx"></script>
+  </body>
+</html>

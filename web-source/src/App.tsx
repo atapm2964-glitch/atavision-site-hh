@@ -1,18 +1,9 @@
 import { useEffect, useState } from "react";
 import { domAnimation, LazyMotion, MotionConfig } from "motion/react";
 import Header from "./components/Header";
-import Hero from "./components/Hero";
-import Features from "./components/Features";
-import StudyPath from "./components/StudyPath";
-import LearningDashboard from "./components/LearningDashboard";
-import Lab from "./components/Lab";
-import FormulaLibrary from "./components/FormulaLibrary";
-import Chapters from "./components/Chapters";
-import Download from "./components/Download";
-import Books from "./components/Books";
-import HeritageExperience from "./components/HeritageExperience";
-import Footer, { About, BackToTop, Faq } from "./components/Footer";
-import { Container, DeferredMount, SectionHeading } from "./components/ui";
+import Footer, { BackToTop } from "./components/Footer";
+import { RouteContent } from "./pages/Pages";
+import { pageKeyForPath, routes } from "./routing";
 import { isEnglish, tr } from "./utils/i18n";
 
 export type ThemeMode = "system" | "light" | "dark";
@@ -22,7 +13,6 @@ function readSavedTheme(): ThemeMode {
     const saved = window.localStorage.getItem("theme");
     return saved === "dark" || saved === "light" || saved === "system" ? saved : "system";
   } catch {
-    // Storage may be unavailable in private browsing or restricted contexts.
     return "system";
   }
 }
@@ -35,14 +25,27 @@ export default function App() {
   const [themeMode, setThemeMode] = useState<ThemeMode>(readSavedTheme);
   const [systemDark, setSystemDark] = useState(readSystemTheme);
   const dark = themeMode === "dark" || (themeMode === "system" && systemDark);
+  const english = isEnglish();
+  const pageKey = pageKeyForPath();
+  const route = routes.find((item) => item.key === pageKey);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
-    document.documentElement.lang = isEnglish() ? "en" : "fa";
-    document.documentElement.dir = isEnglish() ? "ltr" : "rtl";
+    document.documentElement.lang = english ? "en" : "fa";
+    document.documentElement.dir = english ? "ltr" : "rtl";
+    const title = route?.title[english ? "en" : "fa"] ?? tr("صفحه پیدا نشد | عطاویژن", "Page not found | AtaVision");
+    const description = route?.description[english ? "en" : "fa"] ?? tr("این نشانی در عطاویژن پیدا نشد.", "This address could not be found on AtaVision.");
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", `https://atavision.ir${window.location.pathname}`);
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", `https://atavision.ir${window.location.pathname}`);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", description);
     const themeColor = getComputedStyle(document.documentElement).getPropertyValue("--theme-color").trim();
     if (themeColor) document.querySelector('meta[name="theme-color"]')?.setAttribute("content", themeColor);
-  }, [dark]);
+  }, [dark, english, route]);
 
   useEffect(() => {
     const systemTheme = window.matchMedia?.("(prefers-color-scheme: dark)");
@@ -51,7 +54,6 @@ export default function App() {
       if (event.key !== "theme") return;
       setThemeMode(event.newValue === "dark" || event.newValue === "light" || event.newValue === "system" ? event.newValue : "system");
     };
-
     systemTheme?.addEventListener?.("change", onSystemChange);
     window.addEventListener("storage", onStorage);
     return () => {
@@ -63,55 +65,18 @@ export default function App() {
   const cycleTheme = () => {
     const next: ThemeMode = themeMode === "system" ? "light" : themeMode === "light" ? "dark" : "system";
     setThemeMode(next);
-    try {
-      window.localStorage.setItem("theme", next);
-    } catch {
-      // The current tab still changes theme even when storage is unavailable.
-    }
+    try { window.localStorage.setItem("theme", next); } catch { /* This tab still changes theme. */ }
   };
 
-  return (
-    <MotionConfig reducedMotion="user" transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}>
-      <LazyMotion features={domAnimation} strict>
-        <>
-        <a
-          href="#main"
-          className="sr-only z-[60] rounded-xl bg-brand-600 px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:right-4 focus:top-4"
-        >
-          {tr("پرش به محتوای اصلی", "Skip to main content")}
-        </a>
+  return <MotionConfig reducedMotion="user" transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}>
+    <LazyMotion features={domAnimation} strict>
+      <>
+        <a href="#main" className="sr-only z-[60] rounded-xl bg-brand-600 px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:right-4 focus:top-4">{tr("پرش به محتوای اصلی", "Skip to main content")}</a>
         <Header themeMode={themeMode} toggle={cycleTheme} />
-        <main id="main" tabIndex={-1}>
-          <Hero />
-          <Features />
-          <StudyPath />
-          <LearningDashboard />
-          <Container id="lab">
-            <SectionHeading
-              eyebrow={tr("آزمایشگاه تعاملی", "INTERACTIVE LAB")}
-              title={
-                <>
-                  {isEnglish() ? <>Physics you can <span className="gradient-text">explore</span></> : <>آزمایشگاهی که <span className="gradient-text">توی جیبته</span></>}
-                </>
-              }
-              desc={tr("چند نمونه از مدل‌های برنامه را همین‌جا امتحان کن؛ کمیت‌ها را تغییر بده و نتیجه را همان لحظه ببین.", "Try interactive physics models: adjust the variables and see the results update instantly.")}
-            />
-            <DeferredMount activationEvent="atavision:open-lab" minHeight="clamp(32rem, 70vh, 46rem)">
-              <Lab />
-            </DeferredMount>
-          </Container>
-          <FormulaLibrary />
-          <Chapters />
-          <Download />
-          <Books />
-          <HeritageExperience />
-          <About />
-          <Faq />
-        </main>
+        <main id="main" tabIndex={-1}><RouteContent pageKey={pageKey} /></main>
         <Footer />
         <BackToTop />
-        </>
-      </LazyMotion>
-    </MotionConfig>
-  );
+      </>
+    </LazyMotion>
+  </MotionConfig>;
 }

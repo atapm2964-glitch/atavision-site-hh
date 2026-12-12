@@ -7,6 +7,7 @@ import { Logo } from "./Header";
 import { faqs, SITE_URL, VERSION } from "../data";
 import { cn } from "../utils/cn";
 import { isEnglish, tr } from "../utils/i18n";
+import { gradePath, pathFor } from "../routing";
 
 export function About() {
   return (
@@ -149,6 +150,15 @@ export default function Footer() {
         </p>
         <p className="muted font-mono text-xs" dir="ltr">AtaVision · v{VERSION}</p>
       </div>
+      <nav className="site-footer-nav relative mx-auto max-w-6xl px-5 pb-10" aria-label={tr("پیوندهای سایت", "Site links")}>
+        {[
+          [pathFor("home"), tr("خانه", "Home")], [pathFor("physics"), tr("فیزیک دهم تا دوازدهم", "Physics grades 10–12")],
+          [gradePath(10), tr("دهم", "Grade 10")], [gradePath(11), tr("یازدهم", "Grade 11")], [gradePath(12), tr("دوازدهم", "Grade 12")],
+          [pathFor("laboratory"), tr("آزمایشگاه", "Laboratory")], [pathFor("exams"), tr("آزمون‌ها", "Exams")],
+          [pathFor("formulas"), tr("فرمول‌ها", "Formulas")], [pathFor("resources"), tr("منابع", "Resources")],
+          [pathFor("about"), tr("درباره", "About")], [pathFor("contact"), tr("ارتباط", "Contact")],
+        ].map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+      </nav>
     </footer>
   );
 }

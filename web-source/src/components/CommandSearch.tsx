@@ -18,8 +18,9 @@ import {
   Scale,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { chapters } from "../data";
+import { curriculum } from "../curriculum";
 import { isEnglish, tr } from "../utils/i18n";
+import { gradePath, labPath, pathFor } from "../routing";
 
 type SearchResult = {
   id: string;
@@ -29,7 +30,6 @@ type SearchResult = {
   terms: string;
   icon: LucideIcon;
   labTab?: string;
-  chapterQuery?: string;
 };
 
 const normalize = (value: string) => value
@@ -41,38 +41,43 @@ const normalize = (value: string) => value
   .trim();
 
 const labResults: SearchResult[] = [
-  { id: "density", title: tr("مدل چگالی", "Density model"), detail: tr("جرم، حجم و شناوری", "Mass, volume, and buoyancy"), href: "#lab", terms: "density rho mass volume چگالی جرم حجم شناوری", icon: Scale, labTab: "density" },
-  { id: "coulomb", title: tr("نیروی کولن", "Coulomb force"), detail: tr("بار الکتریکی و فاصله", "Electric charge and distance"), href: "#lab", terms: "coulomb electric charge force بار کولن الکتریکی نیرو", icon: Zap, labTab: "coulomb" },
-  { id: "newton", title: tr("قانون دوم نیوتن", "Newton's second law"), detail: tr("رابطهٔ نیرو، جرم و شتاب", "Force, mass, and acceleration"), href: "#lab", terms: "newton acceleration force mass نیوتن شتاب نیرو جرم", icon: Gauge, labTab: "newton" },
-  { id: "converter", title: tr("تبدیل یکاهای فیزیک", "Physics unit converter"), detail: tr("طول، جرم، زمان، تندی و کمیت‌های دیگر", "Convert length, mass, time, speed, and more"), href: "#lab", terms: "unit converter conversion length mass time speed energy pressure volume تبدیل یکا طول جرم زمان تندی انرژی فشار حجم", icon: Ruler, labTab: "converter" },
-  { id: "projectile", title: tr("حرکت پرتابه", "Projectile motion"), detail: tr("برد، اوج مسیر و زمان پرواز", "Range, peak height, and flight time"), href: "#lab", terms: "projectile trajectory launch range height پرتابه مسیر پرتاب برد ارتفاع", icon: Rocket, labTab: "projectile" },
-  { id: "pendulum", title: tr("آونگ و گرانش", "Pendulum and gravity"), detail: tr("دورهٔ نوسان، طول نخ و گرانش سیاره", "Oscillation period, string length, and planetary gravity"), href: "#lab", terms: "pendulum oscillation period gravity length آونگ نوسان دوره گرانش طول", icon: Waves, labTab: "pendulum" },
-  { id: "wave", title: tr("مدل موج", "Wave model"), detail: tr("دامنه، طول موج و بسامد", "Amplitude, wavelength, and frequency"), href: "#lab", terms: "wave frequency wavelength amplitude موج بسامد طول دامنه", icon: Waves, labTab: "wave" },
-  { id: "ohm", title: tr("قانون اهم", "Ohm's law"), detail: tr("ولتاژ، جریان و مقاومت", "Voltage, current, and resistance"), href: "#lab", terms: "ohm voltage current resistance اهم ولتاژ جریان مقاومت", icon: Zap, labTab: "ohm" },
-  { id: "quiz", title: tr("آزمون کوتاه فیزیک", "Quick physics quiz"), detail: tr("چهار پرسش برای مرور", "Four questions for review"), href: "#lab", terms: "quiz questions practice آزمون پرسش تمرین", icon: HelpCircle, labTab: "quiz" },
+  { id: "density", title: tr("مدل چگالی", "Density model"), detail: tr("جرم، حجم و شناوری", "Mass, volume, and buoyancy"), href: labPath("density"), terms: "density rho mass volume چگالی جرم حجم شناوری", icon: Scale, labTab: "density" },
+  { id: "coulomb", title: tr("نیروی کولن", "Coulomb force"), detail: tr("بار الکتریکی و فاصله", "Electric charge and distance"), href: labPath("coulomb"), terms: "coulomb electric charge force بار کولن الکتریکی نیرو", icon: Zap, labTab: "coulomb" },
+  { id: "newton", title: tr("قانون دوم نیوتن", "Newton's second law"), detail: tr("رابطهٔ نیرو، جرم و شتاب", "Force, mass, and acceleration"), href: labPath("newton"), terms: "newton acceleration force mass نیوتن شتاب نیرو جرم", icon: Gauge, labTab: "newton" },
+  { id: "converter", title: tr("تبدیل یکاهای فیزیک", "Physics unit converter"), detail: tr("طول، جرم، زمان، تندی و کمیت‌های دیگر", "Convert length, mass, time, speed, and more"), href: labPath("converter"), terms: "unit converter conversion length mass time speed energy pressure volume تبدیل یکا طول جرم زمان تندی انرژی فشار حجم", icon: Ruler, labTab: "converter" },
+  { id: "projectile", title: tr("حرکت پرتابه", "Projectile motion"), detail: tr("برد، اوج مسیر و زمان پرواز", "Range, peak height, and flight time"), href: labPath("projectile"), terms: "projectile trajectory launch range height پرتابه مسیر پرتاب برد ارتفاع", icon: Rocket, labTab: "projectile" },
+  { id: "pendulum", title: tr("آونگ و گرانش", "Pendulum and gravity"), detail: tr("دورهٔ نوسان، طول نخ و گرانش سیاره", "Oscillation period, string length, and planetary gravity"), href: labPath("pendulum"), terms: "pendulum oscillation period gravity length آونگ نوسان دوره گرانش طول", icon: Waves, labTab: "pendulum" },
+  { id: "wave", title: tr("مدل موج", "Wave model"), detail: tr("دامنه، طول موج و بسامد", "Amplitude, wavelength, and frequency"), href: labPath("wave"), terms: "wave frequency wavelength amplitude موج بسامد طول دامنه", icon: Waves, labTab: "wave" },
+  { id: "ohm", title: tr("قانون اهم", "Ohm's law"), detail: tr("ولتاژ، جریان و مقاومت", "Voltage, current, and resistance"), href: labPath("ohm"), terms: "ohm voltage current resistance اهم ولتاژ جریان مقاومت", icon: Zap, labTab: "ohm" },
+  { id: "quiz", title: tr("آزمون کوتاه فیزیک", "Quick physics quiz"), detail: tr("چهار پرسش برای مرور", "Four questions for review"), href: pathFor("exams"), terms: "quiz questions practice آزمون پرسش تمرین", icon: HelpCircle, labTab: "quiz" },
 ];
 
 const sectionResults: SearchResult[] = [
-  { id: "start", title: tr("شروع سریع", "Quick start"), detail: tr("مسیر مطالعه در سه گام", "A three-step study path"), href: "#start", terms: "start guide how to شروع راهنما مسیر", icon: BookOpenCheck },
-  { id: "progress", title: tr("برنامه و پیشرفت مطالعه", "Study plan and progress"), detail: tr("هدف روزانه و پیگیری محلی", "Daily goals and private progress tracking"), href: "#progress", terms: "progress study plan streak goals برنامه پیشرفت مطالعه هدف", icon: Activity },
-  { id: "features", title: tr("امکانات عطاویژن", "What AtaVision includes"), detail: tr("آفلاین، تعاملی و بدون حساب کاربری", "Offline, interactive, and no account required"), href: "#features", terms: "features offline account امکانات آفلاین حساب", icon: Layers3 },
-  { id: "chapters", title: tr("فصل‌ها و مباحث", "Chapters and topics"), detail: tr("نمونه‌فصل‌های پایه‌های دهم تا دوازدهم", "Sample topics for grades 10–12"), href: "#chapters", terms: "chapters topics grade فصل مبحث پایه", icon: BookOpen },
-  { id: "formulas", title: tr("کتابخانهٔ فرمول‌ها", "Formula library"), detail: tr("جست‌وجو، توضیح نمادها و نشان‌کردن رابطه‌ها", "Search, symbol notes, and saved expressions"), href: "#formulas", terms: "formulas library formula فرمول رابطه", icon: Zap },
-  { id: "download", title: tr("دریافت نسخهٔ آفلاین", "Download the offline app"), detail: tr("نسخهٔ رسمی و اطلاعات پلتفرم‌ها", "Verified release and platform details"), href: "#download", terms: "download zip html apk ios windows دریافت دانلود", icon: Download },
-  { id: "books", title: tr("کد کتاب‌های فیزیک", "Physics textbook codes"), detail: tr("کد کتاب‌های پایه‌های دهم تا دوازدهم", "Textbook codes for grades 10–12"), href: "#books", terms: "textbooks codes books کتاب کد کتاب درسی", icon: BookOpen },
-  { id: "heritage", title: tr("ریشه‌های بصری و معماری ایرانی", "Iranian visual heritage"), detail: tr("ارجاع‌های مستند به تخت جمشید و پاسارگاد", "Documented references to Persepolis and Pasargadae"), href: "#heritage", terms: "heritage Persian Iran Achaemenid Persepolis Pasargadae میراث ایرانی هخامنشی تخت جمشید پاسارگاد", icon: Landmark },
-  { id: "faq", title: tr("راهنما و پرسش‌های رایج", "Help and FAQs"), detail: tr("پاسخ به نکته‌های دریافت و اجرا", "Answers about downloading and using the app"), href: "#faq", terms: "help faq support راهنما سوال پرسش", icon: HelpCircle },
+  { id: "start", title: tr("شروع سریع", "Quick start"), detail: tr("مسیر مطالعه در سه گام", "A three-step study path"), href: `${pathFor("home")}#start`, terms: "start guide how to شروع راهنما مسیر", icon: BookOpenCheck },
+  { id: "progress", title: tr("برنامه و پیشرفت مطالعه", "Study plan and progress"), detail: tr("هدف روزانه و پیگیری محلی", "Daily goals and private progress tracking"), href: `${pathFor("home")}#progress`, terms: "progress study plan streak goals برنامه پیشرفت مطالعه هدف", icon: Activity },
+  { id: "features", title: tr("امکانات عطاویژن", "What AtaVision includes"), detail: tr("نقشهٔ فصل‌ها، مدل‌های محلی و آزمون عمومی", "Chapter maps, local models, and a general quiz"), href: `${pathFor("home")}#features`, terms: "features offline account امکانات آفلاین حساب", icon: Layers3 },
+  { id: "chapters", title: tr("نقشهٔ فصل‌ها", "Chapter maps"), detail: tr("فصل‌ها و ریزموضوع‌های پایه‌های دهم تا دوازدهم", "Chapters and topic outlines for grades 10–12"), href: pathFor("physics"), terms: "chapters topics grade فصل مبحث پایه", icon: BookOpen },
+  { id: "formulas", title: tr("کتابخانهٔ فرمول‌ها", "Formula library"), detail: tr("جست‌وجو، توضیح نمادها و نشان‌کردن رابطه‌ها", "Search, symbol notes, and saved expressions"), href: pathFor("formulas"), terms: "formulas library formula فرمول رابطه", icon: Zap },
+  { id: "download", title: tr("دریافت نسخهٔ آفلاین", "Offline download"), detail: tr("ZIP رسمی و توضیحات فایل‌های پلتفرمی", "Official ZIP and platform-file notes"), href: pathFor("resources"), terms: "download zip html apk ios windows دریافت دانلود", icon: Download },
+  { id: "books", title: tr("کد کتاب‌های فیزیک", "Physics textbook codes"), detail: tr("کد کتاب‌های پایه‌های دهم تا دوازدهم", "Textbook codes for grades 10–12"), href: pathFor("resources"), terms: "textbooks codes books کتاب کد کتاب درسی", icon: BookOpen },
+  { id: "heritage", title: tr("ریشه‌های بصری و معماری ایرانی", "Iranian visual heritage"), detail: tr("ارجاع‌های مستند به تخت جمشید و پاسارگاد", "Documented references to Persepolis and Pasargadae"), href: pathFor("about"), terms: "heritage Persian Iran Achaemenid Persepolis Pasargadae میراث ایرانی هخامنشی تخت جمشید پاسارگاد", icon: Landmark },
 ];
 
-const chapterResults: SearchResult[] = chapters.map((chapter, index) => ({
-  id: `chapter-${index}`,
-  title: chapter.title,
-  detail: `${chapter.grade} · ${chapter.formula}`,
-  href: "#chapters",
-  terms: `${chapter.title} ${chapter.desc} ${chapter.grade} ${chapter.formula}`,
-  icon: chapter.icon,
-  chapterQuery: chapter.title,
-}));
+const chapterResults: SearchResult[] = curriculum.map((chapter) => {
+  const track = chapter.track === "science"
+    ? tr("علوم تجربی", "experimental sciences")
+    : tr("ریاضی‌فیزیک", "mathematics");
+  const title = isEnglish() ? chapter.titleEn : chapter.titleFa;
+  const topics = (isEnglish() ? chapter.scopeEn : chapter.scopeFa).join(" ");
+  return {
+    id: `chapter-${chapter.id}`,
+    title,
+    detail: `${tr("پایهٔ", "Grade ")} ${chapter.grade} · ${track}`,
+    href: `${gradePath(chapter.grade)}#${chapter.id}`,
+    terms: `${title} ${topics} ${chapter.grade} ${track}`,
+    icon: BookOpen,
+  };
+});
 
 const results = [...sectionResults, ...labResults, ...chapterResults];
 
@@ -130,7 +135,6 @@ export default function CommandSearch({ open, onOpenChange }: { open: boolean; o
 
   const selectResult = (item: SearchResult) => {
     if (item.labTab) window.dispatchEvent(new CustomEvent("atavision:open-lab", { detail: item.labTab }));
-    if (item.chapterQuery) window.dispatchEvent(new CustomEvent("atavision:search-chapter", { detail: item.chapterQuery }));
     onOpenChange(false);
     setQuery("");
   };

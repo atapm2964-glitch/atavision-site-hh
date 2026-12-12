@@ -5,12 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/rename-legacy-html.mjs",
+    "build:platform": "ATAVISION_PLATFORM_BUILD=1 vite build && node scripts/generate-platform-routes.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
     "@fontsource-variable/vazirmatn": "5.3.0",
     "clsx": "2.1.1",
+    "katex": "^0.19.1",
     "lucide-react": "^1.87.0",
     "motion": "^15.0.1",
     "react": "19.2.6",

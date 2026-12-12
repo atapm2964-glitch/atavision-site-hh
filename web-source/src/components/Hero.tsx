@@ -5,6 +5,7 @@ import { ArrowLeft, Sparkles } from "lucide-react";
 import { HeritageColonnade } from "./Heritage";
 import { Counter } from "./ui";
 import { faDigits, formulas, VERSION } from "../data";
+import { gradePath, pathFor } from "../routing";
 import { isEnglish, tr } from "../utils/i18n";
 
 /** Adaptive interference field: keeps reference motion, lowers pixel density on constrained devices, and pauses off-screen. */
@@ -109,7 +110,7 @@ function EinsteinPortrait() {
   const equations = [
     { className: "equation-one", text: "E = mc²", delay: 0.15 },
     { className: "equation-two", text: "v = λf", delay: 0.4 },
-    { className: "equation-three", text: "F = ma", delay: 0.65 },
+    { className: "equation-three", text: "ΣF = ma", delay: 0.65 },
   ];
 
   return (
@@ -219,8 +220,8 @@ function PhonePreview() {
   return (
     <div
       className="philosophy-phone-stage"
-      role="group"
-      aria-label={tr("پیش‌نمایش تعاملی از برنامه روی گوشی", "Interactive phone preview of the app")}
+      role="img"
+      aria-label={tr("ماکت ثابتِ مدل چگالی با مقادیر پیش‌فرض: جرم ۱۲۰ گرم، حجم ۱۵۰ سانتی‌متر مکعب و چگالی ۰٫۸ گرم بر سانتی‌متر مکعب؛ در مدل آب با چگالی مرجع ۱ گرم بر سانتی‌متر مکعب، نمونه شناور است.", "Static density-model mock-up at its default values: mass 120 g, volume 150 cm³, and density 0.8 g/cm³. It floats in the model's water reference of 1 g/cm³.")}
       onPointerMove={(event) => {
         if (freezeMotion || event.pointerType !== "mouse") return;
         const bounds = event.currentTarget.getBoundingClientRect();
@@ -257,18 +258,16 @@ function PhonePreview() {
                 <div className="phone-sample">0.8</div>
               </div>
               <div className="phone-reading-grid">
-                <div><small>{tr("چگالی", "Density")}</small><strong>0.8</strong></div>
-                <div><small>{tr("وضعیت", "Status")}</small><strong>{tr("شناور", "Floating")}</strong></div>
+                <div><small>{tr("چگالی", "Density")}</small><strong>0.8 g/cm³</strong></div>
+                <div><small dir="auto">{tr("آب: چگالی مرجع ۱ g/cm³", "Water reference: 1 g/cm³")}</small><strong>{tr("شناور", "Floating")}</strong></div>
               </div>
-              <div className="phone-progress-lines" aria-hidden="true"><i /><i /></div>
-              <div className="phone-bottom-nav"><b>{tr("فصل‌ها", "Chapters")}</b><span>{tr("تمرین", "Practice")}</span><span>{tr("آزمون", "Quiz")}</span></div>
+              <div className="phone-bottom-nav" dir="ltr"><b>ρ = m / V</b><span>120 g / 150 cm³</span></div>
             </div>
           </div>
         </mComponent.div>
       </mComponent.div>
-      <mComponent.span className="phone-float-chip phone-chip-formula" dir="ltr" animate={freezeMotion ? { y: 0 } : { y: [0, -8, 0] }} transition={{ duration: 5, repeat: freezeMotion ? 0 : Infinity, ease: "easeInOut", delay: 0.4 }}><b aria-hidden="true">↗</b> F = 24 N</mComponent.span>
-      <mComponent.span className="phone-float-chip phone-chip-offline" animate={freezeMotion ? { y: 0 } : { y: [0, 8, 0] }} transition={{ duration: 6, repeat: freezeMotion ? 0 : Infinity, ease: "easeInOut" }}><b aria-hidden="true">◌</b> {tr("آفلاین", "Offline")}</mComponent.span>
-      <mComponent.span className="phone-float-chip phone-chip-practice" animate={freezeMotion ? { y: 0 } : { y: [0, -7, 0] }} transition={{ duration: 5.5, repeat: freezeMotion ? 0 : Infinity, ease: "easeInOut", delay: 1 }}><b aria-hidden="true">✓</b> {tr("تمرین حل شد", "Practice complete")}</mComponent.span>
+      <mComponent.span className="phone-float-chip phone-chip-formula" dir="ltr" animate={freezeMotion ? { y: 0 } : { y: [0, -8, 0] }} transition={{ duration: 5, repeat: freezeMotion ? 0 : Infinity, ease: "easeInOut", delay: 0.4 }}><b aria-hidden="true">↗</b> ρ = m / V</mComponent.span>
+      <mComponent.span className="phone-float-chip phone-chip-offline" animate={freezeMotion ? { y: 0 } : { y: [0, 8, 0] }} transition={{ duration: 6, repeat: freezeMotion ? 0 : Infinity, ease: "easeInOut" }}><b aria-hidden="true">◌</b> {tr("بستهٔ آفلاین", "Offline package")}</mComponent.span>
     </div>
   );
 }
@@ -295,13 +294,13 @@ function FormulaMarquee() {
 
 export default function Hero() {
   const links = [
-    ["#start", tr("شروع سریع", "Start here")],
-    ["#formulas", tr("فرمول‌ها", "Formulas")],
-    ["#chapters", tr("فصل‌ها", "Chapters")],
-    ["#books", tr("کد کتاب‌ها", "Textbook codes")],
-    ["#download", tr("اطلاعات دریافت", "Download details")],
-    ["#heritage", tr("ریشه‌های بصری", "Visual heritage")],
-    ["#faq", tr("راهنما", "Help")],
+    [gradePath(10), tr("شروع سریع · دهم", "Start here · Grade 10")],
+    [pathFor("formulas"), tr("فرمول‌ها", "Formulas")],
+    [gradePath(12), tr("فصل‌های دوازدهم", "Grade 12 chapters")],
+    [pathFor("resources"), tr("کد کتاب‌ها", "Textbook codes")],
+    [pathFor("resources"), tr("دریافت آفلاین", "Offline download")],
+    [pathFor("about"), tr("ریشه‌های بصری", "Visual heritage")],
+    [pathFor("about"), tr("دربارهٔ پروژه", "About the project")],
   ];
 
   return (
@@ -332,27 +331,27 @@ export default function Hero() {
               </h1>
               <p className="philosophy-description">
                 {tr(
-                  "برنامه‌ای تعاملی برای آموزش و مرور فیزیک پایه‌های دهم تا دوازدهم، برای رشته‌های علوم تجربی و ریاضی‌فیزیک؛ نه دورهٔ فروشی است و نه آموزشگاه.",
-                  "An interactive learning companion for grades 10–12 physics, with models and practice for both science and mathematics tracks. No account or subscription required."
+                  "ابزاری تعاملی برای مرور فیزیک پایه‌های دهم تا دوازدهم؛ با نقشهٔ فصل‌ها، مدل‌های فیزیکی و یک آزمون عمومی کوتاه.",
+                  "An interactive physics resource for grades 10–12, with chapter maps, physics models, and one short general quiz."
                 )}
               </p>
               <div className="philosophy-actions">
-                <a href="#download" className="philosophy-primary-action">
-                  {tr("دریافت نسخهٔ ", "Get version ")}{faDigits(VERSION)}
+                <a href={pathFor("resources")} className="philosophy-primary-action">
+                  {tr("مشاهدهٔ دریافت‌های نسخهٔ ", "View downloads for ")}{faDigits(VERSION)}
                   <ArrowLeft aria-hidden="true" className={isEnglish() ? "rotate-180" : ""} />
                 </a>
-                <a href="#lab" className="philosophy-secondary-action">
+                <a href={pathFor("laboratory")} className="philosophy-secondary-action">
                   {tr("آزمایشگاه تعاملی", "Interactive lab")}
                 </a>
               </div>
               <nav className="philosophy-quick-links" aria-label={tr("پیوندهای سریع", "Quick links")}>
-                {links.map(([href, label]) => <a href={href} key={href}>{label}</a>)}
+                {links.map(([href, label]) => <a href={href} key={`${href}-${label}`}>{label}</a>)}
               </nav>
               <dl className="philosophy-stats">
                 {[
-                  [26, tr("فصل آموزشی", "chapters")],
-                  [88, tr("پیش‌نمایش تصویری", "image previews")],
-                  [4, tr("پلتفرم", "platforms")],
+                  [26, tr("عنوان در نقشهٔ فصل", "chapter-map entries")],
+                  [88, tr("پیش‌نمایش در ZIP رسمی", "previews in the official ZIP")],
+                  [11, tr("فعالیت تعاملی", "interactive activities")],
                 ].map(([count, label]) => (
                   <div key={label}>
                     <dt><Counter to={count as number} /></dt>

@@ -4,7 +4,10 @@ import { Container, Reveal, SectionHeading, Spot } from "./ui";
 import CopyButton from "./CopyButton";
 import { fa, formulas } from "../data";
 import { cn } from "../utils/cn";
-import { tr } from "../utils/i18n";
+import { isEnglish, tr } from "../utils/i18n";
+import { labPath } from "../routing";
+import MathFormula from "./MathFormula";
+import { formulaNotes } from "../formula-notes";
 
 type Category = "all" | "motion" | "matter" | "electricity" | "waves" | "saved";
 type Entry = { id: string; formula: string; category: Exclude<Category, "all" | "saved">; title: string; lab?: string };
@@ -44,10 +47,12 @@ export default function FormulaLibrary() {
   const [category, setCategory] = useState<Category>("all");
   const [query, setQuery] = useState("");
   const [saved, setSaved] = useState<string[]>(readSaved);
-  const filtered = useMemo(() => entries.filter((entry) =>
-    (category === "all" || (category === "saved" ? saved.includes(entry.id) : entry.category === category))
-    && (!normalize(query) || normalize(`${entry.title} ${entry.formula}`).includes(normalize(query)))
-  ), [category, query, saved]);
+  const filtered = useMemo(() => entries.filter((entry) => {
+    const note = formulaNotes[entry.id];
+    const terms = [...note.symbolsFa, ...note.symbolsEn, note.noteFa, note.noteEn, note.unitFa, note.unitEn].join(" ");
+    return (category === "all" || (category === "saved" ? saved.includes(entry.id) : entry.category === category))
+      && (!normalize(query) || normalize(`${entry.title} ${entry.formula} ${terms}`).includes(normalize(query)));
+  }), [category, query, saved]);
 
   useEffect(() => {
     try { window.localStorage.setItem(savedKey, JSON.stringify(saved)); } catch { /* Saved view remains available in this tab. */ }
@@ -92,10 +97,15 @@ export default function FormulaLibrary() {
                     </button>
                   </div>
                   <h3 className="mt-3 text-lg font-black">{entry.title}</h3>
-                  <code className="formula-expression" dir="ltr">{entry.formula}</code>
+                  <div className="formula-expression" dir="ltr"><MathFormula latex={formulaNotes[entry.id].latex} label={entry.formula} /></div>
+                  <p className="muted mt-3 text-sm leading-7">{tr(formulaNotes[entry.id].noteFa, formulaNotes[entry.id].noteEn)}</p>
+                  <ul className="muted mt-3 grid gap-1 text-xs leading-6">
+                    {(isEnglish() ? formulaNotes[entry.id].symbolsEn : formulaNotes[entry.id].symbolsFa).map((symbol) => <li key={symbol}>{symbol}</li>)}
+                  </ul>
+                  <p className="mt-3 text-xs font-bold">{tr("یکای SI:", "SI unit:")} <code dir="ltr">{tr(formulaNotes[entry.id].unitFa, formulaNotes[entry.id].unitEn)}</code></p>
                   <div className="formula-card-actions">
                     <CopyButton value={entry.formula} label={tr("کپی فرمول", "Copy formula")} className="formula-copy" dir="ltr">{tr("کپی رابطه", "Copy expression")}</CopyButton>
-                    {entry.lab && <a href="#lab" onClick={() => window.dispatchEvent(new CustomEvent("atavision:open-lab", { detail: entry.lab }))} className="formula-lab-link">{tr("آزمایش مدل", "Try the model")}</a>}
+                    {entry.lab && <a href={labPath(entry.lab)} onClick={() => window.dispatchEvent(new CustomEvent("atavision:open-lab", { detail: entry.lab }))} className="formula-lab-link">{tr("آزمایش مدل", "Try the model")}</a>}
                   </div>
                 </Spot>
               </Reveal>
