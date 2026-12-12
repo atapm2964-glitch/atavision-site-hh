@@ -2914,6 +2914,17 @@ button:disabled, input:disabled, select:disabled, textarea:disabled,
 .chapter-icon-rosette { position: absolute; z-index: 0; inset: 9%; width: 82%; color: var(--heritage-bronze); opacity: .28; pointer-events: none; }
 /* Mobile viewport guards are kept separate so the desktop composition stays unchanged. */
 @media (max-width: 640px) {
+  :root { --mobile-page-gutter: 2rem; }
+
+  /* Use the same horizontal rails for the header and every major page wrapper. */
+  .site-container,
+  #faq,
+  #download > .relative.mx-auto,
+  .site-footer > .relative.mx-auto,
+  .site-footer > .site-footer-nav {
+    padding-inline: var(--mobile-page-gutter);
+  }
+
   header.fixed {
     box-sizing: border-box;
     padding-inline: 0.5rem;
@@ -2992,12 +3003,16 @@ button:disabled, input:disabled, select:disabled, textarea:disabled,
 }
 
 @media (max-width: 420px) {
+  :root { --mobile-page-gutter: 1.6rem; }
+
   .philosophy-header-panel {
     width: calc(100% - 2.2rem);
   }
 }
 
 @media (max-width: 380px) {
+  :root { --mobile-page-gutter: 1.35rem; }
+
   .philosophy-hero-section > div {
     width: calc(100% - 1rem);
   }
