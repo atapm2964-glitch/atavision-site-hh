@@ -6,6 +6,7 @@ import { HeritageColonnade } from "./Heritage";
 import { Counter } from "./ui";
 import { faDigits, formulas, VERSION } from "../data";
 import { isEnglish, tr } from "../utils/i18n";
+import { getMediaQueryList, subscribeMediaQuery } from "../utils/media";
 
 /** Adaptive interference field: keeps reference motion, lowers pixel density on constrained devices, and pauses off-screen. */
 function WaveField() {
@@ -14,9 +15,9 @@ function WaveField() {
     const canvas = canvasRef.current;
     const context = canvas?.getContext("2d", { alpha: true });
     if (!canvas || !context) return;
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const motionPreference = getMediaQueryList("(prefers-reduced-motion: reduce)");
     const lite = document.documentElement.classList.contains("performance-lite");
-    let staticFrame = motionPreference.matches;
+    let staticFrame = motionPreference?.matches ?? false;
     const dpr = Math.min(window.devicePixelRatio || 1, lite ? 1 : 2);
     const gap = 30;
     const pointer = { x: -9999, y: -9999, active: false };
@@ -73,21 +74,21 @@ function WaveField() {
     };
     resize();
     start();
-    const resizeObserver = new ResizeObserver(resize);
-    resizeObserver.observe(canvas);
-    const intersectionObserver = new IntersectionObserver(([entry]) => {
+    const resizeObserver = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(resize);
+    resizeObserver?.observe(canvas);
+    const intersectionObserver = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible) start(); else cancelAnimationFrame(raf);
     });
-    intersectionObserver.observe(canvas);
+    intersectionObserver?.observe(canvas);
     canvas.addEventListener("pointermove", move, { passive: true });
     canvas.addEventListener("pointerleave", leave, { passive: true });
-    motionPreference.addEventListener("change", onMotionPreferenceChange);
+    const unsubscribeMotionPreference = subscribeMediaQuery(motionPreference, onMotionPreferenceChange);
     return () => {
       cancelAnimationFrame(raf);
-      motionPreference.removeEventListener("change", onMotionPreferenceChange);
-      resizeObserver.disconnect();
-      intersectionObserver.disconnect();
+      unsubscribeMotionPreference();
+      resizeObserver?.disconnect();
+      intersectionObserver?.disconnect();
       canvas.removeEventListener("pointermove", move);
       canvas.removeEventListener("pointerleave", leave);
     };

@@ -10,7 +10,12 @@
       } catch {
         // Follow the system preference if browser storage is unavailable.
       }
-      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
+      let prefersDark = false;
+      try {
+        prefersDark = typeof window.matchMedia === "function" && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      } catch {
+        // Use the light theme when the media-query API is unavailable.
+      }
       const darkTheme = savedTheme === "dark" || (savedTheme !== "light" && prefersDark);
       document.documentElement.classList.toggle("dark", darkTheme);
       document.querySelector('meta[name="theme-color"]')?.setAttribute("content", darkTheme ? "#090D09" : "#F3EBDD");

@@ -4,6 +4,7 @@ import { cn } from "../utils/cn";
 import { fa } from "../data";
 import { isEnglish, tr } from "../utils/i18n";
 import { ColumnFrieze } from "./HeritageAssets";
+import { matchesMediaQuery } from "../utils/media";
 
 export function Reveal({
   children,
@@ -42,7 +43,7 @@ export function Spot({
 }) {
   const pointerHistory = useRef({ x: 0.5, y: 0.5, at: 0 });
   const onMove = (e: PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== "mouse" || document.documentElement.classList.contains("performance-lite") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (e.pointerType !== "mouse" || document.documentElement.classList.contains("performance-lite") || matchesMediaQuery("(prefers-reduced-motion: reduce)")) return;
     const r = e.currentTarget.getBoundingClientRect();
     const x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
     const y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
@@ -139,7 +140,7 @@ export function DeferredMount({
     const activate = () => setReady(true);
     const node = host.current;
     let observer: IntersectionObserver | undefined;
-    if (node && "IntersectionObserver" in window) {
+    if (node && typeof IntersectionObserver !== "undefined") {
       observer = new IntersectionObserver((entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
           activate();

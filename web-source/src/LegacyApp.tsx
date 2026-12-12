@@ -12,9 +12,10 @@ import Chapters from "./components/LegacyChapters";
 import Download from "./components/Download";
 import Books from "./components/Books";
 import HeritageExperience from "./components/HeritageExperience";
-import Footer, { About, BackToTop, Faq } from "./components/LegacyFooter";
+import Footer, { About, BackToTop, Contact, Faq } from "./components/LegacyFooter";
 import { Container, DeferredMount, SectionHeading } from "./components/ui";
 import { isEnglish, tr } from "./utils/i18n";
+import { getMediaQueryList, matchesMediaQuery, subscribeMediaQuery } from "./utils/media";
 
 export type ThemeMode = "system" | "light" | "dark";
 
@@ -29,7 +30,7 @@ function readSavedTheme(): ThemeMode {
 }
 
 function readSystemTheme() {
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
+  return matchesMediaQuery("(prefers-color-scheme: dark)");
 }
 
 export default function App() {
@@ -46,17 +47,17 @@ export default function App() {
   }, [dark]);
 
   useEffect(() => {
-    const systemTheme = window.matchMedia?.("(prefers-color-scheme: dark)");
+    const systemTheme = getMediaQueryList("(prefers-color-scheme: dark)");
     const onSystemChange = (event: MediaQueryListEvent) => setSystemDark(event.matches);
     const onStorage = (event: StorageEvent) => {
       if (event.key !== "theme") return;
       setThemeMode(event.newValue === "dark" || event.newValue === "light" || event.newValue === "system" ? event.newValue : "system");
     };
 
-    systemTheme?.addEventListener?.("change", onSystemChange);
+    const unsubscribeSystemTheme = subscribeMediaQuery(systemTheme, onSystemChange);
     window.addEventListener("storage", onStorage);
     return () => {
-      systemTheme?.removeEventListener?.("change", onSystemChange);
+      unsubscribeSystemTheme();
       window.removeEventListener("storage", onStorage);
     };
   }, []);
@@ -108,6 +109,7 @@ export default function App() {
           <Books />
           <HeritageExperience />
           <About />
+          <Contact />
           <Faq />
         </main>
         <Footer />

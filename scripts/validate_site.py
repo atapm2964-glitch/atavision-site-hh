@@ -227,7 +227,9 @@ def validate_theme_modes(app_source):
     app_requirements = (
         'export type ThemeMode = "system" | "light" | "dark"',
         'window.localStorage.getItem("theme")',
-        'window.matchMedia?.("(prefers-color-scheme: dark)")',
+        'matchesMediaQuery("(prefers-color-scheme: dark)")',
+        'getMediaQueryList("(prefers-color-scheme: dark)")',
+        'subscribeMediaQuery(systemTheme, onSystemChange)',
         'setSystemDark(event.matches)',
         'event.key !== "theme"',
     )
@@ -291,7 +293,7 @@ def validate_bilingual_app(persian_audit, english_audit, english_html):
     required_copy = (
         "Physics for grades 10–12", "Interactive models", "Coulomb's law",
         "TEXTBOOK CODES", "Offline package", "Download official ZIP", "Skip to main content",
-        "Search chapters", "No matching topics", "Verify a downloaded ZIP on this device",
+        "Search chapters", "No matching chapters", "Verify a downloaded ZIP on this device",
         "the file is never uploaded or sent", "Ohm's law", "Current", "Power",
         "Quick physics quiz", "Four quick questions", "Your score:", "inverse-square law",
         "Open HTML package 88.0.0.3 in Google Drive", "Open APK in Google Drive",

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "../utils/cn";
 import { isEnglish, tr } from "../utils/i18n";
 import CommandSearch from "./CommandSearch";
+import { getMediaQueryList, subscribeMediaQuery } from "../utils/media";
 
 const nav = [
   { href: "#lab", label: tr("آزمایشگاه", "Lab") },
@@ -13,6 +14,8 @@ const nav = [
   { href: "#download", label: tr("دریافت", "Download") },
   { href: "#books", label: tr("کتاب‌ها", "Textbooks") },
   { href: "#heritage", label: tr("میراث بصری", "Heritage") },
+  { href: "#about", label: tr("درباره", "About") },
+  { href: "#contact", label: tr("ارتباط", "Contact") },
   { href: "#faq", label: tr("پرسش‌ها", "FAQ") },
 ];
 
@@ -74,12 +77,11 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
   }, [open]);
 
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 1024px)");
+    const desktop = getMediaQueryList("(min-width: 1024px)");
     const closeOnDesktop = (event: MediaQueryListEvent) => {
       if (event.matches) setOpen(false);
     };
-    desktop.addEventListener?.("change", closeOnDesktop);
-    return () => desktop.removeEventListener?.("change", closeOnDesktop);
+    return subscribeMediaQuery(desktop, closeOnDesktop);
   }, []);
 
   useEffect(() => {
@@ -206,7 +208,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
           </div>
         </mComponent.div>
       </div>
-      <CommandSearch open={searchOpen} onOpenChange={setSearchOpen} />
+      <CommandSearch open={searchOpen} onOpenChange={setSearchOpen} singlePage />
     </header>
   );
 }

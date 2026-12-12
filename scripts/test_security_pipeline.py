@@ -172,7 +172,9 @@ tr("سرعت پویانمایی", "Animation speed");
     def test_saved_and_system_theme_preferences_work_with_restored_navigation(self):
         app = '''export type ThemeMode = "system" | "light" | "dark";
 window.localStorage.getItem("theme")
-window.matchMedia?.("(prefers-color-scheme: dark)")
+matchesMediaQuery("(prefers-color-scheme: dark)")
+getMediaQueryList("(prefers-color-scheme: dark)")
+subscribeMediaQuery(systemTheme, onSystemChange)
 setSystemDark(event.matches)
 event.key !== "theme"'''
         validate_theme_modes(app)
@@ -208,7 +210,7 @@ event.key !== "theme"'''
     def test_english_and_persian_pages_share_the_same_app_bundle(self):
         persian = self.audit('<script>window.app = true;</script>')
         english = self.audit('<script>window.app = true;</script>')
-        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Offline package Download official ZIP Open HTML package 88.0.0.3 in Google Drive Open APK in Google Drive Open PWA package in Google Drive Open EXE in Google Drive not a fully verified release not an IPA was not run/tested on Windows Skip to main content Search chapters No matching topics Verify a downloaded ZIP on this device the file is never uploaded or sent Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law"
+        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Offline package Download official ZIP Open HTML package 88.0.0.3 in Google Drive Open APK in Google Drive Open PWA package in Google Drive Open EXE in Google Drive not a fully verified release not an IPA was not run/tested on Windows Skip to main content Search chapters No matching chapters Verify a downloaded ZIP on this device the file is never uploaded or sent Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law"
         validate_bilingual_app(persian, english, markers)
 
     def test_english_page_rejects_different_or_incomplete_app(self):
@@ -488,9 +490,9 @@ event.key !== "theme"'''
         features = (ROOT / "web-source/src/components/Features.tsx").read_text(encoding="utf-8")
         ui = (ROOT / "web-source/src/components/ui.tsx").read_text(encoding="utf-8")
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
-        self.assertIn("let staticFrame = motionPreference.matches;", hero)
-        self.assertIn('motionPreference.addEventListener("change", onMotionPreferenceChange);', hero)
-        self.assertIn('motionPreference.removeEventListener("change", onMotionPreferenceChange);', hero)
+        self.assertIn("let staticFrame = motionPreference?.matches ?? false;", hero)
+        self.assertIn("const unsubscribeMotionPreference = subscribeMediaQuery(motionPreference, onMotionPreferenceChange);", hero)
+        self.assertIn("unsubscribeMotionPreference();", hero)
         self.assertIn("if (staticFrame) draw(900);", hero)
         self.assertIn("const gap = 30;", hero)
         self.assertIn("82 + (x / Math.max(width, 1)) * 30", hero)
@@ -547,7 +549,50 @@ event.key !== "theme"'''
         self.assertIn('rootMargin: "700px 0px"', ui)
         self.assertIn("window.dispatchEvent(new CustomEvent(activationEvent, { detail }))", ui)
         self.assertIn('aria-busy={!ready}', ui)
-        self.assertIn('"IntersectionObserver" in window', ui)
+        self.assertIn('typeof IntersectionObserver !== "undefined"', ui)
+
+    def test_optional_media_apis_have_fallbacks_for_restricted_browsers(self):
+        media = (ROOT / "web-source/src/utils/media.ts").read_text(encoding="utf-8")
+        legacy_app = (ROOT / "web-source/src/LegacyApp.tsx").read_text(encoding="utf-8")
+        hero = (ROOT / "web-source/src/components/LegacyHero.tsx").read_text(encoding="utf-8")
+        ui = (ROOT / "web-source/src/components/ui.tsx").read_text(encoding="utf-8")
+        template = (ROOT / "web-source/legacy.html").read_text(encoding="utf-8")
+        self.assertIn('typeof window.matchMedia !== "function"', media)
+        self.assertIn("typeof window === \"undefined\"", media)
+        self.assertIn("mediaQuery.addListener(listener)", media)
+        self.assertIn("matchesMediaQuery(\"(prefers-color-scheme: dark)\")", legacy_app)
+        self.assertIn('typeof ResizeObserver === "undefined" ? null', hero)
+        self.assertIn('typeof IntersectionObserver === "undefined" ? null', hero)
+        self.assertIn('matchesMediaQuery("(prefers-reduced-motion: reduce)")', ui)
+        self.assertIn('typeof window.matchMedia === "function"', template)
+        self.assertNotIn('window.matchMedia?.("(prefers-color-scheme: dark)").matches', template)
+
+    def test_single_page_search_uses_section_anchors_and_opens_chapter_filters(self):
+        search = (ROOT / "web-source/src/components/CommandSearch.tsx").read_text(encoding="utf-8")
+        chapters = (ROOT / "web-source/src/components/LegacyChapters.tsx").read_text(encoding="utf-8")
+        header = (ROOT / "web-source/src/components/LegacyHeader.tsx").read_text(encoding="utf-8")
+        self.assertIn('singlePage />', header)
+        self.assertIn('item.chapterQuery ? "#chapters" : item.labTab ? "#lab"', search)
+        self.assertIn('new CustomEvent("atavision:search-chapter", { detail: item.chapterQuery })', search)
+        self.assertIn('window.addEventListener("atavision:search-chapter", onSearchChapter)', chapters)
+        self.assertIn('setTrack("all")', chapters)
+        self.assertIn('setGrade("all")', chapters)
+        self.assertIn('import { curriculum, type CurriculumChapter } from "../curriculum";', chapters)
+        self.assertIn("curriculum.filter", chapters)
+        self.assertIn('id: 10, label: tr("دهم", "Grade 10")', chapters)
+        self.assertIn('id: 11, label: tr("یازدهم", "Grade 11")', chapters)
+        self.assertIn('id: 12, label: tr("دوازدهم", "Grade 12")', chapters)
+
+    def test_live_single_page_includes_an_honest_contact_section_and_anchor(self):
+        app = (ROOT / "web-source/src/LegacyApp.tsx").read_text(encoding="utf-8")
+        contact = (ROOT / "web-source/src/components/LegacyFooter.tsx").read_text(encoding="utf-8")
+        header = (ROOT / "web-source/src/components/LegacyHeader.tsx").read_text(encoding="utf-8")
+        self.assertIn("<Contact />", app)
+        self.assertIn('id="contact"', contact)
+        self.assertIn("No public contact channel is listed", contact)
+        self.assertNotIn("mailto:", contact)
+        self.assertNotIn("<form", contact)
+        self.assertIn('href: "#contact"', header)
 
     def test_persian_mobile_menu_button_is_first_in_rtl_header_row(self):
         header = (ROOT / "web-source/src/components/LegacyHeader.tsx").read_text(encoding="utf-8")

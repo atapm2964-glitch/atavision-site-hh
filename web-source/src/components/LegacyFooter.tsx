@@ -1,5 +1,5 @@
 import { AnimatePresence, m as mComponent } from "motion/react";
-import { ChevronUp, Plus } from "lucide-react";
+import { ChevronUp, Info, Plus } from "lucide-react";
 import { HeritageColonnade, HeritageMark, HeritageRule, PasargadaeGlyph } from "./Heritage";
 import { useEffect, useState } from "react";
 import { Container, Reveal, SectionHeading } from "./ui";
@@ -10,7 +10,7 @@ import { isEnglish, tr } from "../utils/i18n";
 
 export function About() {
   return (
-    <Container>
+    <Container id="about">
       <Reveal>
         <div className="gborder card relative overflow-hidden rounded-[2rem] p-8 md:p-14">
           <div className="relative grid items-center gap-10 md:grid-cols-[1fr_auto]">
@@ -42,6 +42,27 @@ export function About() {
           </div>
         </div>
       </Reveal>
+    </Container>
+  );
+}
+
+export function Contact() {
+  return (
+    <Container id="contact">
+      <SectionHeading
+        eyebrow={tr("اطلاعات تماس", "CONTACT")}
+        title={tr("راه ارتباط عمومی ثبت نشده است", "No public contact channel is listed")}
+        desc={tr(
+          "در فایل‌های این نسخه نشانی ایمیل، شمارهٔ تلفن یا مقصد تأییدشده‌ای برای دریافت پیام وجود ندارد؛ بنابراین فرم تماس ساختگی نمایش داده نمی‌شود.",
+          "This release does not list a public email, phone number, or verified message destination, so it does not show a contact form that cannot deliver messages."
+        )}
+      />
+      <div className="card mx-auto flex max-w-3xl items-start gap-4 rounded-2xl p-5 md:p-7" role="note">
+        <Info aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-brand-600 dark:text-accent-300" />
+        <p className="muted text-sm leading-7">
+          {tr("اگر مسیر ارتباطی رسمی و قابل‌تأییدی به پروژه افزوده شود، این بخش می‌تواند به‌روزرسانی شود.", "This section can be updated when an official, verifiable contact channel is added to the project.")}
+        </p>
+      </div>
     </Container>
   );
 }

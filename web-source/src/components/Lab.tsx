@@ -7,19 +7,20 @@ import { fa } from "../data";
 import { isEnglish, tr } from "../utils/i18n";
 import { ElectricityIcon, ForceIcon, MeasurementIcon, MotionIcon, OpticsIcon, QuizIcon, WaveIcon, EightfoldLattice, ColumnFrieze } from "./HeritageAssets";
 import { HeritageMark } from "./Heritage";
+import { getMediaQueryList, matchesMediaQuery, subscribeMediaQuery } from "../utils/media";
 
 /* ---------- shared bits ---------- */
 function useTime(speed = 1) {
   const [t, setT] = useState(0);
   const [paused, setPaused] = useState(false);
   const [systemReducedMotion, setSystemReducedMotion] = useState(() =>
-    (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false)
+    matchesMediaQuery("(prefers-reduced-motion: reduce)")
     || document.documentElement.classList.contains("performance-lite")
   );
   const elapsedRef = useRef(0);
   const stageRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    const motionPreference = getMediaQueryList("(prefers-reduced-motion: reduce)");
     const performanceLite = document.documentElement.classList.contains("performance-lite");
     let reducedMotion = (motionPreference?.matches ?? false) || performanceLite;
     if (reducedMotion) {
@@ -76,13 +77,13 @@ function useTime(speed = 1) {
     };
 
     document.addEventListener("visibilitychange", onVisibilityChange);
-    motionPreference?.addEventListener?.("change", onMotionPreferenceChange);
+    const unsubscribeMotionPreference = subscribeMediaQuery(motionPreference, onMotionPreferenceChange);
     start();
     return () => {
       stop();
       observer?.disconnect();
       document.removeEventListener("visibilitychange", onVisibilityChange);
-      motionPreference?.removeEventListener?.("change", onMotionPreferenceChange);
+      unsubscribeMotionPreference();
     };
   }, [paused, speed]);
   return { t, stageRef, paused, setPaused, systemReducedMotion };
