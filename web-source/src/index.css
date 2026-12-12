@@ -1429,6 +1429,15 @@ body { background-attachment: scroll; }
   backdrop-filter: none !important;
 }
 .performance-lite .liquid-card .liquid-card-glint { display: none !important; }
+.performance-lite .philosophy-art-glow,
+.performance-lite .philosophy-orbit,
+.performance-lite .phone-wave path,
+.performance-lite .phone-sample,
+.performance-lite .phone-float-chip {
+  animation: none !important;
+  transition: none !important;
+}
+.performance-lite .philosophy-art-glow { filter: none !important; }
 .performance-lite .liquid-card,
 .performance-lite .card:hover,
 .performance-lite .study-path-card:hover { transform: none !important; }
