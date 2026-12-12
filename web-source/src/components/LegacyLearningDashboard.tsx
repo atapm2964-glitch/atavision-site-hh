@@ -1,19 +1,29 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Check, Flame, Pause, Play, RotateCcw, Target } from "lucide-react";
+import { ArrowLeft, Check, Download, Flame, Pause, Play, RotateCcw, Target, Upload } from "lucide-react";
 import { Container, Reveal, SectionHeading } from "./ui";
 import { fa, faDigits } from "../data";
 import { cn } from "../utils/cn";
 import { isEnglish, tr } from "../utils/i18n";
+import { curriculum } from "../curriculum";
+import {
+  applyStudyBackup,
+  createStudyBackup,
+  FOCUS_COUNT_STORAGE_KEY,
+  parseStudyBackup,
+  STUDY_LOG_STORAGE_KEY,
+} from "../utils/study-backup.mjs";
+import { CHAPTER_PROGRESS_STORAGE_KEY, parseChapterProgress } from "../utils/chapter-progress.mjs";
 
 type DayLog = { date: string; checks: string[] };
-const storageKey = "atavision-study-log-v1";
+const storageKey = STUDY_LOG_STORAGE_KEY;
+const chapterIds = new Set(curriculum.map(({ id }) => id));
 const tasks = [
   { id: "formula", title: tr("یک فرمول را مرور کن", "Review one formula"), href: "#formulas" },
   { id: "model", title: tr("یک مدل را آزمایش کن", "Explore one model"), href: "#lab" },
   { id: "practice", title: tr("یک پرسش را حل کن", "Solve one practice question"), href: "#lab" },
 ];
 const localDateKey = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-const focusCountKey = "atavision-focus-count-v1";
+const focusCountKey = FOCUS_COUNT_STORAGE_KEY;
 const focusMinutes = [15, 25, 45] as const;
 
 function readFocusCount() {
@@ -133,6 +143,8 @@ function readLog(): DayLog[] {
 
 export default function LearningDashboard() {
   const [log, setLog] = useState<DayLog[]>(readLog);
+  const backupInput = useRef<HTMLInputElement>(null);
+  const [backupMessage, setBackupMessage] = useState("");
   const today = localDateKey(new Date());
   const byDate = useMemo(() => new Map(log.map((day) => [day.date, day.checks])), [log]);
   const todayChecks = byDate.get(today) ?? [];
@@ -167,8 +179,43 @@ export default function LearningDashboard() {
   });
 
   const clearProgress = () => {
-    if (!window.confirm(tr("همهٔ پیشرفت‌های ذخیره‌شده در این مرورگر پاک شود؟", "Clear all study progress saved in this browser?"))) return;
+    if (!window.confirm(tr("همهٔ گام‌های روزانهٔ ذخیره‌شده در این مرورگر پاک شود؟", "Clear all daily goals saved in this browser?"))) return;
     setLog([]);
+  };
+
+  const exportBackup = () => {
+    try {
+      const chapterProgress = parseChapterProgress(window.localStorage.getItem(CHAPTER_PROGRESS_STORAGE_KEY), chapterIds);
+      const focusCount = JSON.parse(window.localStorage.getItem(FOCUS_COUNT_STORAGE_KEY) ?? "null");
+      const content = createStudyBackup({ dailyLog: log, focusCount, chapterProgress }, chapterIds);
+      const url = URL.createObjectURL(new Blob([content], { type: "application/json" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `atavision-study-backup-${localDateKey(new Date())}.json`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setBackupMessage(tr("نسخهٔ پشتیبان روی دستگاهت آماده شد.", "Your backup file has been prepared on this device."));
+    } catch {
+      setBackupMessage(tr("ساخت نسخهٔ پشتیبان ممکن نشد؛ فضای ذخیره‌سازی مرورگر را بررسی کن.", "Could not create a backup. Check this browser's storage access."));
+    }
+  };
+
+  const importBackup = async (file?: File) => {
+    if (!file) return;
+    try {
+      const backup = parseStudyBackup(await file.text(), chapterIds);
+      if (!window.confirm(tr("این نسخه، برنامهٔ روزانه، شمارش تمرکز و وضعیت فصل‌ها را در همین مرورگر جایگزین می‌کند. ادامه می‌دهی؟", "This backup will replace daily goals, focus-session count, and chapter progress in this browser only. Continue?"))) return;
+      applyStudyBackup(window.localStorage, backup, chapterIds);
+      window.location.reload();
+    } catch (error) {
+      setBackupMessage(error instanceof Error
+        ? tr(`نسخهٔ پشتیبان وارد نشد: ${error.message}`, `Backup was not imported: ${error.message}`)
+        : tr("خواندن نسخهٔ پشتیبان ممکن نشد.", "Could not read the backup file."));
+    } finally {
+      if (backupInput.current) backupInput.current.value = "";
+    }
   };
 
   return (
@@ -178,6 +225,17 @@ export default function LearningDashboard() {
         title={<>{tr("هر روز یک قدم، ", "Small steps, ")}<span className="gradient-text">{tr("پیشرفت قابل‌پیگیری", "progress you can track")}</span></>}
         desc={tr("سه کار کوچک برای امروز انتخاب کن؛ برنامه و روزهای پیوسته فقط در همین مرورگر نگه داشته می‌شوند.", "Check off three small study goals. Your plan and streak stay in this browser only.")}
       />
+      <div className="mb-5 flex flex-wrap items-center gap-2">
+        <button type="button" onClick={exportBackup} className="card inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-bold transition hover:border-brand-400 hover:text-brand-600 dark:hover:text-accent-300">
+          <Download aria-hidden="true" className="h-4 w-4" />{tr("گرفتن نسخهٔ پشتیبان", "Download backup")}
+        </button>
+        <button type="button" onClick={() => backupInput.current?.click()} className="card inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-bold transition hover:border-brand-400 hover:text-brand-600 dark:hover:text-accent-300">
+          <Upload aria-hidden="true" className="h-4 w-4" />{tr("بازیابی نسخهٔ پشتیبان", "Restore backup")}
+        </button>
+        <input ref={backupInput} type="file" accept=".json,application/json" className="sr-only" aria-label={tr("انتخاب فایل نسخهٔ پشتیبان", "Choose a backup file")} onChange={(event) => void importBackup(event.currentTarget.files?.[0])} />
+        <p className="muted basis-full text-xs leading-5">{tr("پشتیبان شامل برنامهٔ روزانه، شمارش بازه‌های تمرکز و وضعیت فصل‌هاست؛ فایل فقط روی دستگاهت ساخته می‌شود.", "The backup includes daily goals, focus-session count, and chapter status. The file is created on this device only.")}</p>
+        <p className="basis-full text-sm" role="status" aria-live="polite">{backupMessage}</p>
+      </div>
       <Reveal>
         <div className="card gborder grid gap-7 rounded-[2rem] p-5 shadow-xl shadow-brand-500/5 md:grid-cols-[1.05fr_.95fr] md:p-8">
           <section aria-labelledby="today-plan-title">
