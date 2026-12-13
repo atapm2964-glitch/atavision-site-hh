@@ -731,14 +731,17 @@ event.key !== "theme"'''
         multipage = (ROOT / "web-source/src/multipage.css").read_text(encoding="utf-8")
         self.assertIn(".multipage-shell { min-height: 55vh; padding-block: 7.2rem 4.5rem; }", multipage)
 
-    def test_desktop_navigation_is_centered_independently_of_rtl_side_controls(self):
+    def test_desktop_navigation_stays_in_flow_and_reserves_space_for_header_controls(self):
         header = (ROOT / "web-source/src/components/LegacyHeader.tsx").read_text(encoding="utf-8")
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         self.assertIn('className="legacy-desktop-nav hidden items-center gap-1 lg:flex"', header)
+        self.assertIn('className="legacy-header-download btn-primary hidden rounded-xl px-5 py-2.5 text-sm font-bold lg:inline-flex"', header)
         self.assertIn("@media (min-width: 1024px)", css)
-        self.assertIn(".legacy-desktop-nav {\n    position: absolute;\n    left: 50%;", css)
-        self.assertIn("transform: translateX(-50%);", css)
-        self.assertIn("max-width: calc(100% - 25rem);", css)
+        self.assertIn(".legacy-desktop-nav {\n    position: static;\n    flex: 1 1 auto;\n    min-width: 0;", css)
+        self.assertIn("overflow-x: auto;", css)
+        self.assertIn(".legacy-desktop-nav a { flex: 0 0 auto; padding-inline: 0.5rem; }", css)
+        self.assertIn(".legacy-header-download { display: none; }", css)
+        self.assertNotIn(".legacy-desktop-nav {\n    position: absolute;", css)
 
     def test_mobile_hero_and_header_are_contained_within_narrow_viewports(self):
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
