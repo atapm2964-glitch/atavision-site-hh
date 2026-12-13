@@ -64,6 +64,14 @@ export function createStudyBackup({ dailyLog, focusCount, chapterProgress, saved
   }, null, 2);
 }
 
+export async function readStudyBackupFile(file, validChapterIds) {
+  if (!file || !Number.isSafeInteger(file.size) || file.size < 0 || file.size > MAX_STUDY_BACKUP_BYTES) {
+    throw new TypeError("Backup file is missing or exceeds the size limit.");
+  }
+  if (typeof file.text !== "function") throw new TypeError("Backup file cannot be read as text.");
+  return parseStudyBackup(await file.text(), validChapterIds);
+}
+
 export function parseStudyBackup(serialized, validChapterIds) {
   if (typeof serialized !== "string" || new TextEncoder().encode(serialized).byteLength > MAX_STUDY_BACKUP_BYTES) {
     throw new TypeError("Backup file is missing or exceeds the size limit.");

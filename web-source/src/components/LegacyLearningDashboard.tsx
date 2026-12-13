@@ -9,7 +9,7 @@ import {
   applyStudyBackup,
   createStudyBackup,
   FOCUS_COUNT_STORAGE_KEY,
-  parseStudyBackup,
+  readStudyBackupFile,
   STUDY_LOG_STORAGE_KEY,
   THEME_STORAGE_KEY,
 } from "../utils/study-backup.mjs";
@@ -212,7 +212,7 @@ export default function LearningDashboard() {
   const importBackup = async (file?: File) => {
     if (!file) return;
     try {
-      const backup = parseStudyBackup(await file.text(), chapterIds);
+      const backup = await readStudyBackupFile(file, chapterIds);
       if (!window.confirm(tr("این نسخه، برنامهٔ روزانه، شمارش تمرکز، وضعیت فصل‌ها، نشان‌کرده‌های فرمول، تم و اندازهٔ نوشته را در همین مرورگر جایگزین می‌کند. ادامه می‌دهی؟", "This backup will replace daily goals, focus-session count, chapter progress, saved formulas, theme, and text size in this browser only. Continue?"))) return;
       applyStudyBackup(window.localStorage, backup, chapterIds);
       window.location.reload();

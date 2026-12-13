@@ -22,4 +22,5 @@ export const STUDY_BACKUP_VERSION: 3;
 export const MAX_STUDY_BACKUP_BYTES: number;
 export function createStudyBackup(data: Partial<StudyBackup>, validChapterIds: ReadonlySet<string>, now?: Date): string;
 export function parseStudyBackup(serialized: string, validChapterIds: ReadonlySet<string>): StudyBackup;
+export function readStudyBackupFile(file: Pick<File, "size" | "text">, validChapterIds: ReadonlySet<string>): Promise<StudyBackup>;
 export function applyStudyBackup(storage: Pick<Storage, "getItem" | "setItem" | "removeItem">, backup: StudyBackup, validChapterIds: ReadonlySet<string>): void;
