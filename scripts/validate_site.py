@@ -18,6 +18,15 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE_URL = "https://atavision.ir/"
 EN_URL = SITE_URL + "en/"
 SITEMAP_URL = SITE_URL + "sitemap.xml"
+ANALYTICS_ORIGIN = "https://s.nsinnabz.ir"
+ANALYTICS_SCRIPT_URL = ANALYTICS_ORIGIN + "/s.js"
+ANALYTICS_SCRIPT_ATTRIBUTES = {
+    "async": None,
+    "src": ANALYTICS_SCRIPT_URL,
+    "data-site": "s_rEHIA6gE2Eu8lJHiN7V8",
+    "data-cookie": "1",
+    "data-api": ANALYTICS_ORIGIN + "/e",
+}
 EXPECTED_SOURCE_ZIP_SHA256 = "e27c3627bdf8f97662d1a3cb8183d7fbe1bc1ca41d5d426e5e8048520bda2edc"
 EXPECTED_SOURCE_HTML_SHA256 = "80bc6b2a4273ad7bba19b97765ac615a9be33472055fceef2ad5972c49ac07c2"
 EXPECTED_DOWNLOAD_ZIP_SHA256 = "aa3e3a134017d448f26586dc8b914407653994abf87a57024939ecf09f667705"
@@ -268,8 +277,14 @@ def is_remote_resource_url(value):
     return normalized_url.startswith("//") or bool(re.match(r"^(?:https?|ftp|file|ws|wss):", normalized_url))
 
 
-def validate_no_remote_resources(audit, relative_path):
-    if audit.remote_resources:
+def validate_no_remote_resources(audit, relative_path, allow_analytics=False):
+    if allow_analytics:
+        if audit.external_scripts != [ANALYTICS_SCRIPT_ATTRIBUTES]:
+            raise ValueError(f"{relative_path} loads an unapproved external script")
+        unexpected = [resource for resource in audit.remote_resources if resource != ("script", ANALYTICS_SCRIPT_URL)]
+        if unexpected or audit.remote_resources.count(("script", ANALYTICS_SCRIPT_URL)) != 1:
+            raise ValueError(f"{relative_path} loads unapproved external resources: {unexpected[:5]}")
+    elif audit.remote_resources:
         raise ValueError(f"{relative_path} loads external resources: {audit.remote_resources[:5]}")
 
 
@@ -369,13 +384,18 @@ def validate_csp(audit, relative_path):
         "'sha256-" + b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode("ascii") + "'"
         for kind, body in audit.script_blocks if kind in executable_types
     }
+    analytics_enabled = bool(audit.external_scripts)
+    if analytics_enabled:
+        if audit.external_scripts != [ANALYTICS_SCRIPT_ATTRIBUTES]:
+            raise ValueError(f"{relative_path} loads an unapproved external script")
+        expected_script_hashes.add(ANALYTICS_ORIGIN)
     expected_directives = {
         "default-src": ["'none'"],
         "script-src": sorted(expected_script_hashes),
         "style-src": ["'unsafe-inline'"],
         "font-src": ["data:"],
         "img-src": ["'self'", "data:", "blob:"],
-        "connect-src": ["'none'"],
+        "connect-src": [ANALYTICS_ORIGIN] if analytics_enabled else ["'none'"],
         "object-src": ["'none'"],
         "base-uri": ["'none'"],
         "form-action": ["'none'"],
@@ -434,6 +454,7 @@ class DocumentAudit(HTMLParser):
         self.current_heading = None
         self.ld_json = []
         self.script_type = None
+        self.script_external = False
         self.script_text = []
         self.script_blocks = []
         self.styles = []
@@ -450,6 +471,7 @@ class DocumentAudit(HTMLParser):
         self.unsafe_blank_links = []
         self.unsafe_schemes = []
         self.remote_resources = []
+        self.external_scripts = []
         self.iframes = []
         self.srcdocs = []
         self.webp_previews = []
@@ -518,9 +540,11 @@ class DocumentAudit(HTMLParser):
                 self.remote_resources.append(("img", src))
         elif tag == "script":
             self.script_type = (attrs.get("type") or "text/javascript").lower()
+            self.script_external = bool(attrs.get("src"))
             self.script_text = []
-            if attrs.get("src"):
+            if self.script_external:
                 self.remote_resources.append(("script", attrs["src"]))
+                self.external_scripts.append(attrs)
         elif tag == "style":
             self.in_style = True
             self.style_text = []
@@ -578,7 +602,8 @@ class DocumentAudit(HTMLParser):
         if tag == "script":
             raw_content = "".join(self.script_text)
             content = raw_content.strip()
-            self.script_blocks.append((self.script_type or "", raw_content))
+            if not self.script_external:
+                self.script_blocks.append((self.script_type or "", raw_content))
             if self.script_type == "application/ld+json" and content:
                 self.ld_json.append(content)
             if self.script_type == "text/plain" and content:
@@ -589,6 +614,7 @@ class DocumentAudit(HTMLParser):
                 if raw.startswith(b"RIFF") and raw[8:12] == b"WEBP":
                     self.webp_previews.append(webp_dimensions(raw))
             self.script_type = None
+            self.script_external = False
             self.script_text = []
         if tag == "style" and self.in_style:
             self.styles.append("".join(self.style_text))
@@ -640,7 +666,7 @@ def load_page(relative_path, expected_lang, expected_canonical, alternate_urls, 
     if audit.unsafe_schemes:
         raise ValueError(f"{relative_path} contains unsafe link schemes: {', '.join(audit.unsafe_schemes)}")
     validate_safe_url_attributes(audit, relative_path)
-    validate_no_remote_resources(audit, relative_path)
+    validate_no_remote_resources(audit, relative_path, allow_analytics=relative_path in {"index.html", "en/index.html"})
     validate_no_external_css(audit, relative_path)
     if any(alt is None for alt in audit.images):
         raise ValueError(f"Every image in {relative_path} must declare alt text")
