@@ -241,7 +241,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
                 </mComponent.span>
               </AnimatePresence>
             </button>
-            <a href="#download" className="btn-primary hidden rounded-xl px-5 py-2.5 text-sm font-bold lg:inline-flex">
+            <a href="#download" className="legacy-header-download btn-primary hidden rounded-xl px-5 py-2.5 text-sm font-bold lg:inline-flex">
               {tr("دریافت برنامه", "Get the app")}
             </a>
           </div>
