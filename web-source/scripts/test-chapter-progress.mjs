@@ -10,6 +10,8 @@ import {
   applyStudyBackup,
   createStudyBackup,
   parseStudyBackup,
+  readStudyBackupFile,
+  MAX_STUDY_BACKUP_BYTES,
   STUDY_BACKUP_FORMAT,
   STUDY_LOG_STORAGE_KEY,
   FOCUS_COUNT_STORAGE_KEY,
@@ -156,6 +158,33 @@ test("study backup rejects invalid JSON, unsupported formats, and oversized payl
   assert.throws(() => parseStudyBackup("{bad", ids), /valid JSON/);
   assert.throws(() => parseStudyBackup(JSON.stringify({ format: "other", version: 1 }), ids), /not supported/);
   assert.throws(() => parseStudyBackup(" ".repeat(128 * 1024 + 1), ids), /size limit/);
+});
+
+test("oversized selected backups are rejected before reading their contents", async () => {
+  let readAttempted = false;
+  const file = {
+    size: MAX_STUDY_BACKUP_BYTES + 1,
+    async text() {
+      readAttempted = true;
+      throw new Error("This content should not be read.");
+    },
+  };
+  await assert.rejects(readStudyBackupFile(file, ids), /size limit/);
+  assert.equal(readAttempted, false);
+});
+
+test("valid selected backup files are read and parsed", async () => {
+  const content = createStudyBackup({
+    dailyLog: [],
+    focusCount: { date: "2025-02-04", count: 1 },
+    chapterProgress: {},
+  }, ids, new Date("2025-02-04T10:00:00.000Z"));
+  const backup = await readStudyBackupFile({
+    size: new TextEncoder().encode(content).byteLength,
+    text: async () => content,
+  }, ids);
+  assert.equal(backup.version, 3);
+  assert.equal(backup.focusCount.count, 1);
 });
 
 test("study backup caps history and discards invalid calendar dates and task keys", () => {
