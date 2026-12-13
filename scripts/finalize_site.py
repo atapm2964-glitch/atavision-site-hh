@@ -13,6 +13,15 @@ DIST = ROOT / "web-source/dist/index.html"
 PUBLISHED = ROOT / "index.html"
 RELEASE = ROOT / "site-release.json"
 EXECUTABLE_TYPES = {"", "text/javascript", "application/javascript", "application/ecmascript", "text/ecmascript", "module"}
+ANALYTICS_SCRIPT_ATTRIBUTES = {
+    "async": None,
+    "src": "https://s.nsinnabz.ir/s.js",
+    "data-site": "s_rEHIA6gE2Eu8lJHiN7V8",
+    "data-cookie": "1",
+    "data-api": "https://s.nsinnabz.ir/e",
+}
+ANALYTICS_SCRIPT_TAG = '<script async src="https://s.nsinnabz.ir/s.js" data-site="s_rEHIA6gE2Eu8lJHiN7V8" data-cookie="1" data-api="https://s.nsinnabz.ir/e"></script>'
+ANALYTICS_ORIGIN = "https://s.nsinnabz.ir"
 SOURCE = ROOT / "web-source"
 
 
@@ -89,6 +98,7 @@ def enrich_document(document, lang):
     # Make the step idempotent when finalize runs again on an already enriched page.
     document = re.sub(r'[ \t]*<(?:meta\s+(?:property="og:(?:image[^"]*|locale:alternate)"|name="(?:twitter:image[^"]*|format-detection)")|link\s+rel="apple-touch-icon")[^>]*>[ \t]*\r?\n?', "", document, flags=re.I)
     document = re.sub(r'[ \t]*<noscript>.*?</noscript>[ \t]*\r?\n?', "", document, flags=re.I | re.S)
+    document = document.replace(ANALYTICS_SCRIPT_TAG, "")
     image = f"{SITE}/{OG_IMAGES[lang]}"
     url = f"{SITE}/" if fa else f"{SITE}/en/"
     title = "عطاویژن | فیزیک دهم تا دوازدهم با تمرین و آزمون" if fa else "AtaVision | Interactive Physics for Grades 10–12"
@@ -143,6 +153,9 @@ def enrich_document(document, lang):
     document, count = re.subn(r'(<body\b[^>]*>)', lambda m: m.group(1) + "\n    " + fallback, document, count=1, flags=re.I)
     if count != 1:
         raise SystemExit("Could not place the no-JavaScript fallback")
+    document, count = re.subn(r"</head>", lambda match: f"    {ANALYTICS_SCRIPT_TAG}\n  {match.group(0)}", document, count=1, flags=re.I)
+    if count != 1:
+        raise SystemExit("Could not place the approved analytics script")
     return document
 
 
@@ -154,12 +167,15 @@ class InlineScriptHashes(HTMLParser):
         self.current_text = []
         self.hashes = []
         self.script_count = 0
+        self.external_scripts = []
 
     def handle_starttag(self, tag, attrs):
         if tag.lower() == "script":
             attrs = {key.lower(): value for key, value in attrs}
             self.current_type = (attrs.get("type") or "").strip().lower()
             self.current_external = bool(attrs.get("src"))
+            if self.current_external:
+                self.external_scripts.append(attrs)
             self.current_text = []
 
     def handle_data(self, data):
@@ -178,9 +194,7 @@ class InlineScriptHashes(HTMLParser):
         if tag.lower() != "script" or self.current_type is None:
             return
         self.script_count += 1
-        if self.current_type in EXECUTABLE_TYPES:
-            if self.current_external:
-                raise ValueError("The single-file build must not load external JavaScript")
+        if self.current_type in EXECUTABLE_TYPES and not self.current_external:
             body = "".join(self.current_text).encode("utf-8")
             digest = b64encode(hashlib.sha256(body).digest()).decode("ascii")
             self.hashes.append(f"'sha256-{digest}'")
@@ -202,14 +216,20 @@ def finalize_document(path):
     parser.close()
     if not parser.hashes:
         raise SystemExit(f"{path.relative_to(ROOT)} has no inline executable scripts for its CSP")
+    if parser.external_scripts not in ([], [ANALYTICS_SCRIPT_ATTRIBUTES]):
+        raise SystemExit(f"{path.name} loads an unapproved external script")
+    script_sources = set(parser.hashes)
+    if parser.external_scripts:
+        script_sources.add(ANALYTICS_ORIGIN)
+    connect_source = ANALYTICS_ORIGIN if parser.external_scripts else "'none'"
 
     policy = "; ".join((
         "default-src 'none'",
-        "script-src " + " ".join(sorted(set(parser.hashes))),
+        "script-src " + " ".join(sorted(script_sources)),
         "style-src 'unsafe-inline'",
         "font-src data:",
         "img-src 'self' data: blob:",
-        "connect-src 'none'",
+        "connect-src " + connect_source,
         "object-src 'none'",
         "base-uri 'none'",
         "form-action 'none'",

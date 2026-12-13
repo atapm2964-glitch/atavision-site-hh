@@ -117,15 +117,34 @@ class SecurityPipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "CSP"):
             validate_csp(self.audit(tampered), "tampered.html")
 
-    def test_external_script_is_rejected_during_finalization(self):
+    def test_unapproved_external_script_is_rejected_during_finalization(self):
         self.path.write_text(
             '<!doctype html><html><head><meta charset="utf-8"></head><body>'
             '<script src="https://example.invalid/app.js"></script>'
             '<script>window.ready = true;</script></body></html>',
             encoding="utf-8",
         )
-        with self.assertRaisesRegex(ValueError, "external JavaScript"):
+        with self.assertRaisesRegex(SystemExit, "unapproved external script"):
             finalize_document(self.path)
+
+    def test_only_the_exact_approved_analytics_script_is_allowed_by_csp(self):
+        tracker = '<script async src="https://s.nsinnabz.ir/s.js" data-site="s_rEHIA6gE2Eu8lJHiN7V8" data-cookie="1" data-api="https://s.nsinnabz.ir/e"></script>'
+        self.path.write_text(
+            '<!doctype html><html><head><meta charset="utf-8">' + tracker + '</head>'
+            '<body><script>window.ready = true;</script></body></html>',
+            encoding="utf-8",
+        )
+        finalized, _ = finalize_document(self.path)
+        audit = self.audit(finalized.decode("utf-8"))
+        validate_csp(audit, "sample.html")
+        policy = audit.csp_policies[0]
+        self.assertIn("script-src ", policy)
+        self.assertIn("connect-src https://s.nsinnabz.ir", policy)
+        self.assertIn(" https://s.nsinnabz.ir", policy)
+        validate_no_remote_resources(audit, "index.html", allow_analytics=True)
+        tampered = self.audit(finalized.decode("utf-8").replace("data-cookie=\"1\"", "data-cookie=\"0\""))
+        with self.assertRaisesRegex(ValueError, "unapproved external script"):
+            validate_no_remote_resources(tampered, "index.html", allow_analytics=True)
 
     def test_unsafe_eval_policy_is_rejected(self):
         finalized, _ = finalize_document(self.path)
