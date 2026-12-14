@@ -1,0 +1,113 @@
+.physics-studio-stage {
+  --studio-ink: #29331f;
+  --studio-muted: #59654c;
+  --studio-glass: color-mix(in srgb, #faf8f1 77%, transparent);
+  --studio-edge: color-mix(in srgb, #71864b 28%, white);
+  --studio-shadow: 33, 43, 25;
+  width: min(100% - 2rem, 70rem);
+  margin: clamp(1rem, 3vw, 2.25rem) auto clamp(3rem, 6vw, 5rem);
+  perspective: 1200px;
+}
+.dark .physics-studio-stage {
+  --studio-ink: #f1eedf;
+  --studio-muted: #c4c9b5;
+  --studio-glass: color-mix(in srgb, #1c241b 79%, transparent);
+  --studio-edge: color-mix(in srgb, #a1b979 33%, transparent);
+  --studio-shadow: 0, 0, 0;
+}
+.physics-studio-card {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  min-height: 21rem;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  border: 1px solid var(--studio-edge);
+  border-radius: clamp(1.65rem, 4vw, 2.65rem);
+  color: var(--studio-ink);
+  background:
+    radial-gradient(ellipse at 9% 8%, color-mix(in srgb, #a4b878 30%, transparent), transparent 43%),
+    radial-gradient(ellipse at 92% 94%, color-mix(in srgb, #d4b76b 24%, transparent), transparent 38%),
+    linear-gradient(135deg, color-mix(in srgb, var(--studio-glass) 76%, white), var(--studio-glass));
+  box-shadow: 0 28px 75px rgba(var(--studio-shadow), .15), inset 0 1px 0 rgba(255,255,255,.76), inset 0 -1px 0 color-mix(in srgb, var(--studio-edge) 60%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+  backdrop-filter: blur(22px) saturate(1.2);
+  transform: rotateX(0deg) rotateY(0deg) translateZ(0);
+  transition: transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .55s ease, border-color .35s ease;
+}
+.physics-studio-card::before,
+.physics-studio-card::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+.physics-studio-card::before {
+  inset: 1px;
+  border-radius: inherit;
+  background: linear-gradient(118deg, rgba(255,255,255,.62), transparent 24% 72%, rgba(255,255,255,.18));
+  opacity: .68;
+}
+.physics-studio-card::after {
+  width: 22rem;
+  height: 22rem;
+  inset-inline-end: -8rem;
+  inset-block-start: -12rem;
+  border: 1px solid color-mix(in srgb, var(--color-brand-400) 18%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2.5rem color-mix(in srgb, var(--color-brand-400) 5%, transparent), 0 0 0 5rem color-mix(in srgb, var(--color-brand-400) 4%, transparent);
+}
+.physics-studio-card__halo {
+  position: absolute;
+  z-index: -2;
+  width: 45%;
+  height: 55%;
+  inset-inline-start: 25%;
+  inset-block-end: -30%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-accent-400) 32%, transparent);
+  filter: blur(72px);
+}
+.physics-studio-card__glass { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(105deg, transparent 25%, rgba(255,255,255,.2) 48%, transparent 67%); opacity: .62; pointer-events: none; }
+.physics-studio-card__main { display: grid; grid-template-columns: minmax(7rem, 13rem) 1fr; align-items: center; gap: clamp(1.25rem, 4vw, 4.25rem); }
+.physics-studio-card__identity { position: relative; display: grid; place-items: center; aspect-ratio: 1; max-width: 13rem; width: 100%; margin-inline: auto; }
+.physics-studio-card__seal { position: relative; z-index: 1; display: grid; place-items: center; width: 39%; aspect-ratio: 1; padding: .6rem; border: 1px solid color-mix(in srgb, var(--color-brand-400) 30%, transparent); border-radius: 1.2rem; color: var(--color-brand-600); background: color-mix(in srgb, var(--studio-glass) 78%, white); box-shadow: 0 12px 30px rgba(var(--studio-shadow), .13), inset 0 1px 0 white; transform: rotate(-8deg); }
+.dark .physics-studio-card__seal { color: var(--dark-primary-hover); }
+.physics-studio-card__seal svg { width: 100%; height: 100%; }
+.physics-studio-card__orbit { position: absolute; display: block; border: 1px solid color-mix(in srgb, var(--color-brand-500) 36%, transparent); border-radius: 50%; box-shadow: inset 0 0 18px color-mix(in srgb, var(--color-brand-400) 8%, transparent); }
+.physics-studio-card__orbit--one { width: 56%; height: 100%; transform: rotate(35deg); }
+.physics-studio-card__orbit--two { width: 56%; height: 100%; transform: rotate(-35deg); }
+.physics-studio-card__orbit--three { width: 100%; height: 52%; transform: rotate(35deg); }
+.physics-studio-card__orbit--four { width: 100%; height: 52%; transform: rotate(-35deg); }
+.physics-studio-card__copy { min-width: 0; }
+.physics-studio-card__eyebrow { margin: 0 0 .85rem; color: var(--color-brand-600); font-size: .72rem; font-weight: 850; letter-spacing: .13em; }
+.dark .physics-studio-card__eyebrow { color: var(--dark-primary-hover); }
+.physics-studio-card__copy h2 { margin: 0; max-width: 38rem; color: var(--studio-ink); font-size: clamp(1.8rem, 4vw, 3.2rem); font-weight: 900; line-height: 1.25; letter-spacing: -.045em; text-wrap: balance; }
+.physics-studio-card__description { max-width: 40rem; margin: 1rem 0 0; color: var(--studio-muted); font-size: clamp(.95rem, 1.5vw, 1.08rem); line-height: 1.95; }
+.physics-studio-card__formula { display: flex; align-items: center; gap: .85rem; width: fit-content; margin-block-start: 1.25rem; padding: .52rem .82rem; border: 1px solid color-mix(in srgb, var(--studio-edge) 72%, transparent); border-radius: .85rem; color: var(--studio-muted); background: color-mix(in srgb, var(--studio-glass) 72%, transparent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .76rem; }
+.physics-studio-card__formula i { display: block; width: .28rem; height: .28rem; border-radius: 50%; background: var(--color-brand-400); }
+.physics-studio-card__bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-block-start: clamp(1.6rem, 4vw, 3rem); padding-block-start: 1.3rem; border-top: 1px solid color-mix(in srgb, var(--studio-edge) 74%, transparent); }
+.physics-studio-card__shortcuts { display: flex; align-items: center; gap: .6rem; }
+.physics-studio-card__shortcuts a { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border: 1px solid color-mix(in srgb, var(--studio-edge) 85%, transparent); border-radius: .9rem; color: var(--studio-ink); background: color-mix(in srgb, var(--studio-glass) 76%, transparent); transition: color .2s ease, transform .2s ease, background .2s ease, box-shadow .2s ease; }
+.physics-studio-card__shortcuts a:hover { color: var(--color-brand-700); background: color-mix(in srgb, var(--color-brand-400) 16%, var(--studio-glass)); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(var(--studio-shadow), .12); }
+.dark .physics-studio-card__shortcuts a:hover { color: var(--dark-primary-hover); }
+.physics-studio-card__explore { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 2.9rem; padding: .7rem 1rem; border: 1px solid color-mix(in srgb, var(--color-brand-600) 55%, transparent); border-radius: .95rem; color: white; background: linear-gradient(135deg, var(--color-brand-500), var(--color-brand-700)); box-shadow: 0 8px 20px rgba(var(--studio-shadow), .16), inset 0 1px 0 rgba(255,255,255,.28); font-size: .9rem; font-weight: 800; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, filter .2s ease; }
+.physics-studio-card__explore:hover { filter: brightness(1.08); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(var(--studio-shadow), .22); }
+.physics-studio-card a:focus-visible { outline: 3px solid var(--color-accent-400); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .physics-studio-card:hover { border-color: color-mix(in srgb, var(--color-brand-400) 53%, white); box-shadow: 0 38px 90px rgba(var(--studio-shadow), .2), inset 0 1px 0 rgba(255,255,255,.8); transform: rotateX(1.2deg) rotateY(-1deg) translateY(-4px); }
+}
+@media (max-width: 620px) {
+  .physics-studio-stage { width: min(100% - 1.25rem, 70rem); }
+  .physics-studio-card { min-height: auto; padding: 1.3rem; }
+  .physics-studio-card__main { grid-template-columns: 1fr; gap: 1.4rem; }
+  .physics-studio-card__identity { width: min(44vw, 9rem); }
+  .physics-studio-card__copy { text-align: center; }
+  .physics-studio-card__eyebrow { font-size: .65rem; }
+  .physics-studio-card__formula { margin-inline: auto; }
+  .physics-studio-card__bottom { flex-wrap: wrap; justify-content: center; }
+  .physics-studio-card__shortcuts { order: 2; }
+  .physics-studio-card__explore { order: 1; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .physics-studio-card, .physics-studio-card__shortcuts a, .physics-studio-card__explore { transition: none; }
+  .physics-studio-card:hover, .physics-studio-card__shortcuts a:hover, .physics-studio-card__explore:hover { transform: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .physics-studio-card { background-color: #f3ebdd; }
+  .dark .physics-studio-card { background-color: #151b14; }
+}
