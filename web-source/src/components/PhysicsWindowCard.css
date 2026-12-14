@@ -1,0 +1,114 @@
+/* From Uiverse.io by Fcodingx - https://uiverse.io/Fcodingx/afraid-lionfish-0
+ * MIT License, Copyright (c) Fcodingx
+ */
+.physics-window-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 9.5rem;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0.5rem 1rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 75%, transparent);
+  border-bottom: 3px solid color-mix(in srgb, var(--color-accent-400) 54%, var(--border));
+  border-left: 2px outset color-mix(in srgb, var(--color-brand-500) 32%, transparent);
+  border-radius: 0.85rem;
+  color: var(--text);
+  background: color-mix(in srgb, var(--card-solid) 78%, var(--color-brand-500) 8%);
+  box-shadow: -1.25rem 1.5rem 1.6rem color-mix(in srgb, var(--text) 14%, transparent);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  text-decoration: none;
+  transform: skewX(3deg);
+  transition: min-height 400ms ease, transform 400ms ease, box-shadow 400ms ease, border-color 400ms ease;
+}
+
+.physics-window-card:hover,
+.physics-window-card:focus-visible {
+  min-height: 17rem;
+  border-bottom-color: var(--color-accent-400);
+  box-shadow: -1.5rem 1.75rem 2rem color-mix(in srgb, var(--text) 19%, transparent);
+  transform: skewX(0deg) translateY(-2px);
+}
+
+.physics-window-card:focus-visible {
+  outline: 3px solid var(--color-accent-400);
+  outline-offset: 4px;
+}
+
+.physics-window-card__lights {
+  display: flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: 0.35rem;
+  padding-inline: 0.25rem;
+}
+
+.physics-window-card__light {
+  width: 0.62rem;
+  height: 0.62rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  box-shadow: -3px 3px 5px color-mix(in srgb, var(--text) 22%, transparent);
+}
+
+.physics-window-card__light--red { background-color: #ff605c; }
+.physics-window-card__light--yellow { background-color: #ffbd44; }
+.physics-window-card__light--green { background-color: #00ca4e; }
+
+.physics-window-card__title {
+  margin: 0.25rem 0 0.5rem;
+  color: var(--color-brand-600);
+  font-size: 1.05rem;
+  font-weight: 900;
+  line-height: 1.45;
+  text-align: center;
+  text-shadow: -5px 3px 8px color-mix(in srgb, var(--text) 18%, transparent);
+}
+
+.dark .physics-window-card__title { color: var(--color-accent-300); }
+
+.physics-window-card__description {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.8;
+  opacity: 0;
+  transform: translateY(0.35rem);
+  transition: opacity 240ms ease 80ms, transform 240ms ease 80ms;
+}
+
+.physics-window-card:hover .physics-window-card__description,
+.physics-window-card:focus-visible .physics-window-card__description {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.physics-window-card__action {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 0.7rem;
+  color: var(--color-brand-600);
+  font-size: 0.82rem;
+  font-weight: 800;
+  opacity: 0;
+  transition: opacity 240ms ease 120ms;
+}
+
+.dark .physics-window-card__action { color: var(--color-accent-300); }
+.physics-window-card:hover .physics-window-card__action,
+.physics-window-card:focus-visible .physics-window-card__action { opacity: 1; }
+
+@media (hover: none) {
+  .physics-window-card { min-height: 15rem; transform: none; }
+  .physics-window-card__description,
+  .physics-window-card__action { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .physics-window-card,
+  .physics-window-card__description,
+  .physics-window-card__action { transition: none; }
+}
