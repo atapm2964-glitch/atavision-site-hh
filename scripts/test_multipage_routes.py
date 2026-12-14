@@ -187,6 +187,23 @@ class MultiPageArchitectureTests(unittest.TestCase):
         self.assertIn("Positions are normalized for display", lab)
         self.assertIn("reference water density of 1 g/cm³", lab)
 
+    def test_about_page_explains_current_capabilities_scope_and_heritage(self):
+        pages = (SOURCE / "src/pages/Pages.tsx").read_text(encoding="utf-8")
+        self.assertIn("function AboutPage()", pages)
+        about = pages.split("function AboutPage() {", 1)[1].split("function ContactPage() {", 1)[0]
+        for phrase in (
+            "Twenty-six chapter entries",
+            "Ten physics expressions",
+            "four-question quiz",
+            "React, TypeScript, and Vite",
+            "does not contain the newer web routes",
+            "contemporary visual language",
+            "<HeritageExperience />",
+        ):
+            self.assertIn(phrase, about)
+        for destination in ('pathFor("physics")', 'pathFor("laboratory")', 'pathFor("formulas")', 'pathFor("exams")', 'pathFor("resources")'):
+            self.assertIn(destination, about)
+
     def test_contact_is_honest_and_offline_archive_contract_stays_separate(self):
         pages = (SOURCE / "src/pages/Pages.tsx").read_text(encoding="utf-8")
         self.assertIn("No public contact channel is listed", pages)
