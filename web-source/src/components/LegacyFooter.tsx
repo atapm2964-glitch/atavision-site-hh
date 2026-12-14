@@ -1,10 +1,10 @@
 import { AnimatePresence, m as mComponent } from "motion/react";
-import { ChevronUp, Info, Plus } from "lucide-react";
+import { ChevronUp, Mail, Plus } from "lucide-react";
 import { HeritageColonnade, HeritageMark, HeritageRule, PasargadaeGlyph } from "./Heritage";
 import { useEffect, useState } from "react";
 import { Container, Reveal, SectionHeading } from "./ui";
 import { Logo } from "./LegacyHeader";
-import { faqs, SITE_URL, VERSION } from "../data";
+import { CONTACT_EMAIL, faqs, SITE_URL, VERSION } from "../data";
 import { cn } from "../utils/cn";
 import { isEnglish, tr } from "../utils/i18n";
 
@@ -50,18 +50,22 @@ export function Contact() {
   return (
     <Container id="contact">
       <SectionHeading
-        eyebrow={tr("اطلاعات تماس", "CONTACT")}
-        title={tr("راه ارتباط عمومی ثبت نشده است", "No public contact channel is listed")}
+        eyebrow={tr("ایمیل عمومی", "PUBLIC EMAIL")}
+        title={tr("با عطاویژن در ارتباط باش", "Get in touch with AtaVision")}
         desc={tr(
-          "در فایل‌های این نسخه نشانی ایمیل، شمارهٔ تلفن یا مقصد تأییدشده‌ای برای دریافت پیام وجود ندارد؛ بنابراین فرم تماس ساختگی نمایش داده نمی‌شود.",
-          "This release does not list a public email, phone number, or verified message destination, so it does not show a contact form that cannot deliver messages."
+          "برای پرسش دربارهٔ پروژه، پیشنهاد یا گزارش خطا می‌توانی به نشانی عمومی زیر پیام بدهی. پیوند، برنامهٔ ایمیل دستگاهت را باز می‌کند.",
+          "For project questions, suggestions, or error reports, use the public email address below. The link opens your email app."
         )}
       />
-      <div className="card mx-auto flex max-w-3xl items-start gap-4 rounded-2xl p-5 md:p-7" role="note">
-        <Info aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-brand-600 dark:text-accent-300" />
-        <p className="muted text-sm leading-7">
-          {tr("اگر مسیر ارتباطی رسمی و قابل‌تأییدی به پروژه افزوده شود، این بخش می‌تواند به‌روزرسانی شود.", "This section can be updated when an official, verifiable contact channel is added to the project.")}
-        </p>
+      <div className="card mx-auto grid max-w-3xl gap-4 rounded-2xl p-5 md:grid-cols-[auto_1fr] md:items-start md:p-7">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl border hairline bg-brand-500/10 text-brand-600 dark:text-accent-300"><Mail aria-hidden="true" className="h-5 w-5" /></div>
+        <div>
+          <p className="muted text-sm leading-7">{tr("نشانی تماس", "Contact address")}</p>
+          <a className="mt-1 inline-block break-all font-mono text-base font-bold text-brand-700 underline decoration-brand-500/40 underline-offset-4 hover:decoration-brand-500 dark:text-accent-300" href={`mailto:${CONTACT_EMAIL}`} dir="ltr">{CONTACT_EMAIL}</a>
+          <p className="muted mt-4 text-sm leading-7">
+            {tr("این نسخه فرم ارسال یا ذخیره‌سازی پیام ندارد؛ پیام از طریق ارائه‌دهندهٔ ایمیل خودت فرستاده می‌شود. زمان پاسخ‌گویی مشخصی وعده داده نمی‌شود.", "This edition does not provide a message form or store messages. Email is sent through your own provider; no response time is promised.")}
+          </p>
+        </div>
       </div>
     </Container>
   );

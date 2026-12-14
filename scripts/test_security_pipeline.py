@@ -650,8 +650,10 @@ event.key !== "theme"'''
         header = (ROOT / "web-source/src/components/LegacyHeader.tsx").read_text(encoding="utf-8")
         self.assertIn("<Contact />", app)
         self.assertIn('id="contact"', contact)
-        self.assertIn("No public contact channel is listed", contact)
-        self.assertNotIn("mailto:", contact)
+        self.assertIn("CONTACT_EMAIL", contact)
+        self.assertIn("mailto:${CONTACT_EMAIL}", contact)
+        self.assertIn("atapm2964@gmail.com", (ROOT / "web-source/src/data.ts").read_text(encoding="utf-8"))
+        self.assertNotIn("No public contact channel is listed", contact)
         self.assertNotIn("<form", contact)
         self.assertIn('href: "#contact"', header)
 

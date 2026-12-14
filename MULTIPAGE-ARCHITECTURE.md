@@ -22,7 +22,7 @@ All pages share the same React application, theme persistence, language-by-route
 | `/formulas/` | Existing ten expressions, searchable/filterable/bookmarkable, now typeset locally with KaTeX + MathML and accompanied by symbol definitions, SI units, and brief scope notes. |
 | `/resources/` | Existing official offline ZIP, textbook codes, textbook-portal link, and the existing platform resource cards with their release limitations disclosed. |
 | `/about/` | Factual project/technology/mission summary and the existing sourced heritage experience; no invented partners, awards, or statistics. |
-| `/contact/` | States that no public contact method is present in the project; no fake form or invented address. |
+| `/contact/` | Publishes the user-provided public email link; messages open in the visitor's mail app, and the site does not provide a form or store messages. |
 
 Every page is also generated at its `/en/…` counterpart. Unknown paths render the app's not-found view through the static `404.html` document, show the theme-colored animated television error card, and are marked `noindex`. The same illustration appears in the React error boundary as a 500-style app error; it does not mask browser-level or network failures that occur before the app can render.
 
@@ -30,7 +30,7 @@ Every page is also generated at its `/en/…` counterpart. Unknown paths render 
 
 The grade maps mirror the chapter names and topic lists already bundled in the official 88.0.0.13 offline edition. They are labeled as that edition's map, not a guarantee about a later textbook printing; the page directs students to the official textbook portal to verify the current edition. The online grade pages are curriculum maps, not newly fabricated lesson pages. The official offline package remains the existing place for its chapter-level offline content and quizzes.
 
-The laboratory page reuses the existing web simulation engine rather than substituting static art. The online quiz is only the existing general quiz. Grade-specific assessment, online account sync, and per-grade progress are not claimed. The contact page will need a real, verified destination before a contact form can be implemented.
+The laboratory page reuses the existing web simulation engine rather than substituting static art. The online quiz is only the existing general quiz. Grade-specific assessment, online account sync, and per-grade progress are not claimed. The contact page links to the public email address supplied by the project owner; it intentionally has no form or message-storage backend.
 
 ## Offline and network behavior
 
