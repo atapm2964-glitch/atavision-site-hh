@@ -91,14 +91,18 @@ class SecurityPipelineTests(unittest.TestCase):
     def test_only_reviewed_drive_file_links_are_allowed(self):
         ids = (
             "1fejz3PRP8r2ERaA7ARCoy5jZtmhJpLHl",
-            "1VbUhtgcnAlP140LE-K_XW9uBvAciEKdo",
             "1C_GSPHH7cnHCTP4lSftDaY-RjxhZZ8Kl",
             "1x2z_dZ17h6G3-vQT36Ph-XB5tWe0mLmA",
         )
-        links = " ".join(f"https://drive.google.com/file/d/{file_id}/view?usp=drivesdk" for file_id in ids)
+        myket = "https://myket.ir/app/ir.atavision.physics"
+        links = " ".join(f"https://drive.google.com/file/d/{file_id}/view?usp=drivesdk" for file_id in ids) + " " + myket
         validate_drive_platform_links(links, links)
-        with self.assertRaisesRegex(ValueError, "four reviewed Google Drive file links"):
+        with self.assertRaisesRegex(ValueError, "three current Google Drive file links"):
             validate_drive_platform_links(links.replace(ids[0], "unreviewed-id"), links)
+        with self.assertRaisesRegex(ValueError, "Myket listing"):
+            validate_drive_platform_links(links.replace(myket, "https://example.invalid/android"), links)
+        with self.assertRaisesRegex(ValueError, "retired Drive APK"):
+            validate_drive_platform_links(links + " https://drive.google.com/file/d/1VbUhtgcnAlP140LE-K_XW9uBvAciEKdo/view?usp=drivesdk", links)
         with self.assertRaisesRegex(ValueError, "unreviewed Google Drive folder"):
             validate_drive_platform_links(links + " https://drive.google.com/drive/folders/unreviewed", links)
 
@@ -233,7 +237,7 @@ window.localStorage.setItem("theme", nextDark ? "dark" : "light")'''
     def test_english_and_persian_pages_share_the_same_app_bundle(self):
         persian = self.audit('<script>window.app = true;</script>')
         english = self.audit('<script>window.app = true;</script>')
-        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Offline package Download official ZIP Open HTML package 88.0.0.3 in Google Drive Open APK in Google Drive Open PWA package in Google Drive Open EXE in Google Drive not a fully verified release not an IPA was not run/tested on Windows Skip to main content Search chapters No matching chapters Chapter review progress Review status In progress Reviewed saved in this browser Verify a downloaded ZIP on this device the file is never uploaded or sent Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law"
+        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Offline package Download official ZIP Open HTML package 88.0.0.3 in Google Drive Install from Myket Open PWA package in Google Drive Open EXE in Google Drive only fully verified release not an IPA was not run/tested on Windows Skip to main content Search chapters No matching chapters Chapter review progress Review status In progress Reviewed saved in this browser Verify a downloaded ZIP on this device the file is never uploaded or sent Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law"
         validate_bilingual_app(persian, english, markers)
 
     def test_english_page_rejects_different_or_incomplete_app(self):
