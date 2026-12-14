@@ -66,6 +66,7 @@ function HomePage() {
       </section>
       <section className="multipage-home-block grid gap-5 lg:grid-cols-[1fr_auto] lg:items-center"><div><p className="multipage-eyebrow"><Landmark aria-hidden="true"/>{tr("علم امروز · ریشه‌های ایرانی", "MODERN SCIENCE · PERSIAN HERITAGE")}</p><h2 className="mt-3 text-2xl font-black">{tr("هویت زیتونی، میراث با ارجاع روشن", "Olive Cream, with clearly attributed heritage references")}</h2><p className="muted mt-3 max-w-3xl leading-8">{tr("جزئیات هخامنشی و هندسهٔ ایرانی الهام‌بخش زبان بصری‌اند؛ طرح‌های معاصر به‌عنوان بازسازی تاریخی معرفی نمی‌شوند.", "Achaemenid and Persian geometric references inform the visual language; contemporary motifs are not presented as historical reconstructions.")}</p></div><PageLink href={pathFor("about")} secondary>{tr("دربارهٔ پروژه", "About the project")}</PageLink></section>
     </PageLayout>
+    <DownloadSection />
   </>;
 }
 
@@ -340,9 +341,9 @@ function ContactPage() {
       </div>
     </section>
 
-    <section className="multipage-home-block grid gap-5 lg:grid-cols-2">
-      <div className="multipage-feature-panel">
-        <h2>{tr("چه چیزهایی می‌توانی مطرح کنی؟", "What can you write about?")}</h2>
+      <section className="multipage-home-block grid gap-5 lg:grid-cols-2">
+        <div className="multipage-feature-panel">
+          <h2>{tr("چه چیزهایی می‌توانی مطرح کنی؟", "What can you write about?")}</h2>
         <ul className="multipage-topic-list">
           <li>{tr("گزارش اشکال یا اشتباه محتوایی", "A bug report or content correction")}</li>
           <li>{tr("پیشنهاد برای بهبود تجربهٔ یادگیری", "A suggestion for improving the learning experience")}</li>
