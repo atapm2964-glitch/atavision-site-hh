@@ -235,7 +235,7 @@ export default function Hero() {
     [pathFor("formulas"), tr("فرمول‌ها", "Formulas")],
     [gradePath(12), tr("فصل‌های دوازدهم", "Grade 12 chapters")],
     [pathFor("resources"), tr("کد کتاب‌ها", "Textbook codes")],
-    [pathFor("resources"), tr("دریافت آفلاین", "Offline download")],
+    ["#download", tr("دریافت آفلاین", "Offline download")],
     [pathFor("about"), tr("ریشه‌های بصری", "Visual heritage")],
     [pathFor("about"), tr("دربارهٔ پروژه", "About the project")],
   ];
@@ -273,7 +273,7 @@ export default function Hero() {
                 )}
               </p>
               <div className="philosophy-actions">
-                <a href={pathFor("resources")} className="philosophy-primary-action">
+                <a href="#download" className="philosophy-primary-action">
                   {tr("مشاهدهٔ دریافت‌های نسخهٔ ", "View downloads for ")}{faDigits(VERSION)}
                   <ArrowLeft aria-hidden="true" className={isEnglish() ? "rotate-180" : ""} />
                 </a>
