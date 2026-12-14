@@ -796,6 +796,12 @@ window.localStorage.setItem("theme", nextDark ? "dark" : "light")'''
         self.assertIn("min-height: 2.75rem", css)
         self.assertIn('input[type="range"] {\n    height: 2.75rem;', css)
 
+    def test_brand_font_prefers_b_nazanin_and_keeps_a_local_fallback(self):
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        font_stack = css.split("--font-sans:", 1)[1].split(";", 1)[0]
+        self.assertTrue(font_stack.lstrip().startswith('"B Nazanin", "BNazanin"'))
+        self.assertIn('"Vazirmatn Variable"', font_stack)
+
     def test_only_arabic_and_basic_latin_font_subsets_are_bundled(self):
         fonts = (ROOT / "web-source/src/fonts.css").read_text(encoding="utf-8")
         self.assertIn("vazirmatn-arabic-wght-normal.woff2", fonts)
