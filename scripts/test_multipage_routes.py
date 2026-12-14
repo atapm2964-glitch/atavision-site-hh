@@ -58,6 +58,13 @@ class MultiPageArchitectureTests(unittest.TestCase):
         self.assertTrue((ROOT / "platform-dist/CNAME").is_file())
         self.assertEqual((ROOT / "platform-dist/CNAME").read_text(encoding="utf-8").strip(), "atavision.ir")
         self.assertTrue((ROOT / "platform-dist/.nojekyll").is_file())
+        for file in (
+            "AtaVision-88.0.0.13-Offline-Release.zip",
+            "apple-touch-icon.png",
+            "og-image.png",
+            "og-image-en.png",
+        ):
+            self.assertEqual((OUTPUT / file).read_bytes(), (ROOT / file).read_bytes(), file)
 
         if not OUTPUT.exists():
             self.skipTest("Run npm run build:platform before route-output checks")
@@ -73,6 +80,17 @@ class MultiPageArchitectureTests(unittest.TestCase):
         self.assertIn('<title>صفحه پیدا نشد | عطاویژن</title>', not_found)
         self.assertIn('name="robots" content="noindex,follow"', not_found)
         self.assertNotRegex(not_found, r'<link[^>]+rel="(?:canonical|alternate)"')
+
+    def test_primary_navigation_supports_desktop_mobile_and_language_context(self):
+        header = (SOURCE / "src/components/Header.tsx").read_text(encoding="utf-8")
+        self.assertIn('aria-label={tr("ناوبری اصلی", "Main navigation")}', header)
+        self.assertIn('aria-label={tr("ناوبری همراه", "Mobile navigation")}', header)
+        self.assertIn('aria-controls="mobile-navigation"', header)
+        self.assertIn('aria-expanded={open}', header)
+        self.assertIn('aria-current={current === item.key ? "page" : undefined}', header)
+        self.assertIn('className="site-desktop-nav"', header)
+        self.assertIn('className={cn("mobile-navigation lg:hidden", open && "is-open")}', header)
+        self.assertIn('const languageHref = pathFor(current ?? "home", !english);', header)
 
     def test_curriculum_map_uses_existing_edition_outline_and_supported_lab_ids(self):
         source = (SOURCE / "src/curriculum.ts").read_text(encoding="utf-8")
