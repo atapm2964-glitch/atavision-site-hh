@@ -54,6 +54,14 @@ class MultiPageArchitectureTests(unittest.TestCase):
         self.assertTrue((OUTPUT / "laboratory/index.html").is_file())
         self.assertTrue((OUTPUT / "en/physics/grade-12/index.html").is_file())
 
+    def test_homepage_contains_restored_download_section(self):
+        pages = (SOURCE / "src/pages/Pages.tsx").read_text(encoding="utf-8")
+        home = pages.split("function HomePage() {", 1)[1].split("const formulaLabels", 1)[0]
+        download = (SOURCE / "src/components/Download.tsx").read_text(encoding="utf-8")
+        self.assertIn("<DownloadSection />", home)
+        self.assertIn('<section id="download"', download)
+        self.assertIn("ArchiveVerifier", download)
+
     def test_local_bundles_and_seo_files_exist(self):
         self.assertTrue((ROOT / "platform-dist/CNAME").is_file())
         self.assertEqual((ROOT / "platform-dist/CNAME").read_text(encoding="utf-8").strip(), "atavision.ir")
