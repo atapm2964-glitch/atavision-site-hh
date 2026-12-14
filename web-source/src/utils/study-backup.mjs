@@ -45,7 +45,8 @@ function normalizeFocusCount(value, fallbackDate) {
 }
 
 function normalizeTheme(value) {
-  return value === "light" || value === "dark" || value === "system" ? value : "system";
+  // Older backups may contain "system"; migrate that removed mode to the light default.
+  return value === "dark" ? "dark" : "light";
 }
 
 export function createStudyBackup({ dailyLog, focusCount, chapterProgress, savedFormulas, theme, readingSize }, validChapterIds, now = new Date()) {

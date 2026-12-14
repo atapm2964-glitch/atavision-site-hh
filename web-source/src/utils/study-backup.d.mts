@@ -10,7 +10,7 @@ export type StudyBackup = {
   focusCount: FocusCountRecord;
   chapterProgress: ChapterProgressMap;
   savedFormulas?: string[];
-  theme?: "system" | "light" | "dark";
+  theme?: "light" | "dark";
   readingSize?: "normal" | "large" | "larger";
 };
 

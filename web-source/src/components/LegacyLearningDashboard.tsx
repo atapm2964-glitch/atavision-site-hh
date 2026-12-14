@@ -192,7 +192,7 @@ export default function LearningDashboard() {
       const focusCount = JSON.parse(window.localStorage.getItem(FOCUS_COUNT_STORAGE_KEY) ?? "null");
       const savedFormulas = parseSavedFormulas(window.localStorage.getItem(SAVED_FORMULAS_STORAGE_KEY));
       const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
-      const theme = savedTheme === "dark" || savedTheme === "light" || savedTheme === "system" ? savedTheme : "system";
+      const theme = savedTheme === "dark" ? "dark" : "light";
       const readingSize = parseReadingSize(window.localStorage.getItem(READING_SIZE_STORAGE_KEY));
       const content = createStudyBackup({ dailyLog: log, focusCount, chapterProgress, savedFormulas, theme, readingSize }, chapterIds);
       const url = URL.createObjectURL(new Blob([content], { type: "application/json" }));

@@ -34,11 +34,9 @@ export function Logo({ className }: { className?: string }) {
   );
 }
 
-export default function Header({ themeMode, dark, onToggleAppearance, onUseSystem }: {
-  themeMode: "system" | "light" | "dark";
+export default function Header({ dark, onToggleAppearance }: {
   dark: boolean;
   onToggleAppearance: () => void;
-  onUseSystem: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -223,7 +221,7 @@ export default function Header({ themeMode, dark, onToggleAppearance, onUseSyste
                   <p className="muted mt-3 text-xs leading-5">{tr("این تنظیم روی متن تمام بخش‌های سایت اثر می‌گذارد.", "This changes text size across the whole site.")}</p>
                 </div>
             </div>
-            <ThemeSwitch themeMode={themeMode} dark={dark} onToggleAppearance={onToggleAppearance} onUseSystem={onUseSystem} />
+            <ThemeSwitch dark={dark} onToggleAppearance={onToggleAppearance} />
             <a href="#download" className="legacy-header-download btn-primary hidden rounded-xl px-5 py-2.5 text-sm font-bold lg:inline-flex">
               {tr("دریافت برنامه", "Get the app")}
             </a>

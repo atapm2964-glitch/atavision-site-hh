@@ -8,15 +8,9 @@
       try {
         savedTheme = localStorage.getItem("theme");
       } catch {
-        // Follow the system preference if browser storage is unavailable.
+        // Use the light theme when browser storage is unavailable.
       }
-      let prefersDark = false;
-      try {
-        prefersDark = typeof window.matchMedia === "function" && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      } catch {
-        // Use the light theme when the media-query API is unavailable.
-      }
-      const darkTheme = savedTheme === "dark" || (savedTheme !== "light" && prefersDark);
+      const darkTheme = savedTheme === "dark";
       document.documentElement.classList.toggle("dark", darkTheme);
       document.querySelector('meta[name="theme-color"]')?.setAttribute("content", darkTheme ? "#090D09" : "#F3EBDD");
       let readingSize = "normal";

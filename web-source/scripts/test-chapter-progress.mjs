@@ -154,6 +154,27 @@ test("version 2 backups restore theme and saved formulas without changing versio
   assert.equal(values.get(READING_SIZE_STORAGE_KEY), "larger");
 });
 
+test("legacy system-theme backup preferences migrate to the explicit light default", () => {
+  const older = JSON.parse(createStudyBackup({
+    dailyLog: [],
+    focusCount: { date: "2025-02-04", count: 0 },
+    chapterProgress: {},
+    savedFormulas: [],
+    theme: "light",
+  }, ids));
+  older.theme = "system";
+  const backup = parseStudyBackup(JSON.stringify(older), ids);
+  assert.equal(backup.theme, "light");
+  const values = new Map();
+  const storage = {
+    getItem: (key) => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value),
+    removeItem: (key) => values.delete(key),
+  };
+  applyStudyBackup(storage, backup, ids);
+  assert.equal(values.get(THEME_STORAGE_KEY), "light");
+});
+
 test("study backup rejects invalid JSON, unsupported formats, and oversized payloads", () => {
   assert.throws(() => parseStudyBackup("{bad", ids), /valid JSON/);
   assert.throws(() => parseStudyBackup(JSON.stringify({ format: "other", version: 1 }), ids), /not supported/);

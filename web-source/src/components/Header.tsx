@@ -34,11 +34,9 @@ function DesktopDropdown({ label, children, active = false }: { label: string; c
   </details>;
 }
 
-export default function Header({ themeMode, dark, onToggleAppearance, onUseSystem }: {
-  themeMode: "system" | "light" | "dark";
+export default function Header({ dark, onToggleAppearance }: {
   dark: boolean;
   onToggleAppearance: () => void;
-  onUseSystem: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -82,7 +80,7 @@ export default function Header({ themeMode, dark, onToggleAppearance, onUseSyste
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button type="button" onClick={() => setSearchOpen(true)} aria-label={tr("جست‌وجو در سایت", "Search this site")} title={tr("جست‌وجو · Ctrl+K", "Search · Ctrl+K")} className="card hidden h-10 w-10 items-center justify-center rounded-xl transition hover:text-brand-600 lg:inline-flex dark:hover:text-accent-300"><Search aria-hidden="true" className="h-[18px] w-[18px]" /></button>
           <a href={languageHref} lang={english ? "fa" : "en"} dir="ltr" className="muted rounded-lg px-1.5 py-2 text-[11px] font-bold hover:text-brand-500 sm:px-2 sm:text-xs">{english ? "فارسی" : "English"}</a>
-          <ThemeSwitch themeMode={themeMode} dark={dark} onToggleAppearance={onToggleAppearance} onUseSystem={onUseSystem} />
+          <ThemeSwitch dark={dark} onToggleAppearance={onToggleAppearance} />
           <button id="mobile-menu-toggle" type="button" onClick={() => setOpen((value) => !value)} aria-label={open ? tr("بستن منو", "Close menu") : tr("بازکردن منو", "Open menu")} aria-controls="mobile-navigation" aria-expanded={open} className="card flex h-10 w-10 shrink-0 items-center justify-center rounded-xl lg:hidden">{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
         </div>
       </div>
