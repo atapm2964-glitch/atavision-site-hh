@@ -192,3 +192,74 @@
   .site-nav-dropdown > summary svg, .mobile-nav-group > summary svg, .mobile-navigation, .multipage-card { transition: none; }
   .multipage-card:hover { transform: none; }
 }
+
+/* Glass volumes: layered reflections and separated content planes across page cards. */
+.multipage-card,
+.multipage-chapter-card,
+.multipage-feature-panel,
+.multipage-lab-topic,
+.multipage-contact-card,
+.resource-callout {
+  transform-style: preserve-3d;
+  border-color: color-mix(in srgb, var(--glass-edge) 72%, var(--border));
+  background-image:
+    radial-gradient(ellipse at 12% 0%, color-mix(in srgb, var(--glass-shine) 64%, transparent), transparent 58%),
+    linear-gradient(145deg, color-mix(in srgb, var(--glass-shine) 62%, transparent), transparent 64%);
+  box-shadow:
+    var(--glass-shadow),
+    inset 0 1px 0 color-mix(in srgb, var(--glass-shine) 88%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--glass-edge) 55%, transparent);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.22);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.22);
+  transition: transform 460ms var(--ease-ui), box-shadow 460ms var(--ease-ui), border-color 320ms var(--ease-ui), background-color 320ms ease;
+}
+.multipage-intro {
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  backdrop-filter: blur(24px) saturate(1.3);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 color-mix(in srgb, var(--glass-shine) 90%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--glass-edge) 60%, transparent), 0 28px 70px -45px color-mix(in srgb, var(--color-brand-700) 28%, transparent);
+}
+.multipage-card > *,
+.multipage-feature-panel > * { position: relative; transition: translate 460ms var(--ease-ui); }
+@media (hover: hover) and (pointer: fine) {
+  .multipage-card:hover,
+  .multipage-chapter-card:hover,
+  .multipage-feature-panel:hover,
+  .multipage-lab-topic:hover,
+  .multipage-contact-card:hover,
+  .resource-callout:hover {
+    z-index: 2;
+    border-color: color-mix(in srgb, var(--color-accent-400) 55%, var(--glass-edge));
+    box-shadow: 0 30px 72px -38px color-mix(in srgb, var(--shadow-color) 78%, var(--color-brand-500)), inset 0 1px 0 var(--glass-shine), inset 0 -1px 0 var(--glass-edge), 0 0 32px color-mix(in srgb, var(--color-accent-400) 18%, transparent);
+    transform: perspective(1050px) rotateX(1.8deg) rotateY(-2deg) translate3d(0, -6px, 9px);
+  }
+  .multipage-card:hover > :nth-child(odd),
+  .multipage-feature-panel:hover > :nth-child(odd) { translate: 0 0 9px; }
+  .multipage-card:hover > :nth-child(even),
+  .multipage-feature-panel:hover > :nth-child(even) { translate: 0 0 16px; }
+}
+.multipage-card:focus-visible,
+.multipage-chapter-card:focus-visible,
+.multipage-feature-panel:focus-visible,
+.multipage-lab-topic:focus-within,
+.multipage-contact-card:focus-within,
+.resource-callout:focus-within {
+  outline: 2px solid color-mix(in srgb, var(--focus) 80%, transparent);
+  outline-offset: 3px;
+  transform: perspective(1050px) rotateX(.7deg) rotateY(-.7deg) translate3d(0, -2px, 4px);
+}
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .multipage-card > *, .multipage-feature-panel > * { transition: none; translate: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .multipage-card, .multipage-chapter-card, .multipage-feature-panel,
+  .multipage-lab-topic, .multipage-contact-card, .resource-callout,
+  .multipage-intro { transition: none !important; }
+  .multipage-card:hover, .multipage-chapter-card:hover,
+  .multipage-feature-panel:hover, .multipage-lab-topic:hover,
+  .multipage-contact-card:hover, .resource-callout:hover,
+  .multipage-card:focus-visible, .multipage-chapter-card:focus-visible,
+  .multipage-feature-panel:focus-visible, .multipage-lab-topic:focus-within,
+  .multipage-contact-card:focus-within, .resource-callout:focus-within {
+    transform: none !important;
+  }
+}
