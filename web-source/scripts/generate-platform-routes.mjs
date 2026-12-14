@@ -73,6 +73,14 @@ await writeFile(path.join(output, "404.html"), notFoundDocument);
 await writeFile(path.join(output, "robots.txt"), "User-agent: *\nAllow: /\nSitemap: https://atavision.ir/sitemap.xml\n");
 await copyFile(path.join(project, "../CNAME"), path.join(output, "CNAME"));
 await writeFile(path.join(output, ".nojekyll"), "");
+for (const file of [
+  "AtaVision-88.0.0.13-Offline-Release.zip",
+  "apple-touch-icon.png",
+  "og-image.png",
+  "og-image-en.png",
+]) {
+  await copyFile(path.join(project, "..", file), path.join(output, file));
+}
 
 const urlset = sitemapEntries.map(({ route, language, url }) => {
   const faUrl = `${site}${localizedPath(route, "fa")}`;

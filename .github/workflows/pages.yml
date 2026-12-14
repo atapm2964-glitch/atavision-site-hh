@@ -1,4 +1,4 @@
-name: Build and validate AtaVision single-page release
+name: Build and deploy AtaVision multi-page site
 
 on:
   pull_request:
@@ -6,13 +6,19 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      deploy_to_pages:
+        description: Deploy this branch to the live GitHub Pages site
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: read
 
 jobs:
   validate:
-    name: Build and validate published HTML and platform routes
+    name: Build and validate site and localized routes
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -28,7 +34,7 @@ jobs:
         run: |
           npm ci --ignore-scripts
           npm audit --audit-level=low
-      - name: Type-check and build single-page and route targets
+      - name: Type-check and build compatibility and multi-page targets
         working-directory: web-source
         run: |
           npx tsc --noEmit
@@ -39,11 +45,11 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - name: Finalize the committed Persian and English single-page files
+      - name: Finalize the committed Persian and English compatibility files
         run: |
           python3 scripts/finalize_site.py
           git diff --exit-code -- index.html en/index.html site-release.json professor-vision-3d.webp
-      - name: Verify published files, route output, security pipeline and inline JavaScript
+      - name: Verify compatibility files, route output, security pipeline and inline JavaScript
         run: |
           before="$(sha256sum AtaVision-88.0.0.13-Offline-Release.zip index.html en/index.html site-release.json | sha256sum | cut -d ' ' -f 1)"
           python3 -B -m unittest discover -s scripts -p 'test_*.py'
@@ -51,3 +57,25 @@ jobs:
           python3 scripts/check_inline_js.py
           after="$(sha256sum AtaVision-88.0.0.13-Offline-Release.zip index.html en/index.html site-release.json | sha256sum | cut -d ' ' -f 1)"
           test "$before" = "$after"
+      - name: Package multi-page site for GitHub Pages
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: platform-dist
+
+  deploy:
+    name: Deploy multi-page site to GitHub Pages
+    needs: validate
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy_to_pages)
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - name: Deploy site artifact
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
