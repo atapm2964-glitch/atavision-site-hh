@@ -136,6 +136,10 @@ class MultiPageArchitectureTests(unittest.TestCase):
         self.assertIn("var(--bg)", source_css)
         self.assertIn("var(--color-brand-500)", source_css)
         self.assertIn("prefers-reduced-motion: reduce", source_css)
+        for entry in (SOURCE / "src/main.tsx", SOURCE / "src/legacy-main.tsx"):
+            bootstrap = entry.read_text(encoding="utf-8")
+            self.assertIn("window.setTimeout", bootstrap)
+            self.assertIn("}, 1000);", bootstrap)
         for path in (OUTPUT / "index.html", OUTPUT / "en/index.html", OUTPUT / "404.html"):
             document = path.read_text(encoding="utf-8")
             self.assertIn('class="typewriter-loader"', document)

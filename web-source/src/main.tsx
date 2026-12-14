@@ -15,10 +15,13 @@ const constrainedDevice = (navigator.hardwareConcurrency > 0 && navigator.hardwa
 if (constrainedDevice) document.documentElement.classList.add("performance-lite");
 import ErrorBoundary from "./components/ErrorBoundary";
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <ErrorBoundary>
-      <App />
-    </ErrorBoundary>
-  </StrictMode>
-);
+const appRoot = createRoot(document.getElementById("root")!);
+window.setTimeout(() => {
+  appRoot.render(
+    <StrictMode>
+      <ErrorBoundary>
+        <App />
+      </ErrorBoundary>
+    </StrictMode>
+  );
+}, 1000);
