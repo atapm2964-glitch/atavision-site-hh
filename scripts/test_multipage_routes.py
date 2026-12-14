@@ -62,6 +62,13 @@ class MultiPageArchitectureTests(unittest.TestCase):
         self.assertIn('<section id="download"', download)
         self.assertIn("ArchiveVerifier", download)
 
+    def test_homepage_hero_download_ctas_scroll_to_download_section(self):
+        hero = (SOURCE / "src/components/Hero.tsx").read_text(encoding="utf-8")
+        styles = (SOURCE / "src/multipage.css").read_text(encoding="utf-8")
+        self.assertIn('<a href="#download" className="philosophy-primary-action">', hero)
+        self.assertIn('["#download", tr("دریافت آفلاین", "Offline download")]', hero)
+        self.assertIn("#download { scroll-margin-top: 6rem; }", styles)
+
     def test_local_bundles_and_seo_files_exist(self):
         self.assertTrue((ROOT / "platform-dist/CNAME").is_file())
         self.assertEqual((ROOT / "platform-dist/CNAME").read_text(encoding="utf-8").strip(), "atavision.ir")

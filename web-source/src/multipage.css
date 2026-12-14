@@ -264,6 +264,9 @@
   }
 }
 
+/* Keep homepage download calls-to-action clear of the fixed glass navigation. */
+#download { scroll-margin-top: 6rem; }
+
 /* Messaging contact tiles: tactile glass with clear, accessible actions. */
 .contact-channel-grid {
   display: grid;
