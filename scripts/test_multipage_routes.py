@@ -216,12 +216,17 @@ class MultiPageArchitectureTests(unittest.TestCase):
         for destination in ('pathFor("physics")', 'pathFor("laboratory")', 'pathFor("formulas")', 'pathFor("exams")', 'pathFor("resources")'):
             self.assertIn(destination, about)
 
-    def test_contact_is_public_email_only_and_offline_archive_contract_stays_separate(self):
+    def test_contact_lists_public_email_and_messaging_channels_separately_from_offline_archive(self):
         pages = (SOURCE / "src/pages/Pages.tsx").read_text(encoding="utf-8")
         legacy_footer = (SOURCE / "src/components/LegacyFooter.tsx").read_text(encoding="utf-8")
         contact = pages.split("function ContactPage() {", 1)[1].split("function PhysicsOverviewPage() {", 1)[0]
         self.assertIn("CONTACT_EMAIL", contact)
         self.assertIn("mailto:${CONTACT_EMAIL}", contact)
+        for platform in ("Telegram", "Rubika", "Bale", "Shad", "WhatsApp"):
+            self.assertIn(platform, contact)
+        self.assertIn('const CONTACT_HANDLE = "Atapm1390"', pages)
+        self.assertIn("messaging profiles", contact)
+        self.assertIn("messaging profiles", (SOURCE / "src/site-routes.json").read_text(encoding="utf-8"))
         self.assertIn("atapm2964@gmail.com", (SOURCE / "src/data.ts").read_text(encoding="utf-8"))
         self.assertNotIn("No public contact channel is listed", contact)
         self.assertIn("CONTACT_EMAIL", legacy_footer)

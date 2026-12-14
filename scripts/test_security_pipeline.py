@@ -809,11 +809,26 @@ window.localStorage.setItem("theme", nextDark ? "dark" : "light")'''
         self.assertIn("min-height: 2.75rem", css)
         self.assertIn('input[type="range"] {\n    height: 2.75rem;', css)
 
-    def test_brand_font_prefers_b_nazanin_and_keeps_a_local_fallback(self):
+    def test_brand_font_prefers_bundled_vazirmatn_and_keeps_local_fallbacks(self):
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         font_stack = css.split("--font-sans:", 1)[1].split(";", 1)[0]
-        self.assertTrue(font_stack.lstrip().startswith('"B Nazanin", "BNazanin"'))
-        self.assertIn('"Vazirmatn Variable"', font_stack)
+        self.assertTrue(font_stack.lstrip().startswith('"Vazirmatn Variable"'))
+        self.assertNotIn('"B Nazanin"', font_stack)
+        self.assertNotIn('"BNazanin"', font_stack)
+
+    def test_contact_page_links_messaging_profiles_and_copies_whatsapp_handle_safely(self):
+        pages = (ROOT / "web-source/src/pages/Pages.tsx").read_text(encoding="utf-8")
+        css = (ROOT / "web-source/src/multipage.css").read_text(encoding="utf-8")
+        self.assertIn('const CONTACT_HANDLE = "Atapm1390"', pages)
+        for domain in ("https://t.me/", "https://rubika.ir/", "https://ble.ir/", "https://shad.ir/"):
+            self.assertIn(domain, pages)
+        self.assertIn("await navigator.clipboard.writeText(CONTACT_HANDLE)", pages)
+        self.assertIn("if (!navigator.clipboard?.writeText)", pages)
+        self.assertIn('target="_blank" rel="noopener noreferrer"', pages)
+        self.assertNotIn("https://wa.me/", pages)
+        for class_name in (".contact-channel-grid", ".contact-channel-card", ".contact-copy-status"):
+            self.assertIn(class_name, css)
+        self.assertIn("@media (prefers-reduced-motion: reduce)", css)
 
     def test_only_arabic_and_basic_latin_font_subsets_are_bundled(self):
         fonts = (ROOT / "web-source/src/fonts.css").read_text(encoding="utf-8")

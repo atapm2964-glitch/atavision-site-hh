@@ -263,3 +263,73 @@
     transform: none !important;
   }
 }
+
+/* Messaging contact tiles: tactile glass with clear, accessible actions. */
+.contact-channel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+  gap: 1rem;
+  perspective: 1400px;
+}
+.contact-channel-card {
+  min-height: 15rem;
+  align-items: flex-start;
+  text-align: start;
+  text-decoration: none;
+}
+.contact-channel-icon {
+  display: grid;
+  width: 2.85rem;
+  height: 2.85rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--glass-shine) 70%, var(--glass-edge));
+  border-radius: 1rem;
+  color: var(--color-brand-700);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--glass-shine) 88%, transparent), color-mix(in srgb, var(--glass-surface) 70%, transparent));
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 8px 20px -15px var(--shadow-color);
+  transform: translateZ(12px);
+}
+.dark .contact-channel-icon { color: var(--dark-primary-hover); }
+.contact-channel-icon svg { width: 1.35rem; height: 1.35rem; }
+.contact-channel-card h3 { font-size: 1.08rem; font-weight: 900; }
+.contact-channel-icon, .contact-channel-handle { transition: transform 460ms var(--ease-ui), box-shadow 460ms var(--ease-ui); }
+@media (hover: hover) and (pointer: fine) {
+  .contact-channel-card:hover .contact-channel-icon { transform: translateZ(24px) rotate(-4deg) scale(1.04); }
+  .contact-channel-card:hover .contact-channel-handle { transform: translateZ(18px); box-shadow: 0 8px 20px -14px var(--shadow-color), inset 0 1px 0 color-mix(in srgb, var(--glass-shine) 82%, transparent); }
+}
+.contact-channel-handle {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  padding: .35rem .65rem;
+  overflow-wrap: anywhere;
+  border: 1px solid color-mix(in srgb, var(--glass-edge) 75%, transparent);
+  border-radius: .65rem;
+  color: var(--text);
+  background: color-mix(in srgb, var(--glass-raised) 66%, transparent);
+  font: 800 .82rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass-shine) 70%, transparent);
+}
+.contact-channel-action {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-block-start: auto;
+  padding-block-start: .5rem;
+  color: var(--color-brand-700);
+  font-size: .8rem;
+  font-weight: 850;
+}
+.dark .contact-channel-action { color: var(--dark-primary-hover); }
+.contact-copy-button { min-height: 2.7rem; margin-block-start: auto; cursor: pointer; }
+.contact-copy-status { min-height: 1.35rem; color: var(--muted); font-size: .72rem; line-height: 1.5; }
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .contact-channel-icon { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-channel-card, .contact-copy-button,
+  .contact-channel-icon, .contact-channel-handle { transition: none !important; transform: none !important; }
+}
