@@ -1,5 +1,5 @@
-import { AnimatePresence, m as mComponent } from "motion/react";
-import { Menu, Monitor, Moon, Search, Sun, Type, X } from "lucide-react";
+import { m as mComponent } from "motion/react";
+import { Menu, Search, Type, X } from "lucide-react";
 import { HeritageMark } from "./Heritage";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../utils/cn";
@@ -7,6 +7,7 @@ import { isEnglish, tr } from "../utils/i18n";
 import CommandSearch from "./CommandSearch";
 import { getMediaQueryList, subscribeMediaQuery } from "../utils/media";
 import { parseReadingSize, READING_SIZE_STORAGE_KEY, type ReadingSize } from "../utils/reading-preferences.mjs";
+import ThemeSwitch from "./ThemeSwitch";
 
 const nav = [
   { href: "#lab", label: tr("آزمایشگاه", "Lab") },
@@ -33,12 +34,12 @@ export function Logo({ className }: { className?: string }) {
   );
 }
 
-export default function Header({ themeMode, toggle }: { themeMode: "system" | "light" | "dark"; toggle: () => void }) {
-  const themeAction = themeMode === "system"
-    ? tr("تم فعلی: سیستم. برای تغییر به روشن فعال کن", "Current theme: System. Activate to switch to Light")
-    : themeMode === "light"
-      ? tr("تم فعلی: روشن. برای تغییر به تیره فعال کن", "Current theme: Light. Activate to switch to Dark")
-      : tr("تم فعلی: تیره. برای بازگشت به سیستم فعال کن", "Current theme: Dark. Activate to switch to System");
+export default function Header({ themeMode, dark, onToggleAppearance, onUseSystem }: {
+  themeMode: "system" | "light" | "dark";
+  dark: boolean;
+  onToggleAppearance: () => void;
+  onUseSystem: () => void;
+}) {
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [readingSize, setReadingSize] = useState<ReadingSize>(() => {
@@ -222,25 +223,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
                   <p className="muted mt-3 text-xs leading-5">{tr("این تنظیم روی متن تمام بخش‌های سایت اثر می‌گذارد.", "This changes text size across the whole site.")}</p>
                 </div>
             </div>
-            <button
-              type="button"
-              onClick={toggle}
-              aria-label={themeAction}
-              title={themeAction}
-              className="card flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition hover:scale-105 sm:h-10 sm:w-10"
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                <mComponent.span
-                  key={themeMode}
-                  initial={{ rotate: -90, opacity: 0, scale: 0.5 }}
-                  animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                  exit={{ rotate: 90, opacity: 0, scale: 0.5 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  {themeMode === "system" ? <Monitor className="h-[18px] w-[18px]" /> : themeMode === "dark" ? <Moon className="h-[18px] w-[18px]" /> : <Sun className="h-[18px] w-[18px]" />}
-                </mComponent.span>
-              </AnimatePresence>
-            </button>
+            <ThemeSwitch themeMode={themeMode} dark={dark} onToggleAppearance={onToggleAppearance} onUseSystem={onUseSystem} />
             <a href="#download" className="legacy-header-download btn-primary hidden rounded-xl px-5 py-2.5 text-sm font-bold lg:inline-flex">
               {tr("دریافت برنامه", "Get the app")}
             </a>
