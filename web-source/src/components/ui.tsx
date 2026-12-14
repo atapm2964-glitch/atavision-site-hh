@@ -56,11 +56,11 @@ export function Spot({
     pointerHistory.current = { x, y, at: now };
     const radius = Math.hypot(x - 0.5, y - 0.5);
     const angle = radius < 0.025 ? 135 : (Math.atan2(y - 0.5, x - 0.5) * 180 / Math.PI + 90 + 360) % 360;
-    e.currentTarget.style.setProperty("--tilt-x", `${((0.5 - y) * 4.8).toFixed(2)}deg`);
-    e.currentTarget.style.setProperty("--tilt-y", `${((x - 0.5) * 4.8).toFixed(2)}deg`);
+    e.currentTarget.style.setProperty("--tilt-x", `${((0.5 - y) * 6.4).toFixed(2)}deg`);
+    e.currentTarget.style.setProperty("--tilt-y", `${((x - 0.5) * 6.4).toFixed(2)}deg`);
     e.currentTarget.style.setProperty("--shine-angle", `${angle.toFixed(1)}deg`);
     e.currentTarget.style.setProperty("--glint-strength", (0.24 + velocity * 0.38).toFixed(2));
-    e.currentTarget.style.setProperty("--depth-burst", `${(velocity * 7).toFixed(2)}px`);
+    e.currentTarget.style.setProperty("--depth-burst", `${(velocity * 9).toFixed(2)}px`);
   };
   const onLeave = (e: PointerEvent<HTMLElement>) => {
     pointerHistory.current = { x: 0.5, y: 0.5, at: performance.now() };
