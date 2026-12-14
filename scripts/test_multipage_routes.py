@@ -92,6 +92,23 @@ class MultiPageArchitectureTests(unittest.TestCase):
         self.assertIn('className={cn("mobile-navigation lg:hidden", open && "is-open")}', header)
         self.assertIn('const languageHref = pathFor(current ?? "home", !english);', header)
 
+    def test_hero_phone_mockup_is_attributed_localized_and_touch_toggleable(self):
+        mockup = (SOURCE / "src/components/PhoneMockup.tsx").read_text(encoding="utf-8")
+        styles = (SOURCE / "src/components/PhoneMockup.css").read_text(encoding="utf-8")
+        hero = (SOURCE / "src/components/Hero.tsx").read_text(encoding="utf-8")
+        credit = "From Uiverse.io by ashif_6672 - https://uiverse.io/ashif_6672/wise-ape-51"
+        license_text = "MIT License, Copyright (c) mobinkakei (Mobeen), ashif_6672 (Ashif)"
+        self.assertTrue(mockup.startswith("/* " + credit))
+        self.assertIn(license_text, mockup)
+        self.assertTrue(styles.startswith("/* " + credit))
+        self.assertIn(license_text, styles)
+        self.assertIn("aria-pressed={unlocked}", mockup)
+        self.assertIn("onClick={() => setUnlocked((value) => !value)}", mockup)
+        self.assertIn("group-hover:opacity-100", mockup)
+        self.assertIn("prefers-reduced-motion: reduce", styles)
+        self.assertIn("<PhoneMockup />", hero)
+        self.assertIn("120 g · 150 cm³", mockup)
+
     def test_curriculum_map_uses_existing_edition_outline_and_supported_lab_ids(self):
         source = (SOURCE / "src/curriculum.ts").read_text(encoding="utf-8")
         self.assertIn("official 88.0.0.13 offline edition", source)
@@ -116,8 +133,9 @@ class MultiPageArchitectureTests(unittest.TestCase):
         self.assertNotIn("JSON backup", features)
         self.assertNotIn("Practice complete", hero)
         self.assertNotIn("F = 24 N", hero)
-        self.assertIn("120 g / 150 cm³", hero)
-        self.assertIn("ρ = m / V", hero)
+        phone = (SOURCE / "src/components/PhoneMockup.tsx").read_text(encoding="utf-8")
+        self.assertIn("120 g · 150 cm³", phone)
+        self.assertIn("ρ", phone)
         self.assertIn("curriculum.map", search)
         self.assertNotIn('id: "faq"', search)
 

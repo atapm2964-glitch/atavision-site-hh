@@ -3,6 +3,7 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import biruniPortrait from "../assets/al-biruni-illustration.webp";
 import { ArrowLeft, Sparkles } from "lucide-react";
 import { HeritageColonnade } from "./Heritage";
+import PhoneMockup from "./PhoneMockup";
 import { Counter } from "./ui";
 import { faDigits, formulas, VERSION } from "../data";
 import { gradePath, pathFor } from "../routing";
@@ -208,71 +209,6 @@ function BiruniPortrait() {
   );
 }
 
-function PhonePreview() {
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const springX = useSpring(mx, { stiffness: 120, damping: 14, mass: 0.7 });
-  const springY = useSpring(my, { stiffness: 120, damping: 14, mass: 0.7 });
-  const rotateY = useTransform(springX, [-0.5, 0.5], [-14, 14]);
-  const rotateX = useTransform(springY, [-0.5, 0.5], [10, -10]);
-  const reduceMotion = useReducedMotion();
-  const freezeMotion = Boolean(reduceMotion);
-
-  return (
-    <div
-      className="philosophy-phone-stage"
-      role="img"
-      aria-label={tr("ماکت ثابتِ مدل چگالی با مقادیر پیش‌فرض: جرم ۱۲۰ گرم، حجم ۱۵۰ سانتی‌متر مکعب و چگالی ۰٫۸ گرم بر سانتی‌متر مکعب؛ در مدل آب با چگالی مرجع ۱ گرم بر سانتی‌متر مکعب، نمونه شناور است.", "Static density-model mock-up at its default values: mass 120 g, volume 150 cm³, and density 0.8 g/cm³. It floats in the model's water reference of 1 g/cm³.")}
-      onPointerMove={(event) => {
-        if (freezeMotion || event.pointerType !== "mouse") return;
-        const bounds = event.currentTarget.getBoundingClientRect();
-        mx.set((event.clientX - bounds.left) / bounds.width - 0.5);
-        my.set((event.clientY - bounds.top) / bounds.height - 0.5);
-      }}
-      onPointerLeave={() => { mx.set(0); my.set(0); }}
-    >
-      <span className="phone-halo" aria-hidden="true" />
-      <mComponent.div
-        initial={freezeMotion ? false : { opacity: 0, y: 40, scale: 0.94 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: freezeMotion ? 0 : 1, delay: freezeMotion ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <mComponent.div
-          className="phone-float"
-          style={{ rotateY: freezeMotion ? 0 : rotateY, rotateX: freezeMotion ? 0 : rotateX, transformStyle: "preserve-3d" }}
-          animate={freezeMotion ? { y: 0 } : { y: [0, -10, 0] }}
-          transition={{ duration: 6, repeat: freezeMotion ? 0 : Infinity, ease: "easeInOut" }}
-        >
-          <div className="philosophy-phone-shell">
-            <div className="phone-camera" aria-hidden="true" />
-            <div className="philosophy-phone-screen" dir={isEnglish() ? "ltr" : "rtl"}>
-              <div className="phone-status-row">
-                <span>{tr("فیزیک (۱) · تجربی", "Physics (1) · Science track")}</span>
-                <span dir="ltr">v{VERSION}</span>
-              </div>
-              <h2>{tr("مدل چگالی", "Density model")}</h2>
-              <div className="phone-water-model" aria-hidden="true">
-                <div className="phone-waterline" />
-                <svg className="phone-wave" viewBox="0 0 120 10" preserveAspectRatio="none">
-                  <path d="M0 5 Q 10 0 20 5 T 40 5 T 60 5 T 80 5 T 100 5 T 120 5" />
-                </svg>
-                <div className="phone-sample">0.8</div>
-              </div>
-              <div className="phone-reading-grid">
-                <div><small>{tr("چگالی", "Density")}</small><strong>0.8 g/cm³</strong></div>
-                <div><small dir="auto">{tr("آب: چگالی مرجع ۱ g/cm³", "Water reference: 1 g/cm³")}</small><strong>{tr("شناور", "Floating")}</strong></div>
-              </div>
-              <div className="phone-bottom-nav" dir="ltr"><b>ρ = m / V</b><span>120 g / 150 cm³</span></div>
-            </div>
-          </div>
-        </mComponent.div>
-      </mComponent.div>
-      <mComponent.span className="phone-float-chip phone-chip-formula" dir="ltr" animate={freezeMotion ? { y: 0 } : { y: [0, -8, 0] }} transition={{ duration: 5, repeat: freezeMotion ? 0 : Infinity, ease: "easeInOut", delay: 0.4 }}><b aria-hidden="true">↗</b> ρ = m / V</mComponent.span>
-      <mComponent.span className="phone-float-chip phone-chip-offline" animate={freezeMotion ? { y: 0 } : { y: [0, 8, 0] }} transition={{ duration: 6, repeat: freezeMotion ? 0 : Infinity, ease: "easeInOut" }}><b aria-hidden="true">◌</b> {tr("بستهٔ آفلاین", "Offline package")}</mComponent.span>
-    </div>
-  );
-}
-
 function FormulaMarquee() {
   return (
     <div className="formula-strip" dir="ltr" role="region" tabIndex={0} aria-label={tr("فرمول‌های فیزیک", "Physics formulas")}>
@@ -319,7 +255,7 @@ export default function Hero() {
               <WaveField />
               <div className="philosophy-art-stage" dir="ltr">
                 <BiruniPortrait />
-                <PhonePreview />
+                <PhoneMockup />
               </div>
             </div>
             <div className="philosophy-hero-copy">
