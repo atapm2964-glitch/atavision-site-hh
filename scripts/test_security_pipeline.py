@@ -454,6 +454,8 @@ event.key !== "theme"'''
         self.assertIn("@media (prefers-reduced-motion: reduce)", css)
         self.assertIn(".philosophy-header-panel", css)
         self.assertIn(".study-path-card", css)
+        self.assertIn("Unified liquid-glass finish", css)
+        self.assertIn(":where(button:not(:disabled))", css)
 
     def test_glass_render_cost_is_bounded_and_adapts_to_constrained_devices(self):
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")

@@ -3609,3 +3609,128 @@ html[dir="rtl"] .scroll-progress__fill { transform-origin: right center; }
 @media (prefers-reduced-motion: reduce) {
   .scroll-progress__fill { transition: none; }
 }
+
+/* Unified liquid-glass finish: keep the Olive Cream palette and readable surfaces. */
+:root {
+  --glass-blur: 14px;
+  --glass-surface: rgba(255, 255, 255, 0.68);
+  --glass-raised: rgba(255, 255, 255, 0.84);
+  --glass-edge: rgba(85, 107, 47, 0.3);
+  --glass-shine: rgba(255, 255, 255, 0.68);
+  --glass-shadow: 0 20px 48px -32px rgba(49, 54, 34, 0.26);
+}
+.dark {
+  --glass-blur: 14px;
+  --glass-surface: rgba(25, 34, 25, 0.72);
+  --glass-raised: rgba(40, 58, 39, 0.86);
+  --glass-edge: rgba(185, 184, 168, 0.24);
+  --glass-shine: rgba(243, 235, 221, 0.14);
+  --glass-shadow: 0 20px 48px -32px rgba(0, 0, 0, 0.72);
+}
+
+.card,
+.study-path-card,
+.site-search-dialog,
+.site-nav-popover,
+.mobile-navigation,
+.site-footer,
+.heritage-science-card,
+.heritage-story-card,
+.phone-float-chip,
+.formula-library-search,
+.site-search-field,
+.formula-expression,
+.formula-save,
+.formula-copy,
+.formula-lab-link,
+.formula-filter:not(.is-active),
+.theme-switch__slider {
+  border-color: color-mix(in srgb, var(--glass-edge) 62%, var(--border));
+  box-shadow: var(--glass-shadow), inset 0 1px 0 color-mix(in srgb, var(--glass-edge) 76%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--color-accent-400) 8%, transparent);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.18);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.18);
+}
+.card,
+.study-path-card,
+.site-search-dialog,
+.site-nav-popover,
+.mobile-navigation,
+.site-footer,
+.heritage-science-card,
+.heritage-story-card,
+.phone-float-chip {
+  background-image: linear-gradient(145deg, var(--glass-shine), transparent 52%);
+}
+.card:hover,
+.study-path-card:hover,
+.site-nav-popover a:hover,
+.site-search-results a:hover {
+  box-shadow: var(--glass-shadow), inset 0 1px 0 color-mix(in srgb, var(--glass-edge) 88%, transparent), 0 0 26px color-mix(in srgb, var(--color-accent-400) 14%, transparent);
+}
+
+/* The Uiverse sample's bloom is adapted as a restrained, theme-aware rim on controls. */
+:where(button:not(:disabled)) {
+  border-color: color-mix(in srgb, var(--glass-edge) 58%, var(--border));
+  background-image: linear-gradient(145deg, color-mix(in srgb, var(--glass-shine) 58%, transparent), transparent 66%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass-edge) 74%, transparent), 0 10px 24px -20px var(--shadow-color);
+  -webkit-backdrop-filter: blur(8px) saturate(1.16);
+  backdrop-filter: blur(8px) saturate(1.16);
+}
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) {
+  border-color: color-mix(in srgb, var(--glass-edge) 58%, var(--border));
+  background-image: linear-gradient(145deg, color-mix(in srgb, var(--glass-shine) 44%, transparent), transparent 68%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass-edge) 72%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.14);
+  backdrop-filter: blur(10px) saturate(1.14);
+}
+.btn-primary,
+.philosophy-primary-action {
+  background-image: linear-gradient(145deg, color-mix(in srgb, #fff 14%, transparent), transparent 56%) !important;
+  border-color: color-mix(in srgb, var(--glass-edge) 54%, var(--primary-action)) !important;
+  box-shadow: var(--shadow-action), inset 0 1px 0 color-mix(in srgb, #fff 40%, transparent), 0 0 20px color-mix(in srgb, var(--color-accent-400) 18%, transparent) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+}
+.btn-primary:hover,
+.philosophy-primary-action:hover {
+  box-shadow: var(--shadow-action-hover), inset 0 1px 0 color-mix(in srgb, #fff 52%, transparent), 0 0 28px color-mix(in srgb, var(--color-accent-400) 24%, transparent) !important;
+}
+.formula-filter.is-active {
+  background-image: linear-gradient(145deg, color-mix(in srgb, #fff 15%, transparent), transparent 58%), linear-gradient(110deg, var(--color-brand-600), var(--color-brand-700));
+  box-shadow: var(--shadow-action), inset 0 1px 0 color-mix(in srgb, #fff 36%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.18);
+  backdrop-filter: blur(10px) saturate(1.18);
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  .card,
+  .study-path-card,
+  .site-search-dialog,
+  .site-nav-popover,
+  .mobile-navigation,
+  .site-footer,
+  .heritage-science-card,
+  .heritage-story-card,
+  .phone-float-chip {
+    -webkit-backdrop-filter: blur(10px) saturate(1.12);
+    backdrop-filter: blur(10px) saturate(1.12);
+  }
+  :where(button:not(:disabled)) {
+    -webkit-backdrop-filter: blur(6px) saturate(1.1);
+    backdrop-filter: blur(6px) saturate(1.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card:hover,
+  .study-path-card:hover,
+  .site-nav-popover a:hover,
+  .site-search-results a:hover { box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-edge); }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :where(button:not(:disabled)),
+  :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) {
+    background-color: var(--card-solid);
+  }
+  .btn-primary,
+  .philosophy-primary-action { background-color: var(--primary-action) !important; }
+}
