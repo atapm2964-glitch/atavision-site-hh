@@ -9,6 +9,7 @@ import FormulaLibrary from "../components/FormulaLibrary";
 import DownloadSection from "../components/Download";
 import Books from "../components/Books";
 import HeritageExperience from "../components/HeritageExperience";
+import ErrorTelevision from "../components/ErrorTelevision";
 import { QuickQuiz } from "../components/Lab";
 import { HeritageMark } from "../components/Heritage";
 import { SectionHeading } from "../components/ui";
@@ -157,7 +158,7 @@ function PhysicsOverviewPage() {
 }
 
 function NotFoundPage() {
-  return <PageLayout><PageIntro eyebrow={tr("مسیر پیدا نشد", "PAGE NOT FOUND")} title={tr("این نشانی در نقشه نیست", "This page is not on the map")} description={tr("ممکن است نشانی جابه‌جا شده باشد. از صفحهٔ اصلی یا مسیرهای آموزشی استفاده کن.","This address may have moved. Continue from the homepage or a learning path.")} /><PageLink href={pathFor("home")}>{tr("رفتن به صفحهٔ اصلی", "Go to homepage")}</PageLink></PageLayout>;
+  return <PageLayout><PageIntro eyebrow={tr("مسیر پیدا نشد", "PAGE NOT FOUND")} title={tr("این نشانی در نقشه نیست", "This page is not on the map")} description={tr("ممکن است نشانی جابه‌جا شده باشد. از صفحهٔ اصلی یا مسیرهای آموزشی استفاده کن.","This address may have moved. Continue from the homepage or a learning path.")} /><ErrorTelevision kind="not-found" /><PageLink href={pathFor("home")}>{tr("رفتن به صفحهٔ اصلی", "Go to homepage")}</PageLink></PageLayout>;
 }
 
 export function RouteContent({ pageKey }: { pageKey: PageKey | null }) {

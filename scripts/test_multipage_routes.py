@@ -109,6 +109,38 @@ class MultiPageArchitectureTests(unittest.TestCase):
         self.assertIn("<PhoneMockup />", hero)
         self.assertIn("120 g · 150 cm³", mockup)
 
+    def test_error_illustration_covers_not_found_and_runtime_fallbacks(self):
+        illustration = (SOURCE / "src/components/ErrorTelevision.tsx").read_text(encoding="utf-8")
+        styles = (SOURCE / "src/components/ErrorTelevision.css").read_text(encoding="utf-8")
+        pages = (SOURCE / "src/pages/Pages.tsx").read_text(encoding="utf-8")
+        boundary = (SOURCE / "src/components/ErrorBoundary.tsx").read_text(encoding="utf-8")
+        self.assertTrue(illustration.startswith("/* From Uiverse.io by Praashoo7 */"))
+        self.assertIn('kind="not-found"', pages)
+        self.assertIn('kind="application"', boundary)
+        self.assertIn('"SITE ERROR"', illustration)
+        self.assertIn('"NOT FOUND"', illustration)
+        self.assertIn("var(--color-brand-", styles)
+        self.assertIn("var(--color-accent-", styles)
+        self.assertIn("prefers-reduced-motion: reduce", styles)
+
+    def test_theme_aware_typewriter_loader_is_a_first_paint_fallback(self):
+        source_css = (SOURCE / "src/index.css").read_text(encoding="utf-8")
+        credit = "From Uiverse.io by chase2k25"
+        for template in (SOURCE / "index.html", SOURCE / "legacy.html"):
+            document = template.read_text(encoding="utf-8")
+            self.assertIn(credit, document)
+            self.assertIn('id="root"', document)
+            self.assertIn('class="typewriter-alt"', document)
+            self.assertIn('role="status"', document)
+        self.assertIn(credit, source_css)
+        self.assertIn("var(--bg)", source_css)
+        self.assertIn("var(--color-brand-500)", source_css)
+        self.assertIn("prefers-reduced-motion: reduce", source_css)
+        for path in (OUTPUT / "index.html", OUTPUT / "en/index.html", OUTPUT / "404.html"):
+            document = path.read_text(encoding="utf-8")
+            self.assertIn('class="typewriter-loader"', document)
+            self.assertIn('class="typewriter-alt"', document)
+
     def test_curriculum_map_uses_existing_edition_outline_and_supported_lab_ids(self):
         source = (SOURCE / "src/curriculum.ts").read_text(encoding="utf-8")
         self.assertIn("official 88.0.0.13 offline edition", source)
