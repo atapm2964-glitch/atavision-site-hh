@@ -1,6 +1,7 @@
 import { ArrowLeft, BookOpen, CircleHelp, Download, FlaskConical, Landmark, Mail, ShieldCheck, Sigma, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Hero from "../components/Hero";
+import PhysicsStudioCard from "../components/PhysicsStudioCard";
 import Features from "../components/Features";
 import StudyPath from "../components/StudyPath";
 import LearningDashboard from "../components/LearningDashboard";
@@ -47,6 +48,7 @@ function HomePage() {
     <Features />
     <StudyPath />
     <LearningDashboard />
+    <PhysicsStudioCard />
     <PageLayout>
       <section className="multipage-home-block" aria-labelledby="home-grades">
         <SectionHeading eyebrow={tr("مسیرهای آموزشی", "LEARNING PATHS")} title={<>{tr("فیزیک را ", "Physics for ")}<span className="gradient-text">{tr("پایه‌به‌پایه", "grades 10–12")}</span></>} desc={tr("نقشهٔ هر پایه جداست؛ فصل‌ها و دامنهٔ موضوعی از فهرست نسخهٔ آفلاین رسمی عطاویژن آمده‌اند.", "Each grade has its own chapter map. Chapter names and topic outlines mirror the official AtaVision offline edition.")} />
