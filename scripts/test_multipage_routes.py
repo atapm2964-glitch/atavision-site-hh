@@ -145,6 +145,18 @@ class MultiPageArchitectureTests(unittest.TestCase):
             self.assertIn('class="typewriter-loader"', document)
             self.assertIn('class="typewriter-alt"', document)
 
+    def test_shared_liquid_glass_depth_respects_touch_and_motion_preferences(self):
+        source_css = (SOURCE / "src/index.css").read_text(encoding="utf-8")
+        multipage_css = (SOURCE / "src/multipage.css").read_text(encoding="utf-8")
+        self.assertIn("From Uiverse.io by adamgiebl", source_css)
+        self.assertIn("--glass-blur: 18px", source_css)
+        self.assertIn("transform-style: preserve-3d", source_css)
+        self.assertIn("perspective(1250px) rotateX(1.1deg) rotateY(-1.25deg)", source_css)
+        self.assertIn("@media (hover: hover) and (pointer: fine)", source_css)
+        self.assertIn("@media (prefers-reduced-motion: reduce)", source_css)
+        self.assertIn(".performance-lite", source_css)
+        self.assertIn("perspective(1250px) rotateX(1.1deg) rotateY(-1.25deg)", multipage_css)
+
     def test_curriculum_map_uses_existing_edition_outline_and_supported_lab_ids(self):
         source = (SOURCE / "src/curriculum.ts").read_text(encoding="utf-8")
         self.assertIn("official 88.0.0.13 offline edition", source)
