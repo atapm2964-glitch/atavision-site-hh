@@ -1,0 +1,109 @@
+/* From Uiverse.io by ashif_6672 - https://uiverse.io/ashif_6672/wise-ape-51
+ * MIT License, Copyright (c) mobinkakei (Mobeen), ashif_6672 (Ashif)
+ * Phone-card interactions adapted for the AtaVision hero preview.
+ */
+.ata-phone-card {
+  width: auto;
+  height: min(350px, 78%);
+  aspect-ratio: 18 / 35;
+  flex: 0 0 auto;
+  padding: 6px;
+  color: white;
+  text-align: start;
+  cursor: pointer;
+  touch-action: manipulation;
+  transform-style: preserve-3d;
+}
+
+.ata-phone-screen {
+  isolation: isolate;
+}
+
+.ata-phone-wallpaper,
+.ata-phone-glow,
+.ata-phone-sheen {
+  pointer-events: none;
+}
+
+.ata-phone-lockscreen,
+.ata-phone-home {
+  pointer-events: none;
+}
+
+.ata-phone-lockscreen {
+  transition-delay: 0s;
+}
+
+.ata-phone-card.is-unlocked .ata-phone-lockscreen {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-1rem) scale(0.95);
+}
+
+.ata-phone-card.is-unlocked .ata-phone-home {
+  opacity: 1;
+  pointer-events: none;
+  transform: translateY(0) scale(1);
+}
+
+.ata-phone-card.is-unlocked .ata-phone-wallpaper {
+  transform: scale(1.1);
+}
+
+.ata-phone-card.is-unlocked .ata-phone-glow-purple {
+  transform: translate(1rem, -1rem);
+}
+
+.ata-phone-card.is-unlocked .ata-phone-glow-cyan {
+  transform: translate(-1rem, 1rem);
+}
+
+.ata-phone-card:focus-visible {
+  outline: 2px solid #faf8f1;
+  outline-offset: 5px;
+}
+
+.ata-phone-notch:hover,
+.ata-phone-notch:focus-within {
+  width: 150px;
+  height: 48px;
+  border-radius: 18px;
+}
+
+.ata-phone-notch:hover .ata-phone-notch-content,
+.ata-phone-notch:focus-within .ata-phone-notch-content {
+  opacity: 1;
+}
+
+.ata-phone-equalizer i {
+  display: block;
+  width: 2px;
+  height: 100%;
+  border-radius: 99px;
+  background: #4ade80;
+  animation: ata-phone-equalizer 1s ease-in-out infinite alternate;
+}
+
+.ata-phone-equalizer i:nth-child(2) {
+  height: 66%;
+  animation-duration: 1.2s;
+}
+
+.ata-phone-equalizer i:nth-child(3) {
+  height: 46%;
+  animation-duration: 0.8s;
+}
+
+@keyframes ata-phone-equalizer {
+  to { transform: scaleY(0.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ata-phone-equalizer i { animation: none; }
+  .ata-phone-card,
+  .ata-phone-lockscreen,
+  .ata-phone-home,
+  .ata-phone-wallpaper,
+  .ata-phone-glow,
+  .ata-phone-notch { transition: none !important; }
+}
