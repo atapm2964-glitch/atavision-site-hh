@@ -6,27 +6,19 @@ import Footer, { BackToTop } from "./components/Footer";
 import { RouteContent } from "./pages/Pages";
 import { pageKeyForPath, routes } from "./routing";
 import { isEnglish, tr } from "./utils/i18n";
-import { getMediaQueryList, matchesMediaQuery, subscribeMediaQuery } from "./utils/media";
 
-export type ThemeMode = "system" | "light" | "dark";
-
-function readSavedTheme(): ThemeMode {
+function readSavedDarkTheme() {
   try {
     const saved = window.localStorage.getItem("theme");
-    return saved === "dark" || saved === "light" || saved === "system" ? saved : "system";
+    if (saved === "system") window.localStorage.setItem("theme", "light");
+    return saved === "dark";
   } catch {
-    return "system";
+    return false;
   }
 }
 
-function readSystemTheme() {
-  return matchesMediaQuery("(prefers-color-scheme: dark)");
-}
-
 export default function App() {
-  const [themeMode, setThemeMode] = useState<ThemeMode>(readSavedTheme);
-  const [systemDark, setSystemDark] = useState(readSystemTheme);
-  const dark = themeMode === "dark" || (themeMode === "system" && systemDark);
+  const [dark, setDark] = useState(readSavedDarkTheme);
   const english = isEnglish();
   const pageKey = pageKeyForPath();
   const route = routes.find((item) => item.key === pageKey);
@@ -50,37 +42,29 @@ export default function App() {
   }, [dark, english, route]);
 
   useEffect(() => {
-    const systemTheme = getMediaQueryList("(prefers-color-scheme: dark)");
-    const onSystemChange = (event: MediaQueryListEvent) => setSystemDark(event.matches);
     const onStorage = (event: StorageEvent) => {
-      if (event.key !== "theme") return;
-      setThemeMode(event.newValue === "dark" || event.newValue === "light" || event.newValue === "system" ? event.newValue : "system");
+      if (event.key === "theme") setDark(event.newValue === "dark");
     };
-    const unsubscribeSystemTheme = subscribeMediaQuery(systemTheme, onSystemChange);
     window.addEventListener("storage", onStorage);
-    return () => {
-      unsubscribeSystemTheme();
-      window.removeEventListener("storage", onStorage);
-    };
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
-  const saveThemeMode = (next: ThemeMode) => {
-    setThemeMode(next);
+  const toggleThemeAppearance = () => {
+    const nextDark = !dark;
+    setDark(nextDark);
     try {
-      window.localStorage.setItem("theme", next);
+      window.localStorage.setItem("theme", nextDark ? "dark" : "light");
     } catch {
       // The current tab still changes theme when storage is unavailable.
     }
   };
-  const toggleThemeAppearance = () => saveThemeMode(dark ? "light" : "dark");
-  const useSystemTheme = () => saveThemeMode("system");
 
   return <MotionConfig reducedMotion="user" transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}>
     <LazyMotion features={domAnimation} strict>
       <>
         <a href="#main" className="sr-only z-[60] rounded-xl bg-brand-600 px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:right-4 focus:top-4">{tr("پرش به محتوای اصلی", "Skip to main content")}</a>
         <ScrollProgress />
-        <Header themeMode={themeMode} dark={dark} onToggleAppearance={toggleThemeAppearance} onUseSystem={useSystemTheme} />
+        <Header dark={dark} onToggleAppearance={toggleThemeAppearance} />
         <main id="main" tabIndex={-1}><RouteContent pageKey={pageKey} /></main>
         <Footer />
         <BackToTop />

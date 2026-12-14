@@ -213,7 +213,7 @@ def validate_theme_system(css_source, app_source, html_template):
         if not color:
             raise ValueError(f"{selector} must define a browser chrome theme color")
         theme_colors[selector] = color.group(1)
-    initial_theme = re.search(r'darkTheme \? "(#[0-9a-fA-F]{6})" : "(#[0-9a-fA-F]{6})"', html_template)
+    initial_theme = re.search(r'document\.querySelector\(\'meta\[name="theme-color"\]\'\)\?\.setAttribute\("content", darkTheme \? "(#[0-9a-fA-F]{6})" : "(#[0-9a-fA-F]{6})"\)', html_template)
     if not initial_theme or initial_theme.group(1).lower() != theme_colors[".dark"].lower() or initial_theme.group(2).lower() != theme_colors[":root"].lower():
         raise ValueError("Initial browser chrome colors must match the selected page theme")
     for token in ("--gradient-action", "--gradient-heading", "--gradient-border", "--shadow-action"):
@@ -232,18 +232,24 @@ def validate_theme_system(css_source, app_source, html_template):
         raise ValueError("Live browser chrome colors must follow the selected theme")
 
 
-def validate_theme_modes(app_source):
-    app_requirements = (
-        'export type ThemeMode = "system" | "light" | "dark"',
-        'window.localStorage.getItem("theme")',
-        'matchesMediaQuery("(prefers-color-scheme: dark)")',
-        'getMediaQueryList("(prefers-color-scheme: dark)")',
-        'subscribeMediaQuery(systemTheme, onSystemChange)',
-        'setSystemDark(event.matches)',
-        'event.key !== "theme"',
+def validate_theme_modes(app_source, legacy_app_source, html_template, theme_switch_source):
+    requirements = (
+        'const saved = window.localStorage.getItem("theme")',
+        'if (saved === "system") window.localStorage.setItem("theme", "light")',
+        'if (event.key === "theme") setDark(event.newValue === "dark")',
+        'window.localStorage.setItem("theme", nextDark ? "dark" : "light")',
     )
-    if any(fragment not in app_source for fragment in app_requirements):
-        raise ValueError("Saved and system theme preferences must continue to be respected")
+    for source in (app_source, legacy_app_source):
+        if any(fragment not in source for fragment in requirements):
+            raise ValueError("The explicit light/dark theme setting must persist and sync across tabs")
+        if "prefers-color-scheme" in source or "systemDark" in source:
+            raise ValueError("Theme selection must not follow operating-system appearance")
+    if "prefers-color-scheme" in html_template or 'const darkTheme = savedTheme === "dark";' not in html_template:
+        raise ValueError("The startup theme must use the saved explicit choice or the light default")
+    if any(fragment not in theme_switch_source for fragment in ('role="switch"', 'checked={dark}', 'theme-switch__stars-container')):
+        raise ValueError("The celestial theme control must remain an accessible, stateful switch")
+    if "system" in theme_switch_source.lower() or "system theme" in html_template.lower():
+        raise ValueError("The system-following theme option must be removed")
 
 
 def validate_navigation_and_scroll_progress(app_source, legacy_app_source, progress_source, css_source):
@@ -251,9 +257,9 @@ def validate_navigation_and_scroll_progress(app_source, legacy_app_source, progr
         (app_source, 'import Header from "./components/Header";'),
         (legacy_app_source, 'import Header from "./components/LegacyHeader";'),
     ):
-        header_usage = '<Header themeMode={themeMode} dark={dark} onToggleAppearance={toggleThemeAppearance} onUseSystem={useSystemTheme} />'
+        header_usage = '<Header dark={dark} onToggleAppearance={toggleThemeAppearance} />'
         if header_import not in source or header_usage not in source:
-            raise ValueError("The redesigned navigation header must retain explicit appearance and system-theme controls in both app versions")
+            raise ValueError("The redesigned navigation header must retain the explicit theme switch in both app versions")
         if 'import ScrollProgress from "./components/ScrollProgress";' not in source or "<ScrollProgress />" not in source:
             raise ValueError("The scroll progress indicator must be mounted in both app versions")
     if any(fragment not in progress_source for fragment in (
@@ -843,13 +849,14 @@ def main():
     lab_source = (ROOT / "web-source/src/components/Lab.tsx").read_text(encoding="utf-8")
     app_source = (ROOT / "web-source/src/App.tsx").read_text(encoding="utf-8")
     legacy_app_source = (ROOT / "web-source/src/LegacyApp.tsx").read_text(encoding="utf-8")
+    theme_switch_source = (ROOT / "web-source/src/components/ThemeSwitch.tsx").read_text(encoding="utf-8")
     progress_source = (ROOT / "web-source/src/components/ScrollProgress.tsx").read_text(encoding="utf-8")
     ui_source = (ROOT / "web-source/src/components/ui.tsx").read_text(encoding="utf-8")
     html_template = (ROOT / "web-source/index.html").read_text(encoding="utf-8")
     validate_lab_controls(lab_source, css_source)
     validate_smooth_motion(ui_source, app_source, css_source, lab_source)
     validate_theme_system(css_source, app_source, html_template)
-    validate_theme_modes(app_source)
+    validate_theme_modes(app_source, legacy_app_source, html_template, theme_switch_source)
     validate_navigation_and_scroll_progress(app_source, legacy_app_source, progress_source, css_source)
     validate_theme_contrast(css_source)
     validate_reduced_motion(css_source, "web-source/src/index.css")

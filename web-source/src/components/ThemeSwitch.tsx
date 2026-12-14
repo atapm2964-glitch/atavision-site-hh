@@ -1,59 +1,48 @@
-import { Monitor, Moon, Sun } from "lucide-react";
 import { tr } from "../utils/i18n";
 
-type ThemeMode = "system" | "light" | "dark";
-
 type ThemeSwitchProps = {
-  themeMode: ThemeMode;
   dark: boolean;
   onToggleAppearance: () => void;
-  onUseSystem: () => void;
 };
 
-export default function ThemeSwitch({ themeMode, dark, onToggleAppearance, onUseSystem }: ThemeSwitchProps) {
-  const modeName = themeMode === "system"
-    ? tr("سیستم", "System")
-    : themeMode === "dark"
-      ? tr("تیره", "Dark")
-      : tr("روشن", "Light");
-  const appearanceName = dark ? tr("تیره", "dark") : tr("روشن", "light");
+export default function ThemeSwitch({ dark, onToggleAppearance }: ThemeSwitchProps) {
+  const nextTheme = dark ? tr("روشن", "light") : tr("تیره", "dark");
   const status = tr(
-    `حالت فعلی: ${modeName}؛ ظاهر فعلی ${appearanceName}.`,
-    `Current mode: ${modeName}; current appearance: ${appearanceName}.`,
+    `تم ${dark ? "تیره" : "روشن"} فعال است.`,
+    `The ${dark ? "dark" : "light"} theme is active.`,
   );
-  const action = themeMode === "system"
-    ? tr(`تم سیستم فعال است؛ برای انتخاب دستی، سوییچ را ${dark ? "خاموش" : "روشن"} کن تا تم ${dark ? "روشن" : "تیره"} شود.`, `System mode is active; switch ${dark ? "off" : "on"} to choose ${dark ? "light" : "dark"} explicitly.`)
-    : tr(`تم ${dark ? "تیره" : "روشن"} فعال است؛ برای بازگشت به سیستم از دکمهٔ کنار آن استفاده کن.`, `The ${dark ? "dark" : "light"} theme is active; use the adjacent button to follow the system.`);
 
   return (
-    <div className="theme-control" role="group" aria-label={tr("کنترل حالت نمایش", "Appearance controls")}>
-      <label className="theme-switch" title={action}>
-        <span className="theme-switch__sun" aria-hidden="true"><Sun /></span>
-        <span className="theme-switch__moon" aria-hidden="true"><Moon /></span>
+    <div className="theme-control">
+      <label className="theme-switch">
         <input
           className="theme-switch__input"
           type="checkbox"
           role="switch"
           checked={dark}
           onChange={onToggleAppearance}
-          aria-label={tr("تم تیره", "Dark theme")}
+          aria-label={tr(`تغییر به تم ${nextTheme}`, `Switch to ${nextTheme} theme`)}
           aria-describedby="theme-switch-status"
-          title={action}
         />
-        <span className="theme-switch__slider" aria-hidden="true" />
+        <span className="theme-switch__container" aria-hidden="true">
+          <span className="theme-switch__clouds" />
+          <span className="theme-switch__stars-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 55" fill="none">
+              <path d="M15 5 17 12 24 14 17 16 15 23 13 16 6 14 13 12 15 5ZM48 25 50 31 56 33 50 35 48 41 46 35 40 33 46 31 48 25ZM91 5 93 12 100 14 93 16 91 23 89 16 82 14 89 12 91 5ZM125 25 127 31 133 33 127 35 125 41 123 35 117 33 123 31 125 25ZM72 41 74 46 79 48 74 50 72 55 70 50 65 48 70 46 72 41Z" fill="currentColor" />
+            </svg>
+          </span>
+          <span className="theme-switch__circle-container">
+            <span className="theme-switch__sun-moon-container">
+              <span className="theme-switch__moon">
+                <i className="theme-switch__spot" />
+                <i className="theme-switch__spot" />
+                <i className="theme-switch__spot" />
+              </span>
+            </span>
+          </span>
+        </span>
       </label>
-      <span id="theme-switch-status" className="sr-only">{status}</span>
-      {themeMode !== "system" && (
-        <button
-          type="button"
-          onClick={onUseSystem}
-          aria-label={tr("استفاده از تم سیستم", "Use system theme")}
-          title={tr("بازگشت به تم سیستم", "Return to system theme")}
-          className="theme-system-button card flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition hover:text-brand-600 dark:hover:text-accent-300"
-        >
-          <Monitor aria-hidden="true" className="h-4 w-4" />
-        </button>
-      )}
+      <span id="theme-switch-status" className="sr-only" aria-live="polite">{status}</span>
     </div>
   );
 }

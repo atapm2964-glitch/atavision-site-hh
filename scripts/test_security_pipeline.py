@@ -188,17 +188,21 @@ tr("سرعت پویانمایی", "Animation speed");
         with self.assertRaisesRegex(ValueError, "playback-speed"):
             validate_smooth_motion(ui, app, css, lab.replace(" * speed", ""))
 
-    def test_saved_and_system_theme_preferences_work_with_restored_navigation(self):
-        app = '''export type ThemeMode = "system" | "light" | "dark";
-window.localStorage.getItem("theme")
-matchesMediaQuery("(prefers-color-scheme: dark)")
-getMediaQueryList("(prefers-color-scheme: dark)")
-subscribeMediaQuery(systemTheme, onSystemChange)
-setSystemDark(event.matches)
-event.key !== "theme"'''
-        validate_theme_modes(app)
-        with self.assertRaisesRegex(ValueError, "Saved and system theme preferences"):
-            validate_theme_modes(app.replace('window.localStorage.getItem("theme")', ""))
+    def test_theme_selection_is_explicit_persistent_and_never_follows_system(self):
+        app = '''const saved = window.localStorage.getItem("theme")
+if (saved === "system") window.localStorage.setItem("theme", "light")
+if (event.key === "theme") setDark(event.newValue === "dark")
+window.localStorage.setItem("theme", nextDark ? "dark" : "light")'''
+        legacy_app = app
+        template = 'const darkTheme = savedTheme === "dark";'
+        switch = 'role="switch" checked={dark} theme-switch__stars-container'
+        validate_theme_modes(app, legacy_app, template, switch)
+        with self.assertRaisesRegex(ValueError, "explicit light/dark"):
+            validate_theme_modes(app.replace('const saved = window.localStorage.getItem("theme")', ""), legacy_app, template, switch)
+        with self.assertRaisesRegex(ValueError, "operating-system"):
+            validate_theme_modes(app, legacy_app + ' window.matchMedia("prefers-color-scheme")', template, switch)
+        with self.assertRaisesRegex(ValueError, "system-following"):
+            validate_theme_modes(app, legacy_app, template, switch + " system theme")
 
     def test_shared_visual_tokens_drive_components_and_browser_chrome(self):
         css = (
@@ -210,7 +214,7 @@ event.key !== "theme"'''
             ".gborder::after { background: var(--gradient-border); }"
         )
         app = 'getPropertyValue("--theme-color")'
-        template = 'darkTheme ? "#060914" : "#f5f7ff"'
+        template = 'document.querySelector(\'meta[name="theme-color"]\')?.setAttribute("content", darkTheme ? "#060914" : "#f5f7ff")'
         validate_theme_system(css, app, template)
         with self.assertRaisesRegex(ValueError, "browser chrome color"):
             validate_theme_system(css.replace("#060914", "#000000"), app, template)
@@ -583,12 +587,12 @@ event.key !== "theme"'''
         self.assertIn('typeof window.matchMedia !== "function"', media)
         self.assertIn("typeof window === \"undefined\"", media)
         self.assertIn("mediaQuery.addListener(listener)", media)
-        self.assertIn("matchesMediaQuery(\"(prefers-color-scheme: dark)\")", legacy_app)
+        self.assertNotIn("prefers-color-scheme", legacy_app)
         self.assertIn('typeof ResizeObserver === "undefined" ? null', hero)
         self.assertIn('typeof IntersectionObserver === "undefined" ? null', hero)
         self.assertIn('matchesMediaQuery("(prefers-reduced-motion: reduce)")', ui)
-        self.assertIn('typeof window.matchMedia === "function"', template)
-        self.assertNotIn('window.matchMedia?.("(prefers-color-scheme: dark)").matches', template)
+        self.assertNotIn("prefers-color-scheme", template)
+        self.assertIn('const darkTheme = savedTheme === "dark";', template)
 
     def test_each_physics_lab_has_a_reduced_motion_aware_visual_update(self):
         lab = (ROOT / "web-source/src/components/Lab.tsx").read_text(encoding="utf-8")
@@ -754,8 +758,8 @@ event.key !== "theme"'''
         self.assertIn('type="checkbox"', theme_switch)
         self.assertIn('role="switch"', theme_switch)
         self.assertIn("checked={dark}", theme_switch)
-        self.assertIn("{themeMode !== \"system\"", theme_switch)
-        self.assertIn("onUseSystem", theme_switch)
+        self.assertIn("theme-switch__stars-container", theme_switch)
+        self.assertNotIn("system", theme_switch.lower())
         self.assertIn("padding-inline-start: max(0.5rem, env(safe-area-inset-left));", css)
         multipage = (ROOT / "web-source/src/multipage.css").read_text(encoding="utf-8")
         self.assertIn(".multipage-shell { min-height: 55vh; padding-block: 7.2rem 4.5rem; }", multipage)
