@@ -31,7 +31,7 @@ export default function Download() {
               {tr("دریافت نسخهٔ ", "Download version ")}<span className="gradient-text">{faDigits(VERSION)}</span>
             </>
           }
-          desc={tr("ZIP رسمی 88.0.0.13 همچنان انتشار تأییدشدهٔ سایت است. فایل‌های جداگانهٔ 88.0.0.3 در Google Drive هم در دسترس‌اند؛ آن‌ها انتشار کاملِ تأییدشده محسوب نمی‌شوند و محدودیت هر پلتفرم در کارت همان بخش آمده است.", "The official 88.0.0.13 ZIP remains the verified site release. Separate 88.0.0.3 files are also available on Google Drive; they are not a fully verified release, and platform-specific limitations are listed on each card.")}
+          desc={tr("ZIP رسمی 88.0.0.13 همچنان انتشار تأییدشدهٔ سایت است. برنامهٔ اندروید در مایکت فهرست شده و بسته‌های جداگانهٔ HTML، PWA و EXE در Google Drive قرار دارند؛ جزئیات هر گزینه در کارت همان بخش آمده است.", "The official 88.0.0.13 ZIP remains the verified site release. The Android app is listed on Myket; separate HTML, PWA, and EXE packages are on Google Drive. See each card for details.")}
         />
 
         <div className="grid gap-5 md:grid-cols-2">
@@ -63,7 +63,7 @@ export default function Download() {
                   <p className="muted flex-1 text-sm leading-8">{p.desc}</p>
                   <div className="mt-6 flex flex-wrap gap-3">
                     {p.available ? p.actions.map((a, idx) => {
-                      const external = a.href.startsWith("https://drive.google.com/");
+                      const external = a.href.startsWith("https://drive.google.com/") || a.href.startsWith("https://myket.ir/");
                       return (
                         <a
                           key={a.label}
@@ -115,7 +115,7 @@ export default function Download() {
           <div className="flex items-start gap-4 rounded-2xl border border-accent-500/35 bg-accent-500/10 p-5 text-sm leading-8">
             <TriangleAlert className="mt-1 h-5 w-5 shrink-0 text-brand-600 dark:text-accent-300" />
             <p>
-              {tr("مهم: ZIP رسمی 88.0.0.13 تنها بستهٔ تأییدشدهٔ این سایت است. فایل‌های 88.0.0.3 از Drive انتشار جزئی‌اند: APK و EXE با بازسازی وب به‌روز نشده‌اند، EXE روی Windows اجرا/آزمایش نشده و بستهٔ آیفون PWA است نه IPA. پیوندها صفحهٔ فایل را در Drive باز می‌کنند؛ پیش از نصب، ناشر و فایل را جداگانه بررسی کن.", "Important: the official 88.0.0.13 ZIP is the only fully verified release on this site. The 88.0.0.3 Drive files are a partial release: the APK and EXE were not updated with the website refresh, the EXE was not run/tested on Windows, and the iPhone package is a PWA, not an IPA. Links open Drive file pages; verify the publisher and files independently before installing.")}
+              {tr("مهم: ZIP رسمی 88.0.0.13 تنها بستهٔ تأییدشدهٔ این سایت است. مجموعهٔ جداگانهٔ 88.0.0.3 در Drive جزئی است: EXE همراه بازسازی وب به‌روز نشده و روی Windows اجرا/آزمایش نشده؛ بستهٔ آیفون PWA است، نه IPA. برنامهٔ اندروید از صفحهٔ مایکت دریافت می‌شود؛ جزئیات نسخه و سازگاری را همان‌جا بررسی کن. پیش از نصب، ناشر و فایل را بررسی کن.", "Important: the official 88.0.0.13 ZIP is the only fully verified release on this site. The separate 88.0.0.3 Drive set is partial: its EXE was not updated with the website refresh or run/tested on Windows, and the iPhone package is a PWA, not an IPA. Get the Android app from its Myket listing and check version and compatibility details there. Verify the publisher and file before installing.")}
             </p>
           </div>
         </Reveal>

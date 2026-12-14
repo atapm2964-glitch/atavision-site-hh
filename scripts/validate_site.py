@@ -36,10 +36,11 @@ ARCHIVE_HTML_NAME = "AtaVision-88.0.0.13-Compact-Offline-Under25MB.html"
 ARCHIVE_MEMBERS = {ARCHIVE_HTML_NAME, "AtaVision-88.0.0.13-README-FA.md", "manifest.json", "art-parts-manifest.json"}
 APPROVED_DRIVE_FILE_IDS = {
     "1fejz3PRP8r2ERaA7ARCoy5jZtmhJpLHl",
-    "1VbUhtgcnAlP140LE-K_XW9uBvAciEKdo",
     "1C_GSPHH7cnHCTP4lSftDaY-RjxhZZ8Kl",
     "1x2z_dZ17h6G3-vQT36Ph-XB5tWe0mLmA",
 }
+MYKET_ANDROID_APP_URL = "https://myket.ir/app/ir.atavision.physics"
+RETIRED_ANDROID_DRIVE_FILE_ID = "1VbUhtgcnAlP140LE-K_XW9uBvAciEKdo"
 MAX_ARCHIVE_UNCOMPRESSED = 25 * 1024 * 1024
 MAX_SITE_BYTES = 1024 * 1024
 # The full-featured site now includes the layered liquid-glass surface system;
@@ -319,9 +320,9 @@ def validate_bilingual_app(persian_audit, english_audit, english_html):
         "In progress", "Reviewed", "saved in this browser", "Verify a downloaded ZIP on this device",
         "the file is never uploaded or sent", "Ohm's law", "Current", "Power",
         "Quick physics quiz", "Four quick questions", "Your score:", "inverse-square law",
-        "Open HTML package 88.0.0.3 in Google Drive", "Open APK in Google Drive",
+        "Open HTML package 88.0.0.3 in Google Drive", "Install from Myket",
         "Open PWA package in Google Drive", "Open EXE in Google Drive",
-        "not a fully verified release", "not an IPA", "was not run/tested on Windows",
+        "only fully verified release", "not an IPA", "was not run/tested on Windows",
     )
     missing = [phrase for phrase in required_copy if phrase not in english_html]
     if missing:
@@ -335,8 +336,13 @@ def validate_drive_platform_links(persian_html, english_html):
             if f"drive.google.com/file/d/{file_id}/view?usp=drivesdk" in document
         }
         link_count = document.count("https://drive.google.com/file/d/")
+        if RETIRED_ANDROID_DRIVE_FILE_ID in document:
+            raise ValueError(f"{locale} page must not include the retired Drive APK link")
         if file_ids != APPROVED_DRIVE_FILE_IDS or link_count != len(APPROVED_DRIVE_FILE_IDS):
-            raise ValueError(f"{locale} page must include exactly the four reviewed Google Drive file links")
+            raise ValueError(f"{locale} page must include exactly the three current Google Drive file links")
+        myket_app_urls = set(re.findall(r"https://myket\.ir/app/[^\s\"'<>`]+", document))
+        if myket_app_urls != {MYKET_ANDROID_APP_URL}:
+            raise ValueError(f"{locale} page must link Android to the Myket listing")
         if "drive.google.com/drive/folders/" in document:
             raise ValueError(f"{locale} page must not link to an unreviewed Google Drive folder")
 

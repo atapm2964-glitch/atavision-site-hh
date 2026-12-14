@@ -134,7 +134,6 @@ export const ARCHIVE_SHA256 = "aa3e3a134017d448f26586dc8b914407653994abf87a57024
 const OFFLINE_ZIP = `${SITE_URL}/${ARCHIVE_FILE}`;
 const DRIVE_FILES = {
   html: "https://drive.google.com/file/d/1fejz3PRP8r2ERaA7ARCoy5jZtmhJpLHl/view?usp=drivesdk",
-  android: "https://drive.google.com/file/d/1VbUhtgcnAlP140LE-K_XW9uBvAciEKdo/view?usp=drivesdk",
   iphonePwa: "https://drive.google.com/file/d/1C_GSPHH7cnHCTP4lSftDaY-RjxhZZ8Kl/view?usp=drivesdk",
   windows: "https://drive.google.com/file/d/1x2z_dZ17h6G3-vQT36Ph-XB5tWe0mLmA/view?usp=drivesdk",
 };
@@ -157,11 +156,11 @@ export const platforms: Platform[] = !isEnglish() ? [
     key: "android",
     no: "۰۲",
     title: "اندروید",
-    tag: "APK · 88.0.0.3",
+    tag: "Android · Myket",
     icon: Smartphone,
-    desc: "APK موجود در Drive یک بستهٔ به‌روزرسانی از نسخهٔ قبلی است و طبق گزارش همان Drive همراه بازسازی وب دوباره ساخته نشده است. پیش از نصب، از داده‌ها پشتیبان بگیر؛ نصب روی دستگاه در این بررسی انجام نشده است.",
+    desc: "نسخهٔ اندروید عطاویژن از فروشگاه مایکت در دسترس است. جزئیات نسخه و سازگاری دستگاه را در صفحهٔ مایکت بررسی کن؛ نصب برنامه روی دستگاه در این بررسی انجام نشده است.",
     available: true,
-    actions: [{ label: "بازکردن APK در Google Drive", href: DRIVE_FILES.android }],
+    actions: [{ label: "نصب از مایکت", href: "https://myket.ir/app/ir.atavision.physics" }],
   },
   {
     key: "ios",
@@ -185,21 +184,21 @@ export const platforms: Platform[] = !isEnglish() ? [
   },
 ] : [
   { key: "web", no: "01", title: "Web and offline version", tag: "ZIP · HTML", icon: Globe, desc: "The official 88.0.0.13 ZIP with a standalone HTML app and 88 previews remains the verified site release. A separate 88.0.0.3 full-resolution HTML package opens from Google Drive.", available: true, actions: [{ label: "Download official ZIP 88.0.0.13", href: OFFLINE_ZIP }, { label: "Open HTML package 88.0.0.3 in Google Drive", href: DRIVE_FILES.html }] },
-  { key: "android", no: "02", title: "Android", tag: "APK · 88.0.0.3", icon: Smartphone, desc: "The Drive APK is an update package from a previous version. According to its Drive release notes, it was not rebuilt with the website refresh; back up app data before installing. Installation on a device was not performed in this review.", available: true, actions: [{ label: "Open APK in Google Drive", href: DRIVE_FILES.android }] },
+  { key: "android", no: "02", title: "Android", tag: "Android · Myket", icon: Smartphone, desc: "AtaVision for Android is available from the Myket store. Check the Myket listing for version details and device compatibility; installation was not tested on a device in this review.", available: true, actions: [{ label: "Install from Myket", href: "https://myket.ir/app/ir.atavision.physics" }] },
   { key: "ios", no: "03", title: "iPhone", tag: "PWA · 88.0.0.3", icon: TabletSmartphone, desc: "This is a PWA web package, not an IPA or native App Store app. Setup requires HTTPS hosting and Safari; browser storage quotas may limit offline content.", available: true, actions: [{ label: "Open PWA package in Google Drive", href: DRIVE_FILES.iphonePwa }] },
   { key: "windows", no: "04", title: "Windows", tag: "EXE · 88.0.0.3", icon: Monitor, desc: "A portable x64 EXE is available. According to its Drive release notes it was not rebuilt with the website refresh and was not run/tested on Windows. Only run it if you trust the source and have checked it with your security tools.", available: true, actions: [{ label: "Open EXE in Google Drive", href: DRIVE_FILES.windows }] },
 ];
 
 export const faqs = isEnglish() ? [
-  { q: "Can I download an Android APK here?", a: "A separate 88.0.0.3 APK is linked from Google Drive. Its release notes say it was retained from an earlier build and was not rebuilt with the website refresh; back up your app data and verify the file before installing." },
+  { q: "Where can I get AtaVision for Android?", a: "The Android app is listed on Myket. Check the store page for current version details and device compatibility; this website review did not include an on-device installation test." },
   { q: "Is an iPhone IPA or separate PWA package available?", a: "An 88.0.0.3 PWA ZIP is linked from Google Drive. It is not a native IPA; hosting/setup requires HTTPS and Safari, and browser storage quotas may limit offline content." },
   { q: "What is included in the official offline package?", a: "The verified 88.0.0.13 ZIP contains a standalone HTML app and 88 WebP previews; the Drive-linked 88.0.0.3 full-resolution HTML ZIP is a separate package." },
-  { q: "Is the 88.0.0.3 platform set a fully verified release?", a: "No. Drive's release verification marks it partial: the Android APK and Windows EXE were not rebuilt with the web refresh, and the EXE was not run on Windows. The official 88.0.0.13 ZIP remains the verified site release." },
+  { q: "Is the 88.0.0.3 platform set a fully verified release?", a: "No. The separate Drive set is partial: the Windows EXE was not rebuilt with the web refresh or run on Windows, and the iPhone package is a PWA, not an IPA. The official 88.0.0.13 ZIP remains the verified site release." },
   { q: "Does the HTML app need an account or API?", a: "No. The standalone HTML app does not require an AtaVision account or server API. Manage app data with your browser and device settings." },
 ] : [
   {
-    q: "آیا APK اندروید در این صفحه قابل دریافت است؟",
-    a: "پیوند APK جداگانهٔ 88.0.0.3 در Google Drive قرار دارد. طبق گزارش انتشار، این فایل از نسخهٔ قبلی باقی مانده و همراه بازسازی وب دوباره ساخته نشده است؛ پیش از نصب از داده‌ها پشتیبان بگیر و فایل را بررسی کن.",
+    q: "نسخهٔ اندروید عطاویژن را از کجا بگیرم؟",
+    a: "برنامهٔ اندروید در مایکت فهرست شده است. جزئیات نسخه و سازگاری دستگاه را در صفحهٔ فروشگاه بررسی کن؛ نصب روی دستگاه در این بررسی انجام نشده است.",
   },
   {
     q: "آیا برای آیفون فایل IPA یا بستهٔ PWA وجود دارد؟",
@@ -210,8 +209,8 @@ export const faqs = isEnglish() ? [
     a: "ZIP تأییدشدهٔ 88.0.0.13 شامل HTML مستقل و ۸۸ پیش‌نمایش WebP است؛ بستهٔ HTML کامل 16K نسخهٔ 88.0.0.3 در Drive فایل جداگانه‌ای است.",
   },
   {
-    q: "آیا مجموعهٔ پلتفرمی 88.0.0.3 کاملاً تأیید شده است؟",
-    a: "خیر. گزارش انتشار Drive وضعیت را جزئی اعلام می‌کند: APK اندروید و EXE ویندوز همراه بازسازی وب دوباره ساخته نشده‌اند و EXE روی Windows اجرا نشده است. ZIP رسمی 88.0.0.13 همچنان انتشار تأییدشدهٔ سایت است.",
+    q: "آیا مجموعهٔ فایل‌های 88.0.0.3 کاملاً تأیید شده است؟",
+    a: "خیر. مجموعهٔ جداگانهٔ Drive جزئی است: EXE ویندوز همراه بازسازی وب دوباره ساخته نشده و روی Windows اجرا نشده است؛ بستهٔ آیفون نیز PWA است، نه IPA. ZIP رسمی 88.0.0.13 همچنان انتشار تأییدشدهٔ سایت است.",
   },
   {
     q: "آیا برای اجرای نسخهٔ HTML به حساب یا API نیاز است؟",
