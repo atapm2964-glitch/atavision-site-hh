@@ -10,7 +10,6 @@ import DownloadSection from "../components/Download";
 import Books from "../components/Books";
 import HeritageExperience from "../components/HeritageExperience";
 import ErrorTelevision from "../components/ErrorTelevision";
-import PhysicsWindowCard from "../components/PhysicsWindowCard";
 import { QuickQuiz } from "../components/Lab";
 import { HeritageMark } from "../components/Heritage";
 import { SectionHeading } from "../components/ui";
@@ -43,11 +42,6 @@ function PageLink({ href, children, secondary = false }: { href: string; childre
 
 function HomePage() {
   const featured = curriculum.filter((item) => item.grade === 10 && item.track === "science").slice(0, 3);
-  const labs = [
-    { id: "density", fa: "چگالی و ویژگی‌های ماده", en: "Density and properties of matter", detailFa: "جرم و حجم را در مدل تغییر بده.", detailEn: "Adjust mass and volume in the model." },
-    { id: "projectile", fa: "حرکت پرتابه", en: "Projectile motion", detailFa: "برد و اوج مسیر را با پارامترها ببین.", detailEn: "Explore range and peak height by changing parameters." },
-    { id: "ohm", fa: "مدار و قانون اهم", en: "Circuits and Ohm's law", detailFa: "ولتاژ و مقاومت را تنظیم و جریان را بررسی کن.", detailEn: "Set voltage and resistance, then examine current." },
-  ];
   return <>
     <Hero />
     <Features />
@@ -63,10 +57,6 @@ function HomePage() {
             <span className="multipage-card-action">{tr("دیدن مسیر پایه", "Open grade path")}<ArrowLeft aria-hidden="true" className="h-4 w-4" /></span>
           </a>)}
         </div>
-      </section>
-      <section className="multipage-home-block" aria-labelledby="home-lab">
-        <SectionHeading eyebrow={tr("مدل‌های فیزیکی تعاملی", "INTERACTIVE PHYSICS MODELS")} title={<>{tr("آزمایشگاه ", "Interactive ")}<span className="gradient-text">{tr("تعاملی", "laboratory")}</span></>} desc={tr("مدل‌های تعاملی موجود را در آزمایشگاه باز کن؛ این کارت‌ها میان‌بری به مدل‌ها هستند، نه خودِ شبیه‌سازی.", "Open the interactive models in the laboratory; these cards are shortcuts to the models, not the simulations themselves.")} />
-        <div id="home-lab" className="grid gap-5 md:grid-cols-3">{labs.map((item) => <PhysicsWindowCard key={item.id} href={labPath(item.id)} titleFa={item.fa} titleEn={item.en} descriptionFa={item.detailFa} descriptionEn={item.detailEn} actionFa="بازکردن مدل" actionEn="Open model" />)}</div>
       </section>
       <section className="multipage-home-block grid gap-5 lg:grid-cols-2">
         <div className="multipage-feature-panel"><p className="multipage-eyebrow"><BookOpen aria-hidden="true"/>{tr("از نقشهٔ فصل‌ها", "FROM THE CHAPTER MAP")}</p><h2>{tr("نقشهٔ فصل‌های هر پایه", "Chapter maps for each grade")}</h2><p className="muted">{tr("از چند فصل منتخب پایهٔ دهم شروع کن یا نقشهٔ کامل پایه‌ها و رشته‌ها را ببین.", "Start with selected Grade 10 chapters or browse the full map for every grade and track.")}</p><ul className="multipage-topic-list">{featured.map((chapter) => <li key={chapter.id}><span>{english()?chapter.titleEn:chapter.titleFa}</span><span className="muted">{(english()?chapter.scopeEn:chapter.scopeFa).slice(0,2).join(" · ")}</span></li>)}</ul><PageLink href={gradePath(10)}>{tr("همهٔ فصل‌های دهم", "All Grade 10 chapters")}</PageLink></div>

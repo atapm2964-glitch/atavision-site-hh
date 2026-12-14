@@ -5,8 +5,11 @@ import "./index.css";
 import LegacyApp from "./LegacyApp";
 import ErrorBoundary from "./components/ErrorBoundary";
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <ErrorBoundary><LegacyApp /></ErrorBoundary>
-  </StrictMode>
-);
+const appRoot = createRoot(document.getElementById("root")!);
+window.setTimeout(() => {
+  appRoot.render(
+    <StrictMode>
+      <ErrorBoundary><LegacyApp /></ErrorBoundary>
+    </StrictMode>
+  );
+}, 1000);
