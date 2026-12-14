@@ -62,8 +62,7 @@ export default function App() {
     };
   }, []);
 
-  const cycleTheme = () => {
-    const next: ThemeMode = themeMode === "system" ? "light" : themeMode === "light" ? "dark" : "system";
+  const saveThemeMode = (next: ThemeMode) => {
     setThemeMode(next);
     try {
       window.localStorage.setItem("theme", next);
@@ -71,6 +70,8 @@ export default function App() {
       // The current tab still changes theme when storage is unavailable.
     }
   };
+  const toggleThemeAppearance = () => saveThemeMode(dark ? "light" : "dark");
+  const useSystemTheme = () => saveThemeMode("system");
 
   return (
     <MotionConfig reducedMotion="user" transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}>
@@ -83,7 +84,7 @@ export default function App() {
           {tr("پرش به محتوای اصلی", "Skip to main content")}
         </a>
         <ScrollProgress />
-        <Header themeMode={themeMode} toggle={cycleTheme} />
+        <Header themeMode={themeMode} dark={dark} onToggleAppearance={toggleThemeAppearance} onUseSystem={useSystemTheme} />
         <main id="main" tabIndex={-1}>
           <Hero />
           <Features edition="single-file" />

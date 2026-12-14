@@ -1,11 +1,11 @@
-import { AnimatePresence, m as mComponent } from "motion/react";
-import { ChevronDown, Menu, Monitor, Moon, Search, Sun, X } from "lucide-react";
+import { ChevronDown, Menu, Search, X } from "lucide-react";
 import { HeritageMark } from "./Heritage";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../utils/cn";
 import { isEnglish, tr } from "../utils/i18n";
 import { pageKeyForPath, pathFor } from "../routing";
 import CommandSearch from "./CommandSearch";
+import ThemeSwitch from "./ThemeSwitch";
 
 const directNav = [
   { key: "home" as const, label: tr("خانه", "Home") },
@@ -34,12 +34,12 @@ function DesktopDropdown({ label, children, active = false }: { label: string; c
   </details>;
 }
 
-export default function Header({ themeMode, toggle }: { themeMode: "system" | "light" | "dark"; toggle: () => void }) {
-  const themeAction = themeMode === "system"
-    ? tr("تم فعلی: سیستم. برای تغییر به روشن فعال کن", "Current theme: System. Activate to switch to Light")
-    : themeMode === "light"
-      ? tr("تم فعلی: روشن. برای تغییر به تیره فعال کن", "Current theme: Light. Activate to switch to Dark")
-      : tr("تم فعلی: تیره. برای بازگشت به سیستم فعال کن", "Current theme: Dark. Activate to switch to System");
+export default function Header({ themeMode, dark, onToggleAppearance, onUseSystem }: {
+  themeMode: "system" | "light" | "dark";
+  dark: boolean;
+  onToggleAppearance: () => void;
+  onUseSystem: () => void;
+}) {
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -82,9 +82,7 @@ export default function Header({ themeMode, toggle }: { themeMode: "system" | "l
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button type="button" onClick={() => setSearchOpen(true)} aria-label={tr("جست‌وجو در سایت", "Search this site")} title={tr("جست‌وجو · Ctrl+K", "Search · Ctrl+K")} className="card hidden h-10 w-10 items-center justify-center rounded-xl transition hover:text-brand-600 lg:inline-flex dark:hover:text-accent-300"><Search aria-hidden="true" className="h-[18px] w-[18px]" /></button>
           <a href={languageHref} lang={english ? "fa" : "en"} dir="ltr" className="muted rounded-lg px-1.5 py-2 text-[11px] font-bold hover:text-brand-500 sm:px-2 sm:text-xs">{english ? "فارسی" : "English"}</a>
-          <button type="button" onClick={toggle} aria-label={themeAction} title={themeAction} className="card flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition hover:scale-105">
-            <AnimatePresence mode="wait" initial={false}><mComponent.span key={themeMode} initial={{ rotate: -90, opacity: 0, scale: 0.5 }} animate={{ rotate: 0, opacity: 1, scale: 1 }} exit={{ rotate: 90, opacity: 0, scale: 0.5 }} transition={{ duration: 0.2 }}>{themeMode === "system" ? <Monitor className="h-[18px] w-[18px]" /> : themeMode === "dark" ? <Moon className="h-[18px] w-[18px]" /> : <Sun className="h-[18px] w-[18px]" />}</mComponent.span></AnimatePresence>
-          </button>
+          <ThemeSwitch themeMode={themeMode} dark={dark} onToggleAppearance={onToggleAppearance} onUseSystem={onUseSystem} />
           <button id="mobile-menu-toggle" type="button" onClick={() => setOpen((value) => !value)} aria-label={open ? tr("بستن منو", "Close menu") : tr("بازکردن منو", "Open menu")} aria-controls="mobile-navigation" aria-expanded={open} className="card flex h-10 w-10 shrink-0 items-center justify-center rounded-xl lg:hidden">{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
         </div>
       </div>

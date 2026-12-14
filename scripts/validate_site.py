@@ -251,8 +251,9 @@ def validate_navigation_and_scroll_progress(app_source, legacy_app_source, progr
         (app_source, 'import Header from "./components/Header";'),
         (legacy_app_source, 'import Header from "./components/LegacyHeader";'),
     ):
-        if header_import not in source or '<Header themeMode={themeMode} toggle={cycleTheme} />' not in source:
-            raise ValueError("The redesigned navigation header must be mounted in both app versions")
+        header_usage = '<Header themeMode={themeMode} dark={dark} onToggleAppearance={toggleThemeAppearance} onUseSystem={useSystemTheme} />'
+        if header_import not in source or header_usage not in source:
+            raise ValueError("The redesigned navigation header must retain explicit appearance and system-theme controls in both app versions")
         if 'import ScrollProgress from "./components/ScrollProgress";' not in source or "<ScrollProgress />" not in source:
             raise ValueError("The scroll progress indicator must be mounted in both app versions")
     if any(fragment not in progress_source for fragment in (
