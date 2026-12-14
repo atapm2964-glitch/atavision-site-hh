@@ -1,4 +1,4 @@
-import { ArrowLeft, BookOpen, CircleHelp, Download, Landmark, Search, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowLeft, BookOpen, CircleHelp, Download, FlaskConical, Landmark, Search, ShieldCheck, Sigma, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Hero from "../components/Hero";
 import Features from "../components/Features";
@@ -137,9 +137,122 @@ function ResourcesPage() {
 }
 
 function AboutPage() {
-  return <PageLayout><PageIntro eyebrow={tr("دربارهٔ پروژه", "ABOUT THE PROJECT")} title={tr("دربارهٔ عطاویژن", "About AtaVision")} description={tr("آزمایشگاه دیجیتال فیزیک برای دانش‌آموزان پایه‌های دهم تا دوازدهم؛ ساخته‌شده برای مشاهده، آزمودن و فهم رابطه‌های فیزیکی.", "A digital physics laboratory for Grade 10–12 learners, designed to help students observe, test, and understand physical relationships.")} /><div className="grid gap-4 md:grid-cols-2"><article className="multipage-feature-panel"><Sparkles aria-hidden="true"/><h2>{tr("فلسفهٔ طراحی", "Design philosophy")}</h2><p className="muted">{tr("آموزش تعاملی، داده‌های محلی و مسیرهای قابل استفاده با صفحه‌کلید؛ رابط Olive Cream و Liquid Glass ابزار یادگیری را برجسته می‌کند.","Interactive learning, local-first data, and keyboard-accessible paths; Olive Cream and Liquid Glass keep the learning tools in focus.")}</p></article><article className="multipage-feature-panel"><ShieldCheck aria-hidden="true"/><h2>{tr("فناوری و حریم خصوصی", "Technology and privacy")}</h2><p className="muted">{tr("نسخهٔ وب با React، TypeScript و Vite ساخته شده است. مدل‌های آموزشی در مرورگر اجرا می‌شوند و برنامه به حساب کاربری یا API سروری نیاز ندارد.","The web interface uses React, TypeScript, and Vite. Learning models run in the browser; the app does not require an account or a project API.")}</p></article></div><HeritageExperience /><div className="multipage-feature-panel"><h2>{tr("هدف آموزشی", "Educational purpose")}</h2><p className="muted">{tr("عطاویژن ابزار مکمل برای مرور فیزیک و تجربهٔ کمیت‌هاست؛ جایگزین کتاب درسی، معلم یا برنامهٔ رسمی آموزشی معرفی نمی‌شود.","AtaVision is a supplementary tool for reviewing physics and exploring quantities; it is not presented as a replacement for textbooks, teachers, or official instruction.")}</p><PageLink href={pathFor("home")} secondary>{tr("بازگشت به خانه", "Back to home")}</PageLink></div></PageLayout>;
-}
+  const capabilities = [
+    {
+      icon: BookOpen,
+      href: pathFor("physics"),
+      titleFa: "نقشهٔ فصل‌ها",
+      titleEn: "Chapter maps",
+      detailFa: "۲۶ عنوان فصل از فیزیک دهم تا دوازدهم، در دو رشتهٔ علوم تجربی و ریاضی‌فیزیک؛ همراه با پیوند به مدل‌های مرتبطِ موجود.",
+      detailEn: "Twenty-six chapter entries across Grades 10–12 and both study tracks, with links to related models that are available.",
+      actionFa: "دیدن مسیرهای پایه",
+      actionEn: "Browse grade paths",
+    },
+    {
+      icon: FlaskConical,
+      href: pathFor("laboratory"),
+      titleFa: "آزمایشگاه تعاملی",
+      titleEn: "Interactive laboratory",
+      detailFa: "کمیت‌ها را در مدل‌های فیزیکی تغییر بده و نتیجه را در همان مرورگر ببین؛ ابزار تبدیل یکا و نمایش تقارن هندسی هم در آزمایشگاه هستند.",
+      detailEn: "Adjust quantities in physics models and see results in the browser. The lab also includes a unit converter and a geometric-symmetry demonstration.",
+      actionFa: "رفتن به آزمایشگاه",
+      actionEn: "Open the laboratory",
+    },
+    {
+      icon: Sigma,
+      href: pathFor("formulas"),
+      titleFa: "کتابخانهٔ فرمول‌ها",
+      titleEn: "Formula library",
+      detailFa: "ده رابطهٔ فیزیکی با معنی نمادها، یکاهای SI، جست‌وجو و دسته‌بندی؛ نمایش ریاضی به‌صورت محلی انجام می‌شود.",
+      detailEn: "Ten physics expressions with symbol definitions, SI units, search, and filters; mathematical rendering is handled locally.",
+      actionFa: "جست‌وجوی فرمول‌ها",
+      actionEn: "Explore the formulas",
+    },
+    {
+      icon: CircleHelp,
+      href: pathFor("exams"),
+      titleFa: "مرور کوتاه",
+      titleEn: "Quick review",
+      detailFa: "یک آزمون عمومی چهارپرسشی با توضیح پاسخ‌ها؛ امتیاز در همان صفحه محاسبه می‌شود و برای ارسال یا ذخیره به سرور فرستاده نمی‌شود.",
+      detailEn: "One general four-question quiz with answer explanations. Its score is calculated on the page and is not sent to or stored on a server.",
+      actionFa: "شروع مرور",
+      actionEn: "Start the quiz",
+    },
+  ];
 
+  return <PageLayout>
+    <PageIntro
+      eyebrow={tr("دربارهٔ پروژه", "ABOUT THE PROJECT")}
+      title={tr("دربارهٔ عطاویژن", "About AtaVision")}
+      description={tr(
+        "عطاویژن یک ابزار آموزشی مکمل برای مرور فیزیک پایه‌های دهم تا دوازدهم است؛ مسیر فصل‌ها، مدل‌های تعاملی و منابع را کنار هم می‌آورد تا بتوانی رابطه‌های فیزیکی را بخوانی، تغییر بدهی و بررسی کنی.",
+        "AtaVision is a supplementary physics-learning tool for Grades 10–12. It brings chapter maps, interactive models, and resources together so learners can read, change, and explore physical relationships."
+      )}
+    />
+
+    <section className="multipage-home-block" aria-labelledby="about-capabilities">
+      <SectionHeading
+        eyebrow={tr("در نسخهٔ وب", "THE WEB EDITION")}
+        title={<>{tr("چه چیزهایی در ", "What you can ")}<span className="gradient-text">{tr("دسترس است", "explore")}</span></>}
+        desc={tr("هر بخش به ابزار یا محتوای موجود پیوند می‌دهد؛ این صفحه قابلیت‌هایی را که در نسخهٔ فعلی واقعاً ارائه می‌شوند از هم جدا می‌کند.", "Each item links to an existing tool or resource and describes what the current web edition actually provides.")}
+      />
+      <div id="about-capabilities" className="grid gap-4 sm:grid-cols-2">
+        {capabilities.map(({ icon: Icon, href, titleFa, titleEn, detailFa, detailEn, actionFa, actionEn }) => (
+          <a key={href} href={href} className="multipage-feature-panel group transition-transform duration-300 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-accent-400">
+            <Icon aria-hidden="true" className="h-6 w-6 text-brand-600 dark:text-accent-300" />
+            <h2 className="mt-4">{tr(titleFa, titleEn)}</h2>
+            <p className="muted mt-2 leading-8">{tr(detailFa, detailEn)}</p>
+            <span className="multipage-card-action mt-4 inline-flex items-center gap-2">{tr(actionFa, actionEn)}<ArrowLeft aria-hidden="true" className="h-4 w-4" /></span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section className="multipage-home-block" aria-labelledby="about-principles">
+      <SectionHeading
+        eyebrow={tr("چگونه ساخته شده", "HOW IT IS BUILT")}
+        title={<>{tr("اصول و ", "Principles and ")}<span className="gradient-text">{tr("محدودهٔ پروژه", "project scope")}</span></>}
+        desc={tr("هدف، ابزار مکمل و شفاف است: امکانات و محدودیت‌های نسخهٔ وب را همان‌طور که هستند معرفی می‌کنیم.", "The goal is a transparent supplementary tool: the web edition is described with its actual capabilities and limitations.")}
+      />
+      <div id="about-principles" className="grid gap-4 md:grid-cols-2">
+        <article className="multipage-feature-panel">
+          <Sparkles aria-hidden="true" className="h-6 w-6 text-brand-600 dark:text-accent-300" />
+          <h2 className="mt-4">{tr("یادگیری با مشاهده و آزمودن", "Learn by observing and testing")}</h2>
+          <p className="muted mt-2 leading-8">{tr("مدل‌ها برای تغییر ورودی‌ها و دیدن پیامد آن‌ها طراحی شده‌اند؛ نقشهٔ فصل‌ها به سازمان‌دهی مرور کمک می‌کند و کتابخانهٔ فرمول‌ها تعریف نمادها و یکاها را کنار رابطه‌ها قرار می‌دهد. رابط فارسی و انگلیسی، جهت نوشتار هر زبان را پشتیبانی می‌کند.", "Models let learners change inputs and observe the result. Chapter maps organize review, while the formula library pairs equations with symbol and unit explanations. Persian and English interfaces use the appropriate writing direction.")}</p>
+        </article>
+        <article className="multipage-feature-panel">
+          <ShieldCheck aria-hidden="true" className="h-6 w-6 text-brand-600 dark:text-accent-300" />
+          <h2 className="mt-4">{tr("حریم خصوصی و فناوری", "Privacy and technology")}</h2>
+          <p className="muted mt-2 leading-8">{tr("رابط وب با React، TypeScript و Vite ساخته شده است. محاسبهٔ مدل‌ها در مرورگر انجام می‌شود؛ حساب کاربری یا API اختصاصی برای استفاده لازم نیست. گام‌های مطالعه، اگر ذخیره‌سازی مرورگر در دسترس باشد، فقط روی همان دستگاه نگه داشته می‌شوند.", "The web interface uses React, TypeScript, and Vite. Model calculations run in the browser; no account or project API is required. Study check-ins, when browser storage is available, stay on that device.")}</p>
+        </article>
+        <article className="multipage-feature-panel">
+          <BookOpen aria-hidden="true" className="h-6 w-6 text-brand-600 dark:text-accent-300" />
+          <h2 className="mt-4">{tr("مبنای نقشهٔ درسی", "Curriculum basis")}</h2>
+          <p className="muted mt-2 leading-8">{tr("عنوان فصل‌ها و ریزموضوع‌ها بر پایهٔ فهرست بستهٔ آفلاین عطاویژن ۸۸.۰.۰.۱۳ تنظیم شده‌اند؛ این نقشه جای متن کامل کتاب درسی را نمی‌گیرد. برای ویرایش‌های تازه‌تر، پایگاه رسمی کتاب‌های درسی را بررسی کن.", "Chapter titles and topic outlines follow the AtaVision 88.0.0.13 offline package. This map is not a full textbook; consult the official textbook portal for newer editions.")}</p>
+          <PageLink href={pathFor("resources")} secondary>{tr("دیدن منابع و بستهٔ آفلاین", "View resources and offline package")}</PageLink>
+        </article>
+        <article className="multipage-feature-panel">
+          <CircleHelp aria-hidden="true" className="h-6 w-6 text-brand-600 dark:text-accent-300" />
+          <h2 className="mt-4">{tr("محدودیت‌های نسخهٔ وب", "Web edition limitations")}</h2>
+          <p className="muted mt-2 leading-8">{tr("آزمون فعلی عمومی و کوتاه است؛ آزمون اختصاصی هر فصل، بانک پرسش جامع یا کارنامهٔ همگام‌شده ارائه نمی‌شود. بستهٔ رسمی ZIP یک محصول آفلاین جداگانه است و مسیرهای تازهٔ وب درون آن قرار ندارند.", "The current quiz is short and general; chapter-specific tests, a comprehensive question bank, and synchronized reports are not provided. The official ZIP is a separate offline product and does not contain the newer web routes.")}</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <PageLink href={pathFor("exams")} secondary>{tr("آزمون موجود", "Available quiz")}</PageLink>
+            <PageLink href={pathFor("home")} secondary>{tr("بازگشت به خانه", "Back to home")}</PageLink>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section className="multipage-home-block" aria-labelledby="about-visual-identity">
+      <SectionHeading
+        eyebrow={tr("هویت بصری", "VISUAL IDENTITY")}
+        title={<>{tr("امروز، با الهام از ", "Contemporary design, informed by ")}<span className="gradient-text">{tr("میراث ایران", "Iranian heritage")}</span></>}
+        desc={tr("رنگ زیتونی و کرم، شیشهٔ مات و نقش‌های هندسی زبان بصری معاصر پروژه را می‌سازند. ارجاع‌های تاریخی در بخش زیر همراه با منبع آمده‌اند؛ نقش‌های معاصر بازسازی تاریخی معرفی نمی‌شوند.", "Olive and cream colors, translucent surfaces, and geometric motifs form a contemporary visual language. The historical references below include sources; contemporary motifs are not presented as historical reconstructions.")}
+      />
+      <HeritageExperience />
+    </section>
+  </PageLayout>;
+}
 function ContactPage() {
   return <PageLayout><PageIntro eyebrow={tr("اطلاعات تماس", "CONTACT DETAILS")} title={tr("ارتباط با عطاویژن", "Contact AtaVision")} description={tr("این صفحه فقط راه‌های ارتباطی واقعی را اعلام می‌کند؛ از ساختن نشانی یا فرمِ بدون گیرنده خودداری می‌کنیم.", "This page lists only real contact methods; it does not invent an address or provide a form with no recipient.")} /><section className="multipage-contact-card"><div className="multipage-contact-icon"><Search aria-hidden="true"/></div><div><h2>{tr("راه ارتباط عمومی منتشر نشده است", "No public contact channel is listed")}</h2><p className="muted leading-8">{tr("در فایل‌ها و فرادادهٔ فعلی پروژه نشانی ایمیل، شمارهٔ تلفن، حساب پشتیبانی یا مقصد امن برای ارسال پیام ثبت نشده است. برای همین فرم پیام فعال یا وعدهٔ پاسخ‌گویی نمایش داده نمی‌شود.","The current project files and metadata do not provide a public email, telephone number, support account, or secure message destination. Therefore, no message form or response promise is shown.")}</p></div></section><p className="muted mt-5 text-sm">{tr("اطلاعات این صفحه با افزودن یک مسیر رسمی و قابل‌تأیید قابل به‌روزرسانی است.","This page can be updated when an official, verifiable channel is provided.")}</p></PageLayout>;
 }
