@@ -764,6 +764,15 @@ window.localStorage.setItem("theme", nextDark ? "dark" : "light")'''
         multipage = (ROOT / "web-source/src/multipage.css").read_text(encoding="utf-8")
         self.assertIn(".multipage-shell { min-height: 55vh; padding-block: 7.2rem 4.5rem; }", multipage)
 
+    def test_multi_page_surfaces_use_layered_glass_depth_without_forcing_motion(self):
+        css = (ROOT / "web-source/src/multipage.css").read_text(encoding="utf-8")
+        self.assertIn("radial-gradient(ellipse at 12% 0%", css)
+        self.assertIn("backdrop-filter: blur(var(--glass-blur)) saturate(1.22)", css)
+        self.assertIn("rotateX(1.8deg) rotateY(-2deg) translate3d(0, -6px, 9px)", css)
+        self.assertIn("translate: 0 0 16px", css)
+        self.assertIn("(prefers-reduced-motion: reduce)", css)
+        self.assertIn("transform: none !important", css)
+
     def test_desktop_navigation_stays_in_flow_and_reserves_space_for_header_controls(self):
         header = (ROOT / "web-source/src/components/LegacyHeader.tsx").read_text(encoding="utf-8")
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
