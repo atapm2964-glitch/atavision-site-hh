@@ -216,11 +216,17 @@ class MultiPageArchitectureTests(unittest.TestCase):
         for destination in ('pathFor("physics")', 'pathFor("laboratory")', 'pathFor("formulas")', 'pathFor("exams")', 'pathFor("resources")'):
             self.assertIn(destination, about)
 
-    def test_contact_is_honest_and_offline_archive_contract_stays_separate(self):
+    def test_contact_is_public_email_only_and_offline_archive_contract_stays_separate(self):
         pages = (SOURCE / "src/pages/Pages.tsx").read_text(encoding="utf-8")
-        self.assertIn("No public contact channel is listed", pages)
-        self.assertNotIn("mailto:", pages)
-        self.assertNotIn("tel:", pages)
+        legacy_footer = (SOURCE / "src/components/LegacyFooter.tsx").read_text(encoding="utf-8")
+        contact = pages.split("function ContactPage() {", 1)[1].split("function PhysicsOverviewPage() {", 1)[0]
+        self.assertIn("CONTACT_EMAIL", contact)
+        self.assertIn("mailto:${CONTACT_EMAIL}", contact)
+        self.assertIn("atapm2964@gmail.com", (SOURCE / "src/data.ts").read_text(encoding="utf-8"))
+        self.assertNotIn("No public contact channel is listed", contact)
+        self.assertIn("CONTACT_EMAIL", legacy_footer)
+        self.assertNotIn("<form", contact)
+        self.assertNotIn("tel:", contact)
         self.assertIn("KaTeX", pages)
         self.assertIn("not inside that archive", (ROOT / "MULTIPAGE-ARCHITECTURE.md").read_text(encoding="utf-8"))
 

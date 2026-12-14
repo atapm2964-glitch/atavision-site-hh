@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 
 export const SITE_URL = "https://atavision.ir";
+export const CONTACT_EMAIL = "atapm2964@gmail.com";
 export const VERSION = "88.0.0.13";
 
 export const faNum = new Intl.NumberFormat(isEnglish() ? "en-US" : "fa-IR", { maximumFractionDigits: 2 });

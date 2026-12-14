@@ -1,4 +1,4 @@
-import { ArrowLeft, BookOpen, CircleHelp, Download, FlaskConical, Landmark, Search, ShieldCheck, Sigma, Sparkles } from "lucide-react";
+import { ArrowLeft, BookOpen, CircleHelp, Download, FlaskConical, Landmark, Mail, ShieldCheck, Sigma, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Hero from "../components/Hero";
 import Features from "../components/Features";
@@ -13,7 +13,7 @@ import ErrorTelevision from "../components/ErrorTelevision";
 import { QuickQuiz } from "../components/Lab";
 import { HeritageMark } from "../components/Heritage";
 import { SectionHeading } from "../components/ui";
-import { ARCHIVE_FILE } from "../data";
+import { ARCHIVE_FILE, CONTACT_EMAIL } from "../data";
 import { curriculum, type CurriculumChapter } from "../curriculum";
 import { formulaNotes } from "../formula-notes";
 import { gradePath, labPath, pathFor, type PageKey } from "../routing";
@@ -254,9 +254,60 @@ function AboutPage() {
   </PageLayout>;
 }
 function ContactPage() {
-  return <PageLayout><PageIntro eyebrow={tr("اطلاعات تماس", "CONTACT DETAILS")} title={tr("ارتباط با عطاویژن", "Contact AtaVision")} description={tr("این صفحه فقط راه‌های ارتباطی واقعی را اعلام می‌کند؛ از ساختن نشانی یا فرمِ بدون گیرنده خودداری می‌کنیم.", "This page lists only real contact methods; it does not invent an address or provide a form with no recipient.")} /><section className="multipage-contact-card"><div className="multipage-contact-icon"><Search aria-hidden="true"/></div><div><h2>{tr("راه ارتباط عمومی منتشر نشده است", "No public contact channel is listed")}</h2><p className="muted leading-8">{tr("در فایل‌ها و فرادادهٔ فعلی پروژه نشانی ایمیل، شمارهٔ تلفن، حساب پشتیبانی یا مقصد امن برای ارسال پیام ثبت نشده است. برای همین فرم پیام فعال یا وعدهٔ پاسخ‌گویی نمایش داده نمی‌شود.","The current project files and metadata do not provide a public email, telephone number, support account, or secure message destination. Therefore, no message form or response promise is shown.")}</p></div></section><p className="muted mt-5 text-sm">{tr("اطلاعات این صفحه با افزودن یک مسیر رسمی و قابل‌تأیید قابل به‌روزرسانی است.","This page can be updated when an official, verifiable channel is provided.")}</p></PageLayout>;
-}
+  return <PageLayout>
+    <PageIntro
+      eyebrow={tr("اطلاعات تماس", "CONTACT")}
+      title={tr("ارتباط با عطاویژن", "Contact AtaVision")}
+      description={tr(
+        "برای پرسش دربارهٔ پروژه، پیشنهاد یا گزارش خطا می‌توانی به ایمیل عمومی عطاویژن پیام بدهی. پیوند زیر برنامهٔ ایمیل دستگاهت را باز می‌کند؛ این سایت فرم ارسال پیام ندارد.",
+        "For questions about the project, suggestions, or error reports, email AtaVision at its public address. The link below opens your email app; this site does not host a message form."
+      )}
+    />
 
+    <section className="grid gap-4 lg:grid-cols-[1.15fr_.85fr]" aria-labelledby="contact-email-heading">
+      <div className="multipage-contact-card">
+        <div className="multipage-contact-icon"><Mail aria-hidden="true" /></div>
+        <div>
+          <p className="multipage-eyebrow">{tr("ایمیل عمومی", "PUBLIC EMAIL")}</p>
+          <h2 id="contact-email-heading" className="mt-2">{tr("پیام خود را مستقیم بفرست", "Write to AtaVision directly")}</h2>
+          <p className="muted mt-2 leading-8">{tr("برای پرسش‌های مربوط به ابزار، پیشنهادهای بهبود یا گزارش خطای محتوایی، از نشانی عمومی زیر استفاده کن.", "Use this public address for questions about the tool, improvement suggestions, or content corrections.")}</p>
+          <a className="multipage-link multipage-link-primary mt-5" href={`mailto:${CONTACT_EMAIL}`} aria-label={tr(`ارسال ایمیل به ${CONTACT_EMAIL}`, `Email ${CONTACT_EMAIL}`)}>
+            <Mail aria-hidden="true" className="h-4 w-4" />
+            {tr("ارسال ایمیل", "Send an email")}
+            <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+          </a>
+          <p className="mt-3 font-mono text-sm font-bold" dir="ltr"><a className="break-all underline decoration-brand-500/40 underline-offset-4 hover:decoration-brand-500" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+        </div>
+      </div>
+
+      <aside className="multipage-feature-panel">
+        <ShieldCheck aria-hidden="true" className="h-6 w-6 text-brand-600 dark:text-accent-300" />
+        <h2>{tr("شفافیت و حریم خصوصی", "Privacy and expectations")}</h2>
+        <p className="muted leading-8">{tr("این پیوند فقط برنامهٔ ایمیل را باز می‌کند؛ پیام را خودت بررسی و ارسال می‌کنی. عطاویژن در این صفحه فرم یا ذخیره‌سازی پیام ندارد و زمان پاسخ‌گویی مشخصی وعده داده نمی‌شود.", "This link only opens your email app; you review and send the message yourself. AtaVision does not provide a message form or store messages on this page, and no response time is promised.")}</p>
+        <p className="muted text-sm leading-7">{tr("ارسال ایمیل از طریق ارائه‌دهندهٔ ایمیل خودت انجام می‌شود و تابع شرایط همان سرویس است.", "Email is sent through your own email provider and is subject to that service's terms.")}</p>
+      </aside>
+    </section>
+
+    <section className="multipage-home-block grid gap-5 lg:grid-cols-2">
+      <div className="multipage-feature-panel">
+        <h2>{tr("چه چیزهایی می‌توانی مطرح کنی؟", "What can you write about?")}</h2>
+        <ul className="multipage-topic-list">
+          <li>{tr("گزارش اشکال یا اشتباه محتوایی", "A bug report or content correction")}</li>
+          <li>{tr("پیشنهاد برای بهبود تجربهٔ یادگیری", "A suggestion for improving the learning experience")}</li>
+          <li>{tr("پرسش دربارهٔ امکانات فعلی پروژه", "A question about the project's current features")}</li>
+        </ul>
+      </div>
+      <div className="multipage-feature-panel">
+        <h2>{tr("مسیرهای دیگر سایت", "Explore the rest of the site")}</h2>
+        <p className="muted leading-8">{tr("اگر دنبال ابزار یا منبع آموزشی هستی، از مسیرهای موجود در عطاویژن استفاده کن.", "If you are looking for a learning tool or resource, continue through AtaVision's existing sections.")}</p>
+        <div className="mt-3 flex flex-wrap gap-3">
+          <PageLink href={pathFor("resources")} secondary>{tr("منابع آموزشی", "Learning resources")}</PageLink>
+          <PageLink href={pathFor("home")} secondary>{tr("صفحهٔ اصلی", "Homepage")}</PageLink>
+        </div>
+      </div>
+    </section>
+  </PageLayout>;
+}
 function PhysicsOverviewPage() {
   return <PageLayout><PageIntro eyebrow={tr("سه مسیر آموزشی", "THREE GRADE PATHS")} title={tr("فیزیک دهم تا دوازدهم", "Physics for Grades 10–12")} description={tr("نقشهٔ فصل‌ها بر پایهٔ فهرست بستهٔ آفلاین عطاویژن تنظیم شده است. پایه را انتخاب کن تا فصل‌ها و پیوندهای موجود به مدل‌ها را ببینی.","Chapter maps follow the official AtaVision offline edition. Choose a grade to browse its chapters and links to existing models.")} /><div className="grid gap-4 md:grid-cols-3">{([10,11,12] as const).map((grade) => <a className="multipage-card" href={gradePath(grade)} key={grade}><span className="multipage-card-number">{grade}</span><h2>{tr(`پایهٔ ${grade}`,`Grade ${grade}`)}</h2><p className="muted">{curriculum.filter((item)=>item.grade===grade).length} {tr("فصل در رشته‌های تجربی و ریاضی","chapters across the science and mathematics tracks")}</p><span className="multipage-card-action">{tr("بازکردن نقشهٔ پایه","Open grade map")}<ArrowLeft aria-hidden="true"/></span></a>)}</div></PageLayout>;
 }
