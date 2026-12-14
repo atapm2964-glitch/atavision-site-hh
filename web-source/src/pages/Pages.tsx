@@ -1,4 +1,4 @@
-import { ArrowLeft, BookOpen, CircleHelp, Download, FlaskConical, Landmark, Mail, ShieldCheck, Sigma, Sparkles } from "lucide-react";
+import { ArrowLeft, BookOpen, CircleHelp, Copy, Download, FlaskConical, GraduationCap, Landmark, Mail, MessageCircle, MessageSquareText, MessagesSquare, Send, ShieldCheck, Sigma, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Hero from "../components/Hero";
 import PhysicsStudioCard from "../components/PhysicsStudioCard";
@@ -255,14 +255,41 @@ function AboutPage() {
     </section>
   </PageLayout>;
 }
+const CONTACT_HANDLE = "Atapm1390";
+
+function WhatsAppContactCard() {
+  const [copyStatus, setCopyStatus] = useState("");
+  const copyHandle = async () => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
+      await navigator.clipboard.writeText(CONTACT_HANDLE);
+      setCopyStatus(tr("شناسه کپی شد.", "ID copied."));
+    } catch {
+      setCopyStatus(tr("کپی خودکار در دسترس نیست؛ شناسه را انتخاب و کپی کن.", "Copy is unavailable; select and copy the ID above."));
+    }
+  };
+
+  return <article className="multipage-card contact-channel-card">
+    <span className="contact-channel-icon" aria-hidden="true"><MessageCircle /></span>
+    <h3>WhatsApp</h3>
+    <p className="muted text-sm leading-7">{tr("برای حفظ نشانی درست، شناسه را کپی کن؛ لینک مستقیم واتساپ به شمارهٔ تلفن نیاز دارد.", "Copy the handle here; a direct WhatsApp chat link requires a phone number.")}</p>
+    <p className="contact-channel-handle" dir="ltr">{CONTACT_HANDLE}</p>
+    <button type="button" className="multipage-link multipage-link-secondary contact-copy-button" onClick={copyHandle}>
+      <Copy aria-hidden="true" className="h-4 w-4" />
+      {tr("کپی شناسه", "Copy ID")}
+    </button>
+    <span className="contact-copy-status" aria-live="polite" role="status">{copyStatus}</span>
+  </article>;
+}
+
 function ContactPage() {
   return <PageLayout>
     <PageIntro
       eyebrow={tr("اطلاعات تماس", "CONTACT")}
       title={tr("ارتباط با عطاویژن", "Contact AtaVision")}
       description={tr(
-        "برای پرسش دربارهٔ پروژه، پیشنهاد یا گزارش خطا می‌توانی به ایمیل عمومی عطاویژن پیام بدهی. پیوند زیر برنامهٔ ایمیل دستگاهت را باز می‌کند؛ این سایت فرم ارسال پیام ندارد.",
-        "For questions about the project, suggestions, or error reports, email AtaVision at its public address. The link below opens your email app; this site does not host a message form."
+        "برای پرسش دربارهٔ پروژه، پیشنهاد یا گزارش خطا از ایمیل یا شناسه‌های پیام‌رسان عطاویژن استفاده کن. ایمیل در برنامهٔ دستگاهت باز می‌شود؛ این سایت فرم ارسال پیام ندارد.",
+        "For questions about the project, suggestions, or error reports, use AtaVision's email address or messaging profiles. Email opens in your app; this site does not host a message form."
       )}
     />
 
@@ -285,9 +312,32 @@ function ContactPage() {
       <aside className="multipage-feature-panel">
         <ShieldCheck aria-hidden="true" className="h-6 w-6 text-brand-600 dark:text-accent-300" />
         <h2>{tr("شفافیت و حریم خصوصی", "Privacy and expectations")}</h2>
-        <p className="muted leading-8">{tr("این پیوند فقط برنامهٔ ایمیل را باز می‌کند؛ پیام را خودت بررسی و ارسال می‌کنی. عطاویژن در این صفحه فرم یا ذخیره‌سازی پیام ندارد و زمان پاسخ‌گویی مشخصی وعده داده نمی‌شود.", "This link only opens your email app; you review and send the message yourself. AtaVision does not provide a message form or store messages on this page, and no response time is promised.")}</p>
+        <p className="muted leading-8">{tr("پیوندهای ایمیل و پیام‌رسان، سرویس مربوطه را باز می‌کنند؛ ارسال پیام با انتخاب خودت انجام می‌شود. عطاویژن در این صفحه فرم یا ذخیره‌سازی پیام ندارد و زمان پاسخ‌گویی مشخصی وعده داده نمی‌شود.", "Email and messaging links open the relevant service; you choose whether to send a message. AtaVision does not provide a message form or store messages on this page, and no response time is promised.")}</p>
         <p className="muted text-sm leading-7">{tr("ارسال ایمیل از طریق ارائه‌دهندهٔ ایمیل خودت انجام می‌شود و تابع شرایط همان سرویس است.", "Email is sent through your own email provider and is subject to that service's terms.")}</p>
       </aside>
+    </section>
+
+    <section className="multipage-home-block" aria-labelledby="contact-messaging-heading">
+      <div className="mb-5 max-w-3xl">
+        <p className="multipage-eyebrow"><MessageCircle aria-hidden="true" />{tr("پیام‌رسان‌ها", "MESSAGING APPS")}</p>
+        <h2 id="contact-messaging-heading" className="mt-3 text-2xl font-black">{tr("با شناسهٔ عطاویژن در ارتباط باش", "Find AtaVision on messaging apps")}</h2>
+        <p className="muted mt-2 leading-8">{tr("شناسهٔ عمومی در تلگرام، روبیکا، بله و شاد یکسان است. برای واتساپ شناسه را کپی کن؛ لینک مستقیم چت به شمارهٔ تلفن نیاز دارد.", "The public handle is the same on Telegram, Rubika, Bale, and Shad. Copy the ID for WhatsApp; a direct chat link requires a phone number.")}</p>
+      </div>
+      <div className="contact-channel-grid">
+        {[
+          { name: "Telegram", href: `https://t.me/${CONTACT_HANDLE}`, Icon: Send, faDescription: "گفت‌وگو در تلگرام", enDescription: "Open Telegram chat" },
+          { name: "Rubika", href: `https://rubika.ir/${CONTACT_HANDLE}`, Icon: MessagesSquare, faDescription: "گفت‌وگو در روبیکا", enDescription: "Open Rubika profile" },
+          { name: "Bale", href: `https://ble.ir/${CONTACT_HANDLE}`, Icon: MessageSquareText, faDescription: "گفت‌وگو در بله", enDescription: "Open Bale profile" },
+          { name: "Shad", href: `https://shad.ir/${CONTACT_HANDLE}`, Icon: GraduationCap, faDescription: "گفت‌وگو در شاد", enDescription: "Open Shad profile" },
+        ].map(({ name, href, Icon, faDescription, enDescription }) => <a key={name} className="multipage-card contact-channel-card" href={href} target="_blank" rel="noopener noreferrer" aria-label={tr(`${faDescription} با شناسهٔ ${CONTACT_HANDLE}`, `${enDescription} for ${CONTACT_HANDLE}`)}>
+          <span className="contact-channel-icon" aria-hidden="true"><Icon /></span>
+          <h3>{name}</h3>
+          <p className="muted text-sm leading-7">{tr("شناسهٔ عطاویژن", "AtaVision handle")}</p>
+          <span className="contact-channel-handle" dir="ltr">{CONTACT_HANDLE}</span>
+          <span className="contact-channel-action">{tr("بازکردن پیام‌رسان", "Open app")}<ArrowLeft aria-hidden="true" className="h-4 w-4" /></span>
+        </a>)}
+        <WhatsAppContactCard />
+      </div>
     </section>
 
     <section className="multipage-home-block grid gap-5 lg:grid-cols-2">
