@@ -22,6 +22,119 @@
   --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* From Uiverse.io by chase2k25 — theme-aware file startup indicator. */
+.typewriter-loader {
+  --typewriter-edge: color-mix(in srgb, var(--color-brand-600) 70%, var(--border));
+  --typewriter-paper-line: color-mix(in srgb, var(--color-brand-400) 30%, transparent);
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  background: var(--bg);
+}
+.typewriter-loader__content { display: grid; justify-items: center; gap: 1rem; padding: 1.5rem; text-align: center; }
+.typewriter-loader__label { color: var(--muted); font-size: 0.88rem; font-weight: 700; }
+.typewriter-loader__label-en { display: none; }
+html[lang="en"] .typewriter-loader__label[lang="fa"] { display: none; }
+html[lang="en"] .typewriter-loader__label-en { display: inline; }
+.typewriter-alt { position: relative; width: 13rem; height: 9.5rem; }
+.typewriter-alt .paper {
+  position: absolute;
+  z-index: 1;
+  top: 0.4rem;
+  left: 4.4rem;
+  width: 5.4rem;
+  height: 5rem;
+  border: 1px solid var(--typewriter-edge);
+  border-radius: 0.25rem 0.25rem 0.1rem 0.1rem;
+  background: var(--bg-2);
+  box-shadow: 0 0.3rem 0.8rem color-mix(in srgb, var(--text) 12%, transparent);
+  animation: typewriter-paper-feed 1.8s ease-in-out infinite;
+}
+.typewriter-alt .paper::before {
+  position: absolute;
+  inset: 0.75rem 0.55rem;
+  content: "";
+  background: repeating-linear-gradient(to bottom, transparent 0 0.55rem, var(--typewriter-paper-line) 0.56rem 0.61rem);
+}
+.typewriter-alt .slide {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 3.35rem;
+  width: 6.8rem;
+  height: 4.5rem;
+  border: 2px solid var(--color-brand-500);
+  border-bottom: 0;
+  border-radius: 0.65rem 0.65rem 0 0;
+  background: color-mix(in srgb, var(--bg-2) 85%, transparent);
+  animation: typewriter-carriage 1.8s ease-in-out infinite;
+}
+.typewriter-alt .slide::before {
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0;
+  left: 0.7rem;
+  height: 0.4rem;
+  content: "";
+  border-radius: 0.35rem 0.35rem 0 0;
+  background: var(--color-brand-400);
+}
+.typewriter-alt .slide i {
+  position: absolute;
+  bottom: 1.05rem;
+  left: 1rem;
+  width: 0.5rem;
+  height: 0.12rem;
+  border-radius: 1rem;
+  background: var(--color-brand-600);
+  animation: typewriter-key 0.9s steps(2, end) infinite;
+}
+.typewriter-alt .keyboard {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 0.7rem;
+  left: 0;
+  height: 4.1rem;
+  border: 2px solid var(--typewriter-edge);
+  border-radius: 0.7rem 0.7rem 1.4rem 1.4rem;
+  background: linear-gradient(150deg, var(--bg-2), color-mix(in srgb, var(--color-brand-300) 75%, var(--bg-2)));
+  box-shadow: 0 0.7rem 1.25rem color-mix(in srgb, var(--text) 18%, transparent), inset 0 1px 0 color-mix(in srgb, white 70%, transparent);
+  transform: perspective(14rem) rotateX(14deg);
+}
+.typewriter-alt .keyboard::before {
+  position: absolute;
+  inset: 0.45rem 0.55rem 1.25rem;
+  content: "";
+  border-radius: 0.3rem;
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-brand-400) 65%, var(--bg-2)) 0 0.55rem, transparent 0.56rem 0.77rem), repeating-linear-gradient(to bottom, transparent 0 0.55rem, color-mix(in srgb, var(--color-brand-500) 24%, transparent) 0.56rem 0.62rem);
+}
+.typewriter-alt .keyboard::after {
+  position: absolute;
+  bottom: 0.42rem;
+  left: 50%;
+  width: 2.6rem;
+  height: 0.26rem;
+  content: "";
+  border-radius: 1rem;
+  background: var(--color-brand-500);
+  transform: translateX(-50%);
+}
+@keyframes typewriter-paper-feed {
+  0%, 100% { transform: translateY(0); }
+  45%, 65% { transform: translateY(-0.35rem); }
+}
+@keyframes typewriter-carriage {
+  0%, 100% { transform: translateX(0); }
+  45%, 65% { transform: translateX(0.35rem); }
+}
+@keyframes typewriter-key {
+  0%, 45% { opacity: 1; }
+  46%, 100% { opacity: 0.2; }
+}
 /* AtaVision Olive Cream: one semantic palette for both independently art-directed themes. */
 :root {
   --light-background: #F3EBDD;
@@ -513,6 +626,7 @@ input[type="range"]::-moz-range-thumb {
   .marquee-track { animation: none !important; transform: none !important; }
   body::before { animation: none !important; will-change: auto; }
   .theme-switch__slider::before { transition: none; }
+  .typewriter-alt *, .typewriter-alt *::before, .typewriter-alt *::after { animation: none !important; }
 }
 
 /* Locally rendered bilingual hero artwork, balanced in the Olive Cream material system. */

@@ -2,7 +2,7 @@
 
 ## Build targets
 
-The source remains a React + TypeScript + Vite application. `npm run build:platform` creates the deployable static multi-page site in `platform-dist/`. `scripts/generate-platform-routes.mjs` emits one HTML document per route and locale, with shared local JS/CSS, route-specific title/description/canonical/Open Graph tags, language direction, a 404 document, `robots.txt`, a localized sitemap, and the existing offline ZIP and social-card assets. Static folder `index.html` files make direct requests and refreshes work on GitHub Pages without a rewrite rule. The Pages workflow validates both the compatibility release and the route build, packages `platform-dist`, and deploys on pushes to `main`; manual deployment is an explicit workflow input.
+The source remains a React + TypeScript + Vite application. The HTML shell shows a theme-aware typewriter loader before React mounts, then replaces it with the app. `npm run build:platform` creates the deployable static multi-page site in `platform-dist/`. `scripts/generate-platform-routes.mjs` emits one HTML document per route and locale, with shared local JS/CSS, route-specific title/description/canonical/Open Graph tags, language direction, a 404 document, `robots.txt`, a localized sitemap, and the existing offline ZIP and social-card assets. Static folder `index.html` files make direct requests and refreshes work on GitHub Pages without a rewrite rule. The Pages workflow validates both the compatibility release and the route build, packages `platform-dist`, and deploys on pushes to `main`; manual deployment is an explicit workflow input.
 
 `npm run build` is retained as the prior single-file compatibility build. The official `AtaVision-88.0.0.13-Offline-Release.zip` remains an independent, unchanged release. It still opens its existing offline single-page learning experience; the new online routes are not inside that archive. Opening the platform build as `file://` is not supported: its shared assets use same-origin static paths. Download and open the official ZIP for the supported offline experience.
 
@@ -24,7 +24,7 @@ All pages share the same React application, theme persistence, language-by-route
 | `/about/` | Factual project/technology/mission summary and the existing sourced heritage experience; no invented partners, awards, or statistics. |
 | `/contact/` | States that no public contact method is present in the project; no fake form or invented address. |
 
-Every page is also generated at its `/en/…` counterpart. Unknown paths render the app's not-found view through the static `404.html` document and are marked `noindex`.
+Every page is also generated at its `/en/…` counterpart. Unknown paths render the app's not-found view through the static `404.html` document, show the theme-colored animated television error card, and are marked `noindex`. The same illustration appears in the React error boundary as a 500-style app error; it does not mask browser-level or network failures that occur before the app can render.
 
 ## Content and feature boundaries
 
