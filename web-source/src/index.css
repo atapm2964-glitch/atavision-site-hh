@@ -3726,20 +3726,20 @@ html[dir="rtl"] .scroll-progress__fill { transform-origin: right center; }
 
 /* Unified liquid-glass finish: keep the Olive Cream palette and readable surfaces. */
 :root {
-  --glass-blur: 14px;
-  --glass-surface: rgba(255, 255, 255, 0.68);
-  --glass-raised: rgba(255, 255, 255, 0.84);
-  --glass-edge: rgba(85, 107, 47, 0.3);
-  --glass-shine: rgba(255, 255, 255, 0.68);
-  --glass-shadow: 0 20px 48px -32px rgba(49, 54, 34, 0.26);
+  --glass-blur: 18px;
+  --glass-surface: rgba(255, 255, 255, 0.66);
+  --glass-raised: rgba(255, 255, 255, 0.82);
+  --glass-edge: rgba(85, 107, 47, 0.36);
+  --glass-shine: rgba(255, 255, 255, 0.76);
+  --glass-shadow: 0 26px 64px -38px rgba(49, 54, 34, 0.3), 0 2px 7px -5px rgba(49, 54, 34, 0.16);
 }
 .dark {
-  --glass-blur: 14px;
-  --glass-surface: rgba(25, 34, 25, 0.72);
-  --glass-raised: rgba(40, 58, 39, 0.86);
-  --glass-edge: rgba(185, 184, 168, 0.24);
-  --glass-shine: rgba(243, 235, 221, 0.14);
-  --glass-shadow: 0 20px 48px -32px rgba(0, 0, 0, 0.72);
+  --glass-blur: 18px;
+  --glass-surface: rgba(25, 34, 25, 0.7);
+  --glass-raised: rgba(40, 58, 39, 0.84);
+  --glass-edge: rgba(185, 184, 168, 0.28);
+  --glass-shine: rgba(243, 235, 221, 0.17);
+  --glass-shadow: 0 28px 68px -38px rgba(0, 0, 0, 0.78), 0 2px 9px -6px rgba(0, 0, 0, 0.54);
 }
 
 .card,
@@ -3847,4 +3847,145 @@ html[dir="rtl"] .scroll-progress__fill { transform-origin: right center; }
   }
   .btn-primary,
   .philosophy-primary-action { background-color: var(--primary-action) !important; }
+}
+
+/* From Uiverse.io by adamgiebl — adapted from the supplied empty .card as a shared 3D glass treatment. */
+:where(
+  .card:not(.liquid-card):not(.section-eyebrow):not(button):not(input):not(select):not(textarea),
+  .study-path-card,
+  .multipage-card,
+  .multipage-chapter-card,
+  .multipage-feature-panel,
+  .multipage-lab-topic,
+  .multipage-contact-card,
+  .resource-callout,
+  .formula-card,
+  .heritage-story-card,
+  .heritage-science-card
+) {
+  transform-style: preserve-3d;
+  transition: transform 460ms var(--ease-ui), box-shadow 460ms var(--ease-ui), border-color 320ms var(--ease-ui);
+}
+
+:where(button:not(:disabled), .multipage-link, .site-nav-link, .formula-filter) {
+  transform-style: preserve-3d;
+}
+
+:where(
+  .card:not(.liquid-card):not(.section-eyebrow):not(button):not(input):not(select):not(textarea),
+  .study-path-card,
+  .multipage-card,
+  .multipage-chapter-card,
+  .multipage-feature-panel,
+  .multipage-lab-topic,
+  .multipage-contact-card,
+  .resource-callout,
+  .formula-card,
+  .heritage-story-card,
+  .heritage-science-card
+):focus-visible {
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-shine), 0 0 0 2px color-mix(in srgb, var(--color-accent-400) 55%, transparent);
+  transform: perspective(1250px) rotateX(1deg) rotateY(-1deg) translate3d(0, -2px, 4px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:not(.liquid-card):not(.section-eyebrow):not(button):not(input):not(select):not(textarea):hover,
+  .study-path-card:hover,
+  .multipage-card:hover,
+  .multipage-chapter-card:hover,
+  .multipage-feature-panel:hover,
+  .multipage-lab-topic:hover,
+  .multipage-contact-card:hover,
+  .resource-callout:hover,
+  .formula-card:hover,
+  .heritage-story-card:hover,
+  .heritage-science-card:hover {
+    border-color: color-mix(in srgb, var(--glass-edge) 82%, var(--color-accent-400));
+    box-shadow: var(--glass-shadow), inset 0 1px 0 color-mix(in srgb, var(--glass-shine) 84%, transparent), 0 18px 36px -28px color-mix(in srgb, var(--color-accent-400) 34%, transparent);
+    transform: perspective(1250px) rotateX(1.1deg) rotateY(-1.25deg) translate3d(0, -3px, 5px);
+  }
+
+  :where(button:not(:disabled), .multipage-link, .site-nav-link, .formula-filter):hover:not(:disabled) {
+    translate: 0 -1px 3px;
+  }
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  :root, .dark { --glass-blur: 11px; }
+}
+
+.performance-lite .card:not(.liquid-card):not(.section-eyebrow):not(button):not(input):not(select):not(textarea):hover,
+.performance-lite .study-path-card:hover,
+.performance-lite .multipage-card:hover,
+.performance-lite .multipage-chapter-card:hover,
+.performance-lite .multipage-feature-panel:hover,
+.performance-lite .multipage-lab-topic:hover,
+.performance-lite .multipage-contact-card:hover,
+.performance-lite .resource-callout:hover,
+.performance-lite .formula-card:hover,
+.performance-lite .heritage-story-card:hover,
+.performance-lite .heritage-science-card:hover {
+  transform: none !important;
+}
+.performance-lite :where(
+  .card:not(.liquid-card):not(.section-eyebrow):not(button):not(input):not(select):not(textarea),
+  .study-path-card,
+  .multipage-card,
+  .multipage-chapter-card,
+  .multipage-feature-panel,
+  .multipage-lab-topic,
+  .multipage-contact-card,
+  .resource-callout,
+  .formula-card,
+  .heritage-story-card,
+  .heritage-science-card
+):focus-visible { transform: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card:not(.liquid-card):not(.section-eyebrow):not(button):not(input):not(select):not(textarea),
+  .study-path-card,
+  .multipage-card,
+  .multipage-chapter-card,
+  .multipage-feature-panel,
+  .multipage-lab-topic,
+  .multipage-contact-card,
+  .resource-callout,
+  .formula-card,
+  .heritage-story-card,
+  .heritage-science-card,
+  button:not(:disabled),
+  .multipage-link,
+  .site-nav-link,
+  .formula-filter {
+    transition: none !important;
+  }
+  .card:not(.liquid-card):not(.section-eyebrow):not(button):not(input):not(select):not(textarea):hover,
+  .study-path-card:hover,
+  .multipage-card:hover,
+  .multipage-chapter-card:hover,
+  .multipage-feature-panel:hover,
+  .multipage-lab-topic:hover,
+  .multipage-contact-card:hover,
+  .resource-callout:hover,
+  .formula-card:hover,
+  .heritage-story-card:hover,
+  .heritage-science-card:hover {
+    transform: none !important;
+  }
+  :where(
+    .card:not(.liquid-card):not(.section-eyebrow):not(button):not(input):not(select):not(textarea),
+    .study-path-card,
+    .multipage-card,
+    .multipage-chapter-card,
+    .multipage-feature-panel,
+    .multipage-lab-topic,
+    .multipage-contact-card,
+    .resource-callout,
+    .formula-card,
+    .heritage-story-card,
+    .heritage-science-card
+  ):focus-visible { transform: none !important; }
+  :where(button:not(:disabled), .multipage-link, .site-nav-link, .formula-filter):hover:not(:disabled) {
+    translate: none !important;
+  }
 }

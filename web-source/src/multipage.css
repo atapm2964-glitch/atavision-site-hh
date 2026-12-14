@@ -183,6 +183,11 @@
   .multipage-contact-card { grid-template-columns: 1fr; }
   .resource-callout > .multipage-link { width: 100%; }
 }
+@media (hover: hover) and (pointer: fine) {
+  .multipage-card:hover {
+    transform: perspective(1250px) rotateX(1.1deg) rotateY(-1.25deg) translate3d(0, -3px, 5px);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .site-nav-dropdown > summary svg, .mobile-nav-group > summary svg, .mobile-navigation, .multipage-card { transition: none; }
   .multipage-card:hover { transform: none; }
