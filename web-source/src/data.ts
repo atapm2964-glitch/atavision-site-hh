@@ -1,13 +1,11 @@
 import { isEnglish } from "./utils/i18n";
 import {
-  Globe,
   Magnet,
   Monitor,
   Gauge,
   Ruler,
   Scale,
   Smartphone,
-  TabletSmartphone,
   Waves,
   Zap,
   type LucideIcon,
@@ -118,7 +116,7 @@ export const books = isEnglish() ? [
 ];
 
 export interface Platform {
-  key: "web" | "android" | "ios" | "windows";
+  key: "android" | "windows";
   no: string;
   title: string;
   tag: string;
@@ -128,33 +126,16 @@ export interface Platform {
   actions: { label: string; href: string }[];
 }
 
+// Retained for the repository's verified offline compatibility artifact; it is no longer offered in the website download UI.
 export const ARCHIVE_FILE = "AtaVision-88.0.0.13-Offline-Release.zip";
 export const ARCHIVE_BYTES = 3158057;
 export const ARCHIVE_SHA256 = "aa3e3a134017d448f26586dc8b914407653994abf87a57024939ecf09f667705";
-const OFFLINE_ZIP = `${SITE_URL}/${ARCHIVE_FILE}`;
-const DRIVE_FILES = {
-  html: "https://drive.google.com/file/d/1fejz3PRP8r2ERaA7ARCoy5jZtmhJpLHl/view?usp=drivesdk",
-  iphonePwa: "https://drive.google.com/file/d/1C_GSPHH7cnHCTP4lSftDaY-RjxhZZ8Kl/view?usp=drivesdk",
-  windows: "https://drive.google.com/file/d/1x2z_dZ17h6G3-vQT36Ph-XB5tWe0mLmA/view?usp=drivesdk",
-};
+const WINDOWS_88_ZIP = "https://drive.google.com/uc?export=download&id=11LPKMmANItbjWJON-MR_qNpGOcDcvHso";
 
 export const platforms: Platform[] = !isEnglish() ? [
   {
-    key: "web",
-    no: "۰۱",
-    title: "وب و نسخهٔ آفلاین",
-    tag: "ZIP · HTML",
-    icon: Globe,
-    desc: "بستهٔ رسمی 88.0.0.13 با HTML مستقل و ۸۸ پیش‌نمایش تصویری همچنان نسخهٔ تأییدشدهٔ سایت است. بستهٔ جداگانهٔ HTML نسخهٔ 88.0.0.3 شامل تصاویر اصلی 16K است و از Google Drive باز می‌شود.",
-    available: true,
-    actions: [
-      { label: "دریافت ZIP رسمی 88.0.0.13", href: OFFLINE_ZIP },
-      { label: "بازکردن بستهٔ HTML 88.0.0.3 در Google Drive", href: DRIVE_FILES.html },
-    ],
-  },
-  {
     key: "android",
-    no: "۰۲",
+    no: "۰۱",
     title: "اندروید",
     tag: "Android · Myket",
     icon: Smartphone,
@@ -163,58 +144,41 @@ export const platforms: Platform[] = !isEnglish() ? [
     actions: [{ label: "نصب از مایکت", href: "https://myket.ir/app/ir.atavision.physics" }],
   },
   {
-    key: "ios",
-    no: "۰۳",
-    title: "آیفون",
-    tag: "PWA · 88.0.0.3",
-    icon: TabletSmartphone,
-    desc: "این فایل بستهٔ وب PWA است، نه IPA یا برنامهٔ بومی App Store. راه‌اندازی به میزبانی HTTPS و Safari نیاز دارد و سهمیهٔ ذخیره‌سازی مرورگر می‌تواند محتوای آفلاین را محدود کند.",
-    available: true,
-    actions: [{ label: "بازکردن بستهٔ PWA در Google Drive", href: DRIVE_FILES.iphonePwa }],
-  },
-  {
     key: "windows",
-    no: "۰۴",
+    no: "۰۲",
     title: "ویندوز",
-    tag: "EXE · 88.0.0.3",
+    tag: "ZIP · 8.8",
     icon: Monitor,
-    desc: "نسخهٔ Portable x64 موجود است؛ طبق گزارش Drive این فایل در بازسازی وب به‌روزرسانی نشده و روی Windows اجرا/آزمایش نشده است. تنها در صورتی اجرا کن که به منبع اعتماد داری و فایل را با ابزار امنیتی خودت بررسی کرده‌ای.",
+    desc: "پیوند ZIP ویندوز 8.8 به Google Drive است؛ دسترسی ممکن است محدود باشد و دریافت فایل در این بررسی آزمایش نشده است. پیش از اجرا، محتوا و ناشر را بررسی کن.",
     available: true,
-    actions: [{ label: "بازکردن EXE در Google Drive", href: DRIVE_FILES.windows }],
+    actions: [{ label: "دانلود Windows 8.8 (ZIP)", href: WINDOWS_88_ZIP }],
   },
 ] : [
-  { key: "web", no: "01", title: "Web and offline version", tag: "ZIP · HTML", icon: Globe, desc: "The official 88.0.0.13 ZIP with a standalone HTML app and 88 previews remains the verified site release. A separate 88.0.0.3 full-resolution HTML package opens from Google Drive.", available: true, actions: [{ label: "Download official ZIP 88.0.0.13", href: OFFLINE_ZIP }, { label: "Open HTML package 88.0.0.3 in Google Drive", href: DRIVE_FILES.html }] },
-  { key: "android", no: "02", title: "Android", tag: "Android · Myket", icon: Smartphone, desc: "AtaVision for Android is available from the Myket store. Check the Myket listing for version details and device compatibility; installation was not tested on a device in this review.", available: true, actions: [{ label: "Install from Myket", href: "https://myket.ir/app/ir.atavision.physics" }] },
-  { key: "ios", no: "03", title: "iPhone", tag: "PWA · 88.0.0.3", icon: TabletSmartphone, desc: "This is a PWA web package, not an IPA or native App Store app. Setup requires HTTPS hosting and Safari; browser storage quotas may limit offline content.", available: true, actions: [{ label: "Open PWA package in Google Drive", href: DRIVE_FILES.iphonePwa }] },
-  { key: "windows", no: "04", title: "Windows", tag: "EXE · 88.0.0.3", icon: Monitor, desc: "A portable x64 EXE is available. According to its Drive release notes it was not rebuilt with the website refresh and was not run/tested on Windows. Only run it if you trust the source and have checked it with your security tools.", available: true, actions: [{ label: "Open EXE in Google Drive", href: DRIVE_FILES.windows }] },
+  { key: "android", no: "01", title: "Android", tag: "Android · Myket", icon: Smartphone, desc: "AtaVision for Android is available from the Myket store. Check its listing for version details and device compatibility; installation was not tested on a device in this review.", available: true, actions: [{ label: "Install from Myket", href: "https://myket.ir/app/ir.atavision.physics" }] },
+  { key: "windows", no: "02", title: "Windows", tag: "ZIP · 8.8", icon: Monitor, desc: "The Windows 8.8 ZIP links to Google Drive; access may be restricted, and the file was not downloaded in this review. Inspect the archive and publisher before running it.", available: true, actions: [{ label: "Download Windows 8.8 (ZIP)", href: WINDOWS_88_ZIP }] },
 ];
 
 export const faqs = isEnglish() ? [
-  { q: "Where can I get AtaVision for Android?", a: "The Android app is listed on Myket. Check the store page for current version details and device compatibility; this website review did not include an on-device installation test." },
-  { q: "Is an iPhone IPA or separate PWA package available?", a: "An 88.0.0.3 PWA ZIP is linked from Google Drive. It is not a native IPA; hosting/setup requires HTTPS and Safari, and browser storage quotas may limit offline content." },
-  { q: "What is included in the official offline package?", a: "The verified 88.0.0.13 ZIP contains a standalone HTML app and 88 WebP previews; the Drive-linked 88.0.0.3 full-resolution HTML ZIP is a separate package." },
-  { q: "Is the 88.0.0.3 platform set a fully verified release?", a: "No. The separate Drive set is partial: the Windows EXE was not rebuilt with the web refresh or run on Windows, and the iPhone package is a PWA, not an IPA. The official 88.0.0.13 ZIP remains the verified site release." },
-  { q: "Does the HTML app need an account or API?", a: "No. The standalone HTML app does not require an AtaVision account or server API. Manage app data with your browser and device settings." },
+  { q: "Where can I get AtaVision for Android?", a: "The Android app is listed on Myket. Check its listing for version details and device compatibility; installation was not tested on a device in this review." },
+  { q: "How do I download the Windows 8.8 package?", a: "Use the Windows 8.8 ZIP button in the downloads section. It starts a Google Drive download; Drive may show a confirmation for this large archive. The archive was not downloaded or tested in this review." },
+  { q: "Is the Windows 8.8 package verified by this website?", a: "No. The site links to the ZIP supplied for version 8.8, but its contents and installation were not independently verified here. Inspect it with your security tools before running the installer." },
+  { q: "What download options are currently available?", a: "The current choices are Android through Myket and the Windows 8.8 ZIP through Google Drive. Drive may ask for confirmation for the large archive." },
 ] : [
   {
     q: "نسخهٔ اندروید عطاویژن را از کجا بگیرم؟",
     a: "برنامهٔ اندروید در مایکت فهرست شده است. جزئیات نسخه و سازگاری دستگاه را در صفحهٔ فروشگاه بررسی کن؛ نصب روی دستگاه در این بررسی انجام نشده است.",
   },
   {
-    q: "آیا برای آیفون فایل IPA یا بستهٔ PWA وجود دارد؟",
-    a: "بستهٔ PWA نسخهٔ 88.0.0.3 در Google Drive قرار دارد، اما IPA یا برنامهٔ بومی نیست؛ راه‌اندازی به HTTPS و Safari نیاز دارد و سهمیهٔ مرورگر ممکن است محتوای آفلاین را محدود کند.",
+    q: "بستهٔ Windows نسخهٔ 8.8 را چطور دانلود کنم؟",
+    a: "از دکمهٔ ZIP ویندوز 8.8 در بخش دریافت استفاده کن. دانلود از Google Drive آغاز می‌شود؛ ممکن است Drive برای این فایل بزرگ تأیید جداگانه بخواهد. این آرشیو در این بررسی دریافت یا آزمایش نشده است.",
   },
   {
-    q: "بستهٔ رسمی آفلاین چه چیزهایی دارد؟",
-    a: "ZIP تأییدشدهٔ 88.0.0.13 شامل HTML مستقل و ۸۸ پیش‌نمایش WebP است؛ بستهٔ HTML کامل 16K نسخهٔ 88.0.0.3 در Drive فایل جداگانه‌ای است.",
+    q: "آیا بستهٔ Windows 8.8 در این سایت تأیید شده است؟",
+    a: "خیر. سایت به ZIP ارائه‌شده برای نسخهٔ 8.8 پیوند می‌دهد، اما محتویات و نصب آن در اینجا مستقلاً بررسی نشده است. پیش از اجرای نصب‌کننده، فایل را با ابزار امنیتی خودت بررسی کن.",
   },
   {
-    q: "آیا مجموعهٔ فایل‌های 88.0.0.3 کاملاً تأیید شده است؟",
-    a: "خیر. مجموعهٔ جداگانهٔ Drive جزئی است: EXE ویندوز همراه بازسازی وب دوباره ساخته نشده و روی Windows اجرا نشده است؛ بستهٔ آیفون نیز PWA است، نه IPA. ZIP رسمی 88.0.0.13 همچنان انتشار تأییدشدهٔ سایت است.",
-  },
-  {
-    q: "آیا برای اجرای نسخهٔ HTML به حساب یا API نیاز است؟",
-    a: "خیر. فایل HTML مستقل است و به حساب کاربری یا API سروری عطاویژن نیاز ندارد. داده‌های شخصی برنامه را با مرورگر و تنظیمات همان دستگاه مدیریت کن.",
+    q: "اکنون چه گزینه‌هایی برای دریافت وجود دارد؟",
+    a: "گزینه‌های فعلی شامل اندروید از مایکت و ZIP ویندوز 8.8 از Google Drive هستند. ممکن است Drive برای آرشیو بزرگ تأیید بخواهد.",
   },
 ];
 

@@ -18,7 +18,7 @@ export function About() {
               <div className={cn("mb-4 text-xs font-bold text-brand-600 dark:text-brand-300", isEnglish() ? "uppercase tracking-[0.16em]" : "tracking-normal")} dir={isEnglish() ? "ltr" : "rtl"}>{tr("دربارهٔ عطاویژن", "ABOUT / ATAVISION")}</div>
               <h2 className="mb-5 text-[clamp(1.8rem,4vw,2.6rem)] font-black">{tr("دربارهٔ عطاویژن", "About AtaVision")}</h2>
               <p className="muted max-w-2xl text-lg leading-9">
-                {tr("عطاویژن برنامه‌ای تعاملی برای مرور فیزیک پایه‌های دهم تا دوازدهم است. پس از دریافت ZIP رسمی، فایل HTML مستقل و پیش‌نمایش‌های همراه آن بدون اینترنت باز می‌شوند؛ دریافت ZIP و بازکردن پیوند پایگاه کتاب‌ها به اینترنت نیاز دارد.", "AtaVision is an interactive physics learning experience for grades 10–12. After downloading the official ZIP, the standalone HTML app and its previews work offline; downloading the ZIP and opening the textbook portal require internet access.")}
+                {tr("عطاویژن تجربه‌ای تعاملی برای مرور فیزیک پایه‌های دهم تا دوازدهم است؛ پیوند پایگاه کتاب‌های درسی و دریافت برنامه‌ها به اینترنت نیاز دارند.", "AtaVision is an interactive physics learning experience for grades 10–12. The textbook portal and app downloads require an internet connection.")}
               </p>
               <div className="mt-8 flex items-center gap-4">
                 <div className="brand-icon-box flex h-14 w-14 items-center justify-center rounded-2xl text-xl font-black text-white shadow-lg">{tr("ع", "A")}</div>

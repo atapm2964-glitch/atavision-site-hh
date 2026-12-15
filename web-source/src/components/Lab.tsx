@@ -1115,7 +1115,7 @@ export default function Lab() {
       <div className="phase5-lab-identity">
         <span className="phase5-lab-seal" aria-hidden="true"><HeritageMark /></span>
         <span className="phase5-lab-title">{tr("کارگاه فیزیک عطاویژن", "ATAVISION PHYSICS STUDIO")}</span>
-        <span className="phase5-lab-mode">{tr("مدل‌های تعاملی · آفلاین‌پذیر", "INTERACTIVE MODELS · OFFLINE-READY")}</span>
+        <span className="phase5-lab-mode">{tr("مدل‌های تعاملی", "INTERACTIVE MODELS")}</span>
       </div>
       {/* window chrome */}
       <div className="flex items-center justify-between border-b px-5 py-3.5 hairline">

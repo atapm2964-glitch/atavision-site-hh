@@ -1,4 +1,4 @@
-import { ArrowLeft, BookOpenCheck, Download, FlaskConical } from "lucide-react";
+import { ArrowLeft, BookOpenCheck, FlaskConical } from "lucide-react";
 import { Container, Reveal, SectionHeading, Spot } from "./ui";
 import { faDigits } from "../data";
 import { cn } from "../utils/cn";
@@ -23,11 +23,11 @@ const steps = [
   },
   {
     number: "03",
-    icon: Download,
-    title: tr("برای مطالعهٔ آفلاین آماده شو", "Take it offline"),
-    description: tr("بستهٔ رسمی را دریافت کن؛ فایل HTML مستقل و پیش‌نمایش‌های همراه پس از دریافت بدون اینترنت باز می‌شوند.", "Download the official package; its standalone HTML app and included previews work offline after download."),
+    icon: BookOpenCheck,
+    title: tr("نسخهٔ مناسب را پیدا کن", "Find the right app"),
+    description: tr("گزینه‌های دریافت فعلی برای اندروید و Windows را در یک‌جا ببین.", "See the current Android and Windows download options in one place."),
     href: "#download",
-    action: tr("مشاهدهٔ نسخه‌ها", "View downloads"),
+    action: tr("دیدن گزینه‌ها", "View options"),
   },
 ];
 
@@ -37,7 +37,7 @@ export default function StudyPath() {
       <SectionHeading
         eyebrow={tr("شروع ساده، یادگیری تعاملی", "A SIMPLE WAY TO START")}
         title={<>{tr("از انتخاب مبحث تا تمرین، ", "From first topic to practice, ")}<span className="gradient-text">{tr("سه گام", "three steps")}</span></>}
-        desc={tr("عطاویژن را همان‌طور که برایت مناسب است پیش ببر: اول مبحث را پیدا کن، بعد فیزیک را دست‌کاری و مشاهده کن، و در پایان نسخهٔ آفلاین را همراه داشته باش.", "Use AtaVision at your own pace: find a topic, explore the physics hands-on, then keep the offline app with you.")}
+        desc={tr("عطاویژن را همان‌طور که برایت مناسب است پیش ببر: مبحثی پیدا کن، فیزیک را با مدل‌ها بررسی کن و گزینه‌های دریافت را ببین.", "Use AtaVision at your own pace: find a topic, explore physics with interactive models, and browse the available apps.")}
       />
 
       <div className="study-path-grid">

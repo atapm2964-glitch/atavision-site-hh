@@ -1,4 +1,4 @@
-import { ArrowLeft, BookOpen, CircleHelp, Copy, Download, FlaskConical, GraduationCap, Landmark, Mail, MessageCircle, MessageSquareText, MessagesSquare, Send, ShieldCheck, Sigma, Sparkles } from "lucide-react";
+import { ArrowLeft, BookOpen, CircleHelp, Copy, FlaskConical, GraduationCap, Landmark, Mail, MessageCircle, MessageSquareText, MessagesSquare, Send, ShieldCheck, Sigma, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Hero from "../components/Hero";
 import PhysicsStudioCard from "../components/PhysicsStudioCard";
@@ -14,7 +14,7 @@ import ErrorTelevision from "../components/ErrorTelevision";
 import { QuickQuiz } from "../components/Lab";
 import { HeritageMark } from "../components/Heritage";
 import { SectionHeading } from "../components/ui";
-import { ARCHIVE_FILE, CONTACT_EMAIL } from "../data";
+import { CONTACT_EMAIL } from "../data";
 import { curriculum, type CurriculumChapter } from "../curriculum";
 import { formulaNotes } from "../formula-notes";
 import { gradePath, labPath, pathFor, type PageKey } from "../routing";
@@ -51,7 +51,7 @@ function HomePage() {
     <PhysicsStudioCard />
     <PageLayout>
       <section className="multipage-home-block" aria-labelledby="home-grades">
-        <SectionHeading eyebrow={tr("مسیرهای آموزشی", "LEARNING PATHS")} title={<>{tr("فیزیک را ", "Physics for ")}<span className="gradient-text">{tr("پایه‌به‌پایه", "grades 10–12")}</span></>} desc={tr("نقشهٔ هر پایه جداست؛ فصل‌ها و دامنهٔ موضوعی از فهرست نسخهٔ آفلاین رسمی عطاویژن آمده‌اند.", "Each grade has its own chapter map. Chapter names and topic outlines mirror the official AtaVision offline edition.")} />
+        <SectionHeading eyebrow={tr("مسیرهای آموزشی", "LEARNING PATHS")} title={<>{tr("فیزیک را ", "Physics for ")}<span className="gradient-text">{tr("پایه‌به‌پایه", "grades 10–12")}</span></>} desc={tr("نقشهٔ هر پایه جداست؛ فصل‌ها و دامنهٔ موضوعی از فهرست آموزشی عطاویژن آمده‌اند.", "Each grade has its own chapter map. Chapter names and topic outlines follow AtaVision’s curriculum outline.")} />
         <div id="home-grades" className="grid gap-4 md:grid-cols-3">
           {([10,11,12] as const).map((grade) => <a key={grade} href={gradePath(grade)} className="multipage-card group">
             <span className="multipage-card-number">{grade}</span><h3>{tr(`فیزیک پایهٔ ${grade}`, `Grade ${grade} physics`)}</h3>
@@ -83,7 +83,7 @@ function GradePage({ grade }: { grade: 10 | 11 | 12 }) {
     window.requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView({ block: "start" }));
   }, [grade]);
   return <PageLayout>
-    <PageIntro eyebrow={tr(`پایهٔ ${grade} · نقشهٔ یادگیری`, `GRADE ${grade} · LEARNING MAP`)} title={tr(`فیزیک پایهٔ ${grade}`, `Grade ${grade} Physics`)} description={tr("نقشهٔ فصل‌ها و محورهای هر دو رشته را ببین و از پیوندها به مدل‌ها یا منابع موجود برو. نام فصل‌ها و ریزموضوع‌ها بر پایهٔ فهرست بستهٔ آفلاین عطاویژن ۸۸.۰.۰.۱۳ است؛ برای نسخهٔ تازه‌تر کتاب درسی، پایگاه رسمی را بررسی کن.", "Browse the chapter map for both study tracks and follow links to related models and resources. Chapter titles and topic lists are based on AtaVision's 88.0.0.13 offline package; check the official portal for the latest textbook edition.")} />
+    <PageIntro eyebrow={tr(`پایهٔ ${grade} · نقشهٔ یادگیری`, `GRADE ${grade} · LEARNING MAP`)} title={tr(`فیزیک پایهٔ ${grade}`, `Grade ${grade} Physics`)} description={tr("نقشهٔ فصل‌ها و محورهای هر دو رشته را ببین و از پیوندها به مدل‌ها یا منابع موجود برو. نام فصل‌ها و ریزموضوع‌ها بر پایهٔ فهرست آموزشی عطاویژن ۸۸.۰.۰.۱۳ است؛ برای نسخهٔ تازه‌تر کتاب درسی، پایگاه رسمی را بررسی کن.", "Browse the chapter map for both study tracks and follow links to related models and resources. Chapter titles and topic lists follow AtaVision's 88.0.0.13 curriculum outline; check the official portal for the latest textbook edition.")} />
     <div className="multipage-grade-toolbar" role="group" aria-label={tr("فیلتر رشته", "Filter by track")}>{(["all","science","math"] as const).map((value) => <button key={value} type="button" aria-pressed={track===value} onClick={() => setTrack(value)}>{value === "all" ? tr("هر دو رشته","Both tracks") : value === "science" ? tr("علوم تجربی","Science") : tr("ریاضی‌فیزیک","Mathematics")}</button>)}</div>
     <p className="muted mb-5" role="status" aria-live="polite">{chapters.length} {tr("فصل در این فیلتر", "chapters in this view")}</p>
     <div className="grid gap-4 md:grid-cols-2">
@@ -93,7 +93,7 @@ function GradePage({ grade }: { grade: 10 | 11 | 12 }) {
       <SectionHeading eyebrow={tr("روابط مرتبط", "RELATED EXPRESSIONS")} title={<>{tr("فرمول‌های منتخب پایهٔ ", "Selected Grade ")}<span className="gradient-text">{grade}</span></>} desc={tr("فهرست کوتاهی از روابط موجود در برنامه؛ تعاریف نمادها و یکاها در کتابخانهٔ فرمول‌ها آمده است.", "A small set of expressions already included in the app. See the formula library for symbol definitions and units.")} />
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{formulaIds.map((id) => { const note = formulaNotes[id]; const formula = formulaLabels[id]; return <a className="multipage-formula-link" href={pathFor("formulas")} key={id}><code dir="ltr">{formula}</code><span>{tr(note.noteFa,note.noteEn)}</span></a>; })}</div>
     </section>
-    <section className="multipage-feature-panel"><h2>{tr("محدودهٔ محتوای آنلاین", "What the online edition includes")}</h2><p className="muted leading-8">{tr("این صفحه نقشهٔ فصل‌هاست، نه درس‌نامهٔ کامل. نسخهٔ وب فعلی مدل‌های تعاملی منتخب و یک آزمون کوتاه عمومی دارد؛ پیشرفت فصل‌به‌فصل و آزمون اختصاصی هر فصل در این رابط ادعا نمی‌شود. برای تجربهٔ آفلاین موجود از بستهٔ رسمی استفاده کن.", "This page is a chapter map, not a complete textbook. The current web app includes selected interactive models and one general short quiz; chapter-by-chapter progress and dedicated chapter tests are not claimed here. Use the official package for the existing offline learning experience.")}</p><div className="mt-5 flex flex-wrap gap-3"><PageLink href={pathFor("exams")} secondary>{tr("آزمون کوتاه", "Short quiz")}</PageLink><a className="multipage-link multipage-link-primary" href={`/${ARCHIVE_FILE}`}><Download aria-hidden="true" className="h-4 w-4"/>{tr("دریافت بستهٔ رسمی آفلاین", "Download official offline package")}</a></div></section>
+    <section className="multipage-feature-panel"><h2>{tr("محدودهٔ محتوای وب", "What the web edition includes")}</h2><p className="muted leading-8">{tr("این صفحه نقشهٔ فصل‌هاست، نه درس‌نامهٔ کامل. نسخهٔ وب فعلی مدل‌های تعاملی منتخب و یک آزمون کوتاه عمومی دارد؛ پیشرفت فصل‌به‌فصل و آزمون اختصاصی هر فصل در این رابط ارائه نمی‌شود.", "This page is a chapter map, not a complete textbook. The current web app includes selected interactive models and one general short quiz; chapter-by-chapter progress and dedicated chapter tests are not provided.")}</p><div className="mt-5"><PageLink href={pathFor("exams")} secondary>{tr("آزمون کوتاه", "Short quiz")}</PageLink></div></section>
   </PageLayout>;
 }
 
@@ -136,7 +136,7 @@ function FormulaPage() {
 }
 
 function ResourcesPage() {
-  return <PageLayout><PageIntro eyebrow={tr("منابع درج‌شده در پروژه", "RESOURCES LISTED IN THIS PROJECT")} title={tr("کتاب‌ها و دریافت آفلاین", "Textbooks and offline access")} description={tr("فقط موارد موجود در پروژه فهرست شده‌اند: بستهٔ رسمی مستقل، کدهای کتاب فیزیک و درگاه کتاب‌های درسی. درگاه بیرونی برای بازشدن به اینترنت نیاز دارد.", "Only resources present in this project are listed: the official standalone package, physics textbook codes, and the textbook portal. The external portal requires internet access.")} /><div className="resource-callout"><div><Download aria-hidden="true"/><h2>{tr("بستهٔ رسمی آفلاین", "Official offline package")}</h2><p className="muted">{tr("پس از دریافت، HTML و ۸۸ پیش‌نمایش همراه بسته بدون اتصال شبکه کار می‌کنند. این بسته نسخهٔ مستقل تک‌صفحه‌ای فعلی است؛ مسیرهای تازهٔ وب در ZIP بازنویسی نشده‌اند.","After download, the standalone HTML and its 88 previews work without a network connection. This package remains the current single-page offline edition; the new web routes have not been inserted into that ZIP.")}</p></div><a className="multipage-link multipage-link-primary" href={`/${ARCHIVE_FILE}`} download><Download aria-hidden="true"/>{tr("دریافت ZIP", "Download ZIP")}</a></div><Books /><DownloadSection /></PageLayout>;
+  return <PageLayout><PageIntro eyebrow={tr("منابع آموزشی", "LEARNING RESOURCES")} title={tr("کتاب‌های فیزیک", "Physics textbooks")} description={tr("کد کتاب‌های فیزیک پایه‌های دهم تا دوازدهم و پیوند پایگاه رسمی کتاب‌های درسی.", "Physics textbook codes for grades 10–12, with a link to the official textbook portal.")} /><Books /><DownloadSection /></PageLayout>;
 }
 
 function AboutPage() {
@@ -231,13 +231,13 @@ function AboutPage() {
         <article className="multipage-feature-panel">
           <BookOpen aria-hidden="true" className="h-6 w-6 text-brand-600 dark:text-accent-300" />
           <h2 className="mt-4">{tr("مبنای نقشهٔ درسی", "Curriculum basis")}</h2>
-          <p className="muted mt-2 leading-8">{tr("عنوان فصل‌ها و ریزموضوع‌ها بر پایهٔ فهرست بستهٔ آفلاین عطاویژن ۸۸.۰.۰.۱۳ تنظیم شده‌اند؛ این نقشه جای متن کامل کتاب درسی را نمی‌گیرد. برای ویرایش‌های تازه‌تر، پایگاه رسمی کتاب‌های درسی را بررسی کن.", "Chapter titles and topic outlines follow the AtaVision 88.0.0.13 offline package. This map is not a full textbook; consult the official textbook portal for newer editions.")}</p>
-          <PageLink href={pathFor("resources")} secondary>{tr("دیدن منابع و بستهٔ آفلاین", "View resources and offline package")}</PageLink>
+          <p className="muted mt-2 leading-8">{tr("عنوان فصل‌ها و ریزموضوع‌ها بر پایهٔ فهرست آموزشی عطاویژن ۸۸.۰.۰.۱۳ تنظیم شده‌اند؛ این نقشه جای متن کامل کتاب درسی را نمی‌گیرد. برای ویرایش‌های تازه‌تر، پایگاه رسمی کتاب‌های درسی را بررسی کن.", "Chapter titles and topic outlines follow the AtaVision 88.0.0.13 curriculum outline. This map is not a full textbook; consult the official textbook portal for newer editions.")}</p>
+          <PageLink href={pathFor("resources")} secondary>{tr("دیدن منابع آموزشی", "View learning resources")}</PageLink>
         </article>
         <article className="multipage-feature-panel">
           <CircleHelp aria-hidden="true" className="h-6 w-6 text-brand-600 dark:text-accent-300" />
           <h2 className="mt-4">{tr("محدودیت‌های نسخهٔ وب", "Web edition limitations")}</h2>
-          <p className="muted mt-2 leading-8">{tr("آزمون فعلی عمومی و کوتاه است؛ آزمون اختصاصی هر فصل، بانک پرسش جامع یا کارنامهٔ همگام‌شده ارائه نمی‌شود. بستهٔ رسمی ZIP یک محصول آفلاین جداگانه است و مسیرهای تازهٔ وب درون آن قرار ندارند.", "The current quiz is short and general; chapter-specific tests, a comprehensive question bank, and synchronized reports are not provided. The official ZIP is a separate offline product and does not contain the newer web routes.")}</p>
+          <p className="muted mt-2 leading-8">{tr("آزمون فعلی عمومی و کوتاه است؛ آزمون اختصاصی هر فصل، بانک پرسش جامع یا کارنامهٔ همگام‌شده ارائه نمی‌شود.", "The current quiz is short and general; chapter-specific tests, a comprehensive question bank, and synchronized reports are not provided.")}</p>
           <div className="mt-4 flex flex-wrap gap-3">
             <PageLink href={pathFor("exams")} secondary>{tr("آزمون موجود", "Available quiz")}</PageLink>
             <PageLink href={pathFor("home")} secondary>{tr("بازگشت به خانه", "Back to home")}</PageLink>
@@ -362,7 +362,7 @@ function ContactPage() {
   </PageLayout>;
 }
 function PhysicsOverviewPage() {
-  return <PageLayout><PageIntro eyebrow={tr("سه مسیر آموزشی", "THREE GRADE PATHS")} title={tr("فیزیک دهم تا دوازدهم", "Physics for Grades 10–12")} description={tr("نقشهٔ فصل‌ها بر پایهٔ فهرست بستهٔ آفلاین عطاویژن تنظیم شده است. پایه را انتخاب کن تا فصل‌ها و پیوندهای موجود به مدل‌ها را ببینی.","Chapter maps follow the official AtaVision offline edition. Choose a grade to browse its chapters and links to existing models.")} /><div className="grid gap-4 md:grid-cols-3">{([10,11,12] as const).map((grade) => <a className="multipage-card" href={gradePath(grade)} key={grade}><span className="multipage-card-number">{grade}</span><h2>{tr(`پایهٔ ${grade}`,`Grade ${grade}`)}</h2><p className="muted">{curriculum.filter((item)=>item.grade===grade).length} {tr("فصل در رشته‌های تجربی و ریاضی","chapters across the science and mathematics tracks")}</p><span className="multipage-card-action">{tr("بازکردن نقشهٔ پایه","Open grade map")}<ArrowLeft aria-hidden="true"/></span></a>)}</div></PageLayout>;
+  return <PageLayout><PageIntro eyebrow={tr("سه مسیر آموزشی", "THREE GRADE PATHS")} title={tr("فیزیک دهم تا دوازدهم", "Physics for Grades 10–12")} description={tr("نقشهٔ فصل‌ها بر پایهٔ فهرست آموزشی عطاویژن تنظیم شده است. پایه را انتخاب کن تا فصل‌ها و پیوندهای موجود به مدل‌ها را ببینی.","Chapter maps follow the AtaVision curriculum outline. Choose a grade to browse its chapters and links to existing models.")} /><div className="grid gap-4 md:grid-cols-3">{([10,11,12] as const).map((grade) => <a className="multipage-card" href={gradePath(grade)} key={grade}><span className="multipage-card-number">{grade}</span><h2>{tr(`پایهٔ ${grade}`,`Grade ${grade}`)}</h2><p className="muted">{curriculum.filter((item)=>item.grade===grade).length} {tr("فصل در رشته‌های تجربی و ریاضی","chapters across the science and mathematics tracks")}</p><span className="multipage-card-action">{tr("بازکردن نقشهٔ پایه","Open grade map")}<ArrowLeft aria-hidden="true"/></span></a>)}</div></PageLayout>;
 }
 
 function NotFoundPage() {

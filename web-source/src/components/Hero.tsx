@@ -235,7 +235,7 @@ export default function Hero() {
     [pathFor("formulas"), tr("فرمول‌ها", "Formulas")],
     [gradePath(12), tr("فصل‌های دوازدهم", "Grade 12 chapters")],
     [pathFor("resources"), tr("کد کتاب‌ها", "Textbook codes")],
-    ["#download", tr("دریافت آفلاین", "Offline download")],
+    ["#download", tr("دریافت برنامه", "Get the apps")],
     [pathFor("about"), tr("ریشه‌های بصری", "Visual heritage")],
     [pathFor("about"), tr("دربارهٔ پروژه", "About the project")],
   ];
@@ -287,7 +287,6 @@ export default function Hero() {
               <dl className="philosophy-stats">
                 {[
                   [26, tr("عنوان در نقشهٔ فصل", "chapter-map entries")],
-                  [88, tr("پیش‌نمایش در ZIP رسمی", "previews in the official ZIP")],
                   [11, tr("فعالیت تعاملی", "interactive activities")],
                 ].map(([count, label]) => (
                   <div key={label}>
