@@ -34,11 +34,6 @@ SOURCE_ARCHIVE_NAME = "واقعي"
 ARCHIVE_NAME = "AtaVision-88.0.0.13-Offline-Release.zip"
 ARCHIVE_HTML_NAME = "AtaVision-88.0.0.13-Compact-Offline-Under25MB.html"
 ARCHIVE_MEMBERS = {ARCHIVE_HTML_NAME, "AtaVision-88.0.0.13-README-FA.md", "manifest.json", "art-parts-manifest.json"}
-APPROVED_DRIVE_FILE_IDS = {
-    "1fejz3PRP8r2ERaA7ARCoy5jZtmhJpLHl",
-    "1C_GSPHH7cnHCTP4lSftDaY-RjxhZZ8Kl",
-    "1x2z_dZ17h6G3-vQT36Ph-XB5tWe0mLmA",
-}
 MYKET_ANDROID_APP_URL = "https://myket.ir/app/ir.atavision.physics"
 RETIRED_ANDROID_DRIVE_FILE_ID = "1VbUhtgcnAlP140LE-K_XW9uBvAciEKdo"
 MAX_ARCHIVE_UNCOMPRESSED = 25 * 1024 * 1024
@@ -315,14 +310,12 @@ def validate_bilingual_app(persian_audit, english_audit, english_html):
         raise ValueError("The English page must reuse the same application bundle as the Persian page")
     required_copy = (
         "Physics for grades 10–12", "Interactive models", "Coulomb's law",
-        "TEXTBOOK CODES", "Offline package", "Download official ZIP", "Skip to main content",
+        "TEXTBOOK CODES", "Get the current apps", "Download Windows 8.8 (ZIP)", "Skip to main content",
         "Search chapters", "No matching chapters", "Chapter review progress", "Review status",
-        "In progress", "Reviewed", "saved in this browser", "Verify a downloaded ZIP on this device",
-        "the file is never uploaded or sent", "Ohm's law", "Current", "Power",
+        "In progress", "Reviewed", "saved in this browser", "access may also be restricted",
+        "Ohm's law", "Current", "Power",
         "Quick physics quiz", "Four quick questions", "Your score:", "inverse-square law",
-        "Open HTML package 88.0.0.3 in Google Drive", "Install from Myket",
-        "Open PWA package in Google Drive", "Open EXE in Google Drive",
-        "only fully verified release", "not an IPA", "was not run/tested on Windows",
+        "Install from Myket", "not downloaded or run on a device in this review",
     )
     missing = [phrase for phrase in required_copy if phrase not in english_html]
     if missing:
@@ -330,19 +323,24 @@ def validate_bilingual_app(persian_audit, english_audit, english_html):
 
 
 def validate_drive_platform_links(persian_html, english_html):
+    windows_file_id = "11LPKMmANItbjWJON-MR_qNpGOcDcvHso"
     for locale, document in (("Persian", persian_html), ("English", english_html)):
-        file_ids = {
-            file_id for file_id in APPROVED_DRIVE_FILE_IDS
-            if f"drive.google.com/file/d/{file_id}/view?usp=drivesdk" in document
-        }
-        link_count = document.count("https://drive.google.com/file/d/")
-        if RETIRED_ANDROID_DRIVE_FILE_ID in document:
-            raise ValueError(f"{locale} page must not include the retired Drive APK link")
-        if file_ids != APPROVED_DRIVE_FILE_IDS or link_count != len(APPROVED_DRIVE_FILE_IDS):
-            raise ValueError(f"{locale} page must include exactly the three current Google Drive file links")
+        if f"drive.google.com/uc?export=download&amp;id={windows_file_id}" not in document and f"drive.google.com/uc?export=download&id={windows_file_id}" not in document:
+            raise ValueError(f"{locale} page must include the Windows 8.8 Google Drive ZIP button")
+        if RETIRED_ANDROID_DRIVE_FILE_ID in document or "drive.google.com/file/d/" in document:
+            raise ValueError(f"{locale} page must not include the retired Drive APK link or other legacy file link")
+        if "drive.google.com/drive/folders/" in document:
+            raise ValueError(f"{locale} page must not link to an unreviewed Google Drive folder")
+        drive_file_ids = re.findall(r"drive\.google\.com/uc\?export=download(?:&amp;|&)id=([A-Za-z0-9_-]+)", document)
+        if set(drive_file_ids) != {windows_file_id}:
+            raise ValueError(f"{locale} page must link only to the selected Windows 8.8 Google Drive file")
         myket_app_urls = set(re.findall(r"https://myket\.ir/app/[^\s\"'<>`]+", document))
         if myket_app_urls != {MYKET_ANDROID_APP_URL}:
             raise ValueError(f"{locale} page must link Android to the Myket listing")
+        if "AtaVision-88.0.0.13-Offline-Release.zip" in document:
+            raise ValueError(f"{locale} page must not advertise the retired offline ZIP")
+        if re.search(r"\b(?:iPhone|iOS)\b", document, re.I):
+            raise ValueError(f"{locale} page must not advertise the retired iPhone option")
         if "drive.google.com/drive/folders/" in document:
             raise ValueError(f"{locale} page must not link to an unreviewed Google Drive folder")
 
@@ -825,10 +823,6 @@ def main():
 
     fa_html, fa = load_page("index.html", "fa", SITE_URL, None)
     validate_referrer_policy(fa, "index.html")
-    validate_displayed_download_facts(
-        fa_html, release["archiveDownloadBytes"], release["archiveDownloadSha256"],
-        str(release["archiveDownloadBytes"]), "index.html",
-    )
     if "drive.google.com/drive/folders/" in fa_html.lower():
         raise ValueError("The rebuilt website must not contain a private Drive folder link")
     if (
@@ -883,18 +877,10 @@ def main():
     validate_referrer_policy(en, "en/index.html")
     validate_bilingual_app(fa, en, english_html)
     validate_drive_platform_links(fa_html, english_html)
-    validate_displayed_download_facts(
-        english_html, release["archiveDownloadBytes"], release["archiveDownloadSha256"],
-        str(release["archiveDownloadBytes"]), "en/index.html",
-    )
     validate_csp(en, "en/index.html")
     validate_react_skip_link(app_source, "English App.tsx")
     english_css = "\n".join(en.styles)
     validate_reduced_motion(english_css, "en/index.html")
-    if f"https://atavision.ir/{ARCHIVE_NAME}" not in english_html:
-        raise ValueError("The English release page must include the official offline ZIP")
-    if "88.0.0.13" not in english_html or "88.0.0.3" not in english_html:
-        raise ValueError("The English release page must distinguish the official site ZIP from the separate Drive builds")
     if not en.ld_json:
         raise ValueError("The English page must include SoftwareApplication structured data")
     try:
@@ -906,9 +892,9 @@ def main():
         len(applications) != 1
         or applications[0].get("softwareVersion") != release.get("siteVersion")
         or applications[0].get("operatingSystem") != "Web"
-        or applications[0].get("downloadUrl") != f"https://atavision.ir/{ARCHIVE_NAME}"
+        or "downloadUrl" in applications[0]
     ):
-        raise ValueError("English structured data must accurately describe the current web-only ZIP release")
+        raise ValueError("English structured data must describe the current web app without advertising the retired ZIP")
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     if f"Sitemap: {SITEMAP_URL}" not in robots or "User-agent: *" not in robots or "Allow: /" not in robots:
         raise ValueError(f"robots.txt must allow public crawling and point to {SITEMAP_URL}")
@@ -918,9 +904,9 @@ def main():
     if sitemap.tag != "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset" or locations != [SITE_URL, EN_URL]:
         raise ValueError("sitemap.xml must list the Persian and English URLs exactly once")
 
-    print("Site checks passed: the 88.0.0.13 app build, reproducible output, CSP, source hash, links and accessibility metadata are valid.")
+    print("Site checks passed: the 88.0.0.13 app build, reproducible output, CSP, source hash, platform links and accessibility metadata are valid.")
     print(f"Transfer budget: {len(site_bytes)} / {MAX_SITE_BYTES} raw bytes; {compressed_bytes} / {MAX_GZIP_BYTES} gzip bytes.")
-    print(f"The original 88.0.0.13 offline ZIP remains available at /{ARCHIVE_NAME}; fonts are bundled locally and no remote resources are loaded.")
+    print("The verified ZIP was checked as a repository compatibility artifact only; it is no longer advertised in the website UI. Fonts are bundled locally and no remote resources are loaded.")
 
 
 if __name__ == "__main__":

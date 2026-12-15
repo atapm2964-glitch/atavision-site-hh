@@ -48,21 +48,21 @@ def english_variant(document):
 
     replace_once(r'<html\b(?=[^>]*lang="fa")(?=[^>]*dir="rtl")[^>]*>', '<html lang="en" dir="ltr" class="dark">', "document language")
     replace_once(r'<title>.*?</title>', '<title>AtaVision | Interactive Physics for Grades 10–12</title>', "title")
-    replace_once(r'<meta\s+name="description"[^>]*>', '<meta name="description" content="Explore interactive physics models, chapters, practice, and study tools for grades 10–12. Download the official offline HTML app." />', "description")
+    replace_once(r'<meta\s+name="description"[^>]*>', '<meta name="description" content="Explore interactive physics models, chapters, practice, and study tools for grades 10–12." />', "description")
     replace_once(r'<meta\s+property="og:locale"[^>]*>', '<meta property="og:locale" content="en_US" />', "social locale")
     replace_once(r'<meta\s+property="og:site_name"[^>]*>', '<meta property="og:site_name" content="AtaVision" />', "social site name")
     replace_once(r'<meta\s+property="og:title"[^>]*>', '<meta property="og:title" content="AtaVision | Interactive Physics for Grades 10–12" />', "social title")
-    replace_once(r'<meta\s+property="og:description"[^>]*>', '<meta property="og:description" content="Explore interactive physics models, chapters, practice, and study tools in the AtaVision offline app." />', "social description")
+    replace_once(r'<meta\s+property="og:description"[^>]*>', '<meta property="og:description" content="Explore interactive physics models, chapters, practice, and study tools in AtaVision." />', "social description")
     replace_once(r'<meta\s+property="og:url"[^>]*>', '<meta property="og:url" content="https://atavision.ir/en/" />', "social URL")
     replace_once(r'<meta\s+name="twitter:title"[^>]*>', '<meta name="twitter:title" content="AtaVision | Interactive Physics for Grades 10–12" />', "social card title")
-    replace_once(r'<meta\s+name="twitter:description"[^>]*>', '<meta name="twitter:description" content="Explore interactive physics models, chapters, practice, and study tools in the AtaVision offline app." />', "social card description")
+    replace_once(r'<meta\s+name="twitter:description"[^>]*>', '<meta name="twitter:description" content="Explore interactive physics models, chapters, practice, and study tools in AtaVision." />', "social card description")
     replace_once(r'<link\s+rel="canonical"[^>]*>', '<link rel="canonical" href="https://atavision.ir/en/" />', "canonical URL")
     schema = {
         "@context": "https://schema.org",
         "@graph": [
             {"@type": "WebSite", "name": "AtaVision", "url": "https://atavision.ir/en/", "inLanguage": "en"},
             {"@type": "WebPage", "name": "AtaVision | Interactive Physics for Grades 10–12", "url": "https://atavision.ir/en/", "inLanguage": "en"},
-            {"@type": "SoftwareApplication", "name": "AtaVision", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "softwareVersion": "88.0.0.13", "inLanguage": "en", "downloadUrl": "https://atavision.ir/AtaVision-88.0.0.13-Offline-Release.zip"},
+            {"@type": "SoftwareApplication", "name": "AtaVision", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "softwareVersion": "88.0.0.13", "inLanguage": "en"},
         ],
     }
     jsonld = '<script type="application/ld+json">\n' + json.dumps(schema, ensure_ascii=False, indent=2) + '\n</script>'
@@ -85,11 +85,6 @@ def read_faqs():
     if not faqs["en"] or len(faqs["en"]) != len(faqs["fa"]):
         raise SystemExit("Could not read matching FAQ lists from data.ts")
     return faqs
-
-
-def archive_facts():
-    data = (SOURCE / "src/data.ts").read_text(encoding="utf-8")
-    return int(re.search(r"export const ARCHIVE_BYTES = (\d+);", data).group(1)), re.search(r'export const ARCHIVE_FILE = "([^"]+)"', data).group(1)
 
 
 def enrich_document(document, lang):
@@ -119,7 +114,6 @@ def enrich_document(document, lang):
     if count != 1:
         raise SystemExit("Could not place social image metadata")
 
-    size, archive = archive_facts()
     description = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', document, re.I).group(1)
     graph = [
         {"@type": "WebSite", "@id": f"{SITE}/#website", "name": "عطاویژن (AtaVision)" if fa else "AtaVision", "url": url, "inLanguage": "fa-IR" if fa else "en"},
@@ -128,7 +122,6 @@ def enrich_document(document, lang):
         {"@type": "SoftwareApplication", "name": "عطاویژن (AtaVision)" if fa else "AtaVision", "applicationCategory": "EducationalApplication",
          "operatingSystem": "Web", "softwareVersion": "88.0.0.13", "inLanguage": "fa-IR" if fa else "en", "url": url,
          "image": image, "isAccessibleForFree": True, "educationalLevel": "Grades 10–12",
-         "downloadUrl": f"{SITE}/{archive}", "fileSize": f"{size // 1024} KB",
          "author": {"@type": "Person", "name": "عطا حسین پور معتمد"},
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "IRR"}},
         {"@type": "FAQPage", "@id": url + "#faq", "inLanguage": "fa-IR" if fa else "en", "mainEntity": read_faqs()[lang]},
@@ -141,14 +134,12 @@ def enrich_document(document, lang):
     if fa:
         fallback = (f'<noscript><main style="max-width:42rem;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;line-height:1.9">'
                     f'<h1>عطاویژن: فیزیک دهم تا دوازدهم</h1><p>{description}</p>'
-                    f'<p>برای استفاده از آزمایشگاه تعاملی این صفحه به JavaScript نیاز دارد. می‌توانید بستهٔ آفلاین رسمی را مستقیم دریافت کنید:</p>'
-                    f'<p><a href="{SITE}/{archive}">دریافت بستهٔ آفلاین ۸۸.۰.۰.۱۳ (ZIP)</a></p>'
+                    f'<p>برای استفاده از آزمایشگاه تعاملی این صفحه، JavaScript را فعال کنید.</p>'
                     f'<p><a href="{SITE}/en/">English</a></p></main></noscript>')
     else:
         fallback = (f'<noscript><main style="max-width:42rem;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;line-height:1.8">'
                     f'<h1>AtaVision: interactive physics for grades 10–12</h1><p>{description}</p>'
-                    f'<p>The interactive lab on this page needs JavaScript. You can still download the official offline package directly:</p>'
-                    f'<p><a href="{SITE}/{archive}">Download the 88.0.0.13 offline package (ZIP)</a></p>'
+                    f'<p>Enable JavaScript to use the interactive lab on this page.</p>'
                     f'<p><a href="{SITE}/">فارسی</a></p></main></noscript>')
     document, count = re.subn(r'(<body\b[^>]*>)', lambda m: m.group(1) + "\n    " + fallback, document, count=1, flags=re.I)
     if count != 1:

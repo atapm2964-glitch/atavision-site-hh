@@ -267,7 +267,7 @@ function PhonePreview() {
         </mComponent.div>
       </mComponent.div>
       <mComponent.span className="phone-float-chip phone-chip-formula" dir="ltr" animate={freezeMotion ? { y: 0 } : { y: [0, -8, 0] }} transition={{ duration: 5, repeat: freezeMotion ? 0 : Infinity, ease: "easeInOut", delay: 0.4 }}><b aria-hidden="true">↗</b> ρ = m / V</mComponent.span>
-      <mComponent.span className="phone-float-chip phone-chip-offline" animate={freezeMotion ? { y: 0 } : { y: [0, 8, 0] }} transition={{ duration: 6, repeat: freezeMotion ? 0 : Infinity, ease: "easeInOut" }}><b aria-hidden="true">◌</b> {tr("بستهٔ آفلاین", "Offline package")}</mComponent.span>
+      <mComponent.span className="phone-float-chip phone-chip-offline" animate={freezeMotion ? { y: 0 } : { y: [0, 8, 0] }} transition={{ duration: 6, repeat: freezeMotion ? 0 : Infinity, ease: "easeInOut" }}><b aria-hidden="true">◌</b> {tr("نسخهٔ وب", "Web edition")}</mComponent.span>
     </div>
   );
 }
@@ -349,9 +349,8 @@ export default function Hero() {
               </nav>
               <dl className="philosophy-stats">
                 {[
-                  [26, tr("عنوان فصل در ZIP", "chapter entries in the ZIP")],
-                  [88, tr("پیش‌نمایش در ZIP رسمی", "previews in the official ZIP")],
-                  [4, tr("دستهٔ دریافت", "download categories")],
+                  [26, tr("عنوان فصل در نقشه", "chapter entries in the map")],
+                  [11, tr("فعالیت تعاملی", "interactive activities")],
                 ].map(([count, label]) => (
                   <div key={label}>
                     <dt><Counter to={count as number} /></dt>

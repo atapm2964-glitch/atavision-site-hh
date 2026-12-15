@@ -140,8 +140,8 @@ export default function Chapters() {
         eyebrow={tr("فیزیک · پایه‌های دهم تا دوازدهم", "PHYSICS · GRADES 10–12")}
         title={<>{tr("نقشهٔ کامل فصل‌ها", "Complete chapter map")} <span className="gradient-text">{tr("در یک‌جا", "in one place")}</span></>}
         desc={tr(
-          "نام فصل‌ها و ریزموضوع‌ها از بستهٔ رسمی آفلاین ۸۸.۰.۰.۱۳ آمده‌اند؛ این فهرست نقشهٔ مطالعه است، نه درس‌نامهٔ کامل یا تضمین انطباق با چاپ تازه‌تر کتاب‌ها.",
-          "Chapter names and topic outlines follow the official 88.0.0.13 offline package. This is a study map, not a complete textbook or a guarantee about later editions."
+          "نام فصل‌ها و ریزموضوع‌ها از فهرست آموزشی رسمی ۸۸.۰.۰.۱۳ آمده‌اند؛ این فهرست نقشهٔ مطالعه است، نه درس‌نامهٔ کامل یا تضمین انطباق با چاپ تازه‌تر کتاب‌ها.",
+          "Chapter names and topic outlines follow the official 88.0.0.13 curriculum outline. This is a study map, not a complete textbook or a guarantee about later editions."
         )}
       />
 

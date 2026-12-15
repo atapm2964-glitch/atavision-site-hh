@@ -1,6 +1,6 @@
 import { m as mComponent } from "motion/react";
 import { useReducedMotion } from "motion/react";
-import { ClipboardCheck, CheckCircle2, FlaskConical, Image as ImageIcon, Moon, Sun, WifiOff, BookOpen } from "lucide-react";
+import { ClipboardCheck, CheckCircle2, FlaskConical, Moon, Sun, BookOpen, Sigma } from "lucide-react";
 import { Container, Counter, Reveal, SectionHeading, Spot } from "./ui";
 import { cn } from "../utils/cn";
 import { tr } from "../utils/i18n";
@@ -67,7 +67,7 @@ export default function Features({ edition = "web" }: { edition?: "web" | "singl
         }
         desc={edition === "web"
           ? tr("نقشهٔ فصل‌ها، مدل‌های آزمایشگاه و یک آزمون عمومی در نسخهٔ وب در دسترس‌اند. اگر ذخیره‌سازی مرورگر فعال باشد، گام‌های مطالعه فقط در همان مرورگر می‌مانند.", "The web edition provides chapter maps, laboratory models, and one general quiz. When browser storage is available, study check-ins stay in that browser.")
-          : tr("این ساخت تک‌فایلی، کد و دارایی‌های محلی برنامه را در یک HTML می‌گنجاند؛ دریافت ZIP و بازکردن پیوندهای بیرونی به اینترنت نیاز دارد.", "This single-file build embeds the app code and local assets in one HTML document. Downloading the ZIP and opening external links require internet access.")}
+          : tr("این ساخت تک‌فایلی، کد و دارایی‌های محلی برنامه را در یک HTML می‌گنجاند؛ پیوندهای بیرونی برای بازشدن به اینترنت نیاز دارند.", "This single-file build embeds the app code and local assets in one HTML document; external links require an internet connection.")}
       />
 
       <div className="grid auto-rows-[minmax(190px,auto)] gap-4 md:grid-cols-6">
@@ -99,7 +99,7 @@ export default function Features({ edition = "web" }: { edition?: "web" | "singl
           </Spot>
         </Reveal>
 
-        <Reveal delay={0.04} className="md:col-span-2">
+        <Reveal delay={0.04} className="md:col-span-3">
           <Spot className="h-full rounded-3xl p-7">
             <IconBox>
               <ClipboardCheck className="h-6 w-6" />
@@ -109,19 +109,7 @@ export default function Features({ edition = "web" }: { edition?: "web" | "singl
           </Spot>
         </Reveal>
 
-        <Reveal delay={0.08} className="md:col-span-2">
-          <Spot className="h-full rounded-3xl p-7">
-            <IconBox>
-              <WifiOff className="h-6 w-6" />
-            </IconBox>
-            <h3 className="mt-5 text-lg font-black">{edition === "web" ? tr("بستهٔ آفلاین", "Offline package") : tr("پیوندهای بیرونی", "External links")}</h3>
-            <p className="muted mt-2 text-sm leading-8">{edition === "web"
-              ? tr("فایل HTML مستقلِ بستهٔ رسمی پس از دریافت بدون اینترنت باز می‌شود؛ مسیرهای تازهٔ وب برای اجرا به میزبانی نیاز دارند.", "The official standalone HTML opens offline after download. The new web routes require a hosted site to run.")
-              : tr("این فایل HTML را می‌توان پس از دریافت بدون اینترنت باز کرد؛ دریافت ZIP، Google Drive و درگاه کتاب‌های درسی به اتصال نیاز دارند.", "This HTML file can be opened offline after download. The ZIP, Google Drive, and textbook portal links require a connection.")}</p>
-          </Spot>
-        </Reveal>
-
-        <Reveal delay={0.12} className="md:col-span-2">
+        <Reveal delay={0.12} className="md:col-span-3">
           <Spot className="h-full rounded-3xl p-7">
             <IconBox>
               <CheckCircle2 className="h-6 w-6" />
@@ -129,27 +117,6 @@ export default function Features({ edition = "web" }: { edition?: "web" | "singl
             <h3 className="mt-5 text-lg font-black">{tr("ثبت گام‌های مطالعه", "Study check-ins")}</h3>
             <p className="muted mt-2 text-sm leading-8">{tr("سه گام روزانه را علامت بزن؛ اگر ذخیره‌سازی مرورگر در دسترس باشد، حداکثر ۹۰ ثبت روزانه روی همین دستگاه می‌ماند.", "Check off three daily goals. If browser storage is available, up to 90 daily check-ins are kept on this device.")}</p>
             {edition === "single-file" && <p className="muted mt-2 text-sm leading-7">{tr("وضعیت فصل‌ها، فرمول‌های نشان‌شده، تم و اندازهٔ نوشته در همین مرورگر ذخیره می‌شوند؛ از داشبورد می‌توانی نسخهٔ پشتیبان محلی بگیری یا بازیابی کنی.", "Chapter status, saved formulas, theme, and text size are also stored in this browser. Use the dashboard to create or restore a local backup.")}</p>}
-          </Spot>
-        </Reveal>
-
-        <Reveal className="md:col-span-3">
-          <Spot className="flex h-full items-center gap-5 rounded-3xl p-7">
-            <IconBox>
-              <ImageIcon className="h-6 w-6" />
-            </IconBox>
-            <div>
-              <div className="flex items-baseline gap-2">
-                  <span className="gradient-text text-4xl font-black">
-                    <Counter to={88} />
-                  </span>
-                  <span className="font-bold">{tr("پیش‌نمایش در ZIP رسمی", "previews in the official ZIP")}</span>
-                </div>
-                <p className="muted mt-1 text-sm leading-7">
-                  {edition === "web"
-                    ? <>{tr("این بسته ۸۸ تصویر WebP با ابعاد ", "The ZIP contains 88 WebP images at ")}<span dir="ltr" className="font-mono">{tr("۹۶۰ × ۶۰۰", "960 × 600")}</span>{tr(" دارد؛ نسخه‌های اصلی ۱۶K در ZIP نیستند.", "; full-resolution 16K originals are not in that ZIP.")}</>
-                    : tr("بستهٔ ZIP رسمی این ۸۸ پیش‌نمایش را دارد؛ این ساخت تک‌فایلی، مجموعهٔ پیش‌نمایش‌ها را در خود ندارد.", "The official ZIP contains these 88 previews; this single-file build does not include the preview set.")}
-                </p>
-            </div>
           </Spot>
         </Reveal>
 
@@ -172,6 +139,16 @@ export default function Features({ edition = "web" }: { edition?: "web" | "singl
                 </div>
               ))}
             </div>
+          </Spot>
+        </Reveal>
+
+        <Reveal delay={0.12} className="md:col-span-3">
+          <Spot className="h-full rounded-3xl p-7">
+            <IconBox>
+              <Sigma className="h-6 w-6" />
+            </IconBox>
+            <h3 className="mt-5 text-lg font-black">{tr("کتابخانهٔ فرمول‌ها", "Formula library")}</h3>
+            <p className="muted mt-2 text-sm leading-8">{tr("رابطه‌های فیزیکی را همراه با معنی نمادها و یکاها مرور کن.", "Review physics expressions alongside symbol definitions and units.")}</p>
           </Spot>
         </Reveal>
       </div>

@@ -60,13 +60,20 @@ class MultiPageArchitectureTests(unittest.TestCase):
         download = (SOURCE / "src/components/Download.tsx").read_text(encoding="utf-8")
         self.assertIn("<DownloadSection />", home)
         self.assertIn('<section id="download"', download)
-        self.assertIn("ArchiveVerifier", download)
+        self.assertNotIn("ArchiveVerifier", download)
+        data = (SOURCE / "src/data.ts").read_text(encoding="utf-8")
+        self.assertIn("https://drive.google.com/uc?export=download&id=11LPKMmANItbjWJON-MR_qNpGOcDcvHso", data)
+        self.assertIn("https://myket.ir/app/ir.atavision.physics", data)
+        self.assertIn("access may also be restricted", download)
+        self.assertNotIn("AtaVision-88.0.0.13-Offline-Release.zip", download)
+        self.assertNotIn("iPhone", download)
+        self.assertNotIn("iOS", download)
 
     def test_homepage_hero_download_ctas_scroll_to_download_section(self):
         hero = (SOURCE / "src/components/Hero.tsx").read_text(encoding="utf-8")
         styles = (SOURCE / "src/multipage.css").read_text(encoding="utf-8")
         self.assertIn('<a href="#download" className="philosophy-primary-action">', hero)
-        self.assertIn('["#download", tr("دریافت آفلاین", "Offline download")]', hero)
+        self.assertIn('["#download", tr("دریافت برنامه", "Get the apps")]', hero)
         self.assertIn("#download { scroll-margin-top: 6rem; }", styles)
 
     def test_local_bundles_and_seo_files_exist(self):
@@ -223,7 +230,7 @@ class MultiPageArchitectureTests(unittest.TestCase):
             "Ten physics expressions",
             "four-question quiz",
             "React, TypeScript, and Vite",
-            "does not contain the newer web routes",
+            "Chapter titles and topic outlines follow the AtaVision 88.0.0.13 curriculum outline.",
             "contemporary visual language",
             "<HeritageExperience />",
         ):

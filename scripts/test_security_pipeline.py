@@ -88,17 +88,13 @@ class SecurityPipelineTests(unittest.TestCase):
         features = (ROOT / "web-source/src/components/Features.tsx").read_text(encoding="utf-8")
         self.assertIn('<Counter to={edition === "web" ? 26 : 11} />', features)
 
-    def test_only_reviewed_drive_file_links_are_allowed(self):
-        ids = (
-            "1fejz3PRP8r2ERaA7ARCoy5jZtmhJpLHl",
-            "1C_GSPHH7cnHCTP4lSftDaY-RjxhZZ8Kl",
-            "1x2z_dZ17h6G3-vQT36Ph-XB5tWe0mLmA",
-        )
+    def test_platform_links_point_only_to_selected_windows_drive_file_and_myket(self):
+        windows_id = "11LPKMmANItbjWJON-MR_qNpGOcDcvHso"
         myket = "https://myket.ir/app/ir.atavision.physics"
-        links = " ".join(f"https://drive.google.com/file/d/{file_id}/view?usp=drivesdk" for file_id in ids) + " " + myket
+        links = f"https://drive.google.com/uc?export=download&amp;id={windows_id} {myket}"
         validate_drive_platform_links(links, links)
-        with self.assertRaisesRegex(ValueError, "three current Google Drive file links"):
-            validate_drive_platform_links(links.replace(ids[0], "unreviewed-id"), links)
+        with self.assertRaisesRegex(ValueError, "Windows 8.8 Google Drive ZIP button"):
+            validate_drive_platform_links(links.replace(windows_id, "unreviewed-id"), links)
         with self.assertRaisesRegex(ValueError, "Myket listing"):
             validate_drive_platform_links(links.replace(myket, "https://example.invalid/android"), links)
         with self.assertRaisesRegex(ValueError, "retired Drive APK"):
@@ -237,7 +233,7 @@ window.localStorage.setItem("theme", nextDark ? "dark" : "light")'''
     def test_english_and_persian_pages_share_the_same_app_bundle(self):
         persian = self.audit('<script>window.app = true;</script>')
         english = self.audit('<script>window.app = true;</script>')
-        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Offline package Download official ZIP Open HTML package 88.0.0.3 in Google Drive Install from Myket Open PWA package in Google Drive Open EXE in Google Drive only fully verified release not an IPA was not run/tested on Windows Skip to main content Search chapters No matching chapters Chapter review progress Review status In progress Reviewed saved in this browser Verify a downloaded ZIP on this device the file is never uploaded or sent Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law"
+        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Get the current apps Download Windows 8.8 (ZIP) access may also be restricted Install from Myket not downloaded or run on a device in this review Skip to main content Search chapters No matching chapters Chapter review progress Review status In progress Reviewed saved in this browser Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law"
         validate_bilingual_app(persian, english, markers)
 
     def test_english_page_rejects_different_or_incomplete_app(self):
