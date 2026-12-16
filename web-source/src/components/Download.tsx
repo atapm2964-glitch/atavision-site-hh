@@ -95,7 +95,7 @@ export default function Download() {
           <div className="flex items-start gap-4 rounded-2xl border border-accent-500/35 bg-accent-500/10 p-5 text-sm leading-8">
             <TriangleAlert className="mt-1 h-5 w-5 shrink-0 text-brand-600 dark:text-accent-300" />
             <p>
-              {tr("مهم: بستهٔ Windows نسخهٔ 8.8 به Google Drive پیوند دارد. چون فایل بزرگ است، ممکن است Drive پیش از دریافت تأیید بخواهد؛ دسترسی فایل نیز ممکن است محدود باشد و برای دریافت به اجازهٔ مالک نیاز داشته باشی. این بسته در این بررسی دریافت یا روی دستگاه اجرا نشده؛ پیش از نصب، ZIP و ناشر را بررسی کن. برنامهٔ اندروید از مایکت دریافت می‌شود.", "Important: the Windows 8.8 package links to Google Drive. Because the archive is large, Drive may ask for confirmation before downloading; access may also be restricted, so you might need permission from the file owner. It was not downloaded or run on a device in this review; inspect the ZIP and publisher before installing. Get the Android app from Myket.")}
+              {tr("مهم: بستهٔ Windows نسخهٔ 8.8 به Google Drive پیوند دارد و برای هر کسی که لینک را دارد قابل‌دسترسی است. چون فایل بزرگ است، ممکن است Drive پیش از دریافت تأیید بخواهد. این بسته در این بررسی دریافت یا روی دستگاه اجرا نشده؛ پیش از نصب، ZIP و ناشر را بررسی کن. برنامهٔ اندروید از مایکت دریافت می‌شود.", "Important: the Windows 8.8 package links to Google Drive and is available to anyone with the link. Because the archive is large, Drive may ask for confirmation before downloading. It was not downloaded or run on a device in this review; inspect the ZIP and publisher before installing. Get the Android app from Myket.")}
             </p>
           </div>
         </Reveal>
