@@ -312,7 +312,7 @@ def validate_bilingual_app(persian_audit, english_audit, english_html):
         "Physics for grades 10–12", "Interactive models", "Coulomb's law",
         "TEXTBOOK CODES", "Get the current apps", "Download Windows 8.8 (ZIP)", "Skip to main content",
         "Search chapters", "No matching chapters", "Chapter review progress", "Review status",
-        "In progress", "Reviewed", "saved in this browser", "access may also be restricted",
+        "In progress", "Reviewed", "saved in this browser", "available to anyone with the link",
         "Ohm's law", "Current", "Power",
         "Quick physics quiz", "Four quick questions", "Your score:", "inverse-square law",
         "Install from Myket", "not downloaded or run on a device in this review",

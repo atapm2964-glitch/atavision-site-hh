@@ -233,7 +233,7 @@ window.localStorage.setItem("theme", nextDark ? "dark" : "light")'''
     def test_english_and_persian_pages_share_the_same_app_bundle(self):
         persian = self.audit('<script>window.app = true;</script>')
         english = self.audit('<script>window.app = true;</script>')
-        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Get the current apps Download Windows 8.8 (ZIP) access may also be restricted Install from Myket not downloaded or run on a device in this review Skip to main content Search chapters No matching chapters Chapter review progress Review status In progress Reviewed saved in this browser Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law"
+        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Get the current apps Download Windows 8.8 (ZIP) available to anyone with the link Install from Myket not downloaded or run on a device in this review Skip to main content Search chapters No matching chapters Chapter review progress Review status In progress Reviewed saved in this browser Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law"
         validate_bilingual_app(persian, english, markers)
 
     def test_english_page_rejects_different_or_incomplete_app(self):

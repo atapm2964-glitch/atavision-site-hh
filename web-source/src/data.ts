@@ -149,13 +149,13 @@ export const platforms: Platform[] = !isEnglish() ? [
     title: "ویندوز",
     tag: "ZIP · 8.8",
     icon: Monitor,
-    desc: "پیوند ZIP ویندوز 8.8 به Google Drive است؛ دسترسی ممکن است محدود باشد و دریافت فایل در این بررسی آزمایش نشده است. پیش از اجرا، محتوا و ناشر را بررسی کن.",
+    desc: "پیوند ZIP ویندوز 8.8 در Google Drive برای هر کسی که لینک را دارد قابل‌دسترسی است. فایل در این بررسی دریافت نشده است؛ پیش از اجرا، محتوا و ناشر را بررسی کن.",
     available: true,
     actions: [{ label: "دانلود Windows 8.8 (ZIP)", href: WINDOWS_88_ZIP }],
   },
 ] : [
   { key: "android", no: "01", title: "Android", tag: "Android · Myket", icon: Smartphone, desc: "AtaVision for Android is available from the Myket store. Check its listing for version details and device compatibility; installation was not tested on a device in this review.", available: true, actions: [{ label: "Install from Myket", href: "https://myket.ir/app/ir.atavision.physics" }] },
-  { key: "windows", no: "02", title: "Windows", tag: "ZIP · 8.8", icon: Monitor, desc: "The Windows 8.8 ZIP links to Google Drive; access may be restricted, and the file was not downloaded in this review. Inspect the archive and publisher before running it.", available: true, actions: [{ label: "Download Windows 8.8 (ZIP)", href: WINDOWS_88_ZIP }] },
+  { key: "windows", no: "02", title: "Windows", tag: "ZIP · 8.8", icon: Monitor, desc: "The Windows 8.8 ZIP is linked from Google Drive and is available to anyone with the link. It was not downloaded in this review; inspect the archive and publisher before running it.", available: true, actions: [{ label: "Download Windows 8.8 (ZIP)", href: WINDOWS_88_ZIP }] },
 ];
 
 export const faqs = isEnglish() ? [
