@@ -148,7 +148,7 @@ export default function Footer() {
           {tr("طراح و توسعه‌دهنده: ", "Designed by ")}<b className="text-current">{tr("عطا حسین‌پور معتمد", "Ata Hosseinpour Motamed")}</b> ·{" "}
           <a href={SITE_URL} className="transition hover:text-brand-500" dir="ltr">atavision.ir</a>
         </p>
-        <p className="muted font-mono text-xs" dir="ltr">AtaVision · v{VERSION}</p>
+        <p className="muted font-mono text-xs" dir="ltr">{tr(`عطاویژن · نسخهٔ وب ${VERSION}`, `AtaVision · Web v${VERSION}`)}</p>
       </div>
       <nav className="site-footer-nav relative mx-auto max-w-6xl px-5 pb-10" aria-label={tr("پیوندهای سایت", "Site links")}>
         {[

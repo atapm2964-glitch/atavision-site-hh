@@ -1,7 +1,7 @@
 import { Download as DlIcon, TriangleAlert } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Reveal, SectionHeading, Spot } from "./ui";
-import { platforms, VERSION, type Platform } from "../data";
+import { platforms, type Platform } from "../data";
 import { cn } from "../utils/cn";
 import { tr } from "../utils/i18n";
 
@@ -22,13 +22,13 @@ export default function Download() {
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-brand-500/[0.06] to-transparent" />
       <div className="relative mx-auto max-w-6xl px-5">
         <SectionHeading
-          eyebrow={`ATAVISION · ${VERSION}`}
+          eyebrow={tr("ATAVISION · WINDOWS 8.8", "ATAVISION · WINDOWS 8.8")}
           title={
             <>
               {tr("دریافت گزینه‌های فعلی", "Get the current apps")}
             </>
           }
-          desc={tr("گزینه‌های فعلی دریافت: برنامهٔ اندروید از مایکت و بستهٔ Windows نسخهٔ 8.8 به‌صورت ZIP. جزئیات هر گزینه در کارت همان بخش آمده است.", "Current downloads: the Android app from Myket and the Windows 8.8 package as a ZIP. See each card for details.")}
+          desc={tr("گزینه‌های فعلی دریافت: برنامهٔ اندروید از مایکت یا بازار و نصاب Windows نسخهٔ 8.8 برای Windows 11 x64. جزئیات هر گزینه در کارت همان بخش آمده است.", "Current downloads: the Android app from Myket or Bazaar, and the Windows 8.8 installer for Windows 11 x64. See each card for details.")}
         />
 
         <div className="grid gap-5 md:grid-cols-2">
@@ -60,7 +60,7 @@ export default function Download() {
                   <p className="muted flex-1 text-sm leading-8">{p.desc}</p>
                   <div className="mt-6 flex flex-wrap gap-3">
                     {p.available ? p.actions.map((a, idx) => {
-                      const external = a.href.startsWith("https://drive.google.com/") || a.href.startsWith("https://myket.ir/");
+                      const external = a.href.startsWith("https://drive.google.com/") || a.href.startsWith("https://myket.ir/") || a.href.startsWith("https://cafebazaar.ir/");
                       const directDownload = a.href.startsWith("https://drive.google.com/uc?export=download&id=");
                       return (
                         <a
@@ -95,7 +95,7 @@ export default function Download() {
           <div className="flex items-start gap-4 rounded-2xl border border-accent-500/35 bg-accent-500/10 p-5 text-sm leading-8">
             <TriangleAlert className="mt-1 h-5 w-5 shrink-0 text-brand-600 dark:text-accent-300" />
             <p>
-              {tr("مهم: بستهٔ Windows نسخهٔ 8.8 به Google Drive پیوند دارد و برای هر کسی که لینک را دارد قابل‌دسترسی است. چون فایل بزرگ است، ممکن است Drive پیش از دریافت تأیید بخواهد. این بسته در این بررسی دریافت یا روی دستگاه اجرا نشده؛ پیش از نصب، ZIP و ناشر را بررسی کن. برنامهٔ اندروید از مایکت دریافت می‌شود.", "Important: the Windows 8.8 package links to Google Drive and is available to anyone with the link. Because the archive is large, Drive may ask for confirmation before downloading. It was not downloaded or run on a device in this review; inspect the ZIP and publisher before installing. Get the Android app from Myket.")}
+              {tr("مهم: نصاب Windows 8.8 برای Windows 11 x64 با برچسب Candidate در Google Drive برای هر کسی که لینک را دارد قابل‌دسترسی است. فایل در این بررسی دریافت یا اجرا نشده و مستقلاً تأیید نشده است؛ پیش از اجرا، ناشر را بررسی و فایل را اسکن کن. برنامهٔ اندروید از مایکت یا بازار قابل دریافت است.", "Important: the Windows 8.8 installer for Windows 11 x64 is labelled Candidate and is available to anyone with the link through Google Drive. It was not downloaded or run in this review and has not been independently verified; check the publisher and scan the file before running it. Get the Android app from Myket or Bazaar.")}
             </p>
           </div>
         </Reveal>

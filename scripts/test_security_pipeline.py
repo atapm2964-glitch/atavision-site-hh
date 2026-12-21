@@ -88,15 +88,18 @@ class SecurityPipelineTests(unittest.TestCase):
         features = (ROOT / "web-source/src/components/Features.tsx").read_text(encoding="utf-8")
         self.assertIn('<Counter to={edition === "web" ? 26 : 11} />', features)
 
-    def test_platform_links_point_only_to_selected_windows_drive_file_and_myket(self):
-        windows_id = "11LPKMmANItbjWJON-MR_qNpGOcDcvHso"
+    def test_platform_links_point_only_to_selected_windows_exe_and_both_android_stores(self):
+        windows_id = "1D7xih0hUa_lrd0r37VoaMfITTEEsk_sh"
         myket = "https://myket.ir/app/ir.atavision.physics"
-        links = f"https://drive.google.com/uc?export=download&amp;id={windows_id} {myket}"
+        bazaar = "https://cafebazaar.ir/app/?id=ir.atavision.physics&amp;ref=share"
+        links = f"https://drive.google.com/uc?export=download&amp;id={windows_id} {myket} {bazaar}"
         validate_drive_platform_links(links, links)
-        with self.assertRaisesRegex(ValueError, "Windows 8.8 Google Drive ZIP button"):
+        with self.assertRaisesRegex(ValueError, "Windows 8.8 Google Drive EXE button"):
             validate_drive_platform_links(links.replace(windows_id, "unreviewed-id"), links)
         with self.assertRaisesRegex(ValueError, "Myket listing"):
             validate_drive_platform_links(links.replace(myket, "https://example.invalid/android"), links)
+        with self.assertRaisesRegex(ValueError, "Bazaar listing"):
+            validate_drive_platform_links(links.replace(bazaar, "https://example.invalid/android"), links)
         with self.assertRaisesRegex(ValueError, "retired Drive APK"):
             validate_drive_platform_links(links + " https://drive.google.com/file/d/1VbUhtgcnAlP140LE-K_XW9uBvAciEKdo/view?usp=drivesdk", links)
         with self.assertRaisesRegex(ValueError, "unreviewed Google Drive folder"):
@@ -233,7 +236,7 @@ window.localStorage.setItem("theme", nextDark ? "dark" : "light")'''
     def test_english_and_persian_pages_share_the_same_app_bundle(self):
         persian = self.audit('<script>window.app = true;</script>')
         english = self.audit('<script>window.app = true;</script>')
-        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Get the current apps Download Windows 8.8 (ZIP) available to anyone with the link Install from Myket not downloaded or run on a device in this review Skip to main content Search chapters No matching chapters Chapter review progress Review status In progress Reviewed saved in this browser Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law"
+        markers = "Physics for grades 10–12 Interactive models Coulomb's law TEXTBOOK CODES Get the current apps See download options ATAVISION · WINDOWS 8.8 Download Windows 8.8 (EXE) available to anyone with the link Install from Myket Get it from Bazaar Candidate not downloaded or run in this review Skip to main content Search chapters No matching chapters Chapter review progress Review status In progress Reviewed saved in this browser Ohm's law Current Power Quick physics quiz Four quick questions Your score: inverse-square law"
         validate_bilingual_app(persian, english, markers)
 
     def test_english_page_rejects_different_or_incomplete_app(self):

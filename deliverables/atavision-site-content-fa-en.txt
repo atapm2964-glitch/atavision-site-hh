@@ -1,0 +1,1023 @@
+محتوای متنی کامل سایت عطاویژن
+=============================
+
+راهنمای دوزبانهٔ فارسی و انگلیسی · نسخهٔ سایت 88.0.0.13
+
+AtaVision Website — Bilingual Persian–English Content Reference · Site version 88.0.0.13
+
+تهیه‌شده از متن‌ها و داده‌های نسخهٔ وب چندصفحه‌ای؛ شامل صفحه‌ها، نقشهٔ درسی، آزمایشگاه، فرمول‌ها، منابع، دریافت‌ها و اطلاعات تماس. این سند متن محتوایی است، نه کد منبع، تصویرها یا خروجی تعاملی صفحه.
+
+Compiled from the current multi-page website copy and data. It covers routes, curriculum maps, lab activities, formulas, resources, downloads, and contact information. This is a text reference, not source code, artwork, or a runnable copy of the interactive site.
+
+
+مشخصات و دامنهٔ سند
+-------------------
+نشانی اصلی: https://atavision.ir · زبان‌ها: فارسی و انگلیسی · نسخهٔ معرفی‌شده در سایت: 88.0.0.13. سایت شامل ۱۱ مسیر محتوایی است که هرکدام در دو زبان عرضه می‌شوند.
+
+Primary address: https://atavision.ir · Languages: Persian and English · Displayed site version: 88.0.0.13. The site has 11 content routes, each localized in both languages.
+
+محتوا مطابق نسخهٔ عمومی پس از به‌روزرسانی گزینه‌های دریافت تنظیم شده است. فایل Windows 8.8 از Google Drive برای هر کسی که پیوند را دارد قابل‌دسترسی است؛ Drive ممکن است برای آرشیو بزرگ تأیید جداگانه بخواهد.
+
+This reference reflects the public site after the download-option update. The Windows 8.8 ZIP is shared from Google Drive for anyone with the link; Drive may require an extra confirmation for the large archive.
+
+
+راهنمای سراسری سایت
+-------------------
+نوار ناوبری: خانه، آزمایشگاه، آزمون‌ها، منابع؛ منوی فیزیک (نمای کلی پایه‌ها و پایه‌های دهم، یازدهم و دوازدهم)؛ و منوی بیشتر (کتابخانهٔ فرمول‌ها، درباره و ارتباط). جست‌وجوی سایت، تغییر زبان فارسی/انگلیسی و کلید تغییر تم نیز در سربرگ قرار دارند.
+
+Global navigation: Home, Laboratory, Exams, Resources; Physics (overview and Grades 10, 11, 12); and Explore (Formula library, About, Contact). Site search, Persian/English switching, and the theme control are also in the header.
+
+سایت راست‌به‌چپ و چپ‌به‌راست را متناسب با زبان پشتیبانی می‌کند. تم روشن با رنگ‌های کرم و زیتونی و تم تیره با زمینهٔ نزدیک به مشکی و تأکید سبز ارائه می‌شود. پیوندهای صفحهٔ اصلی به نقشهٔ فصل‌ها، فرمول‌ها، کد کتاب‌ها، دریافت برنامه‌ها و آزمایشگاه می‌روند.
+
+The interface uses right-to-left Persian and left-to-right English layouts. It offers a cream-and-olive light theme and a near-black theme with green accents. Homepage shortcuts lead to chapter maps, formulas, textbook codes, app downloads, and the lab.
+
+در نوار پایین، پیوند همهٔ مسیرهای آموزشی، نام طراح و توسعه‌دهنده، نشانی سایت و شمارهٔ نسخه نمایش داده می‌شوند. دکمهٔ بازگشت به بالا پس از پیمایش طولانی ظاهر می‌شود.
+
+The footer links to the site routes and displays the designer/developer, website address, and version. A back-to-top control appears after scrolling.
+
+
+فهرست مسیرها و فرادادهٔ صفحه‌ها
+-------------------------------
+
+1. عطاویژن | آزمایشگاه دیجیتال فیزیک  —  /
+
+1. AtaVision | Interactive Physics for Grades 10–12  —  /
+آزمایشگاه دیجیتال فیزیک عطاویژن؛ مسیرهای مستقل آموزش پایه‌های دهم تا دوازدهم، شبیه‌سازی‌های تعاملی، فرمول‌ها و منابع آموزشی.
+
+Explore AtaVision, the Persian digital physics laboratory: dedicated grade 10–12 learning paths, interactive models, formulas, and learning resources.
+
+
+2. مسیرهای آموزش فیزیک دهم تا دوازدهم | عطاویژن  —  /physics/
+
+2. Physics Learning Paths | AtaVision  —  /physics/
+مرکز مسیرهای آموزشی عطاویژن برای فیزیک پایه‌های دهم، یازدهم و دوازدهم؛ انتخاب پایه برای مرور فصل‌های موجود و منابع مرتبط.
+
+Choose an AtaVision learning path for Grade 10, 11, or 12 physics, and browse available chapters and related resources.
+
+
+3. فیزیک دهم | نقشهٔ فصل‌ها و آزمایش‌های عطاویژن  —  /physics/grade-10/
+
+3. Grade 10 Physics | AtaVision  —  /physics/grade-10/
+نقشهٔ فصل‌های فیزیک دهم برای رشته‌های علوم تجربی و ریاضی‌فیزیک، همراه با پیوند به مدل‌های تعاملی موجود.
+
+Browse the Grade 10 physics chapter map for both Iranian study tracks, with links to available interactive models.
+
+
+4. فیزیک یازدهم | نقشهٔ فصل‌ها و آزمایش‌های عطاویژن  —  /physics/grade-11/
+
+4. Grade 11 Physics | AtaVision  —  /physics/grade-11/
+نقشهٔ فصل‌های فیزیک یازدهم برای علوم تجربی و ریاضی‌فیزیک؛ پیوندهای آموزشی به آزمایش‌های موجود عطاویژن.
+
+Browse the Grade 11 physics chapter map for both study tracks and explore related interactive models available in AtaVision.
+
+
+5. فیزیک دوازدهم | نقشهٔ فصل‌ها و آزمایش‌های عطاویژن  —  /physics/grade-12/
+
+5. Grade 12 Physics | AtaVision  —  /physics/grade-12/
+نقشهٔ فصل‌های فیزیک دوازدهم همراه با دسترسی به آزمایش‌های تعاملی.
+
+Explore the Grade 12 chapter map with links to existing interactive models.
+
+
+6. آزمایشگاه تعاملی فیزیک | عطاویژن  —  /laboratory/
+
+6. Interactive Physics Laboratory | AtaVision  —  /laboratory/
+آزمایشگاه تعاملی عطاویژن با مدل‌های قابل تنظیم چگالی، نیرو، پرتابه، موج، مدار، آونگ، بازتاب نور و تبدیل یکا.
+
+Use AtaVision's interactive physics models for density, forces, projectile motion, waves, circuits, pendulums, reflection, and unit conversion.
+
+
+7. تمرین و آزمون کوتاه فیزیک | عطاویژن  —  /exams/
+
+7. Physics Practice Quiz | AtaVision  —  /exams/
+یک آزمون کوتاه چهارپرسشی با بازخورد و توضیح پاسخ‌ها؛ امتیاز فقط در همان صفحه محاسبه می‌شود و آزمون فصل‌بندی‌شده ارائه نشده است.
+
+Try the existing four-question physics quiz with explanations. Scores are calculated in-page; grade- or chapter-specific tests are not currently offered.
+
+
+8. کتابخانهٔ فرمول‌های فیزیک | عطاویژن  —  /formulas/
+
+8. Physics Formula Library | AtaVision  —  /formulas/
+جست‌وجو و فیلتر ده رابطهٔ فیزیکی عطاویژن با نمایش ریاضی، معنی نمادها، یکاهای SI و پیوند به مدل‌های مرتبط.
+
+Search and filter AtaVision's ten physics expressions, with mathematical rendering, symbol definitions, SI units, and links to related models.
+
+
+9. منابع آموزشی و کتاب‌های فیزیک | عطاویژن  —  /resources/
+
+9. Learning Resources & Physics Textbooks | AtaVision  —  /resources/
+کدهای کتاب فیزیک و پیوند پایگاه کتاب‌های درسی.
+
+Physics textbook codes and a link to the official textbook portal.
+
+
+10. دربارهٔ پروژهٔ عطاویژن  —  /about/
+
+10. About the AtaVision Project  —  /about/
+دربارهٔ هدف آموزشی، ابزارهای تعاملی و هویت بصری معاصر عطاویژن با الهام مستند از میراث ایران.
+
+Learn about AtaVision's educational purpose, interactive tools, and contemporary visual identity informed by documented Iranian heritage.
+
+
+11. ارتباط با عطاویژن  —  /contact/
+
+11. Contact AtaVision  —  /contact/
+برای تماس با عطاویژن از ایمیل عمومی یا شناسهٔ پیام‌رسان‌ها استفاده کن؛ این سایت فرم ارسال پیام یا ذخیره‌سازی مکاتبات ندارد.
+
+Contact AtaVision by public email or messaging profiles; this site does not host a message form or store correspondence.
+
+
+صفحهٔ اصلی: محتوای قابل مشاهده
+------------------------------
+
+عنوان اصلی و معرفی
+
+Hero title and introduction
+عنوان: «عطاویژن · فیزیک». معرفی: ابزاری تعاملی برای مرور فیزیک پایه‌های دهم تا دوازدهم؛ با نقشهٔ فصل‌ها، مدل‌های فیزیکی و یک آزمون عمومی کوتاه. دکمهٔ اصلی به دریافت گزینه‌های فعلی می‌رود؛ دکمهٔ دوم آزمایشگاه را باز می‌کند.
+
+Title: “AtaVision · Physics.” Intro: an interactive physics resource for Grades 10–12, with chapter maps, physics models, and one short general quiz. The primary button opens current downloads; the secondary button opens the laboratory.
+
+پیوندهای سریع: شروع سریعِ پایهٔ دهم، فرمول‌ها، فصل‌های دوازدهم، کد کتاب‌ها، دریافت برنامه‌ها، ریشه‌های بصری و دربارهٔ پروژه. صفحهٔ اصلی ۲۶ عنوان نقشهٔ فصل در دو رشته و ۱۱ فعالیت تعاملی را معرفی می‌کند.
+
+Quick links: Grade 10 start, formulas, Grade 12 chapters, textbook codes, apps, visual heritage, and project information. The homepage highlights 26 chapter-map entries across two tracks and 11 interactive activities.
+
+
+امکانات برنامه
+
+Application features
+• مدل‌های تعاملی: در مدل‌های مربوط جرم، حجم، بار یا شتاب را تغییر بده و نتیجهٔ عددی و نمایش همان مدل را ببین.
+• Interactive models: adjust mass, volume, charge, or acceleration and inspect calculated results and visualizations.
+• نقشهٔ فصل‌ها: ۲۶ عنوان در دو رشته برای پایه‌های دهم تا دوازدهم، همراه با پیوند مدل‌های موجود.
+• Chapter maps: 26 entries across two tracks and Grades 10–12, linked to available models.
+• آزمون عمومی کوتاه: یک آزمون چهارپرسشی همراه با توضیح پاسخ؛ آزمون اختصاصی فصل‌ها ارائه نمی‌شود.
+• Short general quiz: four questions with answer explanations; chapter-specific quizzes are not offered.
+• ثبت گام‌های مطالعه: سه هدف روزانه؛ در صورت فعال بودن ذخیره‌سازی مرورگر، تا ۹۰ روز ثبت روی همان دستگاه می‌ماند.
+• Study check-ins: three daily goals; when browser storage is available, up to 90 days of check-ins stay on that device.
+• تم روشن و تیره: زمینهٔ کرم/زیتونی یا زمینهٔ تیره با تأکید سبز.
+• Light and dark themes: cream/olive or a dark theme with green accents.
+• کتابخانهٔ فرمول‌ها: مرور روابط فیزیکی همراه با معنی نمادها و یکاها.
+• Formula library: physics expressions with symbol definitions and units.
+
+مسیر مطالعه و داشبورد
+
+Study path and dashboard
+سه گام پیشنهادی: ۱) پایه و رشته را انتخاب کن و نقشهٔ فصل‌ها را ببین؛ ۲) در مدل آزمایشگاه کمیت‌ها را تغییر بده؛ ۳) گزینه‌های فعلی Android و Windows را بررسی کن. داشبورد روزانه سه کار دارد: یک فرمول را مرور کن، یک مدل را آزمایش کن، و یک پرسش را حل کن. نمودار هفت‌روزه و شمار روزهای پیوسته محلی هستند.
+
+Suggested three steps: (1) choose a grade and track and browse chapter maps; (2) adjust quantities in a lab model; (3) review Android and Windows download options. The daily dashboard suggests one formula, one model, and one practice question. The seven-day chart and streak are local.
+
+زمان‌سنج تمرکز: مدت‌های ۱۵، ۲۵ یا ۴۵ دقیقه؛ شروع، مکث، ادامه و بازنشانی. پایان زمان‌سنج اعلان یا صدای هشدار نمی‌فرستد. شمار جلسه‌های امروز در مرورگر ذخیره می‌شود. گام‌های مطالعه نیز به سرور ارسال نمی‌شوند.
+
+Focus timer: 15, 25, or 45 minutes, with start, pause, resume, and reset. It does not send notifications or play an alarm. Today’s completed-session count is stored in the browser; check-ins are not sent to a server.
+
+
+نقشهٔ فصل‌ها و ریزموضوع‌ها
+--------------------------
+نام فصل‌ها و ریزموضوع‌ها بر پایهٔ فهرست آموزشی عطاویژن 88.0.0.13 است؛ این نقشه جای متن کامل کتاب درسی را نمی‌گیرد. در هر صفحه می‌توان رشته را فیلتر کرد: علوم تجربی، ریاضی‌فیزیک یا هر دو. فصل‌هایی که مدل اختصاصی ندارند صریحاً همین را اعلام می‌کنند.
+
+
+پایهٔ 10
+
+Grade 10
+
+رشتهٔ علوم تجربی
+
+Science track
+
+فیزیک و اندازه‌گیری
+
+Physics and measurement
+شناسهٔ فصل: e10c1
+
+ریزموضوع‌ها: فیزیک: دانش بنیادی، مدل‌سازی در فیزیک، کمیت‌ها و یکاهای SI، دقت و خطای اندازه‌گیری، چگالی
+
+Topics: Physics as a fundamental science; Models in physics; SI quantities and units; Measurement accuracy and uncertainty; Density
+
+
+ویژگی‌های فیزیکی مواد
+
+Physical properties of matter
+شناسهٔ فصل: e10c2
+
+ریزموضوع‌ها: حالت‌های ماده، نیروهای بین‌مولکولی، فشار در شاره‌ها، شناوری، اصل برنولی
+
+Topics: States of matter; Intermolecular forces; Fluid pressure; Buoyancy; Bernoulli principle
+
+
+کار، انرژی و توان
+
+Work, energy, and power
+شناسهٔ فصل: e10c3
+
+ریزموضوع‌ها: انرژی جنبشی، کار نیروی ثابت، قضیهٔ کار و انرژی، پایستگی انرژی مکانیکی، توان
+
+Topics: Kinetic energy; Work by a constant force; Work–energy theorem; Conservation of mechanical energy; Power
+
+
+دما و گرما
+
+Temperature and heat
+شناسهٔ فصل: e10c4
+
+ریزموضوع‌ها: دما و دماسنجی، انبساط گرمایی، گرمای ویژه، تغییر حالت، رسانش، همرفت و تابش
+
+Topics: Temperature and thermometry; Thermal expansion; Specific heat; Changes of state; Conduction, convection, and radiation
+
+
+رشتهٔ ریاضی‌فیزیک
+
+Mathematics track
+
+فیزیک و اندازه‌گیری
+
+Physics and measurement
+شناسهٔ فصل: g10c1
+
+ریزموضوع‌ها: اندازه‌گیری و کمیت‌های فیزیکی، دستگاه بین‌المللی یکاها، دقت اندازه‌گیری، چگالی
+
+Topics: Measurement and physical quantities; International System of Units; Measurement accuracy; Density
+
+
+ویژگی‌های فیزیکی مواد
+
+Physical properties of matter
+شناسهٔ فصل: g10c2
+
+ریزموضوع‌ها: حالت‌های ماده، نیروهای بین‌مولکولی، فشار در شاره‌ها، شناوری، اصل برنولی
+
+Topics: States of matter; Intermolecular forces; Fluid pressure; Buoyancy; Bernoulli principle
+
+
+کار، انرژی و توان
+
+Work, energy, and power
+شناسهٔ فصل: g10c3
+
+ریزموضوع‌ها: انرژی جنبشی، کار نیروی ثابت، کار و انرژی جنبشی، انرژی پتانسیل، پایستگی انرژی مکانیکی، توان
+
+Topics: Kinetic energy; Work by a constant force; Work and kinetic energy; Potential energy; Conservation of mechanical energy; Power
+
+
+دما و گرما
+
+Temperature and heat
+شناسهٔ فصل: g10c4
+
+ریزموضوع‌ها: دما و دماسنجی، انبساط گرمایی، گرما، تغییر حالت‌های ماده، روش‌های انتقال گرما، قوانین گازها
+
+Topics: Temperature and thermometry; Thermal expansion; Heat; Changes of state; Heat transfer; Gas laws
+
+
+ترمودینامیک
+
+Thermodynamics
+شناسهٔ فصل: g10c5
+
+ریزموضوع‌ها: معادلهٔ حالت، تبادل انرژی، قانون اول ترمودینامیک، فرآیندها و چرخه‌های ترمودینامیکی، ماشین‌های گرمایی، قانون دوم ترمودینامیک
+
+Topics: Equation of state; Energy transfer; First law of thermodynamics; Thermodynamic processes and cycles; Heat engines; Second law of thermodynamics
+
+
+پایهٔ 11
+
+Grade 11
+
+رشتهٔ علوم تجربی
+
+Science track
+
+الکتریسیتهٔ ساکن
+
+Electrostatics
+شناسهٔ فصل: e11c1
+
+ریزموضوع‌ها: بار الکتریکی، قانون کولن، میدان الکتریکی، پتانسیل الکتریکی، خازن و انرژی آن
+
+Topics: Electric charge; Coulomb's law; Electric field; Electric potential; Capacitors and stored energy
+
+
+جریان الکتریکی و مدارهای جریان مستقیم
+
+Electric current and direct-current circuits
+شناسهٔ فصل: e11c2
+
+ریزموضوع‌ها: جریان و قانون اهم، مقاومت ویژه، نیروی محرکه، توان الکتریکی، مدارهای سری و موازی
+
+Topics: Current and Ohm's law; Resistivity; Electromotive force; Electric power; Series and parallel circuits
+
+
+مغناطیس و القای الکترومغناطیسی
+
+Magnetism and electromagnetic induction
+شناسهٔ فصل: e11c3
+
+ریزموضوع‌ها: میدان و نیروی مغناطیسی، میدان جریان، شار مغناطیسی، قانون فاراده و لنز، جریان متناوب
+
+Topics: Magnetic fields and forces; Magnetic field of a current; Magnetic flux; Faraday's and Lenz's laws; Alternating current
+
+
+رشتهٔ ریاضی‌فیزیک
+
+Mathematics track
+
+الکتریسیتهٔ ساکن
+
+Electrostatics
+شناسهٔ فصل: g11c1
+
+ریزموضوع‌ها: بار الکتریکی، قانون کولن، میدان الکتریکی، انرژی پتانسیل و پتانسیل، خازن، انرژی خازن
+
+Topics: Electric charge; Coulomb's law; Electric field; Electric potential energy and electric potential; Capacitors; Capacitor energy
+
+
+جریان الکتریکی و مدارهای جریان مستقیم
+
+Electric current and direct-current circuits
+شناسهٔ فصل: g11c2
+
+ریزموضوع‌ها: جریان الکتریکی، مقاومت و قانون اهم، عوامل مؤثر بر مقاومت، نیروی محرکه، توان در مدار، ترکیب مقاومت‌ها
+
+Topics: Electric current; Resistance and Ohm's law; Factors affecting resistance; Electromotive force; Circuit power; Resistor combinations
+
+
+مغناطیس
+
+Magnetism
+شناسهٔ فصل: g11c3
+
+ریزموضوع‌ها: میدان مغناطیسی، نیروی مغناطیسی بر ذرهٔ باردار، نیروی مغناطیسی بر سیم، میدان حاصل از جریان، ویژگی‌های مغناطیسی مواد
+
+Topics: Magnetic fields; Magnetic force on a charged particle; Magnetic force on a wire; Magnetic field due to current; Magnetic properties of matter
+
+
+القای الکترومغناطیسی و جریان متناوب
+
+Electromagnetic induction and alternating current
+شناسهٔ فصل: g11c4
+
+ریزموضوع‌ها: پدیدهٔ القای الکترومغناطیسی، قانون فاراده، قانون لنز، القاگرها، جریان متناوب
+
+Topics: Electromagnetic induction; Faraday's law; Lenz's law; Inductors; Alternating current
+
+
+پایهٔ 12
+
+Grade 12
+
+رشتهٔ علوم تجربی
+
+Science track
+
+حرکت بر خط راست
+
+Motion in a straight line
+شناسهٔ فصل: e12c1
+
+ریزموضوع‌ها: شناخت حرکت، مکان و جابه‌جایی، حرکت با سرعت ثابت، حرکت با شتاب ثابت، تفسیر نمودارهای حرکت
+
+Topics: Describing motion; Position and displacement; Constant-velocity motion; Constant-acceleration motion; Interpreting motion graphs
+
+
+دینامیک
+
+Dynamics
+شناسهٔ فصل: e12c2
+
+ریزموضوع‌ها: قوانین حرکت نیوتون، نیروهای ویژه و اصطکاک، تکانه و قانون دوم نیوتون، نیروی گرانشی
+
+Topics: Newton's laws of motion; Common forces and friction; Momentum and Newton's second law; Gravitational force
+
+
+نوسان و امواج
+
+Oscillations and waves
+شناسهٔ فصل: e12c3
+
+ریزموضوع‌ها: نوسان دوره‌ای، حرکت هماهنگ ساده و انرژی آن، تشدید، سرعت موج، بازتاب و شکست موج
+
+Topics: Periodic oscillation; Simple harmonic motion and its energy; Resonance; Wave speed; Wave reflection and refraction
+
+
+آشنایی با فیزیک اتمی و هسته‌ای
+
+An introduction to atomic and nuclear physics
+شناسهٔ فصل: e12c4
+
+ریزموضوع‌ها: فوتون و اثر فوتوالکتریک، طیف خطی و مدل بور، لیزر، ساختار هسته، پرتوزایی طبیعی و نیمه‌عمر
+
+Topics: Photons and the photoelectric effect; Line spectra and the Bohr model; Lasers; Nuclear structure; Natural radioactivity and half-life
+
+
+رشتهٔ ریاضی‌فیزیک
+
+Mathematics track
+
+حرکت بر خط راست
+
+Motion in a straight line
+شناسهٔ فصل: g12c1
+
+ریزموضوع‌ها: شناخت حرکت، حرکت با سرعت ثابت، حرکت با شتاب ثابت، سقوط آزاد
+
+Topics: Describing motion; Constant-velocity motion; Constant-acceleration motion; Free fall
+
+
+دینامیک و حرکت دایره‌ای
+
+Dynamics and circular motion
+شناسهٔ فصل: g12c2
+
+ریزموضوع‌ها: قوانین حرکت نیوتون، نیروهای خاص، تکانه، حرکت دایره‌ای یکنواخت، نیروی گرانشی
+
+Topics: Newton's laws of motion; Common forces; Momentum; Uniform circular motion; Gravitational force
+
+
+نوسان و موج
+
+Oscillations and waves
+شناسهٔ فصل: g12c3
+
+ریزموضوع‌ها: نوسان دوره‌ای، حرکت هماهنگ ساده، انرژی در حرکت هماهنگ ساده، تشدید، موج و انواع آن، مشخصه‌های موج
+
+Topics: Periodic oscillation; Simple harmonic motion; Energy in simple harmonic motion; Resonance; Waves and their types; Wave characteristics
+
+
+برهم‌کنش‌های موج
+
+Wave interactions
+شناسهٔ فصل: g12c4
+
+ریزموضوع‌ها: بازتاب موج، شکست موج، پراش موج، تداخل امواج
+
+Topics: Wave reflection; Wave refraction; Wave diffraction; Wave interference
+
+
+آشنایی با فیزیک اتمی
+
+An introduction to atomic physics
+شناسهٔ فصل: g12c5
+
+ریزموضوع‌ها: مدل اتمی بور، طیف اتم هیدروژن، اثر فوتوالکتریک، دوگانگی موج-ذره، لیزر
+
+Topics: Bohr's atomic model; Hydrogen spectrum; Photoelectric effect; Wave–particle duality; Lasers
+
+
+آشنایی با فیزیک هسته‌ای
+
+An introduction to nuclear physics
+شناسهٔ فصل: g12c6
+
+ریزموضوع‌ها: ساختار هسته، واپاشی‌های رادیواکتیو، جرم و انرژی هسته‌ای، شکافت و گداخت
+
+Topics: Nuclear structure; Radioactive decay; Nuclear mass and energy; Fission and fusion
+
+
+آزمایشگاه تعاملی: ۱۱ فعالیت
+---------------------------
+مدل‌ها در مرورگر اجرا می‌شوند و به سرویس شبیه‌سازی بیرونی نیاز ندارند. زبانه‌ها فعالیت را عوض می‌کنند؛ کنترل‌های مشترک امکان تنظیم سرعت نمایش، توقف/ادامه و بازگرداندن مقدارهای آغازین را فراهم می‌کنند. سرعت پویانمایی فقط حرکت نمودار را تغییر می‌دهد، نه مقدار فیزیکی را.
+
+Models run in the browser and require no external simulation service. Tabs switch activities. Shared controls adjust playback speed, pause/resume motion, and restore defaults. Playback speed changes animation only, not physical values.
+
+
+چگالی
+
+Density
+جرم و حجم را تغییر بده؛ چگالی از نسبت جرم به حجم محاسبه می‌شود و نمایش شناوریِ جسم نیز به چگالی وابسته است.
+
+Adjust mass and volume. Density is computed as mass divided by volume, and the object’s buoyancy display responds to density.
+
+
+نیروی کولن
+
+Coulomb force
+بارهای نقطه‌ای و فاصله را تنظیم کن و اندازهٔ نیروی الکتریکی و اثر علامت بارها را بررسی کن.
+
+Set point charges and separation to explore electric-force magnitude and how charge signs determine attraction or repulsion.
+
+
+قانون دوم نیوتن
+
+Newton’s second law
+جرم و نیروی خالص را تغییر بده؛ شتاب متناظر در نمایش و محاسبه به‌روزرسانی می‌شود.
+
+Change mass and net force; the corresponding acceleration updates in the model.
+
+
+پرتابه
+
+Projectile motion
+شرایط آغازین پرتاب را تغییر بده و مسیر و کمیت‌های حرکت را در نمایش مدل بررسی کن.
+
+Adjust launch conditions and inspect the trajectory and motion quantities.
+
+
+موج
+
+Wave
+پارامترهای موج را تغییر بده و رابطهٔ سرعت، طول موج و بسامد را ببین.
+
+Adjust wave parameters and explore the relation between speed, wavelength, and frequency.
+
+
+قانون اهم
+
+Ohm’s law
+ولتاژ و مقاومت را تنظیم کن و جریان و توان مدار را بررسی کن.
+
+Set voltage and resistance and inspect circuit current and power.
+
+
+تبدیل یکا
+
+Unit converter
+تبدیل طول، جرم، زمان، تندی، حجم، انرژی و فشار میان یکاهای متداول.
+
+Convert common units for length, mass, time, speed, volume, energy, and pressure.
+
+
+آونگ
+
+Pendulum
+طول نخ و گرانش را تغییر بده؛ گزینه‌های گرانش شامل ماه (۱٫۶۲)، زمین (۹٫۸۱) و مشتری (۲۴٫۷۹ متر بر مجذور ثانیه) است.
+
+Adjust string length and gravity; presets include Moon (1.62), Earth (9.81), and Jupiter (24.79 m/s²).
+
+
+آزمون کوتاه
+
+Quick quiz
+چهار پرسش مستقل با گزینه‌های پاسخ، بازخورد درست/نادرست و توضیح؛ امتیاز در همان صفحه می‌ماند و ذخیره یا ارسال نمی‌شود.
+
+Four standalone questions with answer choices, feedback, and explanations. The score stays on the page and is not saved or sent.
+
+
+تقارن هندسی
+
+Geometric symmetry
+نمایش ریاضی تقارن؛ این بخش آزمایش فیزیکی نیست.
+
+A mathematical symmetry demonstration, not a physics experiment.
+
+
+بازتاب نور
+
+Light reflection
+نمایش بازتاب نور برای مشاهدهٔ مسیر پرتو و بازتاب از سطح.
+
+A light-reflection model for exploring the ray path and reflection at a surface.
+
+
+متن آزمون کوتاه و پاسخ‌های تشریحی
+---------------------------------
+
+پرسش 1
+
+Question 1
+جرم جسمی ۲۰۰ گرم و حجم آن ۱۰۰ سانتی‌متر مکعب است. چگالی چقدر است؟
+
+A 200 g object has a volume of 100 cm³. What is its density?
+
+گزینه‌ها: ۰٫۵ گرم بر سانتی‌متر مکعب | ۲ گرم بر سانتی‌متر مکعب | ۲۰ گرم بر سانتی‌متر مکعب
+
+Options: 0.5 g/cm³ | 2 g/cm³ | 20 g/cm³
+
+پاسخ درست: ۲ گرم بر سانتی‌متر مکعب — چگالی = جرم ÷ حجم = ۲۰۰ ÷ ۱۰۰ = ۲ گرم بر سانتی‌متر مکعب.
+
+Correct answer: 2 g/cm³ — Density = mass ÷ volume = 200 ÷ 100 = 2 g/cm³.
+
+
+پرسش 2
+
+Question 2
+منبع ۱۲ ولتی به مقاومت ۶ اهم وصل است. جریان مدار چقدر است؟
+
+A 12 V source is connected across a 6 Ω resistor. What current flows?
+
+گزینه‌ها: ۰٫۵ آمپر | ۲ آمپر | ۷۲ آمپر
+
+Options: 0.5 A | 2 A | 72 A
+
+پاسخ درست: ۲ آمپر — طبق قانون اهم، جریان = ولتاژ ÷ مقاومت = ۱۲ ÷ ۶ = ۲ آمپر.
+
+Correct answer: 2 A — Ohm’s law gives I = V ÷ R = 12 ÷ 6 = 2 A.
+
+
+پرسش 3
+
+Question 3
+برای دو بار نقطه‌ای در خلأ، اگر فاصلهٔ آن‌ها دو برابر شود و اندازهٔ هر دو بار ثابت بماند، نیروی کولن چه تغییری می‌کند؟
+
+For two point charges in vacuum, if their separation doubles while both charges stay fixed, how does the Coulomb force change?
+
+گزینه‌ها: دو برابر می‌شود | نصف می‌شود | یک‌چهارم می‌شود
+
+Options: It doubles | It becomes half | It becomes one quarter
+
+پاسخ درست: یک‌چهارم می‌شود — نیروی کولن با مجذور فاصله نسبت وارون دارد؛ دو برابرشدن فاصله، نیرو را به یک‌چهارم می‌رساند.
+
+Correct answer: It becomes one quarter — Coulomb force follows the inverse-square law; doubling the separation makes the force one quarter as large.
+
+
+پرسش 4
+
+Question 4
+طول موجی ۲ متر و بسامدی ۳ هرتز است. تندی موج چقدر است؟
+
+A wave has a wavelength of 2 m and a frequency of 3 Hz. What is its speed?
+
+گزینه‌ها: ۱٫۵ متر بر ثانیه | ۵ متر بر ثانیه | ۶ متر بر ثانیه
+
+Options: 1.5 m/s | 5 m/s | 6 m/s
+
+پاسخ درست: ۶ متر بر ثانیه — تندی موج = طول موج × بسامد = ۲ × ۳ = ۶ متر بر ثانیه.
+
+Correct answer: 6 m/s — Wave speed = wavelength × frequency = 2 × 3 = 6 m/s.
+
+
+کتابخانهٔ فرمول‌ها: ده رابطه
+----------------------------
+رابطه‌ها در دسته‌های حرکت، ماده، الکتریسیته، موج و نوسان فیلتر می‌شوند؛ جست‌وجو، کپی و نشان‌کردن فراهم است. فرمول‌های نشان‌شده فقط در همان دستگاه ذخیره می‌شوند. نمایش ریاضی به‌صورت محلی انجام می‌شود.
+
+Entries can be filtered by motion, matter, electricity, waves, and oscillation; search, copy, and save are available. Saved formulas stay on the device. Mathematical rendering is local.
+
+
+قانون دوم نیوتن
+
+Newton’s second law
+  ΣF = m · a
+  ΣF = m · a
+نمادها: ΣF — نیروی خالص (N)؛ m — جرم (kg)؛ a — شتاب (m/s²)
+
+Symbols: ΣF — net force (N); m — mass (kg); a — acceleration (m/s²)
+
+یکا: N = kg·m/s²
+
+Unit: N = kg·m/s²
+
+صورت برداری قانون دوم نیوتون؛ شتاب در راستای نیروی خالص است.
+
+Vector form of Newton’s second law; acceleration follows the net-force direction.
+
+
+جابه‌جایی با شتاب ثابت
+
+Displacement at constant acceleration
+  Δx = v₀t + ½at²
+  Δx = v₀t + ½at²
+نمادها: Δx — جابه‌جایی (m)؛ v₀ — سرعت آغازین؛ t — زمان (s)؛ a — شتاب ثابت (m/s²)
+
+Symbols: Δx — displacement (m); v₀ — initial velocity; t — time (s); a — constant acceleration (m/s²)
+
+یکا: m
+
+Unit: m
+
+جابه‌جایی علامت‌دار در یک‌بعد، با شتاب ثابت و سرعت آغازین v₀.
+
+Signed one-dimensional displacement for constant acceleration and initial velocity v₀.
+
+
+انرژی جنبشی
+
+Kinetic energy
+  K = ½ m v²
+  K = ½ m v²
+نمادها: K — انرژی جنبشی (J)؛ m — جرم (kg)؛ v — تندی (m/s)
+
+Symbols: K — kinetic energy (J); m — mass (kg); v — speed (m/s)
+
+یکا: J = kg·m²/s²
+
+Unit: J = kg·m²/s²
+
+انرژی جنبشی نیوتونی؛ برای تندی بسیار کمتر از سرعت نور.
+
+Newtonian kinetic energy, for speeds much less than the speed of light.
+
+
+چگالی
+
+Density
+  ρ = m / V
+  ρ = m / V
+نمادها: ρ — چگالی (kg/m³)؛ m — جرم (kg)؛ V — حجم (m³)
+
+Symbols: ρ — density (kg/m³); m — mass (kg); V — volume (m³)
+
+یکا: kg/m³
+
+Unit: kg/m³
+
+برای نمونهٔ همگن، چگالی برابر جرم تقسیم بر حجم است.
+
+For a uniform sample, density is mass divided by volume.
+
+
+فشار
+
+Pressure
+  p = F⊥ / A
+  p = F⊥ / A
+نمادها: p — فشار (Pa)؛ F⊥ — نیروی عمودی (N)؛ A — مساحت (m²)
+
+Symbols: p — pressure (Pa); F⊥ — perpendicular force (N); A — area (m²)
+
+یکا: Pa = N/m²
+
+Unit: Pa = N/m²
+
+فشار برابر مؤلفهٔ عمودی نیرو تقسیم بر مساحت است.
+
+Pressure is the perpendicular force component divided by area.
+
+
+قانون کولن
+
+Coulomb’s law
+  F = k · |q₁q₂| / r²
+  F = k · |q₁q₂| / r²
+نمادها: F — اندازهٔ نیروی الکتریکی (N)؛ q₁ و q₂ — بارها (C)؛ r — فاصله (m)؛ k — ثابت کولن
+
+Symbols: F — electric-force magnitude (N); q₁ and q₂ — charges (C); r — separation (m); k — Coulomb constant
+
+یکا: N
+
+Unit: N
+
+برای دو بار نقطه‌ای در خلأ؛ علامت بارها جاذبه یا دافعه را تعیین می‌کند.
+
+For two point charges in vacuum; charge signs determine attraction or repulsion.
+
+
+قانون اهم
+
+Ohm’s law
+  V = I · R
+  V = I · R
+نمادها: V — اختلاف پتانسیل (V)؛ I — جریان (A)؛ R — مقاومت (Ω)
+
+Symbols: V — potential difference (V); I — current (A); R — resistance (Ω)
+
+یکا: V = A·Ω
+
+Unit: V = A·Ω
+
+صورت متداول قانون اهم برای رسانای اهمی در شرایط ثابت.
+
+Common form of Ohm’s law for an ohmic conductor under fixed conditions.
+
+
+تندی موج
+
+Wave speed
+  v = λ · f
+  v = λ · f
+نمادها: v — تندی موج (m/s)؛ λ — طول موج (m)؛ f — بسامد (Hz)
+
+Symbols: v — wave speed (m/s); λ — wavelength (m); f — frequency (Hz)
+
+یکا: m/s
+
+Unit: m/s
+
+برای موج دوره‌ای، تندی برابر طول موج ضرب‌در بسامد است.
+
+For a periodic wave, speed equals wavelength times frequency.
+
+
+دوره و بسامد
+
+Period and frequency
+  T = 1 / f
+  T = 1 / f
+نمادها: T — دوره (s)؛ f — بسامد (Hz = s⁻¹)
+
+Symbols: T — period (s); f — frequency (Hz = s⁻¹)
+
+یکا: s
+
+Unit: s
+
+دوره و بسامد برای حرکت دوره‌ای وارون یکدیگرند.
+
+Period and frequency are reciprocals for periodic motion.
+
+
+دورهٔ نوسان فنر
+
+Spring oscillation period
+  T = 2π √(m / k)
+  T = 2π √(m / k)
+نمادها: T — دوره (s)؛ m — جرم (kg)؛ k — ثابت فنر (N/m)
+
+Symbols: T — period (s); m — mass (kg); k — spring constant (N/m)
+
+یکا: s
+
+Unit: s
+
+برای سامانهٔ جرم‌وفنر ایده‌آل با فنر خطی و اتلاف ناچیز.
+
+For an ideal mass–spring system with a linear spring and negligible energy loss.
+
+
+منابع آموزشی و دریافت برنامه‌ها
+-------------------------------
+صفحهٔ منابع فهرست کدهای کتاب فیزیک پایه‌های دهم تا دوازدهم را نشان می‌دهد. سایت PDF یا سال چاپ کتاب را تأیید نمی‌کند؛ کد را در پایگاه رسمی chap.sch.ir جست‌وجو و نتیجه را همان‌جا بررسی کن. بازکردن پایگاه به اینترنت نیاز دارد.
+
+The resources page lists physics textbook codes for Grades 10–12. The site does not verify a PDF or edition year; search each code on the official chap.sch.ir portal and confirm the result there. The portal requires internet access.
+
+• دهم · تجربی: کد کتاب 110214
+• Physics (1) · Grade 10 Science: textbook code 110214
+• دهم · ریاضی: کد کتاب 110209
+• Physics (1) · Grade 10 Mathematics: textbook code 110209
+• یازدهم · تجربی: کد کتاب 111244
+• Physics (2) · Grade 11 Science: textbook code 111244
+• یازدهم · ریاضی: کد کتاب 111209
+• Physics (2) · Grade 11 Mathematics: textbook code 111209
+• دوازدهم · تجربی: کد کتاب 112244
+• Physics (3) · Grade 12 Science: textbook code 112244
+• دوازدهم · ریاضی: کد کتاب 112209
+• Physics (3) · Grade 12 Mathematics: textbook code 112209
+
+گزینه‌های فعلی دریافت
+
+Current download options
+• اندروید: برنامه از فروشگاه مایکت. پیوند: https://myket.ir/app/ir.atavision.physics . نسخه و سازگاری دستگاه را در صفحهٔ مایکت بررسی کن؛ نصب روی دستگاه در این بررسی آزمایش نشده است.
+• Android: app listed on Myket. Link: https://myket.ir/app/ir.atavision.physics . Check version details and device compatibility in the Myket listing; installation was not tested on a device in this review.
+• Windows 8.8: آرشیو ZIP در Google Drive. پیوند مستقیم: https://drive.google.com/uc?export=download&id=11LPKMmANItbjWJON-MR_qNpGOcDcvHso . برای هر کسی که لینک را دارد قابل‌دسترسی است؛ فایل در این بررسی دریافت یا روی دستگاه اجرا نشده است.
+• Windows 8.8: ZIP archive on Google Drive. Direct link: https://drive.google.com/uc?export=download&id=11LPKMmANItbjWJON-MR_qNpGOcDcvHso . Available to anyone with the link; it was not downloaded or run on a device in this review.
+Drive ممکن است برای دریافت فایل بزرگ تأیید بخواهد. پیش از اجرا، محتوا و ناشر فایل را بررسی کن. سایت محتویات ZIP یا نصب Windows را مستقلاً تأیید نکرده است.
+
+Drive may ask for confirmation before downloading the large archive. Inspect the contents and publisher before running it. The website has not independently verified the ZIP contents or Windows installation.
+
+گزینه‌های قدیمی ZIP آفلاین و آیفون از رابط سایت حذف شده‌اند. فایل ZIP سازگاری قدیمی همچنان در مخزن فنی حفظ شده، اما در سایت به‌عنوان گزینهٔ دریافت معرفی نمی‌شود.
+
+The legacy offline ZIP and iPhone options have been removed from the website interface. The old compatibility ZIP remains in the technical repository, but is not offered as a website download.
+
+
+اپلیکیشن عطاویژن
+----------------
+عطاویژن در کنار نسخهٔ وب، گزینه‌های دریافت برای استفاده به شکل اپلیکیشن هم معرفی می‌کند: برنامهٔ اندروید از فروشگاه مایکت و بستهٔ Windows نسخهٔ 8.8 به‌صورت ZIP. این گزینه‌ها در بخش دریافت سایت قرار دارند؛ برنامهٔ اندروید و بستهٔ Windows جداگانه از نسخهٔ وب هستند.
+
+Alongside the website, AtaVision lists app options: an Android app from the Myket store and a Windows 8.8 ZIP package. Both are linked from the downloads section; the Android app and Windows package are separate from the web version.
+
+
+ویژگی‌های آموزشی
+
+Learning features
+• مسیرهای فیزیک پایه‌های دهم تا دوازدهم، نقشهٔ فصل‌ها در دو رشته و پیوند به مدل‌های آموزشی موجود.
+• Physics learning paths for Grades 10–12, chapter maps across two study tracks, and links to available learning models.
+• مدل‌های تعاملی برای مشاهدهٔ کمیت‌ها و رابطه‌های فیزیکی؛ کتابخانهٔ فرمول‌ها با معنی نمادها و یکاها؛ و یک آزمون عمومی چهارپرسشی با توضیح پاسخ‌ها.
+• Interactive models for exploring physical quantities and relationships; a formula library with symbol and unit definitions; and a general four-question quiz with explanations.
+• پشتیبانی رابط فارسی و انگلیسی و جهت نوشتار متناسب با هر زبان.
+• Persian and English interfaces with writing direction suited to each language.
+
+دریافت و نسخه
+
+Downloads and versions
+اندروید: صفحهٔ برنامه در مایکت، https://myket.ir/app/ir.atavision.physics . نسخهٔ دقیق و سازگاری دستگاه را در فهرست مایکت بررسی کن؛ نصب روی دستگاه در این بررسی انجام نشده است.
+
+Android: app listing on Myket at https://myket.ir/app/ir.atavision.physics . Check the listing for the exact app version and device compatibility; installation was not tested on a device in this review.
+
+Windows: بستهٔ ZIP نسخهٔ 8.8 در Google Drive، https://drive.google.com/uc?export=download&id=11LPKMmANItbjWJON-MR_qNpGOcDcvHso . برای هر کسی که پیوند را دارد قابل‌دسترسی است؛ ممکن است Drive برای فایل بزرگ تأیید بخواهد. آرشیو در این بررسی دریافت یا اجرا نشده است؛ پیش از نصب، محتوا و ناشر را بررسی کن.
+
+Windows: version 8.8 ZIP package on Google Drive at https://drive.google.com/uc?export=download&id=11LPKMmANItbjWJON-MR_qNpGOcDcvHso . Available to anyone with the link; Drive may request confirmation for a large file. The archive was not downloaded or run in this review; inspect its contents and publisher before installing.
+
+شمارهٔ نسخهٔ سایت در این سند 88.0.0.13 است؛ شمارهٔ بستهٔ Windows برابر 8.8 است. این دو برچسب متفاوت‌اند.
+
+The website version shown in this document is 88.0.0.13; the Windows package is labelled 8.8. These are different version labels.
+
+
+پرسش‌های پرتکرار دربارهٔ دریافت
+
+نسخهٔ اندروید عطاویژن را از کجا بگیرم؟
+
+Where can I get AtaVision for Android?
+پاسخ: برنامه در مایکت فهرست شده است. جزئیات نسخه و سازگاری را همان‌جا ببین؛ نصب روی دستگاه در این بررسی انجام نشده است.
+
+Answer: The app is listed on Myket. Check version and compatibility there; installation was not tested on a device in this review.
+
+
+بستهٔ Windows نسخهٔ 8.8 را چطور دانلود کنم؟
+
+How do I download the Windows 8.8 package?
+پاسخ: از دکمهٔ ZIP ویندوز 8.8 استفاده کن. دانلود از Drive آغاز می‌شود و ممکن است برای فایل بزرگ تأیید بخواهد؛ دریافت یا آزمایش آن در این بررسی انجام نشده است.
+
+Answer: Use the Windows 8.8 ZIP button. Drive may ask for confirmation for the large archive; it was not downloaded or tested in this review.
+
+
+آیا بستهٔ Windows 8.8 در سایت تأیید شده است؟
+
+Is the Windows 8.8 package verified by this website?
+پاسخ: خیر. محتوا و نصب ZIP مستقلاً بررسی نشده‌اند. پیش از اجرای نصب‌کننده، فایل را با ابزار امنیتی خودت بررسی کن.
+
+Answer: No. The ZIP contents and installation have not been independently verified. Inspect the file with your security tools before running the installer.
+
+
+اکنون چه گزینه‌هایی برای دریافت وجود دارد؟
+
+What download options are currently available?
+پاسخ: اندروید از مایکت و ZIP ویندوز 8.8 از Google Drive. ممکن است Drive برای آرشیو بزرگ تأیید بخواهد.
+
+Answer: Android through Myket and the Windows 8.8 ZIP through Google Drive. Drive may ask for confirmation for the large archive.
+
+
+دربارهٔ پروژه، حریم خصوصی و هویت بصری
+-------------------------------------
+عطاویژن ابزار آموزشی مکمل برای مرور فیزیک پایه‌های دهم تا دوازدهم است. مسیر فصل‌ها، مدل‌های تعاملی و منابع را کنار هم می‌آورد تا رابطه‌های فیزیکی خوانده، تغییر داده و بررسی شوند. رابط وب با React، TypeScript و Vite ساخته شده؛ محاسبات مدل‌ها در مرورگر انجام می‌شود و حساب کاربری یا API اختصاصی لازم نیست.
+
+AtaVision is a supplementary physics-learning tool for Grades 10–12. It brings chapter maps, interactive models, and resources together so physical relationships can be read, changed, and explored. The web interface uses React, TypeScript, and Vite; models calculate in the browser, with no account or project API required.
+
+گام‌های مطالعه، فرمول‌های نشان‌شده، تم و تنظیمات کاربر در صورت دسترسی به ذخیره‌سازی مرورگر روی همان دستگاه نگه داشته می‌شوند. ثبت‌های داشبورد به سرور فرستاده نمی‌شوند.
+
+Study check-ins, saved formulas, theme, and user preferences stay on the device when browser storage is available. Dashboard check-ins are not sent to a server.
+
+زبان بصری از رنگ‌های زیتونی و کرم، سطوح شیشه‌ای و هندسهٔ معاصر استفاده می‌کند. ارجاع‌های تاریخی به‌صورت برداشت تصویری معرفی می‌شوند، نه بازسازی مستند بنا یا شیء.
+
+The visual language uses olive and cream colors, translucent surfaces, and contemporary geometry. Historical references are presented as visual interpretations, not documentary reconstructions of monuments or objects.
+
+
+پرسپولیس · ریتم ستون‌ها
+
+Persepolis · a rhythm of columns
+برداشت معاصر از سرستون‌های چندلایه، پیچک‌وار و گلبرگی؛ نقشه یا بازسازی کاخ نیست. منبع: Encyclopaedia Iranica, “Capitals” (iranicaonline.org/articles/capitals/).
+
+Contemporary line study informed by layered volutes and floral capitals; not a palace plan or reconstruction. Source: Encyclopaedia Iranica, “Capitals”.
+
+
+پاسارگاد · یادمان منسوب به کوروش
+
+Pasargadae · monument associated with Cyrus
+توصیف منبع از پایهٔ شش‌پله‌ای و اتاقک شیروانی‌دار، همراه با اشاره به اختلاف‌نظر دربارهٔ خاستگاه معماری؛ تصویر طرحی آزاد است. منبع: Encyclopaedia Iranica, “Pasargadae”.
+
+The source describes a six-stepped plinth and gabled chamber and notes debate about architectural origins; the image is a free-form study. Source: Encyclopaedia Iranica, “Pasargadae”.
+
+
+هندسهٔ ایرانی · برداشت معاصر
+
+Iranian geometry · contemporary study
+ترکیب بصری محوربندی باغ و هندسهٔ کاشی؛ نه کاشی تاریخی و نه ارجاع هخامنشی.
+
+Visual dialogue between garden axes and tile geometry; not a historic tile or Achaemenid attribution.
+
+
+استوانهٔ کوروش
+
+The Cyrus Cylinder
+شیء گِلی پخته با نوشتهٔ بابلی که در بابل یافت شده؛ تصویر همراه تنها سیلوئت معاصر است، نه بازسازی کتیبه. منبع: British Museum, object W_1880-0617-1941.
+
+A fired-clay cylinder with a Babylonian-language inscription found at Babylon; the adjacent graphic is a contemporary silhouette, not a reconstruction. Source: British Museum object W_1880-0617-1941.
+
+
+قنات و مدیریت آب
+
+Qanats and water management
+سامانهٔ آبراههٔ زیرزمینی با جریان گرانشی و نمونه‌هایی از مدیریت جمعی؛ نمودار شماتیک و غیرمقیاسی. منبع: UNESCO World Heritage Centre, “The Persian Qanat”.
+
+Underground channels carrying water by gravity, with examples of communal management; schematic, not to scale. Source: UNESCO World Heritage Centre, “The Persian Qanat”.
+
+
+رصدخانهٔ مراغه
+
+Maragha Observatory
+نمونهٔ دانش دورهٔ ایلخانی؛ پروژهٔ رصدخانه در ۱۲۵۹ با ابتکار نصیرالدین طوسی و پیوند با رصد، ابزار و زیج. تصویر ابزار مشخصی را بازسازی نمی‌کند. منبع: Max Planck Institute for the History of Science.
+
+Ilkhanid-era scholarship: the observatory project began in 1259 with Naṣīr al-Dīn Ṭūsī and involved observations, instruments, and astronomical tables. The diagram does not reconstruct a specific instrument. Source: MPIWG.
+
+
+سرستون‌های جانورپیکر
+
+Animal-capital vocabulary
+نمونه‌های گاو و شیر در بحث سرستون‌های هخامنشی؛ دو طرح انتزاعی، نه بازسازی سرستون یا جانور باستانی. منبع: Encyclopaedia Iranica, “Capitals”.
+
+Bull and lion examples in the discussion of Achaemenid capitals; abstract studies, not reconstructions. Source: Encyclopaedia Iranica, “Capitals”.
+
+نمای کلی دوره‌ها: ایلامی، ماد، هخامنشی، اشکانی، ساسانی و سنت‌های ایرانیِ پسین. ترتیب نمایشی غیرمقیاسی است و ادعای تداوم یک فرهنگ واحد یا تاریخ‌گذاری جزئی ندارد.
+
+Broad period sequence: Elamite, Median, Achaemenid, Parthian, Sasanian, and later Persian traditions. It is non-proportional and does not claim one uninterrupted culture or detailed dating.
+
+
+راه‌های ارتباط
+--------------
+ایمیل عمومی: atapm2964@gmail.com . برای پرسش دربارهٔ ابزار، پیشنهاد بهبود یا گزارش خطای محتوایی. پیوند ایمیل برنامهٔ ایمیل دستگاه را باز می‌کند؛ این سایت فرم ارسال پیام ندارد و زمان پاسخ‌گویی مشخصی وعده داده نمی‌شود.
+
+Public email: atapm2964@gmail.com . For tool questions, improvement suggestions, or content corrections. The email link opens the device’s email app; the site has no message form and promises no response time.
+
+شناسهٔ عمومی پیام‌رسان‌ها: Atapm1390 . تلگرام: https://t.me/Atapm1390 ؛ روبیکا: https://rubika.ir/Atapm1390 ؛ بله: https://ble.ir/Atapm1390 ؛ شاد: https://shad.ir/Atapm1390 . برای واتساپ شناسه را کپی کن؛ لینک مستقیم چت به شمارهٔ تلفن نیاز دارد.
+
+Public messaging handle: Atapm1390 . Telegram: https://t.me/Atapm1390 ; Rubika: https://rubika.ir/Atapm1390 ; Bale: https://ble.ir/Atapm1390 ; Shad: https://shad.ir/Atapm1390 . Copy the ID for WhatsApp; a direct chat link requires a phone number.
+
+ارسال پیام انتخاب خود کاربر است؛ پیام‌ها در این صفحه ذخیره نمی‌شوند. ایمیل تابع شرایط ارائه‌دهندهٔ ایمیل کاربر است.
+
+Sending a message is the visitor’s choice; messages are not stored on this page. Email is subject to the visitor’s email-provider terms.
+
+
+پایان صفحه و مسیر نامعتبر
+-------------------------
+پایان صفحه: طراح و توسعه‌دهنده عطا حسین‌پور معتمد، پیوند atavision.ir، نسخهٔ 88.0.0.13 و پیوند مسیرهای اصلی.
+
+Footer: designed and developed by Ata Hosseinpour Motamed; atavision.ir, version 88.0.0.13, and links to primary routes.
+
+اگر نشانی پیدا نشود، پیام «این نشانی در نقشه نیست» نمایش داده می‌شود و پیوند بازگشت به صفحهٔ اصلی در دسترس است.
+
+If a route is not found, the page says “This page is not on the map” and offers a link to the homepage.

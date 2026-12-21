@@ -13,7 +13,8 @@ import {
 
 export const SITE_URL = "https://atavision.ir";
 export const CONTACT_EMAIL = "atapm2964@gmail.com";
-export const VERSION = "88.0.0.13";
+export const VERSION = "88.0.0.13"; // Web/curriculum release, not the downloadable Windows app version.
+export const WINDOWS_APP_VERSION = "8.8";
 
 export const faNum = new Intl.NumberFormat(isEnglish() ? "en-US" : "fa-IR", { maximumFractionDigits: 2 });
 export const fa = (n: number, digits = 2) =>
@@ -130,55 +131,60 @@ export interface Platform {
 export const ARCHIVE_FILE = "AtaVision-88.0.0.13-Offline-Release.zip";
 export const ARCHIVE_BYTES = 3158057;
 export const ARCHIVE_SHA256 = "aa3e3a134017d448f26586dc8b914407653994abf87a57024939ecf09f667705";
-const WINDOWS_88_ZIP = "https://drive.google.com/uc?export=download&id=11LPKMmANItbjWJON-MR_qNpGOcDcvHso";
+const WINDOWS_88_EXE = "https://drive.google.com/uc?export=download&id=1D7xih0hUa_lrd0r37VoaMfITTEEsk_sh";
+const MYKET_ANDROID_APP_URL = "https://myket.ir/app/ir.atavision.physics";
+const BAZAAR_ANDROID_APP_URL = "https://cafebazaar.ir/app/?id=ir.atavision.physics&ref=share";
 
 export const platforms: Platform[] = !isEnglish() ? [
   {
     key: "android",
     no: "۰۱",
     title: "اندروید",
-    tag: "Android · Myket",
+    tag: "Android · Myket + Bazaar",
     icon: Smartphone,
-    desc: "نسخهٔ اندروید عطاویژن از فروشگاه مایکت در دسترس است. جزئیات نسخه و سازگاری دستگاه را در صفحهٔ مایکت بررسی کن؛ نصب برنامه روی دستگاه در این بررسی انجام نشده است.",
+    desc: "نسخهٔ اندروید عطاویژن را می‌توانی از مایکت یا بازار دریافت کنی. جزئیات نسخه و سازگاری دستگاه را در فروشگاه مربوطه بررسی کن؛ نصب برنامه روی دستگاه در این بررسی انجام نشده است.",
     available: true,
-    actions: [{ label: "نصب از مایکت", href: "https://myket.ir/app/ir.atavision.physics" }],
+    actions: [
+      { label: "نصب از مایکت", href: MYKET_ANDROID_APP_URL },
+      { label: "دریافت از بازار", href: BAZAAR_ANDROID_APP_URL },
+    ],
   },
   {
     key: "windows",
     no: "۰۲",
     title: "ویندوز",
-    tag: "ZIP · 8.8",
+    tag: `EXE · ${WINDOWS_APP_VERSION} · Windows 11 x64`,
     icon: Monitor,
-    desc: "پیوند ZIP ویندوز 8.8 در Google Drive برای هر کسی که لینک را دارد قابل‌دسترسی است. فایل در این بررسی دریافت نشده است؛ پیش از اجرا، محتوا و ناشر را بررسی کن.",
+    desc: "نصاب Windows 8.8 برای Windows 11 x64 در Google Drive برای هر کسی که لینک را دارد قابل‌دسترسی است. فایل Candidate در این بررسی دریافت یا اجرا نشده و مستقلاً تأیید نشده است؛ پیش از اجرا، ناشر و فایل را بررسی کن.",
     available: true,
-    actions: [{ label: "دانلود Windows 8.8 (ZIP)", href: WINDOWS_88_ZIP }],
+    actions: [{ label: `دانلود Windows ${WINDOWS_APP_VERSION} (EXE)`, href: WINDOWS_88_EXE }],
   },
 ] : [
-  { key: "android", no: "01", title: "Android", tag: "Android · Myket", icon: Smartphone, desc: "AtaVision for Android is available from the Myket store. Check its listing for version details and device compatibility; installation was not tested on a device in this review.", available: true, actions: [{ label: "Install from Myket", href: "https://myket.ir/app/ir.atavision.physics" }] },
-  { key: "windows", no: "02", title: "Windows", tag: "ZIP · 8.8", icon: Monitor, desc: "The Windows 8.8 ZIP is linked from Google Drive and is available to anyone with the link. It was not downloaded in this review; inspect the archive and publisher before running it.", available: true, actions: [{ label: "Download Windows 8.8 (ZIP)", href: WINDOWS_88_ZIP }] },
+  { key: "android", no: "01", title: "Android", tag: "Android · Myket + Bazaar", icon: Smartphone, desc: "Get AtaVision for Android from either Myket or Bazaar. Check version details and device compatibility in the selected store; installation was not tested on a device in this review.", available: true, actions: [{ label: "Install from Myket", href: MYKET_ANDROID_APP_URL }, { label: "Get it from Bazaar", href: BAZAAR_ANDROID_APP_URL }] },
+  { key: "windows", no: "02", title: "Windows", tag: `EXE · ${WINDOWS_APP_VERSION} · Windows 11 x64`, icon: Monitor, desc: "The Windows 8.8 installer for Windows 11 x64 is available on Google Drive to anyone with the link. The candidate file was not downloaded or run in this review and has not been independently verified; inspect the publisher and file before running it.", available: true, actions: [{ label: `Download Windows ${WINDOWS_APP_VERSION} (EXE)`, href: WINDOWS_88_EXE }] },
 ];
 
 export const faqs = isEnglish() ? [
-  { q: "Where can I get AtaVision for Android?", a: "The Android app is listed on Myket. Check its listing for version details and device compatibility; installation was not tested on a device in this review." },
-  { q: "How do I download the Windows 8.8 package?", a: "Use the Windows 8.8 ZIP button in the downloads section. It starts a Google Drive download; Drive may show a confirmation for this large archive. The archive was not downloaded or tested in this review." },
-  { q: "Is the Windows 8.8 package verified by this website?", a: "No. The site links to the ZIP supplied for version 8.8, but its contents and installation were not independently verified here. Inspect it with your security tools before running the installer." },
-  { q: "What download options are currently available?", a: "The current choices are Android through Myket and the Windows 8.8 ZIP through Google Drive. Drive may ask for confirmation for the large archive." },
+  { q: "Where can I get AtaVision for Android?", a: "The Android app is available from either Myket or Bazaar. Check the selected store for version details and device compatibility; installation was not tested on a device in this review." },
+  { q: "How do I download the Windows 8.8 installer?", a: "Use the Windows 8.8 EXE button in the downloads section. It links to Google Drive; the candidate installer was not downloaded or run in this review." },
+  { q: "Is the Windows 8.8 installer verified by this website?", a: "No. The site links to a candidate installer supplied for Windows 11 x64, but it was not independently verified or run here. Inspect the publisher and scan the file before running it." },
+  { q: "What download options are currently available?", a: "Android through Myket or Bazaar, and the Windows 8.8 EXE installer through Google Drive." },
 ] : [
   {
     q: "نسخهٔ اندروید عطاویژن را از کجا بگیرم؟",
-    a: "برنامهٔ اندروید در مایکت فهرست شده است. جزئیات نسخه و سازگاری دستگاه را در صفحهٔ فروشگاه بررسی کن؛ نصب روی دستگاه در این بررسی انجام نشده است.",
+    a: "برنامهٔ اندروید عطاویژن از مایکت و بازار در دسترس است. جزئیات نسخه و سازگاری دستگاه را در فروشگاه انتخابی بررسی کن؛ نصب روی دستگاه در این بررسی انجام نشده است.",
   },
   {
-    q: "بستهٔ Windows نسخهٔ 8.8 را چطور دانلود کنم؟",
-    a: "از دکمهٔ ZIP ویندوز 8.8 در بخش دریافت استفاده کن. دانلود از Google Drive آغاز می‌شود؛ ممکن است Drive برای این فایل بزرگ تأیید جداگانه بخواهد. این آرشیو در این بررسی دریافت یا آزمایش نشده است.",
+    q: "نصاب Windows نسخهٔ 8.8 را چطور دانلود کنم؟",
+    a: "از دکمهٔ EXE ویندوز 8.8 در بخش دریافت استفاده کن. پیوند به Google Drive می‌رود؛ نصاب Candidate در این بررسی دریافت یا اجرا نشده است.",
   },
   {
-    q: "آیا بستهٔ Windows 8.8 در این سایت تأیید شده است؟",
-    a: "خیر. سایت به ZIP ارائه‌شده برای نسخهٔ 8.8 پیوند می‌دهد، اما محتویات و نصب آن در اینجا مستقلاً بررسی نشده است. پیش از اجرای نصب‌کننده، فایل را با ابزار امنیتی خودت بررسی کن.",
+    q: "آیا نصاب Windows 8.8 در این سایت تأیید شده است؟",
+    a: "خیر. سایت به نصاب Candidate برای Windows 11 x64 پیوند می‌دهد، اما فایل مستقلاً بررسی یا اجرا نشده است. پیش از اجرا، ناشر را بررسی و فایل را اسکن کن.",
   },
   {
     q: "اکنون چه گزینه‌هایی برای دریافت وجود دارد؟",
-    a: "گزینه‌های فعلی شامل اندروید از مایکت و ZIP ویندوز 8.8 از Google Drive هستند. ممکن است Drive برای آرشیو بزرگ تأیید بخواهد.",
+    a: "اندروید از مایکت یا بازار و نصاب EXE ویندوز 8.8 از Google Drive در دسترس هستند.",
   },
 ];
 
