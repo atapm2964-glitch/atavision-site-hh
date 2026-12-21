@@ -87,9 +87,9 @@ export default function PhoneMockup() {
                 <span className="flex items-center gap-1.5 text-[9px] font-semibold"><Sparkles className="w-3 h-3 text-accent-300" aria-hidden="true" />{tr("عطاویژن", "AtaVision")}</span>
                 <span className="text-[7px] font-medium tracking-wide text-white/55" dir="ltr">v{VERSION}</span>
               </div>
-              <div className="grid grid-cols-4 gap-x-2 gap-y-3 place-items-center">
+              <div className="ata-phone-apps grid grid-cols-4 gap-x-2 gap-y-3 place-items-center">
                 {apps.map(({ label, Icon, color }) => (
-                  <div className="flex flex-col items-center gap-1 text-white/80" key={label}>
+                  <div className="ata-phone-app flex flex-col items-center gap-1 text-white/80" key={label}>
                     <span className={`w-9 h-9 rounded-xl shadow-md flex items-center justify-center ${color}`}><Icon className="w-5 h-5" aria-hidden="true" /></span>
                     <span className="text-[7px] leading-none">{label}</span>
                   </div>
