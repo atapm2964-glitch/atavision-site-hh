@@ -170,6 +170,13 @@ class MultiPageArchitectureTests(unittest.TestCase):
         self.assertIn("onClick={() => setUnlocked((value) => !value)}", mockup)
         self.assertIn("group-hover:opacity-100", mockup)
         self.assertIn("prefers-reduced-motion: reduce", styles)
+        self.assertIn("ata-phone-apps", mockup)
+        self.assertIn("ata-phone-app", mockup)
+        self.assertIn("ata-phone-app-arrive", styles)
+        self.assertIn("ata-phone-screen-sheen", styles)
+        self.assertIn("ata-phone-orbit", styles)
+        self.assertIn(".performance-lite .phone-halo", styles)
+        self.assertIn("animation: none !important", styles)
         self.assertIn("<PhoneMockup />", hero)
         self.assertIn("120 g · 150 cm³", mockup)
 
