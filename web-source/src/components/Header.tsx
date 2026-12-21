@@ -45,6 +45,7 @@ export default function Header({ dark, onToggleAppearance }: {
   const english = isEnglish();
   const current = pageKeyForPath();
   const languageHref = pathFor(current ?? "home", !english);
+  const downloadHref = `${pathFor("home")}#download`;
   const isGrade = current === "physics" || current === "grade-10" || current === "grade-11" || current === "grade-12";
   const isMore = current === "formulas" || current === "about" || current === "contact";
 
@@ -69,6 +70,7 @@ export default function Header({ dark, onToggleAppearance }: {
         <Logo />
         <nav className="site-desktop-nav" aria-label={tr("ناوبری اصلی", "Main navigation")}>
           {directNav.map((item) => <a key={item.key} href={pathFor(item.key)} aria-current={current === item.key ? "page" : undefined} className={cn("site-nav-link", current === item.key && "is-current")}>{item.label}</a>)}
+          <a href={downloadHref} className="site-nav-link" aria-label={tr("رفتن به بخش دریافت برنامه‌ها", "Go to app downloads")}>{tr("دریافت برنامه", "Download apps")}</a>
           <DesktopDropdown label={tr("فیزیک", "Physics")} active={isGrade}>
             <a href={pathFor("physics")} aria-current={current === "physics" ? "page" : undefined}>{tr("نمای کلی پایه‌ها", "All grade paths")}</a>
             {gradeLinks.map((grade) => <a key={grade} href={pathFor(`grade-${grade}` as "grade-10" | "grade-11" | "grade-12")} aria-current={current === `grade-${grade}` ? "page" : undefined}>{tr(`پایهٔ ${grade}`, `Grade ${grade}`)}</a>)}
@@ -88,6 +90,7 @@ export default function Header({ dark, onToggleAppearance }: {
         <nav aria-label={tr("ناوبری همراه", "Mobile navigation")} className="flex flex-col gap-1 px-3 pb-4">
           <button type="button" onClick={() => { setOpen(false); setSearchOpen(true); }} className="card flex min-h-12 items-center gap-3 rounded-xl px-4 py-3 text-start font-semibold"><Search aria-hidden="true" className="h-4 w-4"/><span className="flex-1">{tr("جست‌وجو در سایت", "Search the site")}</span><kbd className="muted rounded-md border px-1.5 py-0.5 text-[10px] font-mono hairline" dir="ltr">Ctrl K</kbd></button>
           {directNav.map((item) => <a key={item.key} href={pathFor(item.key)} aria-current={current === item.key ? "page" : undefined} onClick={() => setOpen(false)} className={cn("mobile-nav-link", current === item.key && "is-current")}>{item.label}</a>)}
+          <a href={downloadHref} onClick={() => setOpen(false)} className="mobile-nav-link" aria-label={tr("رفتن به بخش دریافت برنامه‌ها", "Go to app downloads")}>{tr("دریافت برنامه", "Download apps")}</a>
           <details className={cn("mobile-nav-group", isGrade && "is-active")}><summary>{tr("فیزیک", "Physics")}<ChevronDown aria-hidden="true" className="h-4 w-4"/></summary><div><a href={pathFor("physics")} aria-current={current === "physics" ? "page" : undefined} onClick={() => setOpen(false)}>{tr("نمای کلی پایه‌ها", "All grade paths")}</a>{gradeLinks.map((grade) => <a key={grade} href={pathFor(`grade-${grade}` as "grade-10" | "grade-11" | "grade-12")} aria-current={current === `grade-${grade}` ? "page" : undefined} onClick={() => setOpen(false)}>{tr(`پایهٔ ${grade}`, `Grade ${grade}`)}</a>)}</div></details>
           <details className="mobile-nav-group" open={isMore}><summary>{tr("بیشتر", "Explore")}<ChevronDown aria-hidden="true" className="h-4 w-4"/></summary><div>{moreLinks.map((item) => <a key={item.key} href={pathFor(item.key)} aria-current={current === item.key ? "page" : undefined} onClick={() => setOpen(false)}>{item.label}</a>)}</div></details>
         </nav>

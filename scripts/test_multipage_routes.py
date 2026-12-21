@@ -77,11 +77,15 @@ class MultiPageArchitectureTests(unittest.TestCase):
         self.assertNotIn("iPhone", download)
         self.assertNotIn("iOS", download)
 
-    def test_homepage_hero_download_ctas_scroll_to_download_section(self):
+    def test_download_section_is_reachable_from_hero_and_desktop_mobile_navigation(self):
         hero = (SOURCE / "src/components/Hero.tsx").read_text(encoding="utf-8")
+        header = (SOURCE / "src/components/Header.tsx").read_text(encoding="utf-8")
         styles = (SOURCE / "src/multipage.css").read_text(encoding="utf-8")
         self.assertIn('<a href="#download" className="philosophy-primary-action">', hero)
         self.assertIn('["#download", tr("دریافت برنامه", "Get the apps")]', hero)
+        self.assertIn('const downloadHref = `${pathFor("home")}#download`;', header)
+        self.assertIn('href={downloadHref} className="site-nav-link"', header)
+        self.assertIn('href={downloadHref} onClick={() => setOpen(false)} className="mobile-nav-link"', header)
         self.assertIn("#download { scroll-margin-top: 6rem; }", styles)
 
     def test_local_bundles_and_seo_files_exist(self):
