@@ -17,7 +17,7 @@ import { SectionHeading } from "../components/ui";
 import { CONTACT_EMAIL } from "../data";
 import { curriculum, type CurriculumChapter } from "../curriculum";
 import { formulaNotes } from "../formula-notes";
-import { gradePath, labPath, pathFor, type PageKey } from "../routing";
+import { gradePath, labPath, pageKeyForPath, pathFor, type PageKey } from "../routing";
 import { isEnglish, tr } from "../utils/i18n";
 
 const english = () => isEnglish();
@@ -33,8 +33,39 @@ function PageIntro({ eyebrow, title, description }: { eyebrow: string; title: st
   </div>;
 }
 
+const pageLabels: Record<PageKey, { fa: string; en: string }> = {
+  home: { fa: "خانه", en: "Home" },
+  physics: { fa: "فیزیک", en: "Physics" },
+  "grade-10": { fa: "پایهٔ دهم", en: "Grade 10" },
+  "grade-11": { fa: "پایهٔ یازدهم", en: "Grade 11" },
+  "grade-12": { fa: "پایهٔ دوازدهم", en: "Grade 12" },
+  laboratory: { fa: "آزمایشگاه", en: "Laboratory" },
+  exams: { fa: "آزمون‌ها", en: "Exams" },
+  formulas: { fa: "فرمول‌ها", en: "Formulas" },
+  resources: { fa: "منابع", en: "Resources" },
+  about: { fa: "درباره", en: "About" },
+  contact: { fa: "ارتباط", en: "Contact" },
+};
+
+function PageBreadcrumbs({ pageKey }: { pageKey: PageKey }) {
+  if (pageKey === "home") return null;
+  const parent: PageKey | null = pageKey.startsWith("grade-") ? "physics" : null;
+  const keys: PageKey[] = parent ? ["home", parent, pageKey] : ["home", pageKey];
+  return <nav className="multipage-breadcrumbs" aria-label={tr("مسیر صفحه", "Breadcrumb")}>
+    <ol>{keys.map((key, index) => <li key={key}>
+      {index === keys.length - 1
+        ? <span aria-current="page">{english() ? pageLabels[key].en : pageLabels[key].fa}</span>
+        : <a href={pathFor(key)}>{english() ? pageLabels[key].en : pageLabels[key].fa}</a>}
+    </li>)}</ol>
+  </nav>;
+}
+
 function PageLayout({ children }: { children: ReactNode }) {
-  return <div className="multipage-shell site-container mx-auto w-full max-w-6xl px-4 sm:px-6">{children}</div>;
+  const pageKey = pageKeyForPath();
+  return <div className="multipage-shell site-container mx-auto w-full max-w-6xl px-4 sm:px-6">
+    {pageKey && <PageBreadcrumbs pageKey={pageKey} />}
+    {children}
+  </div>;
 }
 
 function PageLink({ href, children, secondary = false }: { href: string; children: ReactNode; secondary?: boolean }) {
