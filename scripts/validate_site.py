@@ -310,12 +310,12 @@ def validate_bilingual_app(persian_audit, english_audit, english_html):
         raise ValueError("The English page must reuse the same application bundle as the Persian page")
     required_copy = (
         "Physics for grades 10–12", "Interactive models", "Coulomb's law",
-        "TEXTBOOK CODES", "Get the current apps", "Download Windows 8.8 (ZIP)", "Skip to main content",
+        "TEXTBOOK CODES", "Get the current apps", "Download Windows 8.8 (EXE)", "Skip to main content",
         "Search chapters", "No matching chapters", "Chapter review progress", "Review status",
-        "In progress", "Reviewed", "saved in this browser", "available to anyone with the link",
+        "In progress", "Reviewed", "available to anyone with the link",
         "Ohm's law", "Current", "Power",
         "Quick physics quiz", "Four quick questions", "Your score:", "inverse-square law",
-        "Install from Myket", "not downloaded or run on a device in this review",
+        "Install from Myket", "Get it from Bazaar", "Candidate", "not downloaded or run in this review",
     )
     missing = [phrase for phrase in required_copy if phrase not in english_html]
     if missing:
@@ -323,27 +323,28 @@ def validate_bilingual_app(persian_audit, english_audit, english_html):
 
 
 def validate_drive_platform_links(persian_html, english_html):
-    windows_file_id = "11LPKMmANItbjWJON-MR_qNpGOcDcvHso"
+    windows_file_id = "1D7xih0hUa_lrd0r37VoaMfITTEEsk_sh"
+    bazaar_app_url = "https://cafebazaar.ir/app/?id=ir.atavision.physics&ref=share"
     for locale, document in (("Persian", persian_html), ("English", english_html)):
         if f"drive.google.com/uc?export=download&amp;id={windows_file_id}" not in document and f"drive.google.com/uc?export=download&id={windows_file_id}" not in document:
-            raise ValueError(f"{locale} page must include the Windows 8.8 Google Drive ZIP button")
+            raise ValueError(f"{locale} page must include the Windows 8.8 Google Drive EXE button")
         if RETIRED_ANDROID_DRIVE_FILE_ID in document or "drive.google.com/file/d/" in document:
             raise ValueError(f"{locale} page must not include the retired Drive APK link or other legacy file link")
         if "drive.google.com/drive/folders/" in document:
             raise ValueError(f"{locale} page must not link to an unreviewed Google Drive folder")
         drive_file_ids = re.findall(r"drive\.google\.com/uc\?export=download(?:&amp;|&)id=([A-Za-z0-9_-]+)", document)
         if set(drive_file_ids) != {windows_file_id}:
-            raise ValueError(f"{locale} page must link only to the selected Windows 8.8 Google Drive file")
+            raise ValueError(f"{locale} page must link only to the selected Windows 8.8 Google Drive EXE")
         myket_app_urls = set(re.findall(r"https://myket\.ir/app/[^\s\"'<>`]+", document))
         if myket_app_urls != {MYKET_ANDROID_APP_URL}:
             raise ValueError(f"{locale} page must link Android to the Myket listing")
+        bazaar_urls = {url.replace("&amp;", "&") for url in re.findall(r"https://cafebazaar\.ir/app/[^\s\"'<>`]+", document)}
+        if bazaar_urls != {bazaar_app_url}:
+            raise ValueError(f"{locale} page must link Android to the Bazaar listing")
         if "AtaVision-88.0.0.13-Offline-Release.zip" in document:
             raise ValueError(f"{locale} page must not advertise the retired offline ZIP")
         if re.search(r"\b(?:iPhone|iOS)\b", document, re.I):
             raise ValueError(f"{locale} page must not advertise the retired iPhone option")
-        if "drive.google.com/drive/folders/" in document:
-            raise ValueError(f"{locale} page must not link to an unreviewed Google Drive folder")
-
 
 def validate_lab_controls(component_source, css_source):
     if not re.search(r"aria-valuetext=\{`[^`]*\$\{fa\(value,\s*digits\)\}[^`]*\$\{unit\}", component_source):
