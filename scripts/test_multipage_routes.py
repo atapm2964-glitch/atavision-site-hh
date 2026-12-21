@@ -125,6 +125,26 @@ class MultiPageArchitectureTests(unittest.TestCase):
         self.assertIn('name="robots" content="noindex,follow"', not_found)
         self.assertNotRegex(not_found, r'<link[^>]+rel="(?:canonical|alternate)"')
 
+    def test_route_pages_have_accessible_breadcrumbs_and_grade_parent_context(self):
+        pages = (SOURCE / "src/pages/Pages.tsx").read_text(encoding="utf-8")
+        styles = (SOURCE / "src/multipage.css").read_text(encoding="utf-8")
+        self.assertIn("const pageLabels: Record<PageKey", pages)
+        self.assertIn('aria-label={tr("مسیر صفحه", "Breadcrumb")}', pages)
+        self.assertIn('aria-current="page"', pages)
+        self.assertIn('pageKey.startsWith("grade-") ? "physics" : null', pages)
+        self.assertIn("{pageKey && <PageBreadcrumbs pageKey={pageKey} />}", pages)
+        self.assertIn(".multipage-breadcrumbs", styles)
+        self.assertIn("@media (prefers-reduced-transparency: reduce)", styles)
+
+    def test_cross_document_transitions_and_refractive_glass_are_progressive(self):
+        styles = (SOURCE / "src/multipage.css").read_text(encoding="utf-8")
+        self.assertIn("@view-transition { navigation: auto; }", styles)
+        self.assertIn("::view-transition-new(root)", styles)
+        self.assertIn("@media (prefers-reduced-motion: reduce)", styles)
+        self.assertIn(".multipage-card::before", styles)
+        self.assertIn("pointer-events: none", styles)
+        self.assertIn("isolation: isolate", styles)
+
     def test_primary_navigation_supports_desktop_mobile_and_language_context(self):
         header = (SOURCE / "src/components/Header.tsx").read_text(encoding="utf-8")
         self.assertIn('aria-label={tr("ناوبری اصلی", "Main navigation")}', header)

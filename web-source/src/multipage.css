@@ -336,3 +336,94 @@
   .contact-channel-card, .contact-copy-button,
   .contact-channel-icon, .contact-channel-handle { transition: none !important; transform: none !important; }
 }
+
+/* Persistent route context makes independent documents easier to navigate. */
+.multipage-breadcrumbs {
+  width: fit-content;
+  max-width: 100%;
+  margin-block: 0 1.15rem;
+  padding: .35rem .75rem;
+  border: 1px solid color-mix(in srgb, var(--glass-edge) 65%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--glass-surface) 72%, var(--card-solid));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass-shine) 70%, transparent), 0 8px 24px -20px var(--shadow-color);
+  -webkit-backdrop-filter: blur(12px) saturate(1.12);
+  backdrop-filter: blur(12px) saturate(1.12);
+}
+.multipage-breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.multipage-breadcrumbs li { display: inline-flex; align-items: center; gap: .15rem; color: var(--muted); font-size: .72rem; font-weight: 750; }
+.multipage-breadcrumbs li + li::before { content: "/"; padding-inline: .28rem; color: color-mix(in srgb, var(--muted) 62%, transparent); }
+.multipage-breadcrumbs a { min-height: 1.8rem; display: inline-flex; align-items: center; padding-inline: .3rem; border-radius: .45rem; color: var(--text-secondary, var(--muted)); }
+.multipage-breadcrumbs a:hover { color: var(--color-brand-700); background: color-mix(in srgb, var(--glass-edge) 24%, transparent); }
+.dark .multipage-breadcrumbs a:hover { color: var(--dark-primary-hover); }
+.multipage-breadcrumbs a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.multipage-breadcrumbs [aria-current="page"] { padding-inline: .3rem; color: var(--text); }
+@media (max-width: 420px) {
+  .multipage-breadcrumbs { margin-inline: 0; border-radius: .85rem; }
+}
+
+/* Subtle cross-document continuity where the browser supports View Transitions. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: route-fade-out 140ms ease both; }
+::view-transition-new(root) { animation: route-fade-in 260ms cubic-bezier(.2,.75,.25,1) both; }
+@keyframes route-fade-out { to { opacity: .72; filter: blur(2px); } }
+@keyframes route-fade-in { from { opacity: .82; filter: blur(3px); } to { opacity: 1; filter: blur(0); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 1ms; }
+}
+
+/* Refractive highlight layers add depth without pointer tracking or extra scripts. */
+.multipage-intro,
+.multipage-card,
+.multipage-chapter-card,
+.multipage-feature-panel,
+.multipage-lab-topic,
+.multipage-contact-card,
+.resource-callout {
+  position: relative;
+  isolation: isolate;
+}
+.multipage-card::before,
+.multipage-chapter-card::before,
+.multipage-feature-panel::before,
+.multipage-lab-topic::before,
+.multipage-contact-card::before,
+.resource-callout::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--glass-shine) 58%, transparent);
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at 16% -12%, color-mix(in srgb, var(--glass-shine) 76%, transparent), transparent 52%),
+    linear-gradient(122deg, color-mix(in srgb, var(--color-accent-400) 7%, transparent), transparent 38% 72%, color-mix(in srgb, var(--glass-edge) 13%, transparent));
+  content: "";
+  opacity: .64;
+  pointer-events: none;
+  transition: opacity 360ms ease, background-position 500ms ease;
+}
+.multipage-card > *,
+.multipage-chapter-card > *,
+.multipage-feature-panel > *,
+.multipage-lab-topic > *,
+.multipage-contact-card > *,
+.resource-callout > * { position: relative; z-index: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .multipage-card:hover::before,
+  .multipage-chapter-card:hover::before,
+  .multipage-feature-panel:hover::before,
+  .multipage-lab-topic:hover::before,
+  .multipage-contact-card:hover::before,
+  .resource-callout:hover::before { opacity: .96; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .multipage-breadcrumbs { background: var(--card-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
