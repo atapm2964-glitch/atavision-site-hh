@@ -13,7 +13,8 @@ import {
 
 export const SITE_URL = "https://atavision.ir";
 export const CONTACT_EMAIL = "atapm2964@gmail.com";
-export const VERSION = "88.0.0.13";
+export const VERSION = "88.0.0.13"; // Web/curriculum release, not the downloadable Windows app version.
+export const WINDOWS_APP_VERSION = "8.8";
 
 export const faNum = new Intl.NumberFormat(isEnglish() ? "en-US" : "fa-IR", { maximumFractionDigits: 2 });
 export const fa = (n: number, digits = 2) =>
@@ -152,15 +153,15 @@ export const platforms: Platform[] = !isEnglish() ? [
     key: "windows",
     no: "۰۲",
     title: "ویندوز",
-    tag: "EXE · 8.8 · Windows 11 x64",
+    tag: `EXE · ${WINDOWS_APP_VERSION} · Windows 11 x64`,
     icon: Monitor,
     desc: "نصاب Windows 8.8 برای Windows 11 x64 در Google Drive برای هر کسی که لینک را دارد قابل‌دسترسی است. فایل Candidate در این بررسی دریافت یا اجرا نشده و مستقلاً تأیید نشده است؛ پیش از اجرا، ناشر و فایل را بررسی کن.",
     available: true,
-    actions: [{ label: "دانلود Windows 8.8 (EXE)", href: WINDOWS_88_EXE }],
+    actions: [{ label: `دانلود Windows ${WINDOWS_APP_VERSION} (EXE)`, href: WINDOWS_88_EXE }],
   },
 ] : [
   { key: "android", no: "01", title: "Android", tag: "Android · Myket + Bazaar", icon: Smartphone, desc: "Get AtaVision for Android from either Myket or Bazaar. Check version details and device compatibility in the selected store; installation was not tested on a device in this review.", available: true, actions: [{ label: "Install from Myket", href: MYKET_ANDROID_APP_URL }, { label: "Get it from Bazaar", href: BAZAAR_ANDROID_APP_URL }] },
-  { key: "windows", no: "02", title: "Windows", tag: "EXE · 8.8 · Windows 11 x64", icon: Monitor, desc: "The Windows 8.8 installer for Windows 11 x64 is available on Google Drive to anyone with the link. The candidate file was not downloaded or run in this review and has not been independently verified; inspect the publisher and file before running it.", available: true, actions: [{ label: "Download Windows 8.8 (EXE)", href: WINDOWS_88_EXE }] },
+  { key: "windows", no: "02", title: "Windows", tag: `EXE · ${WINDOWS_APP_VERSION} · Windows 11 x64`, icon: Monitor, desc: "The Windows 8.8 installer for Windows 11 x64 is available on Google Drive to anyone with the link. The candidate file was not downloaded or run in this review and has not been independently verified; inspect the publisher and file before running it.", available: true, actions: [{ label: `Download Windows ${WINDOWS_APP_VERSION} (EXE)`, href: WINDOWS_88_EXE }] },
 ];
 
 export const faqs = isEnglish() ? [

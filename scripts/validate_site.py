@@ -310,7 +310,8 @@ def validate_bilingual_app(persian_audit, english_audit, english_html):
         raise ValueError("The English page must reuse the same application bundle as the Persian page")
     required_copy = (
         "Physics for grades 10–12", "Interactive models", "Coulomb's law",
-        "TEXTBOOK CODES", "Get the current apps", "Download Windows 8.8 (EXE)", "Skip to main content",
+        "TEXTBOOK CODES", "Get the current apps", "See download options", "ATAVISION · WINDOWS 8.8",
+        "Download Windows ", "EXE", "Skip to main content",
         "Search chapters", "No matching chapters", "Chapter review progress", "Review status",
         "In progress", "Reviewed", "available to anyone with the link",
         "Ohm's law", "Current", "Power",
@@ -834,6 +835,9 @@ def main():
         raise ValueError("Social-card metadata must not request a large image without providing one")
     source_data = (ROOT / "web-source/src/data.ts").read_text(encoding="utf-8")
     version_match = re.search(r'export const VERSION = "([^"]+)"', source_data)
+    windows_app_version_match = re.search(r'export const WINDOWS_APP_VERSION = "([^"]+)"', source_data)
+    if not windows_app_version_match or windows_app_version_match.group(1) != "8.8":
+        raise ValueError("The downloadable Windows application version must be 8.8")
     archive_file_match = re.search(r'export const ARCHIVE_FILE = "([^"]+)"', source_data)
     archive_bytes_match = re.search(r"export const ARCHIVE_BYTES = (\d+);", source_data)
     archive_sha_match = re.search(r'export const ARCHIVE_SHA256 = "([0-9a-f]{64})"', source_data)

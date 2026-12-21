@@ -4,7 +4,7 @@ import biruniPortrait from "../assets/al-biruni-illustration.webp";
 import { ArrowLeft, Sparkles } from "lucide-react";
 import { HeritageColonnade } from "./Heritage";
 import { Counter } from "./ui";
-import { faDigits, formulas, VERSION } from "../data";
+import { formulas, WINDOWS_APP_VERSION } from "../data";
 import { isEnglish, tr } from "../utils/i18n";
 import { getMediaQueryList, subscribeMediaQuery } from "../utils/media";
 
@@ -247,7 +247,7 @@ function PhonePreview() {
             <div className="philosophy-phone-screen" dir={isEnglish() ? "ltr" : "rtl"}>
               <div className="phone-status-row">
                 <span>{tr("فیزیک (۱) · تجربی", "Physics (1) · Science track")}</span>
-                <span dir="ltr">v{VERSION}</span>
+                <span dir="ltr">v{WINDOWS_APP_VERSION}</span>
               </div>
               <h2>{tr("مدل چگالی", "Density model")}</h2>
               <div className="phone-water-model" aria-hidden="true">
@@ -337,7 +337,7 @@ export default function Hero() {
               </p>
               <div className="philosophy-actions">
                 <a href="#download" className="philosophy-primary-action">
-                  {tr("مشاهدهٔ دریافت‌های نسخهٔ ", "View downloads for ")}{faDigits(VERSION)}
+                  {tr("مشاهدهٔ گزینه‌های دریافت", "See download options")}
                   <ArrowLeft aria-hidden="true" className={isEnglish() ? "rotate-180" : ""} />
                 </a>
                 <a href="#lab" className="philosophy-secondary-action">

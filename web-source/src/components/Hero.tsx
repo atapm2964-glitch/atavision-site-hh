@@ -5,7 +5,7 @@ import { ArrowLeft, Sparkles } from "lucide-react";
 import { HeritageColonnade } from "./Heritage";
 import PhoneMockup from "./PhoneMockup";
 import { Counter } from "./ui";
-import { faDigits, formulas, VERSION } from "../data";
+import { formulas } from "../data";
 import { gradePath, pathFor } from "../routing";
 import { isEnglish, tr } from "../utils/i18n";
 import { getMediaQueryList, subscribeMediaQuery } from "../utils/media";
@@ -274,7 +274,7 @@ export default function Hero() {
               </p>
               <div className="philosophy-actions">
                 <a href="#download" className="philosophy-primary-action">
-                  {tr("مشاهدهٔ دریافت‌های نسخهٔ ", "View downloads for ")}{faDigits(VERSION)}
+                  {tr("مشاهدهٔ گزینه‌های دریافت", "See download options")}
                   <ArrowLeft aria-hidden="true" className={isEnglish() ? "rotate-180" : ""} />
                 </a>
                 <a href={pathFor("laboratory")} className="philosophy-secondary-action">

@@ -1,7 +1,7 @@
 import { Download as DlIcon, TriangleAlert } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Reveal, SectionHeading, Spot } from "./ui";
-import { platforms, VERSION, type Platform } from "../data";
+import { platforms, type Platform } from "../data";
 import { cn } from "../utils/cn";
 import { tr } from "../utils/i18n";
 
@@ -22,7 +22,7 @@ export default function Download() {
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-brand-500/[0.06] to-transparent" />
       <div className="relative mx-auto max-w-6xl px-5">
         <SectionHeading
-          eyebrow={`ATAVISION · ${VERSION}`}
+          eyebrow={tr("ATAVISION · WINDOWS 8.8", "ATAVISION · WINDOWS 8.8")}
           title={
             <>
               {tr("دریافت گزینه‌های فعلی", "Get the current apps")}
