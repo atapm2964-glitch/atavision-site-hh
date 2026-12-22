@@ -47,6 +47,12 @@ class DoomsdayPaletteTests(unittest.TestCase):
                     f"{foreground} is too low-contrast against {background}",
                 )
 
+    def test_motion_system_has_reduced_motion_fallbacks(self) -> None:
+        self.assertIn("@keyframes doomsday-aurora", CSS)
+        self.assertIn("@keyframes doomsday-countdown-tick", CSS)
+        self.assertIn("@media (prefers-reduced-motion: reduce) {\n  .doomsday-splash::after,", CSS)
+        self.assertIn(".doomsday-countdown-unit { animation: none !important; }", CSS)
+
     def test_light_event_palette_text_and_actions_are_legible(self) -> None:
         tokens = declarations(":root.doomsday-edition:not(.dark)")
         self.assertEqual(tokens["--bg"], "#E8EEE5")
