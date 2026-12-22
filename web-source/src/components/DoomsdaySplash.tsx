@@ -4,30 +4,17 @@ import wideArtwork from "../assets/doomsday-wide.webp";
 import portraitArtwork from "../assets/doomsday-portrait.webp";
 import { gradePath, pathFor } from "../routing";
 import { isEnglish, tr } from "../utils/i18n";
+import { DOOMSDAY_2027_TARGET, getCountdownParts } from "../utils/doomsday-countdown.mjs";
 
-const target2027 = new Date(2027, 0, 1, 0, 0, 0, 0).getTime();
 const second = 1_000;
-const minute = 60 * second;
-const hour = 60 * minute;
-const day = 24 * hour;
-
-function getCountdownParts(milliseconds: number) {
-  const remaining = Math.max(0, milliseconds);
-  return {
-    days: Math.floor(remaining / day),
-    hours: Math.floor((remaining % day) / hour),
-    minutes: Math.floor((remaining % hour) / minute),
-    seconds: Math.floor((remaining % minute) / second),
-  };
-}
 
 function useNewYearCountdown() {
-  const [remaining, setRemaining] = useState(() => Math.max(0, target2027 - Date.now()));
+  const [remaining, setRemaining] = useState(() => Math.max(0, DOOMSDAY_2027_TARGET - Date.now()));
 
   useEffect(() => {
     let interval: number | undefined;
     const update = () => {
-      const next = Math.max(0, target2027 - Date.now());
+      const next = Math.max(0, DOOMSDAY_2027_TARGET - Date.now());
       setRemaining(next);
       if (next === 0 && interval !== undefined) window.clearInterval(interval);
     };

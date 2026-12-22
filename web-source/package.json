@@ -8,6 +8,7 @@
     "build": "vite build && node scripts/rename-legacy-html.mjs",
     "build:platform": "ATAVISION_PLATFORM_BUILD=1 vite build && node scripts/generate-platform-routes.mjs",
     "test:chapter-progress": "node --test scripts/test-chapter-progress.mjs",
+    "test:doomsday-countdown": "node --test scripts/test-doomsday-countdown.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
