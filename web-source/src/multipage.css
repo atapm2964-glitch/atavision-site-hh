@@ -43,6 +43,11 @@
   background: var(--card-solid);
   box-shadow: var(--shadow-glass, 0 18px 50px rgba(0,0,0,.2));
 }
+.site-nav-dropdown[open] .site-nav-popover { transform-origin: top center; animation: nav-popover-enter 190ms cubic-bezier(.22,1,.36,1) both; }
+@keyframes nav-popover-enter {
+  from { opacity: 0; transform: translateY(-5px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
 .site-nav-popover a,
 .mobile-nav-group > div a {
   display: flex;
@@ -70,6 +75,19 @@
 .mobile-nav-group a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .mobile-navigation { max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: max-height .3s ease, opacity .2s ease, visibility .2s; }
 .mobile-navigation.is-open { max-height: min(78vh, 42rem); overflow-y: auto; opacity: 1; visibility: visible; }
+.mobile-navigation.is-open nav > * { animation: mobile-nav-arrive 360ms cubic-bezier(.22,1,.36,1) both; }
+.mobile-navigation.is-open nav > :nth-child(1) { animation-delay: 20ms; }
+.mobile-navigation.is-open nav > :nth-child(2) { animation-delay: 40ms; }
+.mobile-navigation.is-open nav > :nth-child(3) { animation-delay: 60ms; }
+.mobile-navigation.is-open nav > :nth-child(4) { animation-delay: 80ms; }
+.mobile-navigation.is-open nav > :nth-child(5) { animation-delay: 100ms; }
+.mobile-navigation.is-open nav > :nth-child(6) { animation-delay: 120ms; }
+.mobile-navigation.is-open nav > :nth-child(7) { animation-delay: 140ms; }
+.mobile-navigation.is-open nav > :nth-child(8) { animation-delay: 160ms; }
+@keyframes mobile-nav-arrive {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .mobile-nav-link,
 .mobile-nav-group > summary {
   display: flex;
@@ -377,7 +395,9 @@
 @keyframes route-fade-out { to { opacity: .76; transform: translateY(-4px); } }
 @keyframes route-fade-in { from { opacity: 0; transform: translateY(9px) scale(.995); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+  ::view-transition-old(root), ::view-transition-new(root),
+  .site-nav-dropdown[open] .site-nav-popover,
+  .mobile-navigation.is-open nav > * { animation: none !important; }
 }
 
 /* Refractive highlight layers add depth without pointer tracking or extra scripts. */

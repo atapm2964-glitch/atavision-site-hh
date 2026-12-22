@@ -1288,6 +1288,13 @@ input[type="range"]::-moz-range-thumb {
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
+.site-search-dialog[open] { animation: command-search-enter 260ms cubic-bezier(.22,1,.36,1) both; }
+.site-search-dialog[open]::backdrop { animation: command-search-backdrop 220ms ease-out both; }
+@keyframes command-search-enter {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes command-search-backdrop { from { opacity: 0; } to { opacity: 1; } }
 .site-search-panel {
   max-height: min(86dvh, 48rem);
   overflow-y: auto;
@@ -1439,6 +1446,7 @@ input[type="range"]::-moz-range-thumb {
 }
 @media (prefers-reduced-motion: reduce) {
   .site-search-results a { transition: none; }
+  .site-search-dialog[open], .site-search-dialog[open]::backdrop { animation: none !important; }
 }
 
 /* ---------- Formula reference library ---------- */

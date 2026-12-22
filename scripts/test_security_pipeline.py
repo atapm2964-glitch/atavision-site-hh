@@ -601,6 +601,11 @@ window.localStorage.setItem("theme", nextDark ? "dark" : "light")'''
         self.assertIn("route-fade-in 360ms", routes)
         self.assertIn("translateY(9px) scale(.995)", routes)
         self.assertIn("animation: none !important", routes)
+        self.assertIn("nav-popover-enter 190ms", routes)
+        self.assertIn("mobile-nav-arrive 360ms", routes)
+        self.assertIn("command-search-enter 260ms", styles)
+        self.assertIn("command-search-backdrop 220ms", styles)
+        self.assertIn(".site-search-dialog[open]::backdrop { animation: none !important; }", styles)
 
     def test_below_fold_lab_mount_is_deferred_but_search_activation_is_replayed(self):
         app = (ROOT / "web-source/src/LegacyApp.tsx").read_text(encoding="utf-8")
