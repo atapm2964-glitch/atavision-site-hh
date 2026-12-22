@@ -5,6 +5,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 CSS = (ROOT / "web-source/src/doomsday.css").read_text(encoding="utf-8")
+SPLASH = (ROOT / "web-source/src/components/DoomsdaySplash.tsx").read_text(encoding="utf-8")
 
 
 def declarations(selector: str) -> dict[str, str]:
@@ -26,6 +27,14 @@ def contrast(foreground: str, background: str) -> float:
 
 
 class DoomsdayPaletteTests(unittest.TestCase):
+    def test_splash_uses_both_reference_images_and_a_2027_countdown(self) -> None:
+        self.assertIn("../assets/doomsday-wide.webp", SPLASH)
+        self.assertIn("../assets/doomsday-portrait.webp", SPLASH)
+        self.assertTrue((ROOT / "web-source/src/assets/doomsday-wide.webp").is_file())
+        self.assertTrue((ROOT / "web-source/src/assets/doomsday-portrait.webp").is_file())
+        self.assertIn("new Date(2027, 0, 1", SPLASH)
+        self.assertIn('role="timer"', SPLASH)
+
     def assert_text_contrast(self, tokens: dict[str, str], pairs: tuple[tuple[str, str], ...]) -> None:
         for foreground, background in pairs:
             with self.subTest(foreground=foreground, background=background):
@@ -39,6 +48,8 @@ class DoomsdayPaletteTests(unittest.TestCase):
 
     def test_light_event_palette_text_and_actions_are_legible(self) -> None:
         tokens = declarations(":root.doomsday-edition:not(.dark)")
+        self.assertEqual(tokens["--bg"], "#E8EEE5")
+        self.assertEqual(tokens["--primary-action"], "#244837")
         self.assert_text_contrast(tokens, (
             ("--text", "--bg"),
             ("--muted", "--bg"),
