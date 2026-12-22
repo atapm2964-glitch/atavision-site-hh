@@ -63,6 +63,9 @@ class DoomsdayPaletteTests(unittest.TestCase):
 
     def test_dark_event_palette_text_and_actions_are_legible(self) -> None:
         tokens = declarations(":root.doomsday-edition")
+        self.assertEqual(tokens["--bg"], "#0E2318")
+        self.assertEqual(tokens["--primary-action"], "#355D4A")
+        self.assertEqual(tokens["--focus"], "#C4BF7C")
         self.assert_text_contrast(tokens, (
             ("--text", "--bg"),
             ("--muted", "--bg"),
