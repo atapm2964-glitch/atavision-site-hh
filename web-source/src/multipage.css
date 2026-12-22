@@ -372,12 +372,12 @@
 
 /* Subtle cross-document continuity where the browser supports View Transitions. */
 @view-transition { navigation: auto; }
-::view-transition-old(root) { animation: route-fade-out 140ms ease both; }
-::view-transition-new(root) { animation: route-fade-in 260ms cubic-bezier(.2,.75,.25,1) both; }
-@keyframes route-fade-out { to { opacity: .72; filter: blur(2px); } }
-@keyframes route-fade-in { from { opacity: .82; filter: blur(3px); } to { opacity: 1; filter: blur(0); } }
+::view-transition-old(root) { animation: route-fade-out 160ms ease both; }
+::view-transition-new(root) { animation: route-fade-in 360ms cubic-bezier(.22,1,.36,1) both; }
+@keyframes route-fade-out { to { opacity: .76; transform: translateY(-4px); } }
+@keyframes route-fade-in { from { opacity: 0; transform: translateY(9px) scale(.995); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 1ms; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
 }
 
 /* Refractive highlight layers add depth without pointer tracking or extra scripts. */

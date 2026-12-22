@@ -575,6 +575,21 @@ window.localStorage.setItem("theme", nextDark ? "dark" : "light")'''
         self.assertIn('className="physics-pulse"', lab)
         self.assertIn("1000 / 30", lab)
 
+    def test_site_wide_reveal_and_route_motion_are_polished_and_reduced_motion_safe(self):
+        ui = (ROOT / "web-source/src/components/ui.tsx").read_text(encoding="utf-8")
+        styles = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        routes = (ROOT / "web-source/src/multipage.css").read_text(encoding="utf-8")
+        self.assertIn("scale: 0.985", ui)
+        self.assertIn("scale: 1", ui)
+        self.assertIn("Math.min(delay, 0.36)", ui)
+        self.assertIn('amount: 0.12, margin: "-48px 0px"', ui)
+        self.assertIn("#main { animation: site-content-arrive", styles)
+        self.assertIn("@keyframes site-content-arrive", styles)
+        self.assertIn("#main { animation: none !important; }", styles)
+        self.assertIn("route-fade-in 360ms", routes)
+        self.assertIn("translateY(9px) scale(.995)", routes)
+        self.assertIn("animation: none !important", routes)
+
     def test_below_fold_lab_mount_is_deferred_but_search_activation_is_replayed(self):
         app = (ROOT / "web-source/src/LegacyApp.tsx").read_text(encoding="utf-8")
         ui = (ROOT / "web-source/src/components/ui.tsx").read_text(encoding="utf-8")
