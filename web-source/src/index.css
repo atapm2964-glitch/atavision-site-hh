@@ -3960,3 +3960,13 @@ html[dir="rtl"] .scroll-progress__fill { transform-origin: right center; }
     translate: none !important;
   }
 }
+
+/* A restrained first-frame arrival smooths every route, including non-View-Transition browsers. */
+#main { animation: site-content-arrive 520ms cubic-bezier(.22,1,.36,1) both; }
+@keyframes site-content-arrive {
+  from { opacity: .94; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #main { animation: none !important; }
+}

@@ -18,13 +18,15 @@ export function Reveal({
   className?: string;
 }) {
   const freezeMotion = Boolean(useReducedMotion());
+  const safeDelay = Math.max(0, Math.min(delay, 0.36));
+  const safeOffset = Math.max(0, Math.min(y, 28));
   return (
     <mComponent.div
       className={className}
-      initial={freezeMotion ? false : { opacity: 0, y: Math.min(y, 28) }}
-      whileInView={freezeMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.16, margin: "-70px" }}
-      transition={{ duration: freezeMotion ? 0 : 0.58, delay: freezeMotion ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
+      initial={freezeMotion ? false : { opacity: 0, y: safeOffset, scale: 0.985 }}
+      whileInView={freezeMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.12, margin: "-48px 0px" }}
+      transition={{ duration: freezeMotion ? 0 : 0.58, delay: freezeMotion ? 0 : safeDelay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </mComponent.div>

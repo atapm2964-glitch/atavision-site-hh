@@ -114,6 +114,18 @@ class SecurityPipelineTests(unittest.TestCase):
         self.assertEqual(len(audit.csp_policies), 1)
         validate_csp(audit, "sample.html")
 
+    def test_finalization_is_idempotent_with_existing_head_whitespace_and_analytics(self):
+        tracker = '<script async src="https://s.nsinnabz.ir/s.js" data-site="s_rEHIA6gE2Eu8lJHiN7V8" data-cookie="1" data-api="https://s.nsinnabz.ir/e"></script>'
+        self.path.write_text(
+            '<!doctype html><html><head><meta charset="utf-8"><style>body{color:#123}</style>'
+            + "\n\n\n" + tracker + "\n  </head><body><script>window.ready = true;</script></body></html>",
+            encoding="utf-8",
+        )
+        first, _ = finalize_document(self.path)
+        self.path.write_bytes(first)
+        second, _ = finalize_document(self.path)
+        self.assertEqual(first, second)
+
     def test_changed_inline_script_is_rejected_by_csp_validation(self):
         finalized, _ = finalize_document(self.path)
         tampered = finalized.decode("utf-8").replace("window.ready = true", "window.ready = false")
@@ -574,6 +586,21 @@ window.localStorage.setItem("theme", nextDark ? "dark" : "light")'''
         self.assertIn('const progress = systemReducedMotion ? 0 : (t / duration + i * 0.17) % 1;', lab)
         self.assertIn('className="physics-pulse"', lab)
         self.assertIn("1000 / 30", lab)
+
+    def test_site_wide_reveal_and_route_motion_are_polished_and_reduced_motion_safe(self):
+        ui = (ROOT / "web-source/src/components/ui.tsx").read_text(encoding="utf-8")
+        styles = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        routes = (ROOT / "web-source/src/multipage.css").read_text(encoding="utf-8")
+        self.assertIn("scale: 0.985", ui)
+        self.assertIn("scale: 1", ui)
+        self.assertIn("Math.min(delay, 0.36)", ui)
+        self.assertIn('amount: 0.12, margin: "-48px 0px"', ui)
+        self.assertIn("#main { animation: site-content-arrive", styles)
+        self.assertIn("@keyframes site-content-arrive", styles)
+        self.assertIn("#main { animation: none !important; }", styles)
+        self.assertIn("route-fade-in 360ms", routes)
+        self.assertIn("translateY(9px) scale(.995)", routes)
+        self.assertIn("animation: none !important", routes)
 
     def test_below_fold_lab_mount_is_deferred_but_search_activation_is_replayed(self):
         app = (ROOT / "web-source/src/LegacyApp.tsx").read_text(encoding="utf-8")

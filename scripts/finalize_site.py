@@ -93,7 +93,8 @@ def enrich_document(document, lang):
     # Make the step idempotent when finalize runs again on an already enriched page.
     document = re.sub(r'[ \t]*<(?:meta\s+(?:property="og:(?:image[^"]*|locale:alternate)"|name="(?:twitter:image[^"]*|format-detection)")|link\s+rel="apple-touch-icon")[^>]*>[ \t]*\r?\n?', "", document, flags=re.I)
     document = re.sub(r'[ \t]*<noscript>.*?</noscript>[ \t]*\r?\n?', "", document, flags=re.I | re.S)
-    document = document.replace(ANALYTICS_SCRIPT_TAG, "")
+    document = re.sub(r"[ \t]*" + re.escape(ANALYTICS_SCRIPT_TAG) + r"[ \t]*\r?\n?", "", document)
+    document = re.sub(r"\n(?:[ \t]*\n)+(?=[ \t]*</head>)", "\n", document, flags=re.I)
     image = f"{SITE}/{OG_IMAGES[lang]}"
     url = f"{SITE}/" if fa else f"{SITE}/en/"
     title = "عطاویژن | فیزیک دهم تا دوازدهم با تمرین و آزمون" if fa else "AtaVision | Interactive Physics for Grades 10–12"
