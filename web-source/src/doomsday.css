@@ -95,7 +95,7 @@
   --glass-surface: rgba(20, 25, 28, .82);
   --theme-color: #0b0d0f;
 }
-/* The existing theme switch remains meaningful: light mode uses a pale, desaturated event palette. */
+/* The existing theme switch stays distinct: charcoal graphite for dark mode, warm limestone for light mode. */
 :root.doomsday-edition:not(.dark) {
   color-scheme: light;
   --light-background: #e7e9e7;
@@ -136,7 +136,7 @@
   --shadow-card-hover: 0 24px 58px -34px rgba(32, 39, 37, .26);
   --shadow-action: 0 12px 26px -15px rgba(32, 39, 37, .28), inset 0 1px 0 rgba(247, 248, 245, .7);
   --shadow-action-hover: 0 16px 34px -14px rgba(32, 39, 37, .34), inset 0 1px 0 rgba(247, 248, 245, .78);
-  --gradient-heading: linear-gradient(105deg, #202725 0%, #4c5954 55%, #2e5142 100%);
+  --gradient-heading: linear-gradient(105deg, #202725 0%, #315b49 55%, #8a632d 100%);
   --glow-a: rgba(198, 166, 111, .16);
   --glow-b: rgba(46, 81, 66, .12);
   --glow-c: rgba(125, 41, 41, .025);
@@ -271,6 +271,8 @@ html.doomsday-edition body {
 @keyframes doomsday-arrive { from { opacity: 0; transform: translateY(18px); filter: blur(4px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
 @media (max-width: 640px) {
   .doomsday-splash { width: calc(100% - 1.2rem); min-height: 34rem; margin-block-start: 6rem; padding: 1.35rem; }
+  .doomsday-splash h1 { font-size: clamp(2.35rem, 11vw, 3.5rem); letter-spacing: -.06em; }
+  .doomsday-splash-coordinate { display: none; }
   .doomsday-splash-art { object-position: 70% 50%; }
   .doomsday-splash[dir="rtl"] .doomsday-splash-art { object-position: 30% 50%; }
   .doomsday-splash-veil { background: linear-gradient(90deg, rgba(8,11,13,.84), rgba(8,11,13,.34)), linear-gradient(0deg, rgba(8,11,13,.78), transparent 72%); }
