@@ -1,7 +1,6 @@
 import { ArrowLeft, BookOpen, CircleHelp, Copy, FlaskConical, GraduationCap, Landmark, Mail, MessageCircle, MessageSquareText, MessagesSquare, Send, ShieldCheck, Sigma, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Hero from "../components/Hero";
-import DoomsdaySplash from "../components/DoomsdaySplash";
 import PhysicsStudioCard from "../components/PhysicsStudioCard";
 import Features from "../components/Features";
 import StudyPath from "../components/StudyPath";
@@ -78,7 +77,6 @@ function PageLink({ href, children, secondary = false }: { href: string; childre
 function HomePage() {
   const featured = curriculum.filter((item) => item.grade === 10 && item.track === "science").slice(0, 3);
   return <>
-    {isDoomsdayEdition() && <DoomsdaySplash />}
     <Hero />
     <Features />
     <StudyPath />
