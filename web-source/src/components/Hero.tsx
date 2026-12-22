@@ -9,6 +9,8 @@ import { formulas } from "../data";
 import { gradePath, pathFor } from "../routing";
 import { isEnglish, tr } from "../utils/i18n";
 import { getMediaQueryList, subscribeMediaQuery } from "../utils/media";
+import { isDoomsdayEdition } from "../utils/doomsday";
+import DoomsdaySplash from "./DoomsdaySplash";
 
 /** Adaptive interference field: keeps reference motion, lowers pixel density on constrained devices, and pauses off-screen. */
 function WaveField() {
@@ -239,6 +241,10 @@ export default function Hero() {
     [pathFor("about"), tr("ریشه‌های بصری", "Visual heritage")],
     [pathFor("about"), tr("دربارهٔ پروژه", "About the project")],
   ];
+
+  if (isDoomsdayEdition()) {
+    return <><DoomsdaySplash /><FormulaMarquee /></>;
+  }
 
   return (
     <>

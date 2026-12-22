@@ -1,4 +1,4 @@
-# AtaVision Doomsday event skin (preview only)
+# AtaVision Doomsday event skin
 
 This is a temporary visual layer for the existing AtaVision site. It keeps the existing routes, learning content, application flows, language/theme controls, and user data code in place. The cinematic hero artwork is original, contains no franchise logos or character likeness, and is bundled as `src/assets/doomsday-hero.webp`.
 
@@ -18,6 +18,8 @@ VITE_DOOMSDAY_EDITION=1 npm run build
 
 Without `VITE_DOOMSDAY_EDITION=1`, the normal stable AtaVision appearance remains the default. The environment setting is compiled into the frontend; it does not provide a timed rollback or server-side deployment control.
 
-## Release safety
+## Production deployment and restoration
 
-Do not publish this artifact to `atavision.ir` until a separately operated, server-side rollback has been implemented and tested to restore the exact approved stable deployment 168 hours after a successful event deployment. The current GitHub Pages workflow publishes from `main`; this opt-in build does not change that workflow or establish a rollback. Do not put the event build on `main` or trigger a production Pages deployment as a substitute for rollback. No countdown, expiry, deployment, or automatic restore is claimed by this implementation.
+Production deployment is an explicit GitHub Actions `workflow_dispatch` on `main` with both `deploy_to_pages=true` and `doomsday_edition=true`. Normal pushes and manual dispatches with `doomsday_edition=false` build the stable appearance. The workflow protects the compatibility build from being altered by the event flag.
+
+This edition has **no automatic expiry or rollback**. It remains live until an operator manually deploys the stable appearance (`deploy_to_pages=true`, `doomsday_edition=false`) or publishes a later release. Do not represent the event skin as scheduled to end; preserve the pre-event backup and its restoration instructions for a manual return.

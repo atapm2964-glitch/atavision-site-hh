@@ -11,8 +11,13 @@
         // Use the light theme when browser storage is unavailable.
       }
       const darkTheme = savedTheme === "dark";
+      const doomsdayEdition = "%VITE_DOOMSDAY_EDITION%" === "1";
       document.documentElement.classList.toggle("dark", darkTheme);
+      document.documentElement.classList.toggle("doomsday-edition", doomsdayEdition);
       document.querySelector('meta[name="theme-color"]')?.setAttribute("content", darkTheme ? "#090D09" : "#F3EBDD");
+      if (doomsdayEdition) {
+        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", darkTheme ? "#0b0d0f" : "#e7e9e7");
+      }
       let readingSize = "normal";
       try {
         const savedReadingSize = localStorage.getItem("atavision-reading-size-v1");
