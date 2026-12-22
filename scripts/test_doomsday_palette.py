@@ -6,6 +6,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 CSS = (ROOT / "web-source/src/doomsday.css").read_text(encoding="utf-8")
 SPLASH = (ROOT / "web-source/src/components/DoomsdaySplash.tsx").read_text(encoding="utf-8")
+COUNTDOWN = (ROOT / "web-source/src/utils/doomsday-countdown.mjs").read_text(encoding="utf-8")
 
 
 def declarations(selector: str) -> dict[str, str]:
@@ -32,7 +33,7 @@ class DoomsdayPaletteTests(unittest.TestCase):
         self.assertIn("../assets/doomsday-portrait.webp", SPLASH)
         self.assertTrue((ROOT / "web-source/src/assets/doomsday-wide.webp").is_file())
         self.assertTrue((ROOT / "web-source/src/assets/doomsday-portrait.webp").is_file())
-        self.assertIn("new Date(2027, 0, 1", SPLASH)
+        self.assertIn("new Date(2027, 0, 1", COUNTDOWN)
         self.assertIn('role="timer"', SPLASH)
 
     def assert_text_contrast(self, tokens: dict[str, str], pairs: tuple[tuple[str, str], ...]) -> None:
