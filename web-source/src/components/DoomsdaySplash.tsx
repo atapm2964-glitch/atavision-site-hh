@@ -63,7 +63,7 @@ export default function DoomsdaySplash() {
         <div className="doomsday-countdown-copy">
           <p id="doomsday-countdown-title" className="doomsday-countdown-label">{tr("شمارش معکوس تا آغاز ۲۰۲۷", "COUNTDOWN TO 2027")}</p>
           <div className="doomsday-countdown-clock" role="timer" aria-label={tr("زمان باقی‌مانده تا آغاز سال ۲۰۲۷", "Time remaining until 2027 begins")}>
-            {units.map(([value, label]) => <span className="doomsday-countdown-unit" key={label}>
+            {units.map(([value, label]) => <span className="doomsday-countdown-unit" key={`${label}-${value}`}>
               <strong>{number.format(value)}</strong><small>{label}</small>
             </span>)}
           </div>
