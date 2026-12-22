@@ -17,7 +17,7 @@ import { SectionHeading } from "../components/ui";
 import { CONTACT_EMAIL } from "../data";
 import { curriculum, type CurriculumChapter } from "../curriculum";
 import { formulaNotes } from "../formula-notes";
-import { gradePath, labPath, pageKeyForPath, pathFor, type PageKey } from "../routing";
+import { gradePath, labPath, pageKeyForPath, pathFor, routes, type PageKey } from "../routing";
 import { isEnglish, tr } from "../utils/i18n";
 import { isDoomsdayEdition } from "../utils/doomsday";
 
@@ -61,12 +61,47 @@ function PageBreadcrumbs({ pageKey }: { pageKey: PageKey }) {
   </nav>;
 }
 
+const relatedPageKeys: Record<Exclude<PageKey, "home">, PageKey[]> = {
+  physics: ["grade-10", "grade-11", "grade-12"],
+  "grade-10": ["grade-11", "laboratory", "formulas"],
+  "grade-11": ["grade-10", "grade-12", "laboratory"],
+  "grade-12": ["grade-11", "laboratory", "exams"],
+  laboratory: ["physics", "formulas", "exams"],
+  exams: ["laboratory", "grade-10", "resources"],
+  formulas: ["laboratory", "physics", "resources"],
+  resources: ["grade-10", "grade-11", "grade-12"],
+  about: ["physics", "laboratory", "contact"],
+  contact: ["about", "resources", "home"],
+};
+
+function RelatedPages({ pageKey }: { pageKey: PageKey }) {
+  if (pageKey === "home") return null;
+  const language = english() ? "en" : "fa";
+  const related = relatedPageKeys[pageKey]
+    .map((key) => routes.find((route) => route.key === key))
+    .filter((route) => route !== undefined);
+  return <section className="multipage-related" aria-labelledby="multipage-related-title">
+    <div className="multipage-related-heading">
+      <p className="multipage-eyebrow">{tr("ادامهٔ مسیر", "CONTINUE EXPLORING")}</p>
+      <h2 id="multipage-related-title">{tr("صفحه‌های مرتبط", "Related pages")}</h2>
+    </div>
+    <div className="multipage-related-grid">
+      {related.map((route) => <a className="multipage-card multipage-related-card" href={pathFor(route.key)} key={route.key}>
+        <span>{route.title[language]}</span>
+        <small>{route.description[language]}</small>
+        <ArrowLeft aria-hidden="true" />
+      </a>)}
+    </div>
+  </section>;
+}
+
 function PageLayout({ children }: { children: ReactNode }) {
   const pageKey = pageKeyForPath();
   return <div className="multipage-shell site-container mx-auto w-full max-w-6xl px-4 sm:px-6">
     {pageKey && <PageBreadcrumbs pageKey={pageKey} />}
     {pageKey && pageKey !== "home" && isDoomsdayEdition() && <div className="doomsday-route-marker"><span aria-hidden="true" />{tr("عطاویژن · نسخهٔ رویداد DOOMSDAY", "ATAVISION · DOOMSDAY EVENT EDITION")}</div>}
     {children}
+    {pageKey && <RelatedPages pageKey={pageKey} />}
   </div>;
 }
 

@@ -150,6 +150,21 @@ class MultiPageArchitectureTests(unittest.TestCase):
         self.assertIn(".grade-route-nav", styles)
         self.assertIn(".grade-route-nav a:hover", styles)
         self.assertIn(".grade-route-nav a:hover { transform: none; }", styles)
+        self.assertIn('`${pathFor(current ?? "home", !english)}${window.location.search}${window.location.hash}`', (SOURCE / "src/components/Header.tsx").read_text(encoding="utf-8"))
+
+    def test_every_content_route_has_a_curated_related_pages_network(self):
+        pages = (SOURCE / "src/pages/Pages.tsx").read_text(encoding="utf-8")
+        styles = (SOURCE / "src/multipage.css").read_text(encoding="utf-8")
+        self.assertIn('const relatedPageKeys: Record<Exclude<PageKey, "home">, PageKey[]>', pages)
+        self.assertIn("function RelatedPages", pages)
+        self.assertIn("routes.find((route) => route.key === key)", pages)
+        self.assertIn('route.description[language]', pages)
+        self.assertIn("{pageKey && <RelatedPages pageKey={pageKey} />}", pages)
+        for key in ("physics", "grade-10", "grade-11", "grade-12", "laboratory", "exams", "formulas", "resources", "about", "contact"):
+            property_name = f'"{key}"' if key.startswith("grade-") else key
+            self.assertIn(f"  {property_name}: [", pages)
+        self.assertIn(".multipage-related-grid", styles)
+        self.assertIn(".multipage-related-card", styles)
 
     def test_cross_document_transitions_and_refractive_glass_are_progressive(self):
         styles = (SOURCE / "src/multipage.css").read_text(encoding="utf-8")
