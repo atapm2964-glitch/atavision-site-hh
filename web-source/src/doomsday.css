@@ -273,8 +273,9 @@ html.doomsday-edition body {
   .doomsday-splash { width: calc(100% - 1.2rem); min-height: 34rem; margin-block-start: 6rem; padding: 1.35rem; }
   .doomsday-splash h1 { font-size: clamp(2.35rem, 11vw, 3.5rem); letter-spacing: -.06em; }
   .doomsday-splash-coordinate { display: none; }
-  .doomsday-splash-art { object-position: 70% 50%; }
-  .doomsday-splash[dir="rtl"] .doomsday-splash-art { object-position: 30% 50%; }
+  /* Keep the eclipse and figure in the narrow crop; RTL mirrors the art without changing focal retention. */
+  .doomsday-splash-art,
+  .doomsday-splash[dir="rtl"] .doomsday-splash-art { object-position: 100% 50%; }
   .doomsday-splash-veil { background: linear-gradient(90deg, rgba(8,11,13,.84), rgba(8,11,13,.34)), linear-gradient(0deg, rgba(8,11,13,.78), transparent 72%); }
   .doomsday-splash[dir="rtl"] .doomsday-splash-veil { background: linear-gradient(270deg, rgba(8,11,13,.84), rgba(8,11,13,.34)), linear-gradient(0deg, rgba(8,11,13,.78), transparent 72%); }
   .doomsday-splash-actions { display: grid; }
