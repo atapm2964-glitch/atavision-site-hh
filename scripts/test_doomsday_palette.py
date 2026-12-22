@@ -26,6 +26,16 @@ def contrast(foreground: str, background: str) -> float:
 
 
 class DoomsdayPaletteTests(unittest.TestCase):
+    def test_event_tokens_follow_reference_image_palette(self) -> None:
+        dark = declarations(":root.doomsday-edition")
+        light = declarations(":root.doomsday-edition:not(.dark)")
+        self.assertEqual(dark["--bg"], "#0E2318")
+        self.assertEqual(dark["--color-brand-500"], "#355D4A")
+        self.assertEqual(dark["--color-accent-400"], "#C4BF7C")
+        self.assertEqual(dark["--text-secondary"], "#AEBBAF")
+        self.assertEqual(light["--bg"], "#E7E9DF")
+        self.assertEqual(light["--primary-action"], "#355D4A")
+
     def assert_text_contrast(self, tokens: dict[str, str], pairs: tuple[tuple[str, str], ...]) -> None:
         for foreground, background in pairs:
             with self.subTest(foreground=foreground, background=background):
