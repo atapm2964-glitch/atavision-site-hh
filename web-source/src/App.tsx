@@ -6,6 +6,7 @@ import Footer, { BackToTop } from "./components/Footer";
 import { RouteContent } from "./pages/Pages";
 import { pageKeyForPath, routes } from "./routing";
 import { isEnglish, tr } from "./utils/i18n";
+import { isDoomsdayEdition } from "./utils/doomsday";
 
 function readSavedDarkTheme() {
   try {
@@ -20,11 +21,13 @@ function readSavedDarkTheme() {
 export default function App() {
   const [dark, setDark] = useState(readSavedDarkTheme);
   const english = isEnglish();
+  const doomsday = isDoomsdayEdition();
   const pageKey = pageKeyForPath();
   const route = routes.find((item) => item.key === pageKey);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
+    document.documentElement.classList.toggle("doomsday-edition", doomsday);
     document.documentElement.lang = english ? "en" : "fa";
     document.documentElement.dir = english ? "ltr" : "rtl";
     const title = route?.title[english ? "en" : "fa"] ?? tr("صفحه پیدا نشد | عطاویژن", "Page not found | AtaVision");
@@ -39,7 +42,7 @@ export default function App() {
     document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", description);
     const themeColor = getComputedStyle(document.documentElement).getPropertyValue("--theme-color").trim();
     if (themeColor) document.querySelector('meta[name="theme-color"]')?.setAttribute("content", themeColor);
-  }, [dark, english, route]);
+  }, [dark, english, route, doomsday]);
 
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {

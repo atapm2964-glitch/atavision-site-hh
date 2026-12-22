@@ -1,6 +1,7 @@
 import { ArrowLeft, BookOpen, CircleHelp, Copy, FlaskConical, GraduationCap, Landmark, Mail, MessageCircle, MessageSquareText, MessagesSquare, Send, ShieldCheck, Sigma, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Hero from "../components/Hero";
+import DoomsdaySplash from "../components/DoomsdaySplash";
 import PhysicsStudioCard from "../components/PhysicsStudioCard";
 import Features from "../components/Features";
 import StudyPath from "../components/StudyPath";
@@ -19,6 +20,7 @@ import { curriculum, type CurriculumChapter } from "../curriculum";
 import { formulaNotes } from "../formula-notes";
 import { gradePath, labPath, pageKeyForPath, pathFor, type PageKey } from "../routing";
 import { isEnglish, tr } from "../utils/i18n";
+import { isDoomsdayEdition } from "../utils/doomsday";
 
 const english = () => isEnglish();
 
@@ -64,6 +66,7 @@ function PageLayout({ children }: { children: ReactNode }) {
   const pageKey = pageKeyForPath();
   return <div className="multipage-shell site-container mx-auto w-full max-w-6xl px-4 sm:px-6">
     {pageKey && <PageBreadcrumbs pageKey={pageKey} />}
+    {pageKey && pageKey !== "home" && isDoomsdayEdition() && <div className="doomsday-route-marker"><span aria-hidden="true" />{tr("عطاویژن · نسخهٔ رویداد DOOMSDAY", "ATAVISION · DOOMSDAY EVENT EDITION")}</div>}
     {children}
   </div>;
 }
@@ -75,6 +78,7 @@ function PageLink({ href, children, secondary = false }: { href: string; childre
 function HomePage() {
   const featured = curriculum.filter((item) => item.grade === 10 && item.track === "science").slice(0, 3);
   return <>
+    {isDoomsdayEdition() && <DoomsdaySplash />}
     <Hero />
     <Features />
     <StudyPath />
