@@ -44,7 +44,7 @@ export default function Header({ dark, onToggleAppearance }: {
   const headerRef = useRef<HTMLElement>(null);
   const english = isEnglish();
   const current = pageKeyForPath();
-  const languageHref = pathFor(current ?? "home", !english);
+  const languageHref = `${pathFor(current ?? "home", !english)}${window.location.search}${window.location.hash}`;
   const downloadHref = `${pathFor("home")}#download`;
   const isGrade = current === "physics" || current === "grade-10" || current === "grade-11" || current === "grade-12";
   const isMore = current === "formulas" || current === "about" || current === "contact";

@@ -105,9 +105,42 @@ function HomePage() {
 
 const formulaLabels: Record<string, string> = { density:"ρ = m / V", energy:"K = ½ m v²", pressure:"p = F⊥ / A", coulomb:"F = k·|q₁q₂| / r²", ohm:"V = I · R", kinematics:"Δx = v₀t + ½at²", newton:"ΣF = m · a", wave:"v = λ · f", period:"T = 1 / f", spring:"T = 2π √(m / k)" };
 
+function GradeRouteNavigation({ grade }: { grade: 10 | 11 | 12 }) {
+  const previousHref = grade === 10 ? pathFor("physics") : gradePath((grade - 1) as 10 | 11 | 12);
+  const nextHref = grade === 12 ? pathFor("physics") : gradePath((grade + 1) as 10 | 11 | 12);
+  const previousLabel = grade === 10 ? tr("همهٔ پایه‌ها", "All grades") : tr(`پایهٔ ${grade - 1}`, `Grade ${grade - 1}`);
+  const nextLabel = grade === 12 ? tr("همهٔ پایه‌ها", "All grades") : tr(`پایهٔ ${grade + 1}`, `Grade ${grade + 1}`);
+  return <nav className="grade-route-nav" aria-label={tr("رفتن به صفحهٔ پایهٔ دیگر", "Move between grade pages")}>
+    <a href={previousHref} className="grade-route-nav-previous"><ArrowLeft aria-hidden="true" />{previousLabel}</a>
+    <a href={pathFor("physics")} className="grade-route-nav-overview">{tr("نمای کلی پایه‌ها", "All grade paths")}</a>
+    <a href={nextHref} className="grade-route-nav-next">{nextLabel}<ArrowLeft aria-hidden="true" /></a>
+  </nav>;
+}
+
 function GradePage({ grade }: { grade: 10 | 11 | 12 }) {
-  const [track, setTrack] = useState<"all" | "science" | "math">("all");
+  const [track, setTrack] = useState<"all" | "science" | "math">(() => {
+    const requested = new URLSearchParams(window.location.search).get("track");
+    return requested === "science" || requested === "math" ? requested : "all";
+  });
   const chapters = useMemo(() => curriculum.filter((chapter) => chapter.grade === grade && (track === "all" || chapter.track === track)), [grade, track]);
+
+  useEffect(() => {
+    const restoreTrackFromUrl = () => {
+      const requested = new URLSearchParams(window.location.search).get("track");
+      setTrack(requested === "science" || requested === "math" ? requested : "all");
+    };
+    window.addEventListener("popstate", restoreTrackFromUrl);
+    return () => window.removeEventListener("popstate", restoreTrackFromUrl);
+  }, []);
+
+  const selectTrack = (nextTrack: "all" | "science" | "math") => {
+    if (nextTrack === track) return;
+    const url = new URL(window.location.href);
+    if (nextTrack === "all") url.searchParams.delete("track");
+    else url.searchParams.set("track", nextTrack);
+    window.history.pushState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    setTrack(nextTrack);
+  };
   const formulaIds = grade === 10 ? ["density","energy","pressure"] : grade === 11 ? ["coulomb","ohm"] : ["kinematics","newton","wave","period","spring"];
 
   useEffect(() => {
@@ -117,7 +150,8 @@ function GradePage({ grade }: { grade: 10 | 11 | 12 }) {
   }, [grade]);
   return <PageLayout>
     <PageIntro eyebrow={tr(`پایهٔ ${grade} · نقشهٔ یادگیری`, `GRADE ${grade} · LEARNING MAP`)} title={tr(`فیزیک پایهٔ ${grade}`, `Grade ${grade} Physics`)} description={tr("نقشهٔ فصل‌ها و محورهای هر دو رشته را ببین و از پیوندها به مدل‌ها یا منابع موجود برو. نام فصل‌ها و ریزموضوع‌ها بر پایهٔ فهرست آموزشی عطاویژن ۸۸.۰.۰.۱۳ است؛ برای نسخهٔ تازه‌تر کتاب درسی، پایگاه رسمی را بررسی کن.", "Browse the chapter map for both study tracks and follow links to related models and resources. Chapter titles and topic lists follow AtaVision's 88.0.0.13 curriculum outline; check the official portal for the latest textbook edition.")} />
-    <div className="multipage-grade-toolbar" role="group" aria-label={tr("فیلتر رشته", "Filter by track")}>{(["all","science","math"] as const).map((value) => <button key={value} type="button" aria-pressed={track===value} onClick={() => setTrack(value)}>{value === "all" ? tr("هر دو رشته","Both tracks") : value === "science" ? tr("علوم تجربی","Science") : tr("ریاضی‌فیزیک","Mathematics")}</button>)}</div>
+    <GradeRouteNavigation grade={grade} />
+    <div className="multipage-grade-toolbar" role="group" aria-label={tr("فیلتر رشته", "Filter by track")}>{(["all","science","math"] as const).map((value) => <button key={value} type="button" aria-pressed={track===value} onClick={() => selectTrack(value)}>{value === "all" ? tr("هر دو رشته","Both tracks") : value === "science" ? tr("علوم تجربی","Science") : tr("ریاضی‌فیزیک","Mathematics")}</button>)}</div>
     <p className="muted mb-5" role="status" aria-live="polite">{chapters.length} {tr("فصل در این فیلتر", "chapters in this view")}</p>
     <div className="grid gap-4 md:grid-cols-2">
       {chapters.map((chapter) => <ChapterCard key={chapter.id} chapter={chapter} />)}

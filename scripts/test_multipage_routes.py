@@ -136,6 +136,21 @@ class MultiPageArchitectureTests(unittest.TestCase):
         self.assertIn(".multipage-breadcrumbs", styles)
         self.assertIn("@media (prefers-reduced-transparency: reduce)", styles)
 
+    def test_grade_route_filters_are_shareable_and_grade_pages_are_linked(self):
+        pages = (SOURCE / "src/pages/Pages.tsx").read_text(encoding="utf-8")
+        styles = (SOURCE / "src/multipage.css").read_text(encoding="utf-8")
+        self.assertIn("function GradeRouteNavigation", pages)
+        self.assertIn('className="grade-route-nav"', pages)
+        self.assertIn('aria-label={tr("رفتن به صفحهٔ پایهٔ دیگر", "Move between grade pages")}', pages)
+        self.assertIn('new URLSearchParams(window.location.search).get("track")', pages)
+        self.assertIn('url.searchParams.set("track", nextTrack)', pages)
+        self.assertIn('url.searchParams.delete("track")', pages)
+        self.assertIn('window.history.pushState(null, "", `${url.pathname}${url.search}${url.hash}`)', pages)
+        self.assertIn('window.addEventListener("popstate", restoreTrackFromUrl)', pages)
+        self.assertIn(".grade-route-nav", styles)
+        self.assertIn(".grade-route-nav a:hover", styles)
+        self.assertIn(".grade-route-nav a:hover { transform: none; }", styles)
+
     def test_cross_document_transitions_and_refractive_glass_are_progressive(self):
         styles = (SOURCE / "src/multipage.css").read_text(encoding="utf-8")
         self.assertIn("@view-transition { navigation: auto; }", styles)
@@ -154,7 +169,7 @@ class MultiPageArchitectureTests(unittest.TestCase):
         self.assertIn('aria-current={current === item.key ? "page" : undefined}', header)
         self.assertIn('className="site-desktop-nav"', header)
         self.assertIn('className={cn("mobile-navigation lg:hidden", open && "is-open")}', header)
-        self.assertIn('const languageHref = pathFor(current ?? "home", !english);', header)
+        self.assertIn('`${pathFor(current ?? "home", !english)}${window.location.search}${window.location.hash}`', header)
 
     def test_hero_phone_mockup_is_attributed_localized_and_touch_toggleable(self):
         mockup = (SOURCE / "src/components/PhoneMockup.tsx").read_text(encoding="utf-8")

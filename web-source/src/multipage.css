@@ -158,6 +158,36 @@
 .multipage-link { display: inline-flex; min-height: 2.8rem; width: fit-content; max-width: 100%; align-items: center; justify-content: center; gap: .55rem; padding: .7rem 1rem; border-radius: .85rem; font-size: .85rem; font-weight: 850; }
 .multipage-link-primary { color: var(--primary-action-text, #fff); background: var(--primary-action, var(--color-brand-700)); }
 .multipage-link-secondary { border: 1px solid var(--border); color: var(--text); background: var(--card-solid); }
+.grade-route-nav {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  align-items: center;
+  gap: .6rem;
+  margin-block: -1rem 1.25rem;
+}
+.grade-route-nav a {
+  display: inline-flex;
+  min-height: 2.7rem;
+  align-items: center;
+  gap: .45rem;
+  padding: .55rem .8rem;
+  border: 1px solid var(--border);
+  border-radius: .85rem;
+  color: var(--text);
+  background: color-mix(in srgb, var(--glass-surface) 76%, var(--card-solid));
+  font-size: .78rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 220ms var(--ease-ui), border-color 220ms ease, background-color 220ms ease;
+}
+.grade-route-nav a:hover { transform: translateY(-2px); border-color: var(--focus); background: var(--card-solid); }
+.grade-route-nav svg { width: 1rem; height: 1rem; flex: 0 0 auto; color: var(--color-brand-600); }
+.dark .grade-route-nav svg { color: var(--dark-primary-hover); }
+.grade-route-nav-previous { justify-self: start; }
+.grade-route-nav-overview { justify-self: center; }
+.grade-route-nav-next { justify-self: end; }
+:dir(rtl) .grade-route-nav-previous svg { transform: rotate(180deg); }
+:dir(ltr) .grade-route-nav-next svg { transform: rotate(180deg); }
 .multipage-grade-toolbar { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1rem; }
 .multipage-grade-toolbar button { min-height: 2.8rem; padding: .65rem 1rem; border: 1px solid var(--border); border-radius: 999px; color: var(--text); background: var(--card-solid); font-size: .82rem; font-weight: 800; }
 .multipage-grade-toolbar button[aria-pressed="true"] { color: #fff; border-color: transparent; background: var(--color-brand-700); }
@@ -196,6 +226,9 @@
 .site-footer-nav a:hover { color: var(--text); background: color-mix(in srgb, var(--color-brand-500) 9%, transparent); }
 @media (max-width: 640px) {
   .multipage-shell { padding-block-start: 6.3rem; }
+  .grade-route-nav { gap: .25rem; }
+  .grade-route-nav a { min-height: 2.5rem; gap: .3rem; padding: .4rem .48rem; font-size: .68rem; }
+  .grade-route-nav svg { width: .85rem; height: .85rem; }
   .multipage-chapter-card { grid-template-columns: 2.25rem minmax(0,1fr); gap: .7rem; }
   .multipage-chapter-index { width: 2.15rem; height: 2.15rem; font-size: .82rem; }
   .multipage-contact-card { grid-template-columns: 1fr; }
@@ -207,8 +240,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .site-nav-dropdown > summary svg, .mobile-nav-group > summary svg, .mobile-navigation, .multipage-card { transition: none; }
-  .multipage-card:hover { transform: none; }
+  .site-nav-dropdown > summary svg, .mobile-nav-group > summary svg, .mobile-navigation, .multipage-card, .grade-route-nav a { transition: none; }
+  .multipage-card:hover, .grade-route-nav a:hover { transform: none; }
 }
 
 /* Glass volumes: layered reflections and separated content planes across page cards. */
