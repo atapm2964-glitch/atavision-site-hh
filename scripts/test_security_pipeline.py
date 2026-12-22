@@ -114,6 +114,18 @@ class SecurityPipelineTests(unittest.TestCase):
         self.assertEqual(len(audit.csp_policies), 1)
         validate_csp(audit, "sample.html")
 
+    def test_finalization_is_idempotent_with_existing_head_whitespace_and_analytics(self):
+        tracker = '<script async src="https://s.nsinnabz.ir/s.js" data-site="s_rEHIA6gE2Eu8lJHiN7V8" data-cookie="1" data-api="https://s.nsinnabz.ir/e"></script>'
+        self.path.write_text(
+            '<!doctype html><html><head><meta charset="utf-8"><style>body{color:#123}</style>'
+            + "\n\n\n" + tracker + "\n  </head><body><script>window.ready = true;</script></body></html>",
+            encoding="utf-8",
+        )
+        first, _ = finalize_document(self.path)
+        self.path.write_bytes(first)
+        second, _ = finalize_document(self.path)
+        self.assertEqual(first, second)
+
     def test_changed_inline_script_is_rejected_by_csp_validation(self):
         finalized, _ = finalize_document(self.path)
         tampered = finalized.decode("utf-8").replace("window.ready = true", "window.ready = false")
