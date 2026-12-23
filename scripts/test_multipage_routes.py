@@ -21,7 +21,7 @@ class MultiPageArchitectureTests(unittest.TestCase):
         cls.routes = json.loads((SOURCE / "src/site-routes.json").read_text(encoding="utf-8"))
 
     def test_required_independent_routes_have_unique_localized_metadata(self):
-        expected = {"home", "physics", "grade-10", "grade-11", "grade-12", "laboratory", "exams", "formulas", "resources", "about", "contact"}
+        expected = {"home", "physics", "grade-10", "grade-11", "grade-12", "laboratory", "exams", "formulas", "resources", "pages", "about", "contact"}
         self.assertEqual({route["key"] for route in self.routes}, expected)
         for language in ("fa", "en"):
             titles = [route["title"][language] for route in self.routes]
@@ -53,6 +53,20 @@ class MultiPageArchitectureTests(unittest.TestCase):
         self.assertTrue((OUTPUT / "physics/grade-10/index.html").is_file())
         self.assertTrue((OUTPUT / "laboratory/index.html").is_file())
         self.assertTrue((OUTPUT / "en/physics/grade-12/index.html").is_file())
+
+    def test_platform_routes_defer_heavy_sections_and_load_components_as_chunks(self):
+        pages = (SOURCE / "src/pages/Pages.tsx").read_text(encoding="utf-8")
+        ui = (SOURCE / "src/components/ui.tsx").read_text(encoding="utf-8")
+        self.assertIn('import.meta.glob<PlatformComponentModule>("../components/{Hero,PhysicsStudioCard,Features,StudyPath,LearningDashboard,Lab,FormulaLibrary,Download,Books,HeritageExperience}.tsx")', pages)
+        for component in ("Hero", "Features", "LearningDashboard", "Lab", "FormulaLibrary", "HeritageExperience"):
+            self.assertIn(f'lazy(() => loadPlatformComponent("{component}"))', pages)
+        self.assertIn('const QuickQuiz = lazy(() => loadPlatformComponent("Lab")', pages)
+        self.assertNotRegex(pages, r"\bimport\s*\(")
+        self.assertIn('<DeferredMount minHeight="22rem"', pages)
+        self.assertIn('activationEvent="atavision:open-lab"', pages)
+        self.assertIn("placeholder?: ReactNode", ui)
+        self.assertIn("placeholder ?? <div className=\"deferred-lab-placeholder\"", ui)
+        self.assertIn("route-chunk-fallback-section", (SOURCE / "src/multipage.css").read_text(encoding="utf-8"))
 
     def test_homepage_contains_restored_download_section(self):
         pages = (SOURCE / "src/pages/Pages.tsx").read_text(encoding="utf-8")
@@ -136,10 +150,85 @@ class MultiPageArchitectureTests(unittest.TestCase):
         self.assertIn(".multipage-breadcrumbs", styles)
         self.assertIn("@media (prefers-reduced-transparency: reduce)", styles)
 
+    def test_grade_route_filters_are_shareable_and_grade_pages_are_linked(self):
+        pages = (SOURCE / "src/pages/Pages.tsx").read_text(encoding="utf-8")
+        styles = (SOURCE / "src/multipage.css").read_text(encoding="utf-8")
+        self.assertIn("function GradeRouteNavigation", pages)
+        self.assertIn('className="grade-route-nav"', pages)
+        self.assertIn('aria-label={tr("رفتن به صفحهٔ پایهٔ دیگر", "Move between grade pages")}', pages)
+        self.assertIn('new URLSearchParams(window.location.search).get("track")', pages)
+        self.assertIn('url.searchParams.set("track", nextTrack)', pages)
+        self.assertIn('url.searchParams.delete("track")', pages)
+        self.assertIn('window.history.pushState(null, "", `${url.pathname}${url.search}${url.hash}`)', pages)
+        self.assertIn('window.addEventListener("popstate", restoreTrackFromUrl)', pages)
+        self.assertIn(".grade-route-nav", styles)
+        self.assertIn(".grade-route-nav a:hover", styles)
+        self.assertIn(".grade-route-nav a:hover { transform: none; }", styles)
+        self.assertIn('`${pathFor(current ?? "home", !english)}${window.location.search}${window.location.hash}`', (SOURCE / "src/components/Header.tsx").read_text(encoding="utf-8"))
+
+    def test_every_content_route_has_a_curated_related_pages_network(self):
+        pages = (SOURCE / "src/pages/Pages.tsx").read_text(encoding="utf-8")
+        styles = (SOURCE / "src/multipage.css").read_text(encoding="utf-8")
+        self.assertIn('const relatedPageKeys: Record<Exclude<PageKey, "home">, PageKey[]>', pages)
+        self.assertIn("function RelatedPages", pages)
+        self.assertIn("routes.find((route) => route.key === key)", pages)
+        self.assertIn('route.description[language]', pages)
+        self.assertIn("{pageKey && <RelatedPages pageKey={pageKey} />}", pages)
+        for key in ("physics", "grade-10", "grade-11", "grade-12", "laboratory", "exams", "formulas", "resources", "pages", "about", "contact"):
+            property_name = f'"{key}"' if key.startswith("grade-") else key
+            self.assertIn(f"  {property_name}: [", pages)
+        self.assertIn(".multipage-related-grid", styles)
+        self.assertIn(".multipage-related-card", styles)
+
+    def test_page_directory_is_registered_and_reachable_from_navigation_and_search(self):
+        pages = (SOURCE / "src/pages/Pages.tsx").read_text(encoding="utf-8")
+        header = (SOURCE / "src/components/Header.tsx").read_text(encoding="utf-8")
+        footer = (SOURCE / "src/components/Footer.tsx").read_text(encoding="utf-8")
+        search = (SOURCE / "src/components/CommandSearch.tsx").read_text(encoding="utf-8")
+        self.assertIn('"key":"pages","path":"/pages/"', (SOURCE / "src/site-routes.json").read_text(encoding="utf-8"))
+        self.assertIn("function PagesDirectoryPage", pages)
+        self.assertIn("const pageJourneys", pages)
+        journey_source = pages.split("const pageJourneys", 1)[1].split("];", 1)[0]
+        journey_keys = [key for group in re.findall(r"keys:\s*\[([^\]]+)\]", journey_source) for key in re.findall(r'"([^\"]+)"', group)]
+        self.assertCountEqual(journey_keys, [route["key"] for route in self.routes])
+        self.assertEqual(len(journey_keys), len(set(journey_keys)), "Each registered route must appear exactly once in the directory")
+        self.assertIn("function PageJourney", pages)
+        self.assertIn("function PagesDirectoryPage", pages)
+        self.assertIn("function contextualPathFor(key: PageKey)", pages)
+        self.assertIn('track === "science" || track === "math"', pages)
+        self.assertIn('href: `${pathFor("pages")}?group=${journey.id}#directory-${journey.id}`', pages)
+        self.assertIn("normalizeSearch(`${route.title.fa}", pages)
+        self.assertIn('window.history.replaceState(window.history.state, "", nextUrl)', pages)
+        self.assertIn('window.location.hash.slice(1)', pages)
+        self.assertIn('scrollIntoView({ block: "start" })', pages)
+        self.assertIn('id={`directory-${group.id}`}', pages)
+        self.assertIn('if (pageKey === "pages") return <PagesDirectoryPage />;', pages)
+        self.assertIn(".multipage-journey", (SOURCE / "src/multipage.css").read_text(encoding="utf-8"))
+        self.assertIn(".multipage-directory-filters", (SOURCE / "src/multipage.css").read_text(encoding="utf-8"))
+        self.assertIn("function RecentPages", pages)
+        self.assertIn("function PageShareActions", pages)
+        self.assertIn("function SavedPagesPanel", pages)
+        self.assertIn("readBookmarkedRouteKeys", pages)
+        self.assertIn("toggleBookmarkedRoute", pages)
+        self.assertIn("window.localStorage", pages)
+        self.assertIn("This list is saved on this device", pages)
+        self.assertIn("window.location.href", pages)
+        self.assertIn("navigator.clipboard?.writeText", pages)
+        self.assertIn("navigator.share", pages)
+        self.assertIn("window.sessionStorage", pages)
+        self.assertIn("nothing is sent to a server", pages)
+        self.assertIn("clearRecentRouteHistory", pages)
+        self.assertIn(".multipage-recent", (SOURCE / "src/multipage.css").read_text(encoding="utf-8"))
+        self.assertIn('{ key: "pages" as const, label: tr("نقشهٔ همهٔ صفحه‌ها", "All pages") }', header)
+        self.assertIn('[pathFor("pages"), tr("نقشهٔ صفحه‌ها", "All pages")]', footer)
+        self.assertIn('{ id: "pages", title: tr("نقشهٔ همهٔ صفحه‌ها", "All site pages")', search)
+
     def test_cross_document_transitions_and_refractive_glass_are_progressive(self):
         styles = (SOURCE / "src/multipage.css").read_text(encoding="utf-8")
         self.assertIn("@view-transition { navigation: auto; }", styles)
         self.assertIn("::view-transition-new(root)", styles)
+        self.assertIn("view-transition-name: site-header", styles)
+        self.assertIn("view-transition-name: site-footer", styles)
         self.assertIn("@media (prefers-reduced-motion: reduce)", styles)
         self.assertIn(".multipage-card::before", styles)
         self.assertIn("pointer-events: none", styles)
@@ -154,7 +243,7 @@ class MultiPageArchitectureTests(unittest.TestCase):
         self.assertIn('aria-current={current === item.key ? "page" : undefined}', header)
         self.assertIn('className="site-desktop-nav"', header)
         self.assertIn('className={cn("mobile-navigation lg:hidden", open && "is-open")}', header)
-        self.assertIn('const languageHref = pathFor(current ?? "home", !english);', header)
+        self.assertIn('`${pathFor(current ?? "home", !english)}${window.location.search}${window.location.hash}`', header)
 
     def test_hero_phone_mockup_is_attributed_localized_and_touch_toggleable(self):
         mockup = (SOURCE / "src/components/PhoneMockup.tsx").read_text(encoding="utf-8")
@@ -212,12 +301,25 @@ class MultiPageArchitectureTests(unittest.TestCase):
         self.assertIn("prefers-reduced-motion: reduce", source_css)
         for entry in (SOURCE / "src/main.tsx", SOURCE / "src/legacy-main.tsx"):
             bootstrap = entry.read_text(encoding="utf-8")
-            self.assertIn("window.setTimeout", bootstrap)
-            self.assertIn("}, 1000);", bootstrap)
+            self.assertIn("appRoot.render(", bootstrap)
+            self.assertNotIn("window.setTimeout", bootstrap, "The first-paint loader must not add an artificial delay")
+            self.assertNotIn("}, 1000);", bootstrap)
         for path in (OUTPUT / "index.html", OUTPUT / "en/index.html", OUTPUT / "404.html"):
             document = path.read_text(encoding="utf-8")
             self.assertIn('class="typewriter-loader"', document)
             self.assertIn('class="typewriter-alt"', document)
+
+    def test_all_site_headers_offer_persistent_site_wide_text_scaling(self):
+        header = (SOURCE / "src/components/Header.tsx").read_text(encoding="utf-8")
+        legacy_header = (SOURCE / "src/components/LegacyHeader.tsx").read_text(encoding="utf-8")
+        html_template = (SOURCE / "index.html").read_text(encoding="utf-8")
+        self.assertIn("READING_SIZE_STORAGE_KEY", header)
+        self.assertIn('aria-controls="reading-size-options"', header)
+        self.assertIn("aria-pressed={readingSize === value}", header)
+        self.assertIn('window.addEventListener("storage", onStorage)', header)
+        self.assertIn("reading-size-options", legacy_header)
+        self.assertIn('document.documentElement.dataset.readingSize = readingSize', html_template)
+        self.assertIn('html[data-reading-size="large"]', (SOURCE / "src/index.css").read_text(encoding="utf-8"))
 
     def test_shared_liquid_glass_depth_respects_touch_and_motion_preferences(self):
         source_css = (SOURCE / "src/index.css").read_text(encoding="utf-8")

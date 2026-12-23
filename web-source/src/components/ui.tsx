@@ -127,10 +127,14 @@ export function DeferredMount({
   children,
   activationEvent,
   minHeight,
+  placeholder,
+  anchorId,
 }: {
   children: ReactNode;
   activationEvent?: string;
   minHeight: string;
+  placeholder?: ReactNode;
+  anchorId?: string;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const readyRef = useRef(false);
@@ -183,8 +187,8 @@ export function DeferredMount({
   }, [activationEvent, ready]);
 
   return (
-    <div ref={host} aria-busy={!ready} style={{ minHeight }}>
-      {ready ? children : <div className="deferred-lab-placeholder" role="status" aria-live="polite">
+    <div ref={host} data-anchor-id={anchorId} aria-busy={!ready} style={{ minHeight }}>
+      {ready ? children : placeholder ?? <div className="deferred-lab-placeholder" role="status" aria-live="polite">
         <ColumnFrieze className="deferred-lab-architecture" />
         <span>{tr("آزمایشگاه در حال آماده‌سازی است…", "Preparing the physics lab…")}</span>
       </div>}

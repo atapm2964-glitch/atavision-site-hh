@@ -9,6 +9,8 @@
     "build:platform": "ATAVISION_PLATFORM_BUILD=1 vite build && node scripts/generate-platform-routes.mjs",
     "test:chapter-progress": "node --test scripts/test-chapter-progress.mjs",
     "test:doomsday-countdown": "node --test scripts/test-doomsday-countdown.mjs",
+    "test:route-history": "node --test scripts/test-route-history.mjs",
+    "test:route-bookmarks": "node --test scripts/test-route-bookmarks.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

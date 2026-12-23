@@ -488,6 +488,19 @@ window.localStorage.setItem("theme", nextDark ? "dark" : "light")'''
         self.assertIn("deviceMemory", main)
         self.assertIn('classList.add("performance-lite")', main)
 
+    def test_scroll_state_and_canvas_pointer_updates_are_frame_bounded(self):
+        hook = (ROOT / "web-source/src/utils/use-scroll-threshold.ts").read_text(encoding="utf-8")
+        self.assertIn("window.requestAnimationFrame", hook)
+        self.assertIn('window.addEventListener("scroll", update, { passive: true })', hook)
+        self.assertIn("setPassed((current) => current === next ? current : next)", hook)
+        for filename, threshold in (("Header.tsx", 12), ("LegacyHeader.tsx", 12), ("Footer.tsx", 900), ("LegacyFooter.tsx", 900)):
+            source = (ROOT / "web-source/src/components" / filename).read_text(encoding="utf-8")
+            self.assertIn(f"useScrollThreshold({threshold})", source)
+        for filename in ("Hero.tsx", "LegacyHero.tsx"):
+            source = (ROOT / "web-source/src/components" / filename).read_text(encoding="utf-8")
+            self.assertIn("pointer.x = event.offsetX", source)
+            self.assertIn("pointer.y = event.offsetY", source)
+
     def test_liquid_cards_have_pointer_tilt_refraction_and_touch_fallback(self):
         component = (ROOT / "web-source/src/components/ui.tsx").read_text(encoding="utf-8")
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
@@ -601,6 +614,11 @@ window.localStorage.setItem("theme", nextDark ? "dark" : "light")'''
         self.assertIn("route-fade-in 360ms", routes)
         self.assertIn("translateY(9px) scale(.995)", routes)
         self.assertIn("animation: none !important", routes)
+        self.assertIn("nav-popover-enter 190ms", routes)
+        self.assertIn("mobile-nav-arrive 360ms", routes)
+        self.assertIn("command-search-enter 260ms", styles)
+        self.assertIn("command-search-backdrop 220ms", styles)
+        self.assertIn(".site-search-dialog[open]::backdrop { animation: none !important; }", styles)
 
     def test_below_fold_lab_mount_is_deferred_but_search_activation_is_replayed(self):
         app = (ROOT / "web-source/src/LegacyApp.tsx").read_text(encoding="utf-8")
@@ -608,6 +626,12 @@ window.localStorage.setItem("theme", nextDark ? "dark" : "light")'''
         platform_pages = (ROOT / "web-source/src/pages/Pages.tsx").read_text(encoding="utf-8")
         self.assertIn("<Lab />", platform_pages)
         self.assertIn('<DeferredMount activationEvent="atavision:open-lab"', app)
+        legacy_app = (ROOT / "web-source/src/LegacyApp.tsx").read_text(encoding="utf-8")
+        for section_id in ("formulas", "chapters", "download", "books", "heritage", "about", "contact", "faq"):
+            self.assertIn(f'id="{section_id}"', legacy_app)
+        self.assertIn('activationEvent="atavision:search-chapter"', legacy_app)
+        self.assertIn("<FormulaLibrary />", legacy_app)
+        self.assertIn("<Chapters />", legacy_app)
         self.assertIn('rootMargin: "700px 0px"', ui)
         self.assertIn("window.dispatchEvent(new CustomEvent(activationEvent, { detail }))", ui)
         self.assertIn('aria-busy={!ready}', ui)

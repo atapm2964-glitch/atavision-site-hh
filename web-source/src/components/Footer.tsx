@@ -1,7 +1,8 @@
 import { AnimatePresence, m as mComponent } from "motion/react";
 import { ChevronUp, Plus } from "lucide-react";
 import { HeritageColonnade, HeritageMark, HeritageRule, PasargadaeGlyph } from "./Heritage";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useScrollThreshold } from "../utils/use-scroll-threshold";
 import { Container, Reveal, SectionHeading } from "./ui";
 import { Logo } from "./Header";
 import { faqs, SITE_URL, VERSION } from "../data";
@@ -96,13 +97,7 @@ export function Faq() {
 }
 
 export function BackToTop() {
-  const [show, setShow] = useState(false);
-  useEffect(() => {
-    const on = () => setShow(window.scrollY > 900);
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
+  const show = useScrollThreshold(900);
   return (
     <AnimatePresence>
       {show && (
@@ -156,7 +151,7 @@ export default function Footer() {
           [gradePath(10), tr("دهم", "Grade 10")], [gradePath(11), tr("یازدهم", "Grade 11")], [gradePath(12), tr("دوازدهم", "Grade 12")],
           [pathFor("laboratory"), tr("آزمایشگاه", "Laboratory")], [pathFor("exams"), tr("آزمون‌ها", "Exams")],
           [pathFor("formulas"), tr("فرمول‌ها", "Formulas")], [pathFor("resources"), tr("منابع", "Resources")],
-          [pathFor("about"), tr("درباره", "About")], [pathFor("contact"), tr("ارتباط", "Contact")],
+          [pathFor("pages"), tr("نقشهٔ صفحه‌ها", "All pages")], [pathFor("about"), tr("درباره", "About")], [pathFor("contact"), tr("ارتباط", "Contact")],
         ].map(([href, label]) => <a key={href} href={href}>{label}</a>)}
       </nav>
     </footer>

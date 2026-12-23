@@ -5,6 +5,7 @@ import "./index.css";
 import "./multipage.css";
 import "./doomsday.css";
 import App from "./App";
+import ErrorBoundary from "./components/ErrorBoundary";
 
 const deviceCapabilities = navigator as Navigator & {
   deviceMemory?: number;
@@ -14,15 +15,12 @@ const constrainedDevice = (navigator.hardwareConcurrency > 0 && navigator.hardwa
   || (deviceCapabilities.deviceMemory !== undefined && deviceCapabilities.deviceMemory <= 4)
   || deviceCapabilities.connection?.saveData === true;
 if (constrainedDevice) document.documentElement.classList.add("performance-lite");
-import ErrorBoundary from "./components/ErrorBoundary";
 
 const appRoot = createRoot(document.getElementById("root")!);
-window.setTimeout(() => {
-  appRoot.render(
-    <StrictMode>
-      <ErrorBoundary>
-        <App />
-      </ErrorBoundary>
-    </StrictMode>
-  );
-}, 1000);
+appRoot.render(
+  <StrictMode>
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
+  </StrictMode>
+);

@@ -1,7 +1,8 @@
 import { AnimatePresence, m as mComponent } from "motion/react";
 import { ChevronUp, Mail, Plus } from "lucide-react";
 import { HeritageColonnade, HeritageMark, HeritageRule, PasargadaeGlyph } from "./Heritage";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useScrollThreshold } from "../utils/use-scroll-threshold";
 import { Container, Reveal, SectionHeading } from "./ui";
 import { Logo } from "./LegacyHeader";
 import { CONTACT_EMAIL, faqs, SITE_URL, VERSION } from "../data";
@@ -120,13 +121,7 @@ export function Faq() {
 }
 
 export function BackToTop() {
-  const [show, setShow] = useState(false);
-  useEffect(() => {
-    const on = () => setShow(window.scrollY > 900);
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
+  const show = useScrollThreshold(900);
   return (
     <AnimatePresence>
       {show && (
