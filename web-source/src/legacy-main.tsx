@@ -6,10 +6,8 @@ import LegacyApp from "./LegacyApp";
 import ErrorBoundary from "./components/ErrorBoundary";
 
 const appRoot = createRoot(document.getElementById("root")!);
-window.setTimeout(() => {
-  appRoot.render(
-    <StrictMode>
-      <ErrorBoundary><LegacyApp /></ErrorBoundary>
-    </StrictMode>
-  );
-}, 1000);
+appRoot.render(
+  <StrictMode>
+    <ErrorBoundary><LegacyApp /></ErrorBoundary>
+  </StrictMode>
+);

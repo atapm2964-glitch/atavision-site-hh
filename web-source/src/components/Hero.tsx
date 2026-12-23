@@ -71,10 +71,9 @@ function WaveField() {
     const leave = () => { pointer.active = false; };
     const move = (event: PointerEvent) => {
       if (staticFrame || event.pointerType !== "mouse") return;
-      const rect = canvas.getBoundingClientRect();
-      pointer.x = event.clientX - rect.left;
-      pointer.y = event.clientY - rect.top;
-      pointer.active = pointer.x >= 0 && pointer.x <= rect.width && pointer.y >= 0 && pointer.y <= rect.height;
+      pointer.x = event.offsetX;
+      pointer.y = event.offsetY;
+      pointer.active = pointer.x >= 0 && pointer.x <= width && pointer.y >= 0 && pointer.y <= height;
     };
     resize();
     start();

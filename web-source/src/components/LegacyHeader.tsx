@@ -3,6 +3,7 @@ import { Menu, Search, Type, X } from "lucide-react";
 import { HeritageMark } from "./Heritage";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../utils/cn";
+import { useScrollThreshold } from "../utils/use-scroll-threshold";
 import { isEnglish, tr } from "../utils/i18n";
 import CommandSearch from "./CommandSearch";
 import { getMediaQueryList, subscribeMediaQuery } from "../utils/media";
@@ -46,13 +47,16 @@ export default function Header({ dark, onToggleAppearance }: {
   });
   const [readingMenuOpen, setReadingMenuOpen] = useState(false);
   const readingMenuRef = useRef<HTMLDivElement>(null);
-  const [scrolled, setScrolled] = useState(false);
+  const scrolled = useScrollThreshold(12);
   const [activeSection, setActiveSection] = useState("");
   const languageHref = `${isEnglish() ? "/" : "/en/"}${window.location.hash}`;
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const sections = nav.map((item) => document.getElementById(item.href.slice(1))).filter((node): node is HTMLElement => node instanceof HTMLElement);
+    const sections = nav.map((item) => {
+      const id = item.href.slice(1);
+      return document.querySelector(`[data-anchor-id="${id}"]`) ?? document.getElementById(id);
+    }).filter((node): node is HTMLElement => node instanceof HTMLElement);
     if (window.location.hash && nav.some((item) => item.href === window.location.hash)) setActiveSection(window.location.hash);
     if (typeof IntersectionObserver === "undefined") return;
 
@@ -100,13 +104,6 @@ export default function Header({ dark, onToggleAppearance }: {
       window.removeEventListener("keydown", closeOnEscape);
     };
   }, [readingMenuOpen]);
-
-  useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 12);
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
 
   useEffect(() => {
     if (!open) return;

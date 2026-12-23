@@ -3978,3 +3978,49 @@ html[dir="rtl"] .scroll-progress__fill { transform-origin: right center; }
 @media (prefers-reduced-motion: reduce) {
   #main { animation: none !important; }
 }
+
+/* Keep below-the-fold sections reserved and visually calm while they mount. */
+.deferred-content-placeholder {
+  box-sizing: border-box;
+  display: grid;
+  align-content: center;
+  gap: .85rem;
+  width: min(100% - 2rem, 70rem);
+  min-height: inherit;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 2.75rem);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-brand-500) 20%, var(--border));
+  border-radius: clamp(1.2rem, 3vw, 2rem);
+  background:
+    linear-gradient(110deg, transparent 26%, color-mix(in srgb, var(--glass-shine) 62%, transparent) 42%, transparent 58%),
+    color-mix(in srgb, var(--card-solid) 96%, transparent);
+  background-size: 220% 100%, 100% 100%;
+  box-shadow: 0 16px 42px color-mix(in srgb, var(--text) 5%, transparent);
+  animation: deferred-content-shimmer 2s ease-in-out infinite;
+}
+.deferred-content-placeholder > span {
+  display: block;
+  width: min(68%, 24rem);
+  height: .8rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted) 14%, transparent);
+}
+.deferred-content-placeholder > span:nth-child(2) { width: min(92%, 42rem); }
+.deferred-content-placeholder > span:nth-child(3) { width: min(82%, 36rem); }
+.deferred-content-placeholder > span:nth-child(4) { width: min(54%, 18rem); }
+.deferred-content-placeholder-chapters { align-content: start; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+.deferred-content-placeholder-chapters > span { width: 100%; height: 4.5rem; border: 1px solid color-mix(in srgb, var(--muted) 10%, transparent); border-radius: 1rem; }
+.deferred-content-placeholder-info { width: min(100% - 2rem, 58rem); }
+@keyframes deferred-content-shimmer { to { background-position: -220% 0, 0 0; } }
+@media (min-width: 800px) {
+  .deferred-content-placeholder-chapters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .deferred-content-placeholder { width: 100%; }
+  .deferred-content-placeholder-chapters { grid-template-columns: 1fr; }
+  .deferred-content-placeholder-chapters > span { height: 3.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deferred-content-placeholder { animation: none; background-position: 0 0, 0 0; }
+}

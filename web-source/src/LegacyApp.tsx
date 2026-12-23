@@ -16,6 +16,11 @@ import Footer, { About, BackToTop, Contact, Faq } from "./components/LegacyFoote
 import { Container, DeferredMount, SectionHeading } from "./components/ui";
 import { isEnglish, tr } from "./utils/i18n";
 
+function DeferredSectionPlaceholder({ id, className = "" }: { id: string; className?: string }) {
+  const skeletonRows = className.includes("chapters") ? 9 : 4;
+  return <div id={id} className={`deferred-content-placeholder ${className}`} aria-hidden="true">{Array.from({ length: skeletonRows }, (_, index) => <span key={index} />)}</div>;
+}
+
 function readSavedDarkTheme() {
   try {
     const saved = window.localStorage.getItem("theme");
@@ -87,14 +92,30 @@ export default function App() {
               <Lab />
             </DeferredMount>
           </Container>
-          <FormulaLibrary />
-          <Chapters />
-          <Download />
-          <Books />
-          <HeritageExperience />
-          <About />
-          <Contact />
-          <Faq />
+          <DeferredMount anchorId="formulas" minHeight="clamp(38rem, 75vh, 54rem)" placeholder={<DeferredSectionPlaceholder id="formulas" className="deferred-content-placeholder-formulas" />}>
+            <FormulaLibrary />
+          </DeferredMount>
+          <DeferredMount anchorId="chapters" activationEvent="atavision:search-chapter" minHeight="clamp(56rem, 115vh, 78rem)" placeholder={<DeferredSectionPlaceholder id="chapters" className="deferred-content-placeholder-chapters" />}>
+            <Chapters />
+          </DeferredMount>
+          <DeferredMount anchorId="download" minHeight="clamp(28rem, 56vh, 38rem)" placeholder={<DeferredSectionPlaceholder id="download" className="deferred-content-placeholder-download" />}>
+            <Download />
+          </DeferredMount>
+          <DeferredMount anchorId="books" minHeight="18rem" placeholder={<DeferredSectionPlaceholder id="books" className="deferred-content-placeholder-books" />}>
+            <Books />
+          </DeferredMount>
+          <DeferredMount anchorId="heritage" minHeight="clamp(34rem, 72vh, 50rem)" placeholder={<DeferredSectionPlaceholder id="heritage" className="deferred-content-placeholder-heritage" />}>
+            <HeritageExperience />
+          </DeferredMount>
+          <DeferredMount anchorId="about" minHeight="clamp(26rem, 54vh, 38rem)" placeholder={<DeferredSectionPlaceholder id="about" className="deferred-content-placeholder-info" />}>
+            <About />
+          </DeferredMount>
+          <DeferredMount anchorId="contact" minHeight="clamp(30rem, 60vh, 42rem)" placeholder={<DeferredSectionPlaceholder id="contact" className="deferred-content-placeholder-info" />}>
+            <Contact />
+          </DeferredMount>
+          <DeferredMount anchorId="faq" minHeight="clamp(30rem, 60vh, 42rem)" placeholder={<DeferredSectionPlaceholder id="faq" className="deferred-content-placeholder-info" />}>
+            <Faq />
+          </DeferredMount>
         </main>
         <Footer />
         <BackToTop />
