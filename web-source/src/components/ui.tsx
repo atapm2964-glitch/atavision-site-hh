@@ -44,27 +44,44 @@ export function Spot({
   as?: "div" | "article";
 }) {
   const pointerHistory = useRef({ x: 0.5, y: 0.5, at: 0 });
+  const pointerFrame = useRef(0);
+  const pendingPointer = useRef<{ target: HTMLElement; clientX: number; clientY: number } | null>(null);
+  useEffect(() => () => {
+    if (pointerFrame.current) window.cancelAnimationFrame(pointerFrame.current);
+  }, []);
   const onMove = (e: PointerEvent<HTMLElement>) => {
     if (e.pointerType !== "mouse" || document.documentElement.classList.contains("performance-lite") || matchesMediaQuery("(prefers-reduced-motion: reduce)")) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    const x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-    const y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
-    e.currentTarget.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
-    e.currentTarget.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
-    const now = performance.now();
-    const previous = pointerHistory.current;
-    const seconds = Math.max(0.016, (now - previous.at) / 1000);
-    const velocity = Math.min(1, Math.hypot(x - previous.x, y - previous.y) / (seconds * 2.4));
-    pointerHistory.current = { x, y, at: now };
-    const radius = Math.hypot(x - 0.5, y - 0.5);
-    const angle = radius < 0.025 ? 135 : (Math.atan2(y - 0.5, x - 0.5) * 180 / Math.PI + 90 + 360) % 360;
-    e.currentTarget.style.setProperty("--tilt-x", `${((0.5 - y) * 6.4).toFixed(2)}deg`);
-    e.currentTarget.style.setProperty("--tilt-y", `${((x - 0.5) * 6.4).toFixed(2)}deg`);
-    e.currentTarget.style.setProperty("--shine-angle", `${angle.toFixed(1)}deg`);
-    e.currentTarget.style.setProperty("--glint-strength", (0.24 + velocity * 0.38).toFixed(2));
-    e.currentTarget.style.setProperty("--depth-burst", `${(velocity * 9).toFixed(2)}px`);
+    pendingPointer.current = { target: e.currentTarget, clientX: e.clientX, clientY: e.clientY };
+    if (pointerFrame.current) return;
+    pointerFrame.current = window.requestAnimationFrame(() => {
+      pointerFrame.current = 0;
+      const pending = pendingPointer.current;
+      pendingPointer.current = null;
+      if (!pending) return;
+      const { target, clientX, clientY } = pending;
+      const bounds = target.getBoundingClientRect();
+      const x = Math.max(0, Math.min(1, (clientX - bounds.left) / bounds.width));
+      const y = Math.max(0, Math.min(1, (clientY - bounds.top) / bounds.height));
+      target.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+      target.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+      const now = performance.now();
+      const previous = pointerHistory.current;
+      const seconds = Math.max(0.016, (now - previous.at) / 1000);
+      const velocity = Math.min(1, Math.hypot(x - previous.x, y - previous.y) / (seconds * 2.4));
+      pointerHistory.current = { x, y, at: now };
+      const radius = Math.hypot(x - 0.5, y - 0.5);
+      const angle = radius < 0.025 ? 135 : (Math.atan2(y - 0.5, x - 0.5) * 180 / Math.PI + 90 + 360) % 360;
+      target.style.setProperty("--tilt-x", `${((0.5 - y) * 6.4).toFixed(2)}deg`);
+      target.style.setProperty("--tilt-y", `${((x - 0.5) * 6.4).toFixed(2)}deg`);
+      target.style.setProperty("--shine-angle", `${angle.toFixed(1)}deg`);
+      target.style.setProperty("--glint-strength", (0.24 + velocity * 0.38).toFixed(2));
+      target.style.setProperty("--depth-burst", `${(velocity * 9).toFixed(2)}px`);
+    });
   };
   const onLeave = (e: PointerEvent<HTMLElement>) => {
+    if (pointerFrame.current) window.cancelAnimationFrame(pointerFrame.current);
+    pointerFrame.current = 0;
+    pendingPointer.current = null;
     pointerHistory.current = { x: 0.5, y: 0.5, at: performance.now() };
     e.currentTarget.style.setProperty("--tilt-x", "0deg");
     e.currentTarget.style.setProperty("--tilt-y", "0deg");

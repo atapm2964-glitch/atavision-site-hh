@@ -15,6 +15,7 @@ import HeritageExperience from "./components/HeritageExperience";
 import Footer, { About, BackToTop, Contact, Faq } from "./components/LegacyFooter";
 import { Container, DeferredMount, SectionHeading } from "./components/ui";
 import { isEnglish, tr } from "./utils/i18n";
+import { installDocumentVisibilityPause } from "./utils/document-visibility";
 
 function DeferredSectionPlaceholder({ id, className = "" }: { id: string; className?: string }) {
   const skeletonRows = className.includes("chapters") ? 9 : 4;
@@ -34,6 +35,8 @@ function readSavedDarkTheme() {
 
 export default function App() {
   const [dark, setDark] = useState(readSavedDarkTheme);
+
+  useEffect(() => installDocumentVisibilityPause(), []);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);

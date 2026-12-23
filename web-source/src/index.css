@@ -4047,3 +4047,10 @@ html[dir="rtl"] .scroll-progress__fill { transform-origin: right center; }
 .philosophy-hero-section.is-offscreen *::after {
   animation-play-state: paused !important;
 }
+
+/* Suspend site-wide decorative CSS animation work while the browser tab is hidden. */
+html.document-hidden *,
+html.document-hidden *::before,
+html.document-hidden *::after {
+  animation-play-state: paused !important;
+}

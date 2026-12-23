@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useVisibleInterval } from "../utils/use-visible-interval";
 import { ArrowDown, ArrowLeft, Orbit } from "lucide-react";
 import wideArtwork from "../assets/doomsday-wide.webp";
 import portraitArtwork from "../assets/doomsday-portrait.webp";
@@ -11,24 +12,14 @@ const second = 1_000;
 function useNewYearCountdown() {
   const [remaining, setRemaining] = useState(() => Math.max(0, DOOMSDAY_2027_TARGET - Date.now()));
 
-  useEffect(() => {
-    let interval: number | undefined;
-    const update = () => {
-      const next = Math.max(0, DOOMSDAY_2027_TARGET - Date.now());
-      setRemaining(next);
-      if (next === 0 && interval !== undefined) window.clearInterval(interval);
-    };
-    interval = window.setInterval(update, second);
-    update();
-    return () => {
-      if (interval !== undefined) window.clearInterval(interval);
-    };
-  }, []);
+  useVisibleInterval(() => {
+    setRemaining(Math.max(0, DOOMSDAY_2027_TARGET - Date.now()));
+  }, remaining > 0 ? second : null);
 
   return getCountdownParts(remaining);
 }
 
-export default function DoomsdaySplash() {
+function CountdownClock() {
   const english = isEnglish();
   const countdown = useNewYearCountdown();
   const number = new Intl.NumberFormat(english ? "en" : "fa-IR", { minimumIntegerDigits: 2, useGrouping: false });
@@ -38,6 +29,15 @@ export default function DoomsdaySplash() {
     [countdown.minutes, tr("دقیقه", "MIN")],
     [countdown.seconds, tr("ثانیه", "SEC")],
   ] as const;
+  return <div className="doomsday-countdown-clock" role="timer" aria-label={tr("زمان باقی‌مانده تا آغاز سال ۲۰۲۷", "Time remaining until 2027 begins")}>
+    {units.map(([value, label]) => <span className="doomsday-countdown-unit" key={`${label}-${value}`}>
+      <strong>{number.format(value)}</strong><small>{label}</small>
+    </span>)}
+  </div>;
+}
+
+export default function DoomsdaySplash() {
+  const english = isEnglish();
   const quickLinks = [
     [gradePath(10), tr("فیزیک دهم", "Grade 10 physics")],
     [pathFor("laboratory"), tr("آزمایشگاه", "Interactive lab")],
@@ -62,11 +62,7 @@ export default function DoomsdaySplash() {
         </figure>
         <div className="doomsday-countdown-copy">
           <p id="doomsday-countdown-title" className="doomsday-countdown-label">{tr("شمارش معکوس تا آغاز ۲۰۲۷", "COUNTDOWN TO 2027")}</p>
-          <div className="doomsday-countdown-clock" role="timer" aria-label={tr("زمان باقی‌مانده تا آغاز سال ۲۰۲۷", "Time remaining until 2027 begins")}>
-            {units.map(([value, label]) => <span className="doomsday-countdown-unit" key={`${label}-${value}`}>
-              <strong>{number.format(value)}</strong><small>{label}</small>
-            </span>)}
-          </div>
+          <CountdownClock />
         </div>
       </div>
       <div className="doomsday-splash-actions">
