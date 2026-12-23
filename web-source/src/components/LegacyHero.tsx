@@ -7,6 +7,7 @@ import { Counter } from "./ui";
 import { formulas, WINDOWS_APP_VERSION } from "../data";
 import { isEnglish, tr } from "../utils/i18n";
 import { getMediaQueryList, subscribeMediaQuery } from "../utils/media";
+import { useElementVisibility } from "../utils/use-element-visibility";
 
 /** Adaptive interference field: keeps reference motion, lowers pixel density on constrained devices, and pauses off-screen. */
 function WaveField() {
@@ -19,10 +20,16 @@ function WaveField() {
     const lite = document.documentElement.classList.contains("performance-lite");
     let staticFrame = motionPreference?.matches ?? false;
     const dpr = Math.min(window.devicePixelRatio || 1, lite ? 1 : 2);
-    const gap = 30;
+    const gap = lite ? 40 : 30;
     const pointer = { x: -9999, y: -9999, active: false };
-    let width = 0, height = 0, raf = 0, visible = true;
+    let width = 0, height = 0, raf = 0, visible = true, pageVisible = !document.hidden;
+    let lastDraw = Number.NEGATIVE_INFINITY;
     const draw = (time: number) => {
+      if (lite && !staticFrame && time - lastDraw < 1000 / 30) {
+        if (visible && pageVisible) raf = requestAnimationFrame(draw);
+        return;
+      }
+      lastDraw = time;
       context.clearRect(0, 0, width, height);
       const t = staticFrame ? 900 : time;
       const darkTheme = document.documentElement.classList.contains("dark");
@@ -42,7 +49,7 @@ function WaveField() {
           context.fill();
         }
       }
-      if (!staticFrame && visible) raf = requestAnimationFrame(draw);
+      if (!staticFrame && visible && pageVisible) raf = requestAnimationFrame(draw);
     };
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -55,7 +62,15 @@ function WaveField() {
     };
     const start = () => {
       cancelAnimationFrame(raf);
-      if (!staticFrame && visible) raf = requestAnimationFrame(draw);
+      if (!staticFrame && visible && pageVisible) raf = requestAnimationFrame(draw);
+    };
+    const onVisibilityChange = () => {
+      pageVisible = !document.hidden;
+      if (pageVisible) start();
+      else {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
     };
     const onMotionPreferenceChange = (event: MediaQueryListEvent) => {
       staticFrame = event.matches;
@@ -82,6 +97,7 @@ function WaveField() {
     intersectionObserver?.observe(canvas);
     canvas.addEventListener("pointermove", move, { passive: true });
     canvas.addEventListener("pointerleave", leave, { passive: true });
+    document.addEventListener("visibilitychange", onVisibilityChange);
     const unsubscribeMotionPreference = subscribeMediaQuery(motionPreference, onMotionPreferenceChange);
     return () => {
       cancelAnimationFrame(raf);
@@ -90,14 +106,15 @@ function WaveField() {
       intersectionObserver?.disconnect();
       canvas.removeEventListener("pointermove", move);
       canvas.removeEventListener("pointerleave", leave);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, []);
   return <canvas ref={canvasRef} aria-hidden="true" className="philosophy-wave-field" />;
 }
 
-function BiruniPortrait() {
+function BiruniPortrait({ active }: { active: boolean }) {
   const reduceMotion = useReducedMotion();
-  const freezeMotion = Boolean(reduceMotion);
+  const freezeMotion = Boolean(reduceMotion || !active);
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const springX = useSpring(pointerX, { stiffness: 120, damping: 14, mass: 0.8 });
@@ -206,7 +223,7 @@ function BiruniPortrait() {
   );
 }
 
-function PhonePreview() {
+function PhonePreview({ active }: { active: boolean }) {
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const springX = useSpring(mx, { stiffness: 120, damping: 14, mass: 0.7 });
@@ -214,7 +231,7 @@ function PhonePreview() {
   const rotateY = useTransform(springX, [-0.5, 0.5], [-14, 14]);
   const rotateX = useTransform(springY, [-0.5, 0.5], [10, -10]);
   const reduceMotion = useReducedMotion();
-  const freezeMotion = Boolean(reduceMotion);
+  const freezeMotion = Boolean(reduceMotion || !active);
 
   return (
     <div
@@ -292,6 +309,7 @@ function FormulaMarquee() {
 }
 
 export default function Hero() {
+  const { ref: heroRef, isVisible: heroVisible } = useElementVisibility<HTMLElement>("80px");
   const links = [
     ["#start", tr("شروع سریع", "Start here")],
     ["#formulas", tr("فرمول‌ها", "Formulas")],
@@ -304,7 +322,7 @@ export default function Hero() {
 
   return (
     <>
-      <section id="top" className="philosophy-hero-section">
+      <section id="top" ref={heroRef} className={`philosophy-hero-section${heroVisible ? "" : " is-offscreen"}`}>
         <div className="mx-auto max-w-6xl px-5">
           <mComponent.div
             className="philosophy-hero-frame"
@@ -316,8 +334,8 @@ export default function Hero() {
               <HeritageColonnade />
               <WaveField />
               <div className="philosophy-art-stage" dir="ltr">
-                <BiruniPortrait />
-                <PhonePreview />
+                <BiruniPortrait active={heroVisible} />
+                <PhonePreview active={heroVisible} />
               </div>
             </div>
             <div className="philosophy-hero-copy">

@@ -4040,3 +4040,10 @@ html[dir="rtl"] .scroll-progress__fill { transform-origin: right center; }
     .formula-card { contain-intrinsic-size: auto 25rem; }
   }
 }
+
+/* Pause the hero's decorative CSS loops while its entire scene is away from the viewport. */
+.philosophy-hero-section.is-offscreen *,
+.philosophy-hero-section.is-offscreen *::before,
+.philosophy-hero-section.is-offscreen *::after {
+  animation-play-state: paused !important;
+}
