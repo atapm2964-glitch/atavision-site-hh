@@ -7,6 +7,7 @@ import { RouteContent } from "./pages/Pages";
 import { pageKeyForPath, routes } from "./routing";
 import { isEnglish, tr } from "./utils/i18n";
 import { isDoomsdayEdition } from "./utils/doomsday";
+import { installRoutePrefetch } from "./utils/route-prefetch";
 
 function readSavedDarkTheme() {
   try {
@@ -43,6 +44,8 @@ export default function App() {
     const themeColor = getComputedStyle(document.documentElement).getPropertyValue("--theme-color").trim();
     if (themeColor) document.querySelector('meta[name="theme-color"]')?.setAttribute("content", themeColor);
   }, [dark, english, route, doomsday]);
+
+  useEffect(() => installRoutePrefetch(), []);
 
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {

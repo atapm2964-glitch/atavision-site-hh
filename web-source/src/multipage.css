@@ -725,3 +725,25 @@
   .route-chunk-fallback-hero { min-height: 25rem; }
   .route-chunk-fallback-section { min-height: 20rem; }
 }
+
+/* Let browsers skip paint/layout for long route lists until cards approach view. */
+@supports (content-visibility: auto) {
+  .multipage-chapter-card,
+  .multipage-formula-link,
+  .multipage-directory-card,
+  .multipage-lab-topic {
+    content-visibility: auto;
+  }
+  .multipage-chapter-card { contain-intrinsic-size: auto 12rem; }
+  .multipage-formula-link { contain-intrinsic-size: auto 10rem; }
+  .multipage-directory-card { contain-intrinsic-size: auto 15rem; }
+  .multipage-lab-topic { contain-intrinsic-size: auto 13rem; }
+}
+@media (max-width: 640px) {
+  @supports (content-visibility: auto) {
+    .multipage-chapter-card { contain-intrinsic-size: auto 15rem; }
+    .multipage-formula-link { contain-intrinsic-size: auto 11rem; }
+    .multipage-directory-card { contain-intrinsic-size: auto 14rem; }
+    .multipage-lab-topic { contain-intrinsic-size: auto 15rem; }
+  }
+}
