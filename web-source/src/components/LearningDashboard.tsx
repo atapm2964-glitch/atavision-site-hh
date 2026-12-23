@@ -5,6 +5,7 @@ import { fa, faDigits } from "../data";
 import { cn } from "../utils/cn";
 import { isEnglish, tr } from "../utils/i18n";
 import { labPath, pathFor } from "../routing";
+import { useVisibleInterval } from "../utils/use-visible-interval";
 
 type DayLog = { date: string; checks: string[] };
 const storageKey = "atavision-study-log-v1";
@@ -43,22 +44,17 @@ function FocusTimer() {
     catch { /* The timer remains usable when storage is unavailable. */ }
   }, [completed]);
 
-  useEffect(() => {
-    if (!running || endAt === null) return;
-    const tick = () => {
-      const next = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
-      setRemaining(next);
-      if (next === 0 && !finished.current) {
-        finished.current = true;
-        setRunning(false);
-        setEndAt(null);
-        setCompleted((count) => count + 1);
-      }
-    };
-    tick();
-    const interval = window.setInterval(tick, 1000);
-    return () => window.clearInterval(interval);
-  }, [running, endAt]);
+  useVisibleInterval(() => {
+    if (endAt === null) return;
+    const next = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+    setRemaining(next);
+    if (next === 0 && !finished.current) {
+      finished.current = true;
+      setRunning(false);
+      setEndAt(null);
+      setCompleted((count) => count + 1);
+    }
+  }, running && endAt !== null ? 1000 : null);
 
   const start = () => {
     if (remaining === 0) setRemaining(minutes * 60);

@@ -8,6 +8,7 @@ import { formulas, WINDOWS_APP_VERSION } from "../data";
 import { isEnglish, tr } from "../utils/i18n";
 import { getMediaQueryList, subscribeMediaQuery } from "../utils/media";
 import { useElementVisibility } from "../utils/use-element-visibility";
+import { useRafPointerMove } from "../utils/use-raf-pointer-move";
 
 /** Adaptive interference field: keeps reference motion, lowers pixel density on constrained devices, and pauses off-screen. */
 function WaveField() {
@@ -128,23 +129,24 @@ function BiruniPortrait({ active }: { active: boolean }) {
     { className: "equation-two", text: "v = λf", delay: 0.4 },
     { className: "equation-three", text: "F = ma", delay: 0.65 },
   ];
+  const { onPointerMove, cancelPending } = useRafPointerMove<HTMLDivElement>(!freezeMotion, (target, clientX, clientY) => {
+    const bounds = target.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (clientX - bounds.left) / bounds.width));
+    const y = Math.max(0, Math.min(1, (clientY - bounds.top) / bounds.height));
+    pointerX.set(x - 0.5);
+    pointerY.set(y - 0.5);
+    target.style.setProperty("--light-x", `${(x * 100).toFixed(1)}%`);
+    target.style.setProperty("--light-y", `${(y * 100).toFixed(1)}%`);
+  });
 
   return (
     <div
       className="biruni-artwork"
       role="img"
       aria-label={tr("تصویرسازی تفسیری از ابوریحان بیرونی، دانشمند ایرانی؛ چهره بازآفرینی هنری است", "An interpretive illustration of Abu Rayhan al-Biruni, an Iranian scholar; this is not a verified historical likeness")}
-      onPointerMove={(event) => {
-        if (freezeMotion || event.pointerType !== "mouse") return;
-        const bounds = event.currentTarget.getBoundingClientRect();
-        const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
-        const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
-        pointerX.set(x - 0.5);
-        pointerY.set(y - 0.5);
-        event.currentTarget.style.setProperty("--light-x", `${(x * 100).toFixed(1)}%`);
-        event.currentTarget.style.setProperty("--light-y", `${(y * 100).toFixed(1)}%`);
-      }}
+      onPointerMove={onPointerMove}
       onPointerLeave={(event) => {
+        cancelPending();
         pointerX.set(0);
         pointerY.set(0);
         event.currentTarget.style.setProperty("--light-x", "52%");
@@ -232,19 +234,19 @@ function PhonePreview({ active }: { active: boolean }) {
   const rotateX = useTransform(springY, [-0.5, 0.5], [10, -10]);
   const reduceMotion = useReducedMotion();
   const freezeMotion = Boolean(reduceMotion || !active);
+  const { onPointerMove, cancelPending } = useRafPointerMove<HTMLDivElement>(!freezeMotion, (target, clientX, clientY) => {
+    const bounds = target.getBoundingClientRect();
+    mx.set((clientX - bounds.left) / bounds.width - 0.5);
+    my.set((clientY - bounds.top) / bounds.height - 0.5);
+  });
 
   return (
     <div
       className="philosophy-phone-stage"
       role="img"
       aria-label={tr("ماکت ثابتِ مدل چگالی با مقادیر پیش‌فرض: جرم ۱۲۰ گرم، حجم ۱۵۰ سانتی‌متر مکعب و چگالی ۰٫۸ گرم بر سانتی‌متر مکعب؛ در مدل آب با چگالی مرجع ۱ گرم بر سانتی‌متر مکعب، نمونه شناور است.", "Static density-model mock-up at its default values: mass 120 g, volume 150 cm³, and density 0.8 g/cm³. It floats in the model's water reference of 1 g/cm³.")}
-      onPointerMove={(event) => {
-        if (freezeMotion || event.pointerType !== "mouse") return;
-        const bounds = event.currentTarget.getBoundingClientRect();
-        mx.set((event.clientX - bounds.left) / bounds.width - 0.5);
-        my.set((event.clientY - bounds.top) / bounds.height - 0.5);
-      }}
-      onPointerLeave={() => { mx.set(0); my.set(0); }}
+      onPointerMove={onPointerMove}
+      onPointerLeave={() => { cancelPending(); mx.set(0); my.set(0); }}
     >
       <span className="phone-halo" aria-hidden="true" />
       <mComponent.div

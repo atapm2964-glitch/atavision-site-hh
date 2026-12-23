@@ -8,6 +8,7 @@ import { pageKeyForPath, routes } from "./routing";
 import { isEnglish, tr } from "./utils/i18n";
 import { isDoomsdayEdition } from "./utils/doomsday";
 import { installRoutePrefetch } from "./utils/route-prefetch";
+import { installDocumentVisibilityPause } from "./utils/document-visibility";
 
 function readSavedDarkTheme() {
   try {
@@ -25,6 +26,8 @@ export default function App() {
   const doomsday = isDoomsdayEdition();
   const pageKey = pageKeyForPath();
   const route = routes.find((item) => item.key === pageKey);
+
+  useEffect(() => installDocumentVisibilityPause(), []);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);

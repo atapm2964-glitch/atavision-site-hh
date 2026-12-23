@@ -33,6 +33,7 @@ type SearchResult = {
   labTab?: string;
   chapterQuery?: string;
 };
+type IndexedSearchResult = SearchResult & { searchText: string };
 
 const labResults: SearchResult[] = [
   { id: "density", title: tr("مدل چگالی", "Density model"), detail: tr("جرم، حجم و شناوری", "Mass, volume, and buoyancy"), href: labPath("density"), terms: "density rho mass volume چگالی جرم حجم شناوری", icon: Scale, labTab: "density" },
@@ -103,10 +104,16 @@ export default function CommandSearch({ open, onOpenChange, singlePage = false }
       href: item.chapterQuery ? "#chapters" : item.labTab ? "#lab" : singlePageTargets[item.id] ?? item.href,
     }))
     : results, [singlePage]);
+  const searchIndex = useMemo<IndexedSearchResult[]>(() => open
+    ? pageResults.map((item) => ({
+      ...item,
+      searchText: normalizeSearch(`${item.title} ${item.detail} ${item.terms}`),
+    }))
+    : [], [open, pageResults]);
   const filtered = useMemo(() => {
-    if (!normalizedQuery) return pageResults.slice(0, 8);
-    return pageResults.filter((item) => normalizeSearch(`${item.title} ${item.detail} ${item.terms}`).includes(normalizedQuery)).slice(0, 10);
-  }, [normalizedQuery, pageResults]);
+    if (!normalizedQuery) return searchIndex.slice(0, 8);
+    return searchIndex.filter((item) => item.searchText.includes(normalizedQuery)).slice(0, 10);
+  }, [normalizedQuery, searchIndex]);
 
   useEffect(() => {
     const dialog = dialogRef.current;

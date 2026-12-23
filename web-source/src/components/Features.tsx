@@ -4,6 +4,7 @@ import { ClipboardCheck, CheckCircle2, FlaskConical, Moon, Sun, BookOpen, Sigma 
 import { Container, Counter, Reveal, SectionHeading, Spot } from "./ui";
 import { cn } from "../utils/cn";
 import { tr } from "../utils/i18n";
+import { useElementVisibility } from "../utils/use-element-visibility";
 import { LotusOrnament } from "./HeritageAssets";
 
 function IconBox({ children }: { children: React.ReactNode }) {
@@ -17,9 +18,10 @@ function IconBox({ children }: { children: React.ReactNode }) {
 
 function MiniWave() {
   const reduced = useReducedMotion();
-  const freezeMotion = Boolean(reduced);
+  const { ref, isVisible } = useElementVisibility<SVGSVGElement>("80px");
+  const freezeMotion = Boolean(reduced || !isVisible);
   return (
-    <svg viewBox="0 0 400 90" className="mt-6 w-full" aria-hidden>
+    <svg ref={ref} viewBox="0 0 400 90" className="mt-6 w-full" aria-hidden>
       <defs>
         <linearGradient id="fw" x1="0" x2="1">
           <stop offset="0" stopColor="var(--color-brand-500)" />
