@@ -479,6 +479,7 @@ window.localStorage.setItem("theme", nextDark ? "dark" : "light")'''
     def test_glass_render_cost_is_bounded_and_adapts_to_constrained_devices(self):
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         main = (ROOT / "web-source/src/main.tsx").read_text(encoding="utf-8")
+        legacy_main = (ROOT / "web-source/src/legacy-main.tsx").read_text(encoding="utf-8")
         self.assertRegex(css, r"--glass-blur:\s*8px;")
         self.assertRegex(css, r"body\s*\{\s*background-attachment:\s*scroll")
         self.assertIn("@media (max-width: 640px)", css)
@@ -487,6 +488,21 @@ window.localStorage.setItem("theme", nextDark ? "dark" : "light")'''
         self.assertIn("navigator.hardwareConcurrency", main)
         self.assertIn("deviceMemory", main)
         self.assertIn('classList.add("performance-lite")', main)
+        self.assertIn("navigator.hardwareConcurrency", legacy_main)
+        self.assertIn("deviceMemory", legacy_main)
+        self.assertIn("connection?.saveData", legacy_main)
+        self.assertIn('classList.add("performance-lite")', legacy_main)
+
+    def test_offscreen_cards_keep_their_content_while_skipping_render_work(self):
+        global_css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        route_css = (ROOT / "web-source/src/multipage.css").read_text(encoding="utf-8")
+        for css in (global_css, route_css):
+            self.assertIn("@supports (content-visibility: auto)", css)
+            self.assertIn("contain-intrinsic-size: auto", css)
+        self.assertIn(".chapter-card", global_css)
+        self.assertIn(".formula-card", global_css)
+        for selector in (".multipage-chapter-card", ".multipage-formula-link", ".multipage-directory-card", ".multipage-lab-topic"):
+            self.assertIn(selector, route_css)
 
     def test_scroll_state_and_canvas_pointer_updates_are_frame_bounded(self):
         hook = (ROOT / "web-source/src/utils/use-scroll-threshold.ts").read_text(encoding="utf-8")

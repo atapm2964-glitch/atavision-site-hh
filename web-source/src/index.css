@@ -4024,3 +4024,19 @@ html[dir="rtl"] .scroll-progress__fill { transform-origin: right center; }
 @media (prefers-reduced-motion: reduce) {
   .deferred-content-placeholder { animation: none; background-position: 0 0, 0 0; }
 }
+
+/* Preserve every study card in the document while avoiding off-screen paint work. */
+@supports (content-visibility: auto) {
+  .chapter-card,
+  .formula-card {
+    content-visibility: auto;
+  }
+  .chapter-card { contain-intrinsic-size: auto 16rem; }
+  .formula-card { contain-intrinsic-size: auto 22rem; }
+}
+@media (max-width: 640px) {
+  @supports (content-visibility: auto) {
+    .chapter-card { contain-intrinsic-size: auto 19rem; }
+    .formula-card { contain-intrinsic-size: auto 25rem; }
+  }
+}

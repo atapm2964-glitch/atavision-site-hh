@@ -102,7 +102,7 @@ export function BackToTop() {
     <AnimatePresence>
       {show && (
         <mComponent.a
-          href="#top"
+          href="#main"
           aria-label={tr("بازگشت به بالا", "Back to top")}
           initial={{ opacity: 0, scale: 0.6, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}

@@ -68,6 +68,35 @@ class MultiPageArchitectureTests(unittest.TestCase):
         self.assertIn("placeholder ?? <div className=\"deferred-lab-placeholder\"", ui)
         self.assertIn("route-chunk-fallback-section", (SOURCE / "src/multipage.css").read_text(encoding="utf-8"))
 
+    def test_long_multi_page_lists_skip_offscreen_paint_without_hiding_route_content(self):
+        styles = (SOURCE / "src/multipage.css").read_text(encoding="utf-8")
+        pages = (SOURCE / "src/pages/Pages.tsx").read_text(encoding="utf-8")
+        self.assertIn("@supports (content-visibility: auto)", styles)
+        for selector in (".multipage-chapter-card", ".multipage-formula-link", ".multipage-directory-card", ".multipage-lab-topic"):
+            self.assertIn(selector, styles)
+        self.assertIn("contain-intrinsic-size: auto", styles)
+        self.assertIn('id={chapter.id} className="multipage-chapter-card"', pages)
+        self.assertIn('id={`directory-${group.id}`}', pages)
+
+    def test_multi_page_navigation_prefetch_is_bounded_and_respects_data_saver(self):
+        prefetch = (SOURCE / "src/utils/route-prefetch.ts").read_text(encoding="utf-8")
+        app = (SOURCE / "src/App.tsx").read_text(encoding="utf-8")
+        self.assertIn('hint.rel = "prefetch"', prefetch)
+        self.assertIn("destination.origin !== window.location.origin", prefetch)
+        self.assertIn("prefetchedDocuments.size >= maxPrefetchesPerPage", prefetch)
+        self.assertIn("const maxPrefetchesPerPage = 3", prefetch)
+        self.assertIn("connection?.saveData", prefetch)
+        self.assertIn('connection?.effectiveType === "slow-2g"', prefetch)
+        self.assertIn('root.addEventListener("pointerover", prefetchFromIntent', prefetch)
+        self.assertIn('root.addEventListener("focusin", prefetchFromIntent)', prefetch)
+        self.assertIn("installRoutePrefetch()", app)
+
+    def test_multi_page_back_to_top_uses_the_shared_main_anchor(self):
+        footer = (SOURCE / "src/components/Footer.tsx").read_text(encoding="utf-8")
+        app = (SOURCE / "src/App.tsx").read_text(encoding="utf-8")
+        self.assertIn('href="#main"', footer)
+        self.assertIn('<main id="main" tabIndex={-1}>', app)
+
     def test_homepage_contains_restored_download_section(self):
         pages = (SOURCE / "src/pages/Pages.tsx").read_text(encoding="utf-8")
         home = pages.split("function HomePage() {", 1)[1].split("const formulaLabels", 1)[0]
