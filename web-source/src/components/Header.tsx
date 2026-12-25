@@ -1,11 +1,11 @@
 import { ChevronDown, Menu, Search, Type, X } from "lucide-react";
 import { HeritageMark } from "./Heritage";
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { cn } from "../utils/cn";
 import { useScrollThreshold } from "../utils/use-scroll-threshold";
 import { isEnglish, tr } from "../utils/i18n";
 import { pageKeyForPath, pathFor } from "../routing";
-import CommandSearch from "./CommandSearch";
+const CommandSearch = lazy(() => import("./CommandSearch"));
 import ThemeSwitch from "./ThemeSwitch";
 import { parseReadingSize, READING_SIZE_STORAGE_KEY, type ReadingSize } from "../utils/reading-preferences.mjs";
 
@@ -54,6 +54,7 @@ export default function Header({ dark, onToggleAppearance }: {
 }) {
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchLoaded, setSearchLoaded] = useState(false);
   const [readingSize, setReadingSize] = useState<ReadingSize>(() => {
     try { return parseReadingSize(window.localStorage.getItem(READING_SIZE_STORAGE_KEY)); }
     catch { return "normal"; }
@@ -63,11 +64,27 @@ export default function Header({ dark, onToggleAppearance }: {
   const scrolled = useScrollThreshold(12);
   const headerRef = useRef<HTMLElement>(null);
   const english = isEnglish();
+  const openSearch = () => {
+    setSearchLoaded(true);
+    setSearchOpen(true);
+  };
   const current = pageKeyForPath();
   const languageHref = `${pathFor(current ?? "home", !english)}${window.location.search}${window.location.hash}`;
   const downloadHref = `${pathFor("home")}#download`;
   const isGrade = current === "physics" || current === "grade-10" || current === "grade-11" || current === "grade-12";
   const isMore = current === "formulas" || current === "pages" || current === "about" || current === "contact";
+
+  useEffect(() => {
+    const onSearchShortcut = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setSearchLoaded(true);
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onSearchShortcut);
+    return () => window.removeEventListener("keydown", onSearchShortcut);
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.readingSize = readingSize;
@@ -129,7 +146,7 @@ export default function Header({ dark, onToggleAppearance }: {
           </DesktopDropdown>
         </nav>
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <button type="button" onClick={() => setSearchOpen(true)} aria-label={tr("جست‌وجو در سایت", "Search this site")} title={tr("جست‌وجو · Ctrl+K", "Search · Ctrl+K")} className="card hidden h-10 w-10 items-center justify-center rounded-xl transition hover:text-brand-600 lg:inline-flex dark:hover:text-accent-300"><Search aria-hidden="true" className="h-[18px] w-[18px]" /></button>
+          <button type="button" onClick={openSearch} aria-label={tr("جست‌وجو در سایت", "Search this site")} title={tr("جست‌وجو · Ctrl+K", "Search · Ctrl+K")} className="card hidden h-10 w-10 items-center justify-center rounded-xl transition hover:text-brand-600 lg:inline-flex dark:hover:text-accent-300"><Search aria-hidden="true" className="h-[18px] w-[18px]" /></button>
           <a href={languageHref} lang={english ? "fa" : "en"} dir="ltr" className="muted rounded-lg px-1.5 py-2 text-[11px] font-bold hover:text-brand-500 sm:px-2 sm:text-xs">{english ? "فارسی" : "English"}</a>
           <div ref={readingMenuRef} className="relative hidden sm:block">
             <button type="button" onClick={() => setReadingMenuOpen((value) => !value)} aria-label={tr("تنظیم اندازهٔ نوشته", "Adjust text size")} aria-expanded={readingMenuOpen} aria-controls="reading-size-options" title={tr("اندازهٔ نوشته", "Text size")} className="reading-size-trigger card flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition hover:scale-105 sm:h-10 sm:w-10"><Type aria-hidden="true" className="h-[18px] w-[18px]" /></button>
@@ -145,7 +162,7 @@ export default function Header({ dark, onToggleAppearance }: {
       </div>
       <div id="mobile-navigation" className={cn("mobile-navigation lg:hidden", open && "is-open")} aria-hidden={!open} inert={!open}>
         <nav aria-label={tr("ناوبری همراه", "Mobile navigation")} className="flex flex-col gap-1 px-3 pb-4">
-          <button type="button" onClick={() => { setOpen(false); setSearchOpen(true); }} className="card flex min-h-12 items-center gap-3 rounded-xl px-4 py-3 text-start font-semibold"><Search aria-hidden="true" className="h-4 w-4"/><span className="flex-1">{tr("جست‌وجو در سایت", "Search the site")}</span><kbd className="muted rounded-md border px-1.5 py-0.5 text-[10px] font-mono hairline" dir="ltr">Ctrl K</kbd></button>
+          <button type="button" onClick={() => { setOpen(false); openSearch(); }} className="card flex min-h-12 items-center gap-3 rounded-xl px-4 py-3 text-start font-semibold"><Search aria-hidden="true" className="h-4 w-4"/><span className="flex-1">{tr("جست‌وجو در سایت", "Search the site")}</span><kbd className="muted rounded-md border px-1.5 py-0.5 text-[10px] font-mono hairline" dir="ltr">Ctrl K</kbd></button>
           <section className="mobile-reading-settings sm:hidden rounded-xl border p-3 hairline" aria-label={tr("اندازهٔ نوشتهٔ سراسر سایت", "Site-wide text size")}>
             <p className="mb-2 text-sm font-black">{tr("اندازهٔ نوشته", "Text size")}</p>
             <ReadingSizeChoices readingSize={readingSize} onChange={setReadingSize} />
@@ -157,6 +174,6 @@ export default function Header({ dark, onToggleAppearance }: {
         </nav>
       </div>
     </div>
-    <CommandSearch open={searchOpen} onOpenChange={setSearchOpen} />
+    {searchLoaded && <Suspense fallback={null}><CommandSearch open={searchOpen} onOpenChange={setSearchOpen} /></Suspense>}
   </header>;
 }

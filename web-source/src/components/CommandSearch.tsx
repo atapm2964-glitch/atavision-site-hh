@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import {
   Activity,
   ArrowLeft,
@@ -97,7 +97,8 @@ export default function CommandSearch({ open, onOpenChange, singlePage = false }
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
-  const normalizedQuery = normalizeSearch(query);
+  const deferredQuery = useDeferredValue(query);
+  const normalizedQuery = normalizeSearch(deferredQuery);
   const pageResults = useMemo(() => singlePage
     ? results.map((item) => ({
       ...item,

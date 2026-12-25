@@ -30,8 +30,9 @@ DYNAMIC_LOAD_APIS = (
     re.compile(r"\bnew\s+(?:Shared)?Worker\s*\("),
     re.compile(r"\bimportScripts\s*\("),
     re.compile(r"\b(?:navigator\s*\.\s*)?serviceWorker\s*\.\s*register\s*\("),
-    re.compile(r"\bimport\s*\("),
 )
+DYNAMIC_IMPORT_CALL = re.compile(r"\bimport\s*\((.*?)\)", re.DOTALL)
+SAFE_LOCAL_IMPORT = re.compile(r"\s*(['\"])(?:\./|\.\./)[A-Za-z0-9_./-]+\1\s*\Z")
 AUTHORED_HTML_SINKS = (
     re.compile(r"\binnerHTML\s*="),
     re.compile(r"\bdangerouslySetInnerHTML\b"),
@@ -81,12 +82,16 @@ def executable_scripts(html):
 
 
 def validate_inline_script(source, page):
-    for pattern in FORBIDDEN_SINKS + NETWORK_APIS + DYNAMIC_LOAD_APIS:
+    for pattern in FORBIDDEN_SINKS + NETWORK_APIS + DYNAMIC_LOAD_APIS + (DYNAMIC_IMPORT_CALL,):
         if pattern.search(source):
             raise ValueError(f"{page} contains a prohibited dynamic-code, HTML, or network API: {pattern.pattern}")
 
 
 def validate_authored_source(source, page):
+    for match in DYNAMIC_IMPORT_CALL.finditer(source):
+        if not SAFE_LOCAL_IMPORT.fullmatch(match.group(1)):
+            raise ValueError(f"{page} contains a dynamic import that is not a fixed local module path")
+    source = DYNAMIC_IMPORT_CALL.sub("", source)
     for pattern in FORBIDDEN_SINKS + NETWORK_APIS + DYNAMIC_LOAD_APIS + AUTHORED_HTML_SINKS:
         if pattern.search(source):
             raise ValueError(f"{page} contains a prohibited dynamic-code, HTML, or network API: {pattern.pattern}")

@@ -205,6 +205,8 @@ function BiruniPortrait({ active }: { active: boolean }) {
               alt=""
               aria-hidden="true"
               draggable={false}
+              loading="eager"
+              fetchPriority="high"
               decoding="async"
               initial={freezeMotion ? false : { opacity: 0, y: 16, scale: 0.97, rotate: -1.1 }}
               animate={freezeMotion
