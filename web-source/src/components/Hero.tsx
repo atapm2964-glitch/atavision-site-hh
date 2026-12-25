@@ -1,5 +1,5 @@
 import { m as mComponent, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
-import { useEffect, useRef, type CSSProperties } from "react";
+import { lazy, Suspense, useEffect, useRef, type CSSProperties } from "react";
 import biruniPortrait from "../assets/al-biruni-illustration.webp";
 import { ArrowLeft, Sparkles } from "lucide-react";
 import { HeritageColonnade } from "./Heritage";
@@ -12,7 +12,11 @@ import { getMediaQueryList, subscribeMediaQuery } from "../utils/media";
 import { isDoomsdayEdition } from "../utils/doomsday";
 import { useElementVisibility } from "../utils/use-element-visibility";
 import { useRafPointerMove } from "../utils/use-raf-pointer-move";
-import DoomsdaySplash from "./DoomsdaySplash";
+
+const DoomsdaySplash = lazy(() => Promise.all([
+  import("./DoomsdaySplash"),
+  import("../doomsday.css"),
+]).then(([module]) => module));
 
 /** Adaptive interference field: keeps reference motion, lowers pixel density on constrained devices, and pauses off-screen. */
 function WaveField() {
@@ -209,6 +213,8 @@ function BiruniPortrait({ active }: { active: boolean }) {
               alt=""
               aria-hidden="true"
               draggable={false}
+              loading="eager"
+              fetchPriority="high"
               decoding="async"
               initial={freezeMotion ? false : { opacity: 0, y: 16, scale: 0.97, rotate: -1.1 }}
               animate={freezeMotion
@@ -262,7 +268,7 @@ export default function Hero() {
   ];
 
   if (isDoomsdayEdition()) {
-    return <><DoomsdaySplash /><FormulaMarquee /></>;
+    return <Suspense fallback={<div className="doomsday-splash" role="status">{tr("نسخهٔ ویژه در حال بارگذاری است…", "Loading the special edition…")}</div>}><DoomsdaySplash /><FormulaMarquee /></Suspense>;
   }
 
   return (

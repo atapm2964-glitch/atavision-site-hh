@@ -309,6 +309,16 @@ window.localStorage.setItem("theme", nextDark ? "dark" : "light")'''
         with self.assertRaisesRegex(ValueError, "network API"):
             validate_inline_script('new Worker("/worker.js")', "inline.html")
 
+    def test_fixed_local_module_imports_are_allowed_only_in_authored_source(self):
+        validate_authored_source('import("./DoomsdaySplash")', "Hero.tsx")
+        validate_authored_source('import("../doomsday.css")', "Hero.tsx")
+        with self.assertRaisesRegex(ValueError, "fixed local module path"):
+            validate_authored_source('import(userSuppliedPath)', "unsafe.ts")
+        with self.assertRaisesRegex(ValueError, "fixed local module path"):
+            validate_authored_source('import("https://example.invalid/module.js")', "unsafe.ts")
+        with self.assertRaisesRegex(ValueError, "prohibited"):
+            validate_inline_script('import("./module.js")', "inline.html")
+
     def test_authored_direct_html_injection_sink_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "prohibited.*HTML"):
             validate_authored_source('target.innerHTML = userInput', "App.tsx")
@@ -767,6 +777,8 @@ window.localStorage.setItem("theme", nextDark ? "dark" : "light")'''
         header = (ROOT / "web-source/src/components/LegacyHeader.tsx").read_text(encoding="utf-8")
         self.assertIn('singlePage />', header)
         self.assertIn("const searchIndex = useMemo<IndexedSearchResult[]>(() => open", search)
+        self.assertIn("useDeferredValue(query)", search)
+        self.assertIn("normalizeSearch(deferredQuery)", search)
         self.assertIn("searchText: normalizeSearch(`${item.title} ${item.detail} ${item.terms}`)", search)
         self.assertIn("item.searchText.includes(normalizedQuery)", search)
         self.assertNotIn("normalizeSearch(`${item.title} ${item.detail} ${item.terms}`).includes(normalizedQuery)", search)
@@ -784,7 +796,45 @@ window.localStorage.setItem("theme", nextDark ? "dark" : "light")'''
         self.assertIn('import { normalizeSearch } from "../utils/search.mjs";', chapters)
         self.assertIn('chapter.titleFa, chapter.titleEn', chapters)
         self.assertIn('chapter.titleFa, chapter.titleEn', search)
+        self.assertIn("const chapterSearchTextById = new Map(curriculum.map", chapters)
+        self.assertIn("chapterSearchTextById.get(chapter.id)", chapters)
+        self.assertIn("useDeferredValue(query)", chapters)
+        self.assertIn("normalizeSearch(deferredQuery)", chapters)
+        self.assertNotIn("normalizeSearch([\n        chapter.titleFa", chapters[chapters.index("const list = useMemo") :])
+        multi_page_chapters = (ROOT / "web-source/src/components/Chapters.tsx").read_text(encoding="utf-8")
+        self.assertIn("const chapterSearchText = new Map(chapters.map", multi_page_chapters)
+        self.assertIn("chapterSearchText.get(chapter)", multi_page_chapters)
+        self.assertIn("useDeferredValue(query)", multi_page_chapters)
+        self.assertIn("normalizeSearch(deferredQuery)", multi_page_chapters)
+        self.assertNotIn("some((field) => normalizeSearch(field)", multi_page_chapters)
         self.assertIn('replace(/[۰-۹٠-٩]/g', (ROOT / "web-source/src/utils/search.mjs").read_text(encoding="utf-8"))
+
+    def test_multipage_command_search_loads_on_demand_and_keeps_shortcut(self):
+        header = (ROOT / "web-source/src/components/Header.tsx").read_text(encoding="utf-8")
+        self.assertIn('const CommandSearch = lazy(() => import("./CommandSearch"));', header)
+        self.assertIn("const [searchLoaded, setSearchLoaded] = useState(false)", header)
+        self.assertIn("searchLoaded && <Suspense fallback={null}>", header)
+        self.assertIn("setSearchLoaded(true)", header)
+        self.assertIn('event.key.toLowerCase() === "k"', header)
+        self.assertNotIn('import CommandSearch from "./CommandSearch"', header)
+
+    def test_event_edition_assets_and_styles_load_only_when_selected(self):
+        hero = (ROOT / "web-source/src/components/Hero.tsx").read_text(encoding="utf-8")
+        main = (ROOT / "web-source/src/main.tsx").read_text(encoding="utf-8")
+        self.assertIn('const DoomsdaySplash = lazy(() => Promise.all([', hero)
+        self.assertIn('import("../doomsday.css")', hero)
+        self.assertIn("<DoomsdaySplash />", hero)
+        self.assertNotIn('import "./doomsday.css"', main)
+        self.assertIn("isDoomsdayEdition()", hero)
+
+    def test_formula_search_uses_cached_indices_and_defers_filtering(self):
+        for filename in ("FormulaLibrary.tsx", "LegacyFormulaLibrary.tsx"):
+            source = (ROOT / "web-source/src/components" / filename).read_text(encoding="utf-8")
+            self.assertIn("const formulaSearchText = new Map(entries.map", source)
+            self.assertIn("useDeferredValue(query)", source)
+            self.assertIn("normalize(deferredQuery)", source)
+            self.assertIn("formulaSearchText.get(entry.id)", source)
+            self.assertNotIn('normalize(`${entry.title} ${entry.formula}`).includes(normalize(query))', source)
 
     def test_live_single_page_includes_an_honest_contact_section_and_anchor(self):
         app = (ROOT / "web-source/src/LegacyApp.tsx").read_text(encoding="utf-8")

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { Bookmark, BookmarkCheck, Search } from "lucide-react";
 import { Container, Reveal, SectionHeading, Spot } from "./ui";
 import CopyButton from "./CopyButton";
@@ -36,6 +36,7 @@ const categories: { id: Category; label: string }[] = [
   { id: "saved", label: tr("نشان‌شده‌ها", "Saved") },
 ];
 const normalize = (value: string) => value.normalize("NFKC").replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/[\u064B-\u065F\u0670]/g, "").toLocaleLowerCase().trim();
+const formulaSearchText = new Map(entries.map((entry) => [entry.id, normalize(`${entry.title} ${entry.formula}`)] as const));
 
 function readSaved(): string[] {
   try { return parseSavedFormulas(window.localStorage.getItem(SAVED_FORMULAS_STORAGE_KEY)); }
@@ -45,11 +46,13 @@ function readSaved(): string[] {
 export default function FormulaLibrary() {
   const [category, setCategory] = useState<Category>("all");
   const [query, setQuery] = useState("");
+  const deferredQuery = useDeferredValue(query);
+  const normalizedQuery = normalize(deferredQuery);
   const [saved, setSaved] = useState<string[]>(readSaved);
   const filtered = useMemo(() => entries.filter((entry) =>
     (category === "all" || (category === "saved" ? saved.includes(entry.id) : entry.category === category))
-    && (!normalize(query) || normalize(`${entry.title} ${entry.formula}`).includes(normalize(query)))
-  ), [category, query, saved]);
+    && (!normalizedQuery || (formulaSearchText.get(entry.id) ?? "").includes(normalizedQuery))
+  ), [category, normalizedQuery, saved]);
 
   useEffect(() => {
     try { window.localStorage.setItem(SAVED_FORMULAS_STORAGE_KEY, serializeSavedFormulas(saved)); } catch { /* Saved view remains available in this tab. */ }

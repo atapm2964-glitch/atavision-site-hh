@@ -1,5 +1,5 @@
 import { ArrowLeft, BookOpen, ChevronDown, Search, X } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { Container, SectionHeading, Spot } from "./ui";
 import { fa } from "../data";
 import { curriculum, type CurriculumChapter } from "../curriculum";
@@ -20,6 +20,14 @@ type GradeFilter = "all" | CurriculumChapter["grade"];
 type ProgressFilter = "all" | "not-started" | ChapterProgressStatus;
 
 const chapterIds = new Set(curriculum.map(({ id }) => id));
+const chapterSearchTextById = new Map(curriculum.map((chapter) => {
+  const trackTerms = chapter.track === "science" ? "علوم تجربی Science" : "ریاضی‌فیزیک Mathematics";
+  const gradeFa = chapter.grade === 10 ? "دهم" : chapter.grade === 11 ? "یازدهم" : "دوازدهم";
+  return [chapter.id, normalizeSearch([
+    chapter.titleFa, chapter.titleEn, ...chapter.scopeFa, ...chapter.scopeEn,
+    trackTerms, gradeFa, `پایهٔ ${chapter.grade}`, `Grade ${chapter.grade}`, chapter.grade,
+  ].join(" "))] as const;
+}));
 const progressFilters: { id: ProgressFilter; label: string }[] = [
   { id: "all", label: tr("همهٔ وضعیت‌ها", "All progress") },
   { id: "not-started", label: tr("شروع‌نشده", "Not started") },
@@ -65,6 +73,7 @@ export default function Chapters() {
   const [progressFilter, setProgressFilter] = useState<ProgressFilter>("all");
   const [progress, setProgress] = useState<ChapterProgressMap>(readChapterProgress);
   const [query, setQuery] = useState("");
+  const deferredQuery = useDeferredValue(query);
   const searchRef = useRef<HTMLInputElement>(null);
   const progressCounts = useMemo(() => curriculum.reduce((counts, chapter) => {
     const status = progress[chapter.id] ?? "not-started";
@@ -74,21 +83,16 @@ export default function Chapters() {
   const studiedCount = progressCounts["in-progress"] + progressCounts.reviewed;
   const studyPercent = Math.round(studiedCount / curriculum.length * 100);
   const list = useMemo(() => {
-    const term = normalizeSearch(query);
+    const term = normalizeSearch(deferredQuery);
     return curriculum.filter((chapter) => {
-      const trackTerms = chapter.track === "science" ? "علوم تجربی Science" : "ریاضی‌فیزیک Mathematics";
-      const gradeFa = chapter.grade === 10 ? "دهم" : chapter.grade === 11 ? "یازدهم" : "دوازدهم";
       const chapterStatus = progress[chapter.id] ?? "not-started";
-      const searchText = normalizeSearch([
-        chapter.titleFa, chapter.titleEn, ...chapter.scopeFa, ...chapter.scopeEn,
-        trackTerms, gradeFa, `پایهٔ ${chapter.grade}`, `Grade ${chapter.grade}`, chapter.grade,
-      ].join(" "));
+      const searchText = chapterSearchTextById.get(chapter.id) ?? "";
       return (track === "all" || chapter.track === track)
         && (grade === "all" || chapter.grade === grade)
         && (progressFilter === "all" || chapterStatus === progressFilter)
         && (!term || searchText.includes(term));
     });
-  }, [grade, progress, progressFilter, query, track]);
+  }, [deferredQuery, grade, progress, progressFilter, track]);
 
   useEffect(() => {
     try {

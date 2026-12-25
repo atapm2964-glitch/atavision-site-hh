@@ -1,6 +1,6 @@
 import { AnimatePresence, m as mComponent } from "motion/react";
 import { ArrowLeft, Search, X } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { Container, SectionHeading, Spot } from "./ui";
 import { chapters, fa, type Track } from "../data";
 import { cn } from "../utils/cn";
@@ -16,6 +16,11 @@ const normalizeSearch = (value: string) => value
   .toLocaleLowerCase()
   .trim();
 
+const chapterSearchText = new Map(chapters.map((chapter) => [
+  chapter,
+  normalizeSearch([chapter.grade, chapter.title, chapter.desc, chapter.formula].join(" ")),
+] as const));
+
 const filters: { id: "all" | Track; label: string }[] = [
   { id: "all", label: tr("همه", "All") },
   { id: "tajrobi", label: tr("علوم تجربی", "Science") },
@@ -25,15 +30,16 @@ const filters: { id: "all" | Track; label: string }[] = [
 export default function Chapters() {
   const [f, setF] = useState<"all" | Track>("all");
   const [query, setQuery] = useState("");
+  const deferredQuery = useDeferredValue(query);
   const searchRef = useRef<HTMLInputElement>(null);
   const activeFilter = filters.find((filter) => filter.id === f)?.label ?? tr("همه", "All");
   const list = useMemo(() => {
-    const term = normalizeSearch(query);
+    const term = normalizeSearch(deferredQuery);
     return chapters.filter((chapter) =>
       (f === "all" || chapter.track === f)
-      && (!term || [chapter.grade, chapter.title, chapter.desc, chapter.formula].some((field) => normalizeSearch(field).includes(term)))
+      && (!term || (chapterSearchText.get(chapter) ?? "").includes(term))
     );
-  }, [f, query]);
+  }, [f, deferredQuery]);
 
   useEffect(() => {
     const onSearchChapter = (event: Event) => {
