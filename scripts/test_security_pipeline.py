@@ -503,6 +503,13 @@ window.localStorage.setItem("theme", nextDark ? "dark" : "light")'''
         self.assertIn("connection?.saveData", legacy_main)
         self.assertIn('classList.add("performance-lite")', legacy_main)
 
+    def test_home_hero_art_is_preloaded_only_for_the_matching_route_and_edition(self):
+        main = (ROOT / "web-source/src/main.tsx").read_text(encoding="utf-8")
+        self.assertIn('import { preload } from "react-dom";', main)
+        self.assertIn('import biruniPortrait from "./assets/al-biruni-illustration.webp";', main)
+        self.assertIn('pageKeyForPath() === "home" && !isDoomsdayEdition()', main)
+        self.assertIn('preload(biruniPortrait, { as: "image", fetchPriority: "high" })', main)
+
     def test_offscreen_cards_keep_their_content_while_skipping_render_work(self):
         global_css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
         route_css = (ROOT / "web-source/src/multipage.css").read_text(encoding="utf-8")
@@ -532,6 +539,11 @@ window.localStorage.setItem("theme", nextDark ? "dark" : "light")'''
             self.assertIn("useRafPointerMove<HTMLDivElement>", source)
             self.assertIn("cancelPending();", source)
             self.assertIn("const gap = lite ? 40 : 30", source)
+            self.assertIn("let points: { x: number; y: number; phase1: number; phase2: number; hue: number }[] = []", source)
+            self.assertIn("const rebuildPoints = () => {", source)
+            self.assertIn("phase1: Math.hypot(x - sx1, y - sy1) / 36", source)
+            self.assertIn("phase2: Math.hypot(x - sx2, y - sy2) / 44", source)
+            self.assertIn("for (const point of points)", source)
             self.assertIn("time - lastDraw < 1000 / 30", source)
             self.assertIn("let lastDraw = Number.NEGATIVE_INFINITY", source)
             self.assertIn("pageVisible = !document.hidden", source)

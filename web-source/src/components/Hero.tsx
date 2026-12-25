@@ -33,6 +33,23 @@ function WaveField() {
     const pointer = { x: -9999, y: -9999, active: false };
     let width = 0, height = 0, raf = 0, visible = true, pageVisible = !document.hidden;
     let lastDraw = Number.NEGATIVE_INFINITY;
+    let points: { x: number; y: number; phase1: number; phase2: number; hue: number }[] = [];
+    const rebuildPoints = () => {
+      const sx1 = width * 0.28, sy1 = height * 0.4;
+      const sx2 = width * 0.82, sy2 = height * 0.68;
+      points = [];
+      for (let y = gap / 2; y < height; y += gap) {
+        for (let x = gap / 2; x < width; x += gap) {
+          points.push({
+            x,
+            y,
+            phase1: Math.hypot(x - sx1, y - sy1) / 36,
+            phase2: Math.hypot(x - sx2, y - sy2) / 44,
+            hue: 82 + (x / Math.max(width, 1)) * 30,
+          });
+        }
+      }
+    };
     const draw = (time: number) => {
       if (lite && !staticFrame && time - lastDraw < 1000 / 30) {
         if (visible && pageVisible) raf = requestAnimationFrame(draw);
@@ -42,21 +59,16 @@ function WaveField() {
       context.clearRect(0, 0, width, height);
       const t = staticFrame ? 900 : time;
       const darkTheme = document.documentElement.classList.contains("dark");
-      const sx1 = width * 0.28, sy1 = height * 0.4;
-      const sx2 = width * 0.82, sy2 = height * 0.68;
-      for (let y = gap / 2; y < height; y += gap) {
-        for (let x = gap / 2; x < width; x += gap) {
-          const wave = (Math.sin(Math.hypot(x - sx1, y - sy1) / 36 - t / 1000 * 1.7)
-            + Math.sin(Math.hypot(x - sx2, y - sy2) / 44 - t / 1000 * 1.3)) / 2;
-          const boost = pointer.active ? Math.max(0, 1 - Math.hypot(x - pointer.x, y - pointer.y) / 170) : 0;
-          const radius = 1 + (wave + 1) * 0.95 + boost * 2.6;
-          const alpha = 0.1 + (wave + 1) * 0.24 + boost * 0.55;
-          const hue = 82 + (x / Math.max(width, 1)) * 30;
-          context.fillStyle = `hsla(${hue}, ${darkTheme ? 34 : 25}%, ${darkTheme ? 68 : 38}%, ${Math.min(alpha, 0.78)})`;
-          context.beginPath();
-          context.arc(x, y, radius, 0, Math.PI * 2);
-          context.fill();
-        }
+      for (const point of points) {
+        const wave = (Math.sin(point.phase1 - t / 1000 * 1.7)
+          + Math.sin(point.phase2 - t / 1000 * 1.3)) / 2;
+        const boost = pointer.active ? Math.max(0, 1 - Math.hypot(point.x - pointer.x, point.y - pointer.y) / 170) : 0;
+        const radius = 1 + (wave + 1) * 0.95 + boost * 2.6;
+        const alpha = 0.1 + (wave + 1) * 0.24 + boost * 0.55;
+        context.fillStyle = `hsla(${point.hue}, ${darkTheme ? 34 : 25}%, ${darkTheme ? 68 : 38}%, ${Math.min(alpha, 0.78)})`;
+        context.beginPath();
+        context.arc(point.x, point.y, radius, 0, Math.PI * 2);
+        context.fill();
       }
       if (!staticFrame && visible && pageVisible) raf = requestAnimationFrame(draw);
     };
@@ -67,6 +79,7 @@ function WaveField() {
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      rebuildPoints();
       if (staticFrame) draw(900);
     };
     const start = () => {
