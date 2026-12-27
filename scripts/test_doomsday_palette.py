@@ -50,7 +50,18 @@ class DoomsdayPaletteTests(unittest.TestCase):
     def test_event_skin_has_no_leftover_olive_palette_or_background_tints(self) -> None:
         for retired_color in ("#DCE3D9", "9,26,17", "14,35,24", "25,49,38", "36,72,55", "241,243,234"):
             self.assertNotIn(retired_color, CSS)
-        self.assertIn("color: #AEBBC9", CSS)
+        self.assertIn("color: #E2E9F0", CSS)
+
+    def test_action_hover_borders_keep_three_to_one_non_text_contrast(self) -> None:
+        # Hovered primary buttons retain a visible border against both gradient stops.
+        for button_border, button_fill in (
+            ("#F7F9FC", "#3F6383"),  # Dark and light primary action
+            ("#F7F9FC", "#203A56"),
+            ("#6F91B3", "#0B1424"),  # Dark secondary action
+            ("#0B1424", "#F7F9FC"),  # Light secondary action
+        ):
+            with self.subTest(button_border=button_border, button_fill=button_fill):
+                self.assertGreaterEqual(contrast(button_border, button_fill), 3.0)
 
     def test_motion_system_has_reduced_motion_fallbacks(self) -> None:
         self.assertIn("@keyframes doomsday-aurora", CSS)
@@ -60,9 +71,9 @@ class DoomsdayPaletteTests(unittest.TestCase):
 
     def test_light_event_palette_text_and_actions_are_legible(self) -> None:
         tokens = declarations(":root.doomsday-edition:not(.dark)")
-        self.assertEqual(tokens["--bg"], "#F4F1E9")
-        self.assertEqual(tokens["--primary-action"], "#193653")
-        self.assertEqual(tokens["--color-brand-400"], "#315575")
+        self.assertEqual(tokens["--bg"], "#F7F9FC")
+        self.assertEqual(tokens["--primary-action"], "#203A56")
+        self.assertEqual(tokens["--color-brand-400"], "#3F6383")
         self.assert_text_contrast(tokens, (
             ("--text", "--bg"),
             ("--muted", "--bg"),
@@ -71,14 +82,22 @@ class DoomsdayPaletteTests(unittest.TestCase):
             ("--light-secondary", "--bg"),
             ("--heritage-bronze", "--bg"),
             ("--primary-action-text", "--primary-action"),
+            ("--success", "--surface-raised"),
+            ("--warning", "--surface-raised"),
+            ("--error", "--surface-raised"),
+            ("--info", "--surface-raised"),
         ))
 
     def test_dark_event_palette_text_and_actions_are_legible(self) -> None:
         tokens = declarations(":root.doomsday-edition")
-        self.assertEqual(tokens["--bg"], "#081426")
-        self.assertEqual(tokens["--primary-action"], "#315575")
-        self.assertEqual(tokens["--focus"], "#C6A66B")
-        self.assertEqual(tokens["--color-brand-400"], "#C6A66B")
+        self.assertEqual(tokens["--bg"], "#0B1424")
+        self.assertEqual(tokens["--primary-action"], "#3F6383")
+        self.assertEqual(tokens["--focus"], "#6F91B3")
+        self.assertEqual(tokens["--color-brand-400"], "#6F91B3")
+        self.assertEqual(tokens["--dark-primary-hover"], "#E2E9F0")
+        self.assertEqual(tokens["--dark-border"], "#6F91B3")
+        self.assertEqual(tokens["--dark-control-border"], "#6F91B3")
+        self.assertEqual(tokens["--control-border"], "#6F91B3")
         self.assert_text_contrast(tokens, (
             ("--text", "--bg"),
             ("--muted", "--bg"),
@@ -86,6 +105,10 @@ class DoomsdayPaletteTests(unittest.TestCase):
             ("--color-accent-400", "--bg"),
             ("--heritage-bronze", "--bg"),
             ("--primary-action-text", "--primary-action"),
+            ("--success", "--surface-raised"),
+            ("--warning", "--surface-raised"),
+            ("--error", "--surface-raised"),
+            ("--info", "--surface-raised"),
         ))
 
 

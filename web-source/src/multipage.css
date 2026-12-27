@@ -113,17 +113,17 @@
 
 .multipage-shell { min-height: 55vh; padding-block: 7.2rem 4.5rem; }
 .multipage-intro {
-  border-color: color-mix(in srgb, var(--heritage-bronze) 34%, var(--border));
-  background: radial-gradient(ellipse at 8% 0%, color-mix(in srgb, var(--heritage-bronze) 15%, transparent), transparent 48%), linear-gradient(140deg, var(--glass-surface), color-mix(in srgb, var(--card-solid) 72%, transparent));
-  box-shadow: var(--glass-shadow, 0 22px 68px rgba(0,0,0,.12)), inset 0 1px 0 var(--glass-edge, rgba(255,255,255,.45));
+  border-color: color-mix(in srgb, var(--color-brand-400) 34%, var(--border));
+  background: radial-gradient(ellipse at 8% 0%, color-mix(in srgb, var(--color-brand-400) 15%, transparent), transparent 48%), linear-gradient(140deg, var(--glass-surface), color-mix(in srgb, var(--card-solid) 72%, transparent));
+  box-shadow: var(--glass-shadow, 0 22px 68px rgba(0,0,0,.12)), inset 0 1px 0 var(--glass-edge, rgba(247,249,252,.45));
 }
-.dark .multipage-intro { background: radial-gradient(ellipse at 8% 0%, color-mix(in srgb, var(--heritage-gold) 11%, transparent), transparent 48%), linear-gradient(140deg, var(--glass-surface), var(--card-solid)); }
-.multipage-intro-ornament { position: absolute; inset-block-start: -2.5rem; inset-inline-end: -2rem; width: clamp(10rem, 34vw, 24rem); color: var(--heritage-bronze); opacity: .18; transform: rotate(-10deg); }
+.dark .multipage-intro { background: radial-gradient(ellipse at 8% 0%, color-mix(in srgb, var(--color-accent-500) 11%, transparent), transparent 48%), linear-gradient(140deg, var(--glass-surface), var(--card-solid)); }
+.multipage-intro-ornament { position: absolute; inset-block-start: -2.5rem; inset-inline-end: -2rem; width: clamp(10rem, 34vw, 24rem); color: var(--color-brand-400); opacity: .18; transform: rotate(-10deg); }
 .multipage-intro-ornament svg { width: 100%; height: auto; }
 .multipage-eyebrow { display: flex; align-items: center; gap: .6rem; color: var(--color-brand-700); font-size: .75rem; font-weight: 900; letter-spacing: .035em; }
 .dark .multipage-eyebrow { color: var(--dark-primary-hover); }
 .multipage-eyebrow > svg { width: 1rem; height: 1rem; flex: 0 0 auto; }
-.multipage-eyebrow-mark { display: inline-flex; width: 1.6rem; height: 1.6rem; color: var(--heritage-bronze); }
+.multipage-eyebrow-mark { display: inline-flex; width: 1.6rem; height: 1.6rem; color: var(--color-brand-400); }
 .multipage-eyebrow-mark svg { width: 100%; height: 100%; }
 .multipage-home-block { margin-block: clamp(3.25rem, 7vw, 5.5rem); }
 .multipage-related { display: grid; gap: 1rem; margin-block: clamp(3rem, 6vw, 5rem) 1rem; padding-block-start: 1.4rem; border-block-start: 1px solid var(--divider); }
@@ -144,30 +144,30 @@
 .resource-callout {
   min-width: 0;
   padding: clamp(1.15rem, 2.5vw, 1.7rem);
-  border: 1px solid color-mix(in srgb, var(--heritage-bronze) 24%, var(--border));
+  border: 1px solid color-mix(in srgb, var(--color-brand-400) 24%, var(--border));
   border-radius: 1.4rem;
   background: color-mix(in srgb, var(--card-solid) 84%, transparent);
   box-shadow: 0 14px 38px color-mix(in srgb, var(--text) 5%, transparent);
 }
 .multipage-card { display: flex; min-height: 13rem; flex-direction: column; gap: .7rem; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
-.multipage-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--heritage-bronze) 55%, var(--border)); box-shadow: 0 18px 42px color-mix(in srgb, var(--text) 9%, transparent); }
+.multipage-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--color-brand-400) 55%, var(--border)); box-shadow: 0 18px 42px color-mix(in srgb, var(--text) 9%, transparent); }
 .multipage-card h2,
 .multipage-card h3,
 .multipage-feature-panel h2,
 .multipage-lab-topic h2,
 .multipage-contact-card h2 { font-size: 1.1rem; font-weight: 900; line-height: 1.6; }
-.multipage-card-number { color: var(--heritage-bronze); font: 900 2.1rem/1 ui-monospace, monospace; }
+.multipage-card-number { color: var(--color-brand-400); font: 900 2.1rem/1 ui-monospace, monospace; }
 .multipage-card-icon { width: 1.5rem; height: 1.5rem; color: var(--color-brand-600); }
 .dark .multipage-card-icon { color: var(--dark-primary-hover); }
 .multipage-card-action { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-block-start: auto; padding-block-start: .5rem; color: var(--color-brand-700); font-size: .83rem; font-weight: 850; }
 .dark .multipage-card-action { color: var(--dark-primary-hover); }
 .multipage-feature-panel { display: grid; align-content: start; gap: .85rem; }
-.multipage-feature-panel > svg { width: 1.6rem; height: 1.6rem; color: var(--heritage-bronze); }
+.multipage-feature-panel > svg { width: 1.6rem; height: 1.6rem; color: var(--color-brand-400); }
 .multipage-topic-list { display: grid; gap: .55rem; padding: 0; list-style: none; }
 .multipage-topic-list li { display: grid; gap: .12rem; padding: .65rem 0; border-block-end: 1px solid var(--border); font-size: .86rem; font-weight: 800; }
 .multipage-topic-list li > span:last-child { font-size: .75rem; font-weight: 500; }
 .multipage-link { display: inline-flex; min-height: 2.8rem; width: fit-content; max-width: 100%; align-items: center; justify-content: center; gap: .55rem; padding: .7rem 1rem; border-radius: .85rem; font-size: .85rem; font-weight: 850; }
-.multipage-link-primary { color: var(--primary-action-text, #fff); background: var(--primary-action, var(--color-brand-700)); }
+.multipage-link-primary { color: var(--primary-action-text, #F7F9FC); background: var(--primary-action, var(--color-brand-700)); }
 .multipage-link-secondary { border: 1px solid var(--border); color: var(--text); background: var(--card-solid); }
 .grade-route-nav {
   display: grid;
@@ -201,13 +201,13 @@
 :dir(ltr) .grade-route-nav-next svg { transform: rotate(180deg); }
 .multipage-grade-toolbar { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1rem; }
 .multipage-grade-toolbar button { min-height: 2.8rem; padding: .65rem 1rem; border: 1px solid var(--border); border-radius: 999px; color: var(--text); background: var(--card-solid); font-size: .82rem; font-weight: 800; }
-.multipage-grade-toolbar button[aria-pressed="true"] { color: #fff; border-color: transparent; background: var(--color-brand-700); }
+.multipage-grade-toolbar button[aria-pressed="true"] { color: #F7F9FC; border-color: transparent; background: var(--color-brand-700); }
 .multipage-chapter-card { display: grid; min-width: 0; grid-template-columns: 2.7rem minmax(0,1fr); gap: .9rem; padding: clamp(1rem,2vw,1.45rem); border: 1px solid var(--border); border-radius: 1.3rem; background: var(--card-solid); scroll-margin-top: 7rem; }
-.multipage-chapter-index { display: grid; width: 2.55rem; height: 2.55rem; place-items: center; border: 1px solid color-mix(in srgb, var(--heritage-bronze) 45%, var(--border)); border-radius: .9rem; color: var(--heritage-bronze); font: 900 1rem ui-monospace,monospace; }
+.multipage-chapter-index { display: grid; width: 2.55rem; height: 2.55rem; place-items: center; border: 1px solid color-mix(in srgb, var(--color-brand-400) 45%, var(--border)); border-radius: .9rem; color: var(--color-brand-400); font: 900 1rem ui-monospace,monospace; }
 .multipage-chapter-track { color: var(--muted); font-size: .72rem; font-weight: 800; }
 .multipage-chapter-card h2 { margin-block: .2rem .55rem; font-size: 1.03rem; font-weight: 900; line-height: 1.7; }
 .multipage-chapter-card ul { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; list-style: none; }
-.multipage-chapter-card li { padding: .25rem .5rem; border-radius: .5rem; color: var(--text-secondary, var(--muted)); background: color-mix(in srgb, var(--heritage-stone) 28%, transparent); font-size: .7rem; line-height: 1.7; }
+.multipage-chapter-card li { padding: .25rem .5rem; border-radius: .5rem; color: var(--text-secondary, var(--muted)); background: color-mix(in srgb, var(--color-brand-300) 28%, transparent); font-size: .7rem; line-height: 1.7; }
 .multipage-chapter-links { display: flex; flex-wrap: wrap; gap: .4rem; margin-block-start: .75rem; }
 .multipage-chapter-links a { display: inline-flex; min-height: 2.4rem; align-items: center; padding: .45rem .7rem; border-radius: .65rem; color: var(--color-brand-700); background: color-mix(in srgb, var(--color-brand-500) 9%, transparent); font-size: .7rem; font-weight: 800; }
 .dark .multipage-chapter-links a { color: var(--dark-primary-hover); }
@@ -215,19 +215,19 @@
 .multipage-formula-link code { color: var(--color-brand-700); font-size: 1rem; font-weight: 900; }
 .multipage-formula-link span { color: var(--muted); font-size: .75rem; line-height: 1.7; }
 .multipage-lab-topic h2 { display: flex; align-items: center; gap: .55rem; }
-.multipage-lab-topic h2 svg { width: 1.25rem; height: 1.25rem; flex: 0 0 auto; color: var(--heritage-bronze); }
+.multipage-lab-topic h2 svg { width: 1.25rem; height: 1.25rem; flex: 0 0 auto; color: var(--color-brand-400); }
 .multipage-lab-topic ul { display: grid; gap: .3rem; margin-block-start: .6rem; padding: 0; list-style: none; }
 .multipage-lab-topic li a { display: flex; min-height: 2.45rem; align-items: center; justify-content: space-between; gap: .5rem; padding: .45rem .55rem; border-radius: .65rem; font-size: .8rem; font-weight: 750; }
 .multipage-lab-topic li a:hover { color: var(--color-brand-700); background: color-mix(in srgb, var(--color-brand-500) 9%, transparent); }
-.multipage-quiz-disclosure { display: flex; align-items: flex-start; gap: .75rem; max-width: 52rem; margin: 0 auto 1rem; padding: 1rem; border: 1px solid color-mix(in srgb, var(--heritage-bronze) 35%, var(--border)); border-radius: 1rem; background: color-mix(in srgb, var(--heritage-stone) 14%, transparent); }
-.multipage-quiz-disclosure svg { width: 1.3rem; height: 1.3rem; flex: 0 0 auto; color: var(--heritage-bronze); }
+.multipage-quiz-disclosure { display: flex; align-items: flex-start; gap: .75rem; max-width: 52rem; margin: 0 auto 1rem; padding: 1rem; border: 1px solid color-mix(in srgb, var(--color-brand-400) 35%, var(--border)); border-radius: 1rem; background: color-mix(in srgb, var(--color-brand-300) 14%, transparent); }
+.multipage-quiz-disclosure svg { width: 1.3rem; height: 1.3rem; flex: 0 0 auto; color: var(--color-brand-400); }
 .multipage-quiz-disclosure p { color: var(--muted); font-size: .82rem; line-height: 1.8; }
 .resource-callout { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.3rem; }
 .resource-callout > div { display: grid; max-width: 48rem; gap: .6rem; }
-.resource-callout > div > svg { width: 1.4rem; height: 1.4rem; color: var(--heritage-bronze); }
+.resource-callout > div > svg { width: 1.4rem; height: 1.4rem; color: var(--color-brand-400); }
 .resource-callout h2 { font-weight: 900; }
 .multipage-contact-card { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: start; gap: 1rem; }
-.multipage-contact-icon { display: grid; width: 3rem; height: 3rem; place-items: center; border-radius: 1rem; color: var(--heritage-bronze); background: color-mix(in srgb, var(--heritage-stone) 23%, transparent); }
+.multipage-contact-icon { display: grid; width: 3rem; height: 3rem; place-items: center; border-radius: 1rem; color: var(--color-brand-400); background: color-mix(in srgb, var(--color-brand-300) 23%, transparent); }
 .multipage-contact-icon svg { width: 1.35rem; height: 1.35rem; }
 .math-expression { display: inline-block; max-width: 100%; color: var(--text); font-size: 1.18em; }
 .math-expression .katex { max-width: 100%; white-space: normal; }
@@ -508,7 +508,7 @@
   gap: .65rem;
   margin-block: .9rem 1.2rem;
   padding: .7rem;
-  border: 1px solid color-mix(in srgb, var(--heritage-bronze) 22%, var(--border));
+  border: 1px solid color-mix(in srgb, var(--color-brand-400) 22%, var(--border));
   border-radius: 1.15rem;
   background: color-mix(in srgb, var(--glass-surface) 76%, var(--card-solid));
 }
@@ -534,8 +534,8 @@
 .multipage-journey-progress { display: grid; justify-items: center; gap: .24rem; color: var(--muted); text-align: center; text-decoration: none; }
 .multipage-journey-progress:hover { color: var(--text); }
 .multipage-journey-label { color: var(--text); font-size: .7rem; font-weight: 900; }
-.multipage-journey-track { display: block; width: min(100%, 8rem); height: .28rem; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--heritage-bronze) 18%, var(--border)); }
-.multipage-journey-track > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--color-brand-500), var(--heritage-gold)); transition: width 350ms ease; }
+.multipage-journey-track { display: block; width: min(100%, 8rem); height: .28rem; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--color-brand-400) 18%, var(--border)); }
+.multipage-journey-track > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--color-brand-500), var(--color-accent-500)); transition: width 350ms ease; }
 .multipage-journey-progress small { font-size: .58rem; font-weight: 750; }
 .multipage-journey a:focus-visible,
 .multipage-directory-controls button:focus-visible,
@@ -550,7 +550,7 @@
   gap: .85rem;
   margin-block: 1.5rem 2rem;
   padding: clamp(.9rem, 2.5vw, 1.25rem);
-  border: 1px solid color-mix(in srgb, var(--heritage-bronze) 28%, var(--border));
+  border: 1px solid color-mix(in srgb, var(--color-brand-400) 28%, var(--border));
   border-radius: 1.3rem;
   background: color-mix(in srgb, var(--card-solid) 82%, transparent);
   box-shadow: 0 12px 34px color-mix(in srgb, var(--text) 5%, transparent);
@@ -575,8 +575,8 @@
 .multipage-directory-search button svg { width: 1rem; height: 1rem; }
 .multipage-directory-filters { display: flex; gap: .45rem; overflow-x: auto; padding: .15rem .1rem .3rem; scrollbar-width: thin; }
 .multipage-directory-filters button { display: inline-flex; min-height: 2.55rem; flex: 0 0 auto; align-items: center; gap: .5rem; padding: .45rem .75rem; border: 1px solid var(--border); border-radius: 999px; color: var(--text); background: var(--card-solid); font-size: .74rem; font-weight: 800; transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease; }
-.multipage-directory-filters button:hover { border-color: var(--heritage-bronze); }
-.multipage-directory-filters button[aria-pressed="true"] { border-color: var(--color-brand-700); color: #fff; background: var(--color-brand-700); }
+.multipage-directory-filters button:hover { border-color: var(--color-brand-400); }
+.multipage-directory-filters button[aria-pressed="true"] { border-color: var(--color-brand-700); color: #F7F9FC; background: var(--color-brand-700); }
 .multipage-directory-filters button span { display: grid; min-width: 1.35rem; height: 1.35rem; place-items: center; padding-inline: .25rem; border-radius: 999px; color: inherit; background: color-mix(in srgb, currentColor 15%, transparent); font-size: .65rem; }
 .multipage-directory-count { min-height: 1.4rem; margin: 0; color: var(--muted); font-size: .76rem; }
 .multipage-directory-count b { color: var(--text); overflow-wrap: anywhere; }
@@ -591,10 +591,10 @@
 .dark .multipage-directory-tag { color: var(--dark-primary-hover); }
 .multipage-directory-card .multipage-card-action > svg { width: 1rem; height: 1rem; }
 .multipage-directory-empty { display: grid; justify-items: center; gap: .6rem; margin-block: 2rem 4rem; padding: 2rem 1rem; border: 1px dashed var(--border); border-radius: 1.2rem; color: var(--muted); text-align: center; }
-.multipage-directory-empty > svg { width: 2rem; height: 2rem; color: var(--heritage-bronze); }
+.multipage-directory-empty > svg { width: 2rem; height: 2rem; color: var(--color-brand-400); }
 .multipage-directory-empty h2 { color: var(--text); font-size: 1.1rem; font-weight: 900; }
 .multipage-directory-empty p { font-size: .85rem; }
-.multipage-directory-empty button { min-height: 2.7rem; margin-block-start: .35rem; padding: .6rem .9rem; border-radius: .75rem; color: #fff; background: var(--color-brand-700); font-size: .8rem; font-weight: 850; }
+.multipage-directory-empty button { min-height: 2.7rem; margin-block-start: .35rem; padding: .6rem .9rem; border-radius: .75rem; color: #F7F9FC; background: var(--color-brand-700); font-size: .8rem; font-weight: 850; }
 @media (max-width: 640px) {
   .multipage-journey { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .25rem; padding: .45rem; }
   .multipage-journey-progress { grid-column: 1 / -1; grid-row: 1; padding-block-end: .4rem; }
@@ -615,7 +615,7 @@
   gap: .8rem;
   margin-block: clamp(2.5rem, 5vw, 4rem) 1.5rem;
   padding: clamp(1rem, 2.5vw, 1.35rem);
-  border: 1px solid color-mix(in srgb, var(--heritage-bronze) 24%, var(--border));
+  border: 1px solid color-mix(in srgb, var(--color-brand-400) 24%, var(--border));
   border-radius: 1.2rem;
   background: color-mix(in srgb, var(--glass-surface) 72%, var(--card-solid));
 }
@@ -624,11 +624,11 @@
 .multipage-recent-heading .multipage-eyebrow { margin: 0; font-size: .62rem; }
 .multipage-recent-heading h2 { font-size: clamp(.95rem, 2vw, 1.1rem); font-weight: 900; }
 .multipage-recent-heading > button { display: inline-flex; min-height: 2.5rem; flex: 0 0 auto; align-items: center; gap: .35rem; padding: .45rem .65rem; border: 1px solid var(--border); border-radius: .7rem; color: var(--muted); background: var(--card-solid); font-size: .7rem; font-weight: 800; }
-.multipage-recent-heading > button:hover { color: var(--text); border-color: var(--heritage-bronze); }
+.multipage-recent-heading > button:hover { color: var(--text); border-color: var(--color-brand-400); }
 .multipage-recent-heading > button svg { width: .9rem; height: .9rem; }
 .multipage-recent nav ul { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; padding: 0; list-style: none; }
 .multipage-recent nav a { display: inline-flex; min-height: 2.55rem; align-items: center; gap: .45rem; padding: .45rem .7rem; border: 1px solid var(--border); border-radius: .75rem; color: var(--text); background: var(--card-solid); font-size: .76rem; font-weight: 800; text-decoration: none; transition: border-color 160ms ease, background-color 160ms ease; }
-.multipage-recent nav a:hover { border-color: var(--heritage-bronze); background: color-mix(in srgb, var(--color-brand-500) 7%, var(--card-solid)); }
+.multipage-recent nav a:hover { border-color: var(--color-brand-400); background: color-mix(in srgb, var(--color-brand-500) 7%, var(--card-solid)); }
 .multipage-recent nav a svg { width: .85rem; height: .85rem; flex: 0 0 auto; color: var(--color-brand-600); }
 .dark .multipage-recent nav a svg { color: var(--dark-primary-hover); }
 .multipage-recent a:focus-visible,
@@ -645,7 +645,7 @@
 /* Page-level share controls always include the exact current query and fragment. */
 .multipage-share-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .45rem; margin-block: .25rem .85rem; }
 .multipage-share-actions button { display: inline-flex; min-height: 2.55rem; align-items: center; gap: .4rem; padding: .5rem .75rem; border: 1px solid var(--border); border-radius: .75rem; color: var(--text); background: var(--card-solid); font-size: .75rem; font-weight: 850; transition: border-color 160ms ease, background-color 160ms ease; }
-.multipage-share-actions button:hover { border-color: var(--heritage-bronze); background: color-mix(in srgb, var(--color-brand-500) 7%, var(--card-solid)); }
+.multipage-share-actions button:hover { border-color: var(--color-brand-400); background: color-mix(in srgb, var(--color-brand-500) 7%, var(--card-solid)); }
 .multipage-share-actions button svg { width: .95rem; height: .95rem; color: var(--color-brand-600); }
 .dark .multipage-share-actions button svg { color: var(--dark-primary-hover); }
 .multipage-share-actions > span { flex-basis: 100%; color: var(--muted); font-size: .7rem; text-align: end; }
@@ -653,21 +653,21 @@
 @media (prefers-reduced-motion: reduce) { .multipage-share-actions button { transition: none; } }
 
 /* User-curated route bookmarks survive page changes and sync only across local tabs. */
-.multipage-share-actions button.is-bookmarked { border-color: color-mix(in srgb, var(--heritage-bronze) 58%, var(--border)); color: var(--color-brand-700); background: color-mix(in srgb, var(--heritage-gold) 12%, var(--card-solid)); }
+.multipage-share-actions button.is-bookmarked { border-color: color-mix(in srgb, var(--color-brand-400) 58%, var(--border)); color: var(--color-brand-700); background: color-mix(in srgb, var(--color-accent-500) 12%, var(--card-solid)); }
 .dark .multipage-share-actions button.is-bookmarked { color: var(--dark-primary-hover); }
-.multipage-bookmarks { display: grid; gap: .8rem; margin-block: clamp(2.5rem, 5vw, 4rem) 1.5rem; padding: clamp(1rem, 2.5vw, 1.35rem); border: 1px solid color-mix(in srgb, var(--heritage-gold) 35%, var(--border)); border-radius: 1.2rem; background: color-mix(in srgb, var(--heritage-gold) 6%, var(--card-solid)); }
+.multipage-bookmarks { display: grid; gap: .8rem; margin-block: clamp(2.5rem, 5vw, 4rem) 1.5rem; padding: clamp(1rem, 2.5vw, 1.35rem); border: 1px solid color-mix(in srgb, var(--color-accent-500) 35%, var(--border)); border-radius: 1.2rem; background: color-mix(in srgb, var(--color-accent-500) 6%, var(--card-solid)); }
 .multipage-bookmarks-heading { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
 .multipage-bookmarks-heading > div { display: grid; gap: .25rem; }
 .multipage-bookmarks-heading .multipage-eyebrow { margin: 0; font-size: .62rem; }
 .multipage-bookmarks-heading h2 { display: flex; align-items: center; gap: .5rem; font-size: clamp(.95rem, 2vw, 1.1rem); font-weight: 900; }
-.multipage-bookmarks-heading h2 > span { display: grid; min-width: 1.45rem; height: 1.45rem; place-items: center; padding-inline: .3rem; border-radius: 999px; color: var(--text); background: color-mix(in srgb, var(--heritage-gold) 24%, transparent); font-size: .68rem; }
+.multipage-bookmarks-heading h2 > span { display: grid; min-width: 1.45rem; height: 1.45rem; place-items: center; padding-inline: .3rem; border-radius: 999px; color: var(--text); background: color-mix(in srgb, var(--color-accent-500) 24%, transparent); font-size: .68rem; }
 .multipage-bookmarks-heading > button { display: inline-flex; min-height: 2.45rem; flex: 0 0 auto; align-items: center; gap: .35rem; padding: .45rem .65rem; border: 1px solid var(--border); border-radius: .7rem; color: var(--muted); background: var(--card-solid); font-size: .7rem; font-weight: 800; }
-.multipage-bookmarks-heading > button:hover { color: var(--text); border-color: var(--heritage-bronze); }
+.multipage-bookmarks-heading > button:hover { color: var(--text); border-color: var(--color-brand-400); }
 .multipage-bookmarks-heading > button svg { width: .9rem; height: .9rem; }
 .multipage-bookmarks > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .45rem; margin: 0; padding: 0; list-style: none; }
 .multipage-bookmarks > ul > li { display: flex; min-width: 0; align-items: center; gap: .25rem; }
 .multipage-bookmarks > ul a { display: flex; min-width: 0; min-height: 2.65rem; flex: 1; align-items: center; gap: .45rem; padding: .45rem .6rem; border: 1px solid var(--border); border-radius: .7rem; color: var(--text); background: var(--card-solid); font-size: .75rem; font-weight: 800; text-decoration: none; }
-.multipage-bookmarks > ul a:hover { border-color: var(--heritage-bronze); }
+.multipage-bookmarks > ul a:hover { border-color: var(--color-brand-400); }
 .multipage-bookmarks > ul a span { flex: 1; }
 .multipage-bookmarks > ul a svg { width: .9rem; height: .9rem; flex: 0 0 auto; color: var(--color-brand-600); }
 .dark .multipage-bookmarks > ul a svg { color: var(--dark-primary-hover); }
@@ -696,7 +696,7 @@
   margin-inline: auto;
   padding: clamp(1.2rem, 4vw, 2.6rem);
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--heritage-bronze) 18%, var(--border));
+  border: 1px solid color-mix(in srgb, var(--color-brand-400) 18%, var(--border));
   border-radius: clamp(1.1rem, 3vw, 1.8rem);
   background: linear-gradient(110deg, color-mix(in srgb, var(--card-solid) 90%, transparent) 24%, color-mix(in srgb, var(--glass-shine) 70%, transparent) 38%, color-mix(in srgb, var(--card-solid) 90%, transparent) 52%);
   background-size: 220% 100%;

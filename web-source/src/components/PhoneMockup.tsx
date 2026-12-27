@@ -20,7 +20,7 @@ export default function PhoneMockup() {
       <div
         role="button"
         tabIndex={0}
-        className={`ata-phone-card group select-none border-[3px] border-gray-800 rounded-[32px] bg-gray-900 shadow-xl ring-1 ring-gray-900/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-300 ${heavySample ? "is-heavy" : ""}`}
+        className={`ata-phone-card group select-none border-[3px] border-brand-600 rounded-[32px] bg-brand-600 shadow-xl ring-1 ring-brand-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-300 ${heavySample ? "is-heavy" : ""}`}
         aria-label={heavySample
           ? tr("نمونهٔ ۱۸۰ گرم در ۱۵۰ سانتی‌متر مکعب با چگالی ۱٫۲، فرورونده است؛ برای بازگشت لمس کن.", "The 180 g sample in 150 cm³ has density 1.2 and sinks. Activate to make it float.")
           : tr("نمونهٔ ۱۲۰ گرم در ۱۵۰ سانتی‌متر مکعب با چگالی ۰٫۸، شناور است؛ برای مقایسه لمس کن.", "The 120 g sample in 150 cm³ has density 0.8 and floats. Activate to compare.")}

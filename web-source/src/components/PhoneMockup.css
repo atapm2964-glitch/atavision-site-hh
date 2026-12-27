@@ -68,7 +68,7 @@
 .ata-phone-card:hover,
 .ata-phone-card:focus-visible {
   border-color: color-mix(in srgb, var(--color-accent-300) 64%, var(--dark-border));
-  box-shadow: 0 32px 70px -34px color-mix(in srgb, var(--color-accent-400) 48%, transparent), 0 16px 35px -26px rgba(0,0,0,.72), inset 0 1px 0 rgba(255,255,255,.3);
+  box-shadow: 0 32px 70px -34px color-mix(in srgb, var(--color-accent-400) 48%, transparent), 0 16px 35px -26px rgba(0,0,0,.72), inset 0 1px 0 rgba(247,249,252,.3);
 }
 @media (hover: hover) and (pointer: fine) {
   .ata-phone-card:hover { transform: rotateY(-5deg) rotateX(2.5deg) translateY(-4px); }
@@ -86,7 +86,7 @@
   position: absolute;
   z-index: 24;
   inset: -35% -70%;
-  background: linear-gradient(112deg, transparent 38%, rgba(255,255,255,.025) 45%, rgba(255,255,255,.15) 49%, rgba(255,255,255,.035) 53%, transparent 61%);
+  background: linear-gradient(112deg, transparent 38%, rgba(247,249,252,.025) 45%, rgba(247,249,252,.15) 49%, rgba(247,249,252,.035) 53%, transparent 61%);
   background-size: 220% 100%;
   content: "";
   mix-blend-mode: screen;
@@ -101,9 +101,9 @@
   inset-inline-start: 50%;
   width: 8px;
   height: 8px;
-  border: 1px solid rgba(255,255,255,.16);
+  border: 1px solid rgba(247,249,252,.16);
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #315575, #081426 68%);
+  background: radial-gradient(circle at 35% 35%, #3F6383, #0B1424 68%);
   box-shadow: 0 0 0 4px rgba(0,0,0,.88);
   transform: translateX(-50%);
   pointer-events: none;
