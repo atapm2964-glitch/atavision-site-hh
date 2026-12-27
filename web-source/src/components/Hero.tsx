@@ -276,7 +276,7 @@ export default function Hero() {
     [gradePath(12), tr("فصل‌های دوازدهم", "Grade 12 chapters")],
     [pathFor("resources"), tr("کد کتاب‌ها", "Textbook codes")],
     ["#download", tr("دریافت برنامه", "Get the apps")],
-    [pathFor("about"), tr("ریشه‌های بصری", "Visual heritage")],
+    [`${pathFor("home")}#heritage`, tr("میراث ایرانی", "Iranian heritage")],
     [pathFor("about"), tr("دربارهٔ پروژه", "About the project")],
   ];
 

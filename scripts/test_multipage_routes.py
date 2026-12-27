@@ -57,9 +57,10 @@ class MultiPageArchitectureTests(unittest.TestCase):
     def test_platform_routes_defer_heavy_sections_and_load_components_as_chunks(self):
         pages = (SOURCE / "src/pages/Pages.tsx").read_text(encoding="utf-8")
         ui = (SOURCE / "src/components/ui.tsx").read_text(encoding="utf-8")
-        self.assertIn('import.meta.glob<PlatformComponentModule>("../components/{Hero,PhysicsStudioCard,Features,StudyPath,LearningDashboard,Lab,FormulaLibrary,Download,Books,HeritageExperience}.tsx")', pages)
-        for component in ("Hero", "Features", "LearningDashboard", "Lab", "FormulaLibrary", "HeritageExperience"):
+        self.assertIn('import.meta.glob<PlatformComponentModule>("../components/{Hero,PhysicsStudioCard,Features,StudyPath,LearningDashboard,Lab,FormulaLibrary,Download,Books}.tsx")', pages)
+        for component in ("Hero", "Features", "LearningDashboard", "Lab", "FormulaLibrary"):
             self.assertIn(f'lazy(() => loadPlatformComponent("{component}"))', pages)
+        self.assertNotIn('loadPlatformComponent("HeritageExperience")', pages)
         self.assertIn('const QuickQuiz = lazy(() => loadPlatformComponent("Lab")', pages)
         self.assertNotRegex(pages, r"\bimport\s*\(")
         self.assertIn('<DeferredMount minHeight="22rem"', pages)
@@ -406,7 +407,7 @@ class MultiPageArchitectureTests(unittest.TestCase):
         self.assertIn("Positions are normalized for display", lab)
         self.assertIn("reference water density of 1 g/cm³", lab)
 
-    def test_about_page_explains_current_capabilities_scope_and_heritage(self):
+    def test_about_page_explains_current_capabilities_and_scope_without_visual_identity_section(self):
         pages = (SOURCE / "src/pages/Pages.tsx").read_text(encoding="utf-8")
         self.assertIn("function AboutPage()", pages)
         about = pages.split("function AboutPage() {", 1)[1].split("function ContactPage() {", 1)[0]
@@ -416,10 +417,16 @@ class MultiPageArchitectureTests(unittest.TestCase):
             "four-question quiz",
             "React, TypeScript, and Vite",
             "Chapter titles and topic outlines follow the AtaVision 88.0.0.13 curriculum outline.",
-            "contemporary visual language",
-            "<HeritageExperience />",
         ):
             self.assertIn(phrase, about)
+        self.assertNotIn("about-visual-identity", about)
+        self.assertNotIn("VISUAL IDENTITY", about)
+        self.assertNotIn("<HeritageExperience />", about)
+        about_route = next(route for route in self.routes if route["key"] == "about")
+        self.assertNotIn("visual identity", about_route["description"]["en"].lower())
+        self.assertNotIn("هویت بصری", about_route["description"]["fa"])
+        self.assertIn('id="heritage"', pages)
+        self.assertIn('`${pathFor("home")}#heritage`', (SOURCE / "src/components/CommandSearch.tsx").read_text(encoding="utf-8"))
         for destination in ('pathFor("physics")', 'pathFor("laboratory")', 'pathFor("formulas")', 'pathFor("exams")', 'pathFor("resources")'):
             self.assertIn(destination, about)
 
@@ -431,7 +438,9 @@ class MultiPageArchitectureTests(unittest.TestCase):
         self.assertIn("mailto:${CONTACT_EMAIL}", contact)
         for platform in ("Telegram", "Rubika", "Bale", "Shad", "WhatsApp"):
             self.assertIn(platform, contact)
-        self.assertIn('const CONTACT_HANDLE = "Atapm1390"', pages)
+        self.assertIn('const CONTACT_HANDLE = "MRAtapm"', pages)
+        self.assertIn('const WHATSAPP_PHONE = "989303134882"', pages)
+        self.assertIn('href={`https://wa.me/${WHATSAPP_PHONE}`}', pages)
         self.assertIn("messaging profiles", contact)
         self.assertIn("messaging profiles", (SOURCE / "src/site-routes.json").read_text(encoding="utf-8"))
         self.assertIn("atapm2964@gmail.com", (SOURCE / "src/data.ts").read_text(encoding="utf-8"))
