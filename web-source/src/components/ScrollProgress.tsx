@@ -1,37 +1,25 @@
 import { useEffect, useRef } from "react";
 import { tr } from "../utils/i18n";
+import { getScrollMetrics, subscribeScrollMetrics } from "../utils/scroll-scheduler";
 
 export default function ScrollProgress() {
   const trackRef = useRef<HTMLDivElement>(null);
   const fillRef = useRef<HTMLSpanElement>(null);
+  const announcedPercent = useRef(-1);
 
   useEffect(() => {
-    let frame = 0;
-
-    const update = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(() => {
-        frame = 0;
-        const scroller = document.scrollingElement ?? document.documentElement;
-        const maximum = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
-        const ratio = maximum > 0 ? Math.min(1, Math.max(0, scroller.scrollTop / maximum)) : 0;
-        fillRef.current?.style.setProperty("transform", `scaleX(${ratio})`);
-        trackRef.current?.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
-      });
+    const renderProgress = () => {
+      const { progress } = getScrollMetrics();
+      fillRef.current?.style.setProperty("transform", `scaleX(${progress})`);
+      const percent = Math.round(progress * 100);
+      if (percent !== announcedPercent.current) {
+        announcedPercent.current = percent;
+        trackRef.current?.setAttribute("aria-valuenow", String(percent));
+      }
     };
-
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update, { passive: true });
-    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
-    if (document.body) observer?.observe(document.body);
-    update();
-
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-      observer?.disconnect();
-      if (frame) window.cancelAnimationFrame(frame);
-    };
+    const unsubscribe = subscribeScrollMetrics(renderProgress);
+    renderProgress();
+    return unsubscribe;
   }, []);
 
   return (

@@ -260,11 +260,11 @@ def validate_navigation_and_scroll_progress(app_source, legacy_app_source, progr
             raise ValueError("The scroll progress indicator must be mounted in both app versions")
     if any(fragment not in progress_source for fragment in (
         'role="progressbar"',
-        'window.addEventListener("scroll", update, { passive: true })',
-        "requestAnimationFrame",
+        "subscribeScrollMetrics(renderProgress)",
+        "getScrollMetrics()",
         "aria-valuenow",
-    )):
-        raise ValueError("The scroll progress indicator must update accessibly and efficiently")
+    )) or 'window.addEventListener("scroll"' in progress_source:
+        raise ValueError("The scroll progress indicator must use the shared, frame-batched accessible scroll store")
     if any(fragment not in css_source for fragment in (
         ".site-header-shell.fixed .philosophy-header-panel",
         "padding-inline-start: max(0.5rem, env(safe-area-inset-left));",

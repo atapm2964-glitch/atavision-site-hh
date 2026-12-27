@@ -5,6 +5,7 @@ const maxPrefetchesPerPage = 3;
 export function installRoutePrefetch(root: Document = document) {
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
   if (connection?.saveData || connection?.effectiveType === "slow-2g" || connection?.effectiveType === "2g") return () => undefined;
+  const prefetchLimit = connection?.effectiveType === "3g" ? 1 : maxPrefetchesPerPage;
 
   const prefetchFromIntent = (event: Event) => {
     if (event.type === "pointerover" && (event as PointerEvent).pointerType !== "mouse") return;
@@ -19,7 +20,7 @@ export function installRoutePrefetch(root: Document = document) {
     if (destination.origin !== window.location.origin || destination.pathname === window.location.pathname) return;
     destination.hash = "";
     const key = `${destination.pathname}${destination.search}`;
-    if (prefetchedDocuments.has(key) || prefetchedDocuments.size >= maxPrefetchesPerPage) return;
+    if (prefetchedDocuments.has(key) || prefetchedDocuments.size >= prefetchLimit) return;
 
     prefetchedDocuments.add(key);
     const hint = document.createElement("link");

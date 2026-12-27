@@ -22,7 +22,7 @@ const QuickQuiz = lazy(() => loadPlatformComponent("Lab").then((module) => {
 const FormulaLibrary = lazy(() => loadPlatformComponent("FormulaLibrary"));
 const DownloadSection = lazy(() => loadPlatformComponent("Download"));
 const Books = lazy(() => loadPlatformComponent("Books"));
-import { HeritageMark } from "../components/Heritage";
+import { HeritageMark, HeritagePalmetteFrieze } from "../components/Heritage";
 import { SectionHeading } from "../components/ui";
 import { CONTACT_EMAIL } from "../data";
 import { curriculum, type CurriculumChapter } from "../curriculum";
@@ -41,8 +41,9 @@ function RouteChunkFallback({ className = "", id }: { className?: string; id?: s
 }
 
 function PageIntro({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
-  return <div className="multipage-intro relative mx-auto mb-10 max-w-5xl overflow-hidden rounded-[2rem] border p-6 sm:p-9 md:p-12">
+  return <div className="multipage-intro relative mx-auto mb-10 max-w-5xl overflow-hidden rounded-[2rem] border p-6 pb-12 sm:p-9 sm:pb-14 md:p-12 md:pb-16">
     <div className="multipage-intro-ornament" aria-hidden="true"><HeritageMark /></div>
+    <HeritagePalmetteFrieze className="multipage-intro-frieze" />
     <div className="relative z-[1] max-w-3xl">
       <p className="multipage-eyebrow"><span className="multipage-eyebrow-mark"><HeritageMark /></span>{eyebrow}</p>
       <h1 className="mt-5 text-balance text-3xl font-black leading-tight sm:text-4xl md:text-5xl">{title}</h1>
@@ -320,7 +321,16 @@ function HomePage() {
         <div className="multipage-feature-panel"><p className="multipage-eyebrow"><BookOpen aria-hidden="true"/>{tr("از نقشهٔ فصل‌ها", "FROM THE CHAPTER MAP")}</p><h2>{tr("نقشهٔ فصل‌های هر پایه", "Chapter maps for each grade")}</h2><p className="muted">{tr("از چند فصل منتخب پایهٔ دهم شروع کن یا نقشهٔ کامل پایه‌ها و رشته‌ها را ببین.", "Start with selected Grade 10 chapters or browse the full map for every grade and track.")}</p><ul className="multipage-topic-list">{featured.map((chapter) => <li key={chapter.id}><span>{english()?chapter.titleEn:chapter.titleFa}</span><span className="muted">{(english()?chapter.scopeEn:chapter.scopeFa).slice(0,2).join(" · ")}</span></li>)}</ul><PageLink href={gradePath(10)}>{tr("همهٔ فصل‌های دهم", "All Grade 10 chapters")}</PageLink></div>
         <div className="multipage-feature-panel exam-preview"><p className="multipage-eyebrow"><CircleHelp aria-hidden="true"/>{tr("مرور کوتاه", "QUICK REVIEW")}</p><h2>{tr("یک آزمون چهارپرسشی", "A four-question quiz")}</h2><p className="muted">{tr("پاسخ‌ها با توضیح همراه‌اند؛ در نسخهٔ وب آزمون پایه‌ای یا فصل‌بندی‌شده نداریم.", "Answers include explanations. The web edition does not offer grade- or chapter-specific tests.")}</p><PageLink href={pathFor("exams")}>{tr("رفتن به مرکز آزمون", "Open practice center")}</PageLink></div>
       </section>
-      <section id="heritage" className="multipage-home-block grid gap-5 lg:grid-cols-[1fr_auto] lg:items-center"><div><p className="multipage-eyebrow"><Landmark aria-hidden="true"/>{tr("علم امروز · ریشه‌های ایرانی", "MODERN SCIENCE · PERSIAN HERITAGE")}</p><h2 className="mt-3 text-2xl font-black">{tr("هویت سرمه‌ای قطبی، میراث با ارجاع روشن", "Arctic Navy, with clearly attributed heritage references")}</h2><p className="muted mt-3 max-w-3xl leading-8">{tr("جزئیات هخامنشی و هندسهٔ ایرانی الهام‌بخش زبان بصری‌اند؛ طرح‌های معاصر به‌عنوان بازسازی تاریخی معرفی نمی‌شوند.", "Achaemenid and Persian geometric references inform the visual language; contemporary motifs are not presented as historical reconstructions.")}</p></div><PageLink href={pathFor("about")} secondary>{tr("دربارهٔ پروژه", "About the project")}</PageLink></section>
+      <section id="heritage" className="multipage-home-block heritage-home-callout">
+        <div className="heritage-home-emblem" aria-hidden="true"><HeritageMark /></div>
+        <HeritagePalmetteFrieze className="heritage-home-frieze" />
+        <div className="heritage-home-copy">
+          <p className="multipage-eyebrow"><Landmark aria-hidden="true"/>{tr("علم امروز · ریشه‌های ایرانی", "MODERN SCIENCE · PERSIAN HERITAGE")}</p>
+          <h2 className="mt-3 text-2xl font-black">{tr("هویت سرمه‌ای قطبی، میراث با ارجاع روشن", "Arctic Navy, with clearly attributed heritage references")}</h2>
+          <p className="muted mt-3 max-w-3xl leading-8">{tr("جزئیات هخامنشی و هندسهٔ ایرانی الهام‌بخش زبان بصری‌اند؛ طرح‌های معاصر به‌عنوان بازسازی تاریخی معرفی نمی‌شوند.", "Achaemenid and Persian geometric references inform the visual language; contemporary motifs are not presented as historical reconstructions.")}</p>
+        </div>
+        <PageLink href={pathFor("about")} secondary>{tr("دربارهٔ پروژه", "About the project")}</PageLink>
+      </section>
     </PageLayout>
     <DeferredMount minHeight="18rem" placeholder={<RouteChunkFallback id="download" className="route-chunk-fallback-download" />}><Suspense fallback={<RouteChunkFallback id="download" className="route-chunk-fallback-download" />}><DownloadSection /></Suspense></DeferredMount>
   </>;
