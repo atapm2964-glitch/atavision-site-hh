@@ -256,7 +256,7 @@ function Density() {
   const tankH = 250;
   const waterTop = 80;
   const blockTop = rho <= 1 ? waterTop + side * rho - side : tankH - side - 6;
-  const hue = 84 + Math.min(1, rho / 5) * 22;
+  const colorMix = Math.round(48 + Math.min(1, rho / 5) * 28);
   const buoyancyBob = floats && !systemReducedMotion ? Math.sin(t * 2 * Math.PI) * 2.5 : 0;
 
   return (
@@ -300,7 +300,7 @@ function Density() {
               animate={{ width: side, height: side }}
               transition={{ type: "spring", stiffness: 90, damping: 14 }}
               className="flex items-center justify-center rounded-xl text-sm font-black text-white shadow-2xl"
-              style={{ background: `linear-gradient(135deg, hsl(${hue} 34% 35%), hsl(${hue - 10} 44% 27%))`, transform: `translateY(${buoyancyBob}px)` }}
+              style={{ backgroundColor: "var(--color-brand-700)", background: `linear-gradient(135deg, color-mix(in srgb, var(--color-brand-500) ${colorMix}%, var(--color-brand-700)), var(--color-brand-600))`, transform: `translateY(${buoyancyBob}px)` }}
             >
               {fa(rho, 1)}
             </mComponent.div>

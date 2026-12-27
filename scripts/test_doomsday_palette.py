@@ -47,6 +47,11 @@ class DoomsdayPaletteTests(unittest.TestCase):
                     f"{foreground} is too low-contrast against {background}",
                 )
 
+    def test_event_skin_has_no_leftover_olive_palette_or_background_tints(self) -> None:
+        for retired_color in ("#DCE3D9", "9,26,17", "14,35,24", "25,49,38", "36,72,55", "241,243,234"):
+            self.assertNotIn(retired_color, CSS)
+        self.assertIn("color: #AEBBC9", CSS)
+
     def test_motion_system_has_reduced_motion_fallbacks(self) -> None:
         self.assertIn("@keyframes doomsday-aurora", CSS)
         self.assertIn("@keyframes doomsday-countdown-tick", CSS)
@@ -55,8 +60,9 @@ class DoomsdayPaletteTests(unittest.TestCase):
 
     def test_light_event_palette_text_and_actions_are_legible(self) -> None:
         tokens = declarations(":root.doomsday-edition:not(.dark)")
-        self.assertEqual(tokens["--bg"], "#E8EEE5")
-        self.assertEqual(tokens["--primary-action"], "#244837")
+        self.assertEqual(tokens["--bg"], "#F4F1E9")
+        self.assertEqual(tokens["--primary-action"], "#193653")
+        self.assertEqual(tokens["--color-brand-400"], "#315575")
         self.assert_text_contrast(tokens, (
             ("--text", "--bg"),
             ("--muted", "--bg"),
@@ -69,9 +75,10 @@ class DoomsdayPaletteTests(unittest.TestCase):
 
     def test_dark_event_palette_text_and_actions_are_legible(self) -> None:
         tokens = declarations(":root.doomsday-edition")
-        self.assertEqual(tokens["--bg"], "#0E2318")
-        self.assertEqual(tokens["--primary-action"], "#355D4A")
-        self.assertEqual(tokens["--focus"], "#C4BF7C")
+        self.assertEqual(tokens["--bg"], "#081426")
+        self.assertEqual(tokens["--primary-action"], "#315575")
+        self.assertEqual(tokens["--focus"], "#C6A66B")
+        self.assertEqual(tokens["--color-brand-400"], "#C6A66B")
         self.assert_text_contrast(tokens, (
             ("--text", "--bg"),
             ("--muted", "--bg"),

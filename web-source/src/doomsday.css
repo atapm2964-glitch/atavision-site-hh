@@ -1,195 +1,195 @@
 /* Temporary, opt-in event skin. Stable builds omit this class unless explicitly enabled. */
 :root.doomsday-edition {
   color-scheme: dark;
-  --light-background: #0E2318;
-  --light-background-secondary: #193126;
-  --light-surface: #193126;
-  --light-surface-secondary: #244837;
-  --light-primary: #355D4A;
-  --light-primary-hover: #506F5D;
-  --light-secondary: #C4BF7C;
-  --light-text: #E9EBDD;
-  --light-text-secondary: #AEBBAF;
-  --light-border: #405849;
-  --light-divider: #31483A;
-  --light-control-border: #829487;
-  --dark-background: #0E2318;
-  --dark-background-secondary: #14271D;
-  --dark-surface: #193126;
-  --dark-surface-secondary: #244837;
-  --dark-primary: #355D4A;
-  --dark-primary-hover: #C4BF7C;
-  --dark-secondary: #C4BF7C;
-  --dark-text: #E9EBDD;
-  --dark-text-secondary: #AEBBAF;
-  --dark-border: #405849;
-  --dark-divider: #31483A;
-  --dark-control-border: #829487;
-  --heritage-stone: #3F4639;
-  --heritage-bronze: #AEBBAF;
-  --heritage-gold: #C4BF7C;
+  --light-background: #081426;
+  --light-background-secondary: #10243E;
+  --light-surface: #10243E;
+  --light-surface-secondary: #193653;
+  --light-primary: #315575;
+  --light-primary-hover: #315575;
+  --light-secondary: #C6A66B;
+  --light-text: #F4F1E9;
+  --light-text-secondary: #AEBBC9;
+  --light-border: #315575;
+  --light-divider: #10243E;
+  --light-control-border: #315575;
+  --dark-background: #081426;
+  --dark-background-secondary: #10243E;
+  --dark-surface: #10243E;
+  --dark-surface-secondary: #193653;
+  --dark-primary: #315575;
+  --dark-primary-hover: #C6A66B;
+  --dark-secondary: #C6A66B;
+  --dark-text: #F4F1E9;
+  --dark-text-secondary: #AEBBC9;
+  --dark-border: #315575;
+  --dark-divider: #10243E;
+  --dark-control-border: #315575;
+  --heritage-stone: #10243E;
+  --heritage-bronze: #AEBBC9;
+  --heritage-gold: #C6A66B;
   --glass-blur: 12px;
-  --glass-surface: rgba(25, 49, 38, .76);
-  --glass-raised: rgba(36, 72, 55, .92);
-  --glass-edge: rgba(174, 187, 175, .28);
-  --glass-shine: rgba(233, 235, 221, .12);
+  --glass-surface: rgba(25, 54, 83, .76);
+  --glass-raised: rgba(49, 85, 117, .92);
+  --glass-edge: rgba(174, 187, 201, .28);
+  --glass-shine: rgba(244, 241, 233, .12);
   --glass-shadow: 0 22px 58px -36px rgba(0, 0, 0, .72);
-  --bg: #0E2318;
-  --bg-2: #193126;
-  --card: rgba(25, 49, 38, .78);
-  --card-solid: #193126;
-  --surface-raised: #244837;
-  --text: #E9EBDD;
-  --text-secondary: #AEBBAF;
-  --muted: #AEBBAF;
-  --border: #405849;
-  --border-strong: #829487;
-  --control-border: #829487;
-  --divider: #31483A;
-  --focus: #C4BF7C;
-  --primary-action: #355D4A;
-  --primary-action-hover: #506F5D;
-  --primary-action-text: #E9EBDD;
-  --secondary-action: #244837;
-  --hover-surface: #2B3D32;
-  --selected-surface: #2A4435;
-  --disabled-surface: #193126;
-  --disabled-text: #819286;
+  --bg: #081426;
+  --bg-2: #10243E;
+  --card: rgba(25, 54, 83, .78);
+  --card-solid: #10243E;
+  --surface-raised: #193653;
+  --text: #F4F1E9;
+  --text-secondary: #AEBBC9;
+  --muted: #AEBBC9;
+  --border: #315575;
+  --border-strong: #315575;
+  --control-border: #315575;
+  --divider: #10243E;
+  --focus: #C6A66B;
+  --primary-action: #315575;
+  --primary-action-hover: #315575;
+  --primary-action-text: #F4F1E9;
+  --secondary-action: #193653;
+  --hover-surface: #193653;
+  --selected-surface: #193653;
+  --disabled-surface: #10243E;
+  --disabled-text: #AEBBC9;
   --success: #88A88E;
-  --warning: #C4BF7C;
+  --warning: #D7AA58;
   --error: #D08176;
-  --info: #AEBBAF;
+  --info: #AEBBC9;
   --shadow-color: rgba(0, 0, 0, .48);
   --shadow-card: 0 18px 48px -34px rgba(0, 0, 0, .55);
   --shadow-card-hover: 0 24px 58px -34px rgba(0, 0, 0, .72);
-  --shadow-action: 0 12px 26px -15px rgba(0, 0, 0, .62), inset 0 1px 0 rgba(233, 235, 221, .12);
-  --shadow-action-hover: 0 16px 34px -14px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(233, 235, 221, .18);
-  --gradient-heading: linear-gradient(105deg, #E9EBDD 0%, #AEBBAF 48%, #C4BF7C 100%);
-  --gradient-border: linear-gradient(140deg, rgba(196,191,124,.7), transparent 42%, transparent 62%, rgba(174,187,175,.5));
-  --glow-a: rgba(196, 191, 124, .16);
-  --glow-b: rgba(53, 93, 74, .18);
-  --glow-c: rgba(84, 94, 54, .045);
-  --glow-depth: rgba(196, 191, 124, .07);
-  --theme-color: #0E2318;
-  --logo-mark: #C4BF7C;
-  --color-brand-300: #DCE6DC;
-  --color-brand-400: #70957B;
-  --color-brand-500: #355D4A;
-  --color-brand-600: #244837;
-  --color-brand-700: #193126;
-  --color-accent-300: #E9EBDD;
-  --color-accent-400: #C4BF7C;
-  --color-accent-500: #827A45;
-  --color-accent-600: #687144;
-  --color-accent-700: #545E36;
-  --color-accent-glow: #C4BF7C;
+  --shadow-action: 0 12px 26px -15px rgba(0, 0, 0, .62), inset 0 1px 0 rgba(244, 241, 233, .12);
+  --shadow-action-hover: 0 16px 34px -14px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(244, 241, 233, .18);
+  --gradient-heading: linear-gradient(105deg, #F4F1E9 0%, #AEBBC9 48%, #C6A66B 100%);
+  --gradient-border: linear-gradient(140deg, rgba(198,166,107,.7), transparent 42%, transparent 62%, rgba(174,187,201,.5));
+  --glow-a: rgba(198, 166, 107, .16);
+  --glow-b: rgba(49, 85, 117, .18);
+  --glow-c: rgba(16, 36, 62, .045);
+  --glow-depth: rgba(198, 166, 107, .07);
+  --theme-color: #081426;
+  --logo-mark: #C6A66B;
+  --color-brand-300: #E7D8B8;
+  --color-brand-400: #C6A66B;
+  --color-brand-500: #315575;
+  --color-brand-600: #193653;
+  --color-brand-700: #10243E;
+  --color-accent-300: #F4F1E9;
+  --color-accent-400: #C6A66B;
+  --color-accent-500: #C6A66B;
+  --color-accent-600: #10243E;
+  --color-accent-700: #10243E;
+  --color-accent-glow: #C6A66B;
   --color-success: #88A88E;
-  --color-warning: #C4BF7C;
+  --color-warning: #C6A66B;
   --color-error: #D08176;
-  --color-info: #AEBBAF;
+  --color-info: #AEBBC9;
 }
 :root.dark.doomsday-edition {
-  --bg: #091A11;
-  --bg-2: #14271D;
-  --card-solid: #14271D;
-  --glass-surface: rgba(20, 39, 29, .82);
-  --theme-color: #091A11;
+  --bg: #081426;
+  --bg-2: #10243E;
+  --card-solid: #10243E;
+  --glass-surface: rgba(16,36,62, .82);
+  --theme-color: #081426;
 }
-/* Both themes share the reference-image forest, armor-sage, and olive palette; the light mode lifts it into pale sage. */
+/* The event edition shares the Royal Navy & Champagne palette while preserving its original artwork and motion. */
 :root.doomsday-edition:not(.dark) {
   color-scheme: light;
-  --light-background: #E8EEE5;
-  --light-background-secondary: #F1F3EA;
-  --light-surface: #F8F8F1;
-  --light-surface-secondary: #DCE6DC;
-  --light-text: #1B2B20;
-  --light-text-secondary: #405847;
-  --light-border: #C2D0C2;
-  --light-divider: #D8E1D7;
-  --bg: #E8EEE5;
-  --bg-2: #F1F3EA;
-  --card: rgba(248, 248, 241, .9);
-  --card-solid: #F8F8F1;
-  --surface-raised: #DCE6DC;
-  --text: #1B2B20;
-  --text-secondary: #405847;
-  --muted: #405847;
-  --border: #C2D0C2;
-  --border-strong: #748374;
-  --control-border: #748374;
-  --divider: #D8E1D7;
-  --focus: #545E36;
-  --primary-action: #244837;
-  --primary-action-hover: #193126;
-  --primary-action-text: #F8F8F1;
-  --secondary-action: #DCE6DC;
-  --hover-surface: #E1E8DF;
-  --selected-surface: #D6E2D7;
-  --disabled-surface: #E2E8E0;
-  --disabled-text: #68766B;
-  --success: #355D4A;
-  --warning: #545E36;
+  --light-background: #F4F1E9;
+  --light-background-secondary: #F4F1E9;
+  --light-surface: #F4F1E9;
+  --light-surface-secondary: #E7D8B8;
+  --light-text: #081426;
+  --light-text-secondary: #315575;
+  --light-border: #E7D8B8;
+  --light-divider: #E7D8B8;
+  --bg: #F4F1E9;
+  --bg-2: #F4F1E9;
+  --card: rgba(244, 241, 233, .9);
+  --card-solid: #F4F1E9;
+  --surface-raised: #E7D8B8;
+  --text: #081426;
+  --text-secondary: #315575;
+  --muted: #315575;
+  --border: #E7D8B8;
+  --border-strong: #315575;
+  --control-border: #315575;
+  --divider: #E7D8B8;
+  --focus: #10243E;
+  --primary-action: #193653;
+  --primary-action-hover: #10243E;
+  --primary-action-text: #F4F1E9;
+  --secondary-action: #E7D8B8;
+  --hover-surface: #E7D8B8;
+  --selected-surface: #E7D8B8;
+  --disabled-surface: #E7D8B8;
+  --disabled-text: #315575;
+  --success: #315575;
+  --warning: #8A6022;
   --error: #963F3B;
-  --info: #244837;
-  --shadow-color: rgba(27, 43, 32, .14);
-  --shadow-card: 0 18px 48px -34px rgba(27, 43, 32, .2);
-  --shadow-card-hover: 0 24px 58px -34px rgba(27, 43, 32, .26);
-  --shadow-action: 0 12px 26px -15px rgba(27, 43, 32, .28), inset 0 1px 0 rgba(248, 248, 241, .7);
-  --shadow-action-hover: 0 16px 34px -14px rgba(27, 43, 32, .34), inset 0 1px 0 rgba(248, 248, 241, .78);
-  --gradient-heading: linear-gradient(105deg, #1B2B20 0%, #355D4A 55%, #545E36 100%);
-  --glow-a: rgba(196, 191, 124, .16);
-  --glow-b: rgba(53, 93, 74, .12);
-  --glow-c: rgba(84, 94, 54, .025);
-  --glow-depth: rgba(196, 191, 124, .06);
-  --theme-color: #E8EEE5;
-  --logo-mark: #244837;
-  --light-primary: #355D4A;
-  --light-primary-hover: #244837;
-  --light-secondary: #506F5D;
-  --light-control-border: #748374;
-  --dark-primary: #355D4A;
-  --dark-primary-hover: #545E36;
-  --dark-secondary: #244837;
-  --dark-control-border: #748374;
-  --heritage-stone: #DCE6DC;
-  --heritage-bronze: #545E36;
-  --heritage-gold: #545E36;
+  --info: #193653;
+  --shadow-color: rgba(8, 20, 38, .14);
+  --shadow-card: 0 18px 48px -34px rgba(8, 20, 38, .2);
+  --shadow-card-hover: 0 24px 58px -34px rgba(8, 20, 38, .26);
+  --shadow-action: 0 12px 26px -15px rgba(8, 20, 38, .28), inset 0 1px 0 rgba(244, 241, 233, .7);
+  --shadow-action-hover: 0 16px 34px -14px rgba(8, 20, 38, .34), inset 0 1px 0 rgba(244, 241, 233, .78);
+  --gradient-heading: linear-gradient(105deg, #081426 0%, #315575 55%, #10243E 100%);
+  --glow-a: rgba(198, 166, 107, .16);
+  --glow-b: rgba(49, 85, 117, .12);
+  --glow-c: rgba(16, 36, 62, .025);
+  --glow-depth: rgba(198, 166, 107, .06);
+  --theme-color: #F4F1E9;
+  --logo-mark: #193653;
+  --light-primary: #315575;
+  --light-primary-hover: #193653;
+  --light-secondary: #315575;
+  --light-control-border: #315575;
+  --dark-primary: #315575;
+  --dark-primary-hover: #10243E;
+  --dark-secondary: #193653;
+  --dark-control-border: #315575;
+  --heritage-stone: #E7D8B8;
+  --heritage-bronze: #10243E;
+  --heritage-gold: #10243E;
   --glass-blur: 10px;
-  --glass-surface: rgba(248, 248, 241, .88);
-  --glass-raised: rgba(248, 248, 241, .97);
-  --glass-edge: rgba(53, 93, 74, .22);
+  --glass-surface: rgba(244, 241, 233, .88);
+  --glass-raised: rgba(244, 241, 233, .97);
+  --glass-edge: rgba(49, 85, 117, .22);
   --glass-shine: rgba(255, 255, 255, .72);
-  --glass-shadow: 0 22px 58px -36px rgba(27, 43, 32, .24);
-  --color-brand-300: #DCE6DC;
-  --color-brand-400: #506F5D;
-  --color-brand-500: #355D4A;
-  --color-brand-600: #244837;
-  --color-brand-700: #193126;
-  --color-accent-300: #F1F3EA;
-  --color-accent-400: #545E36;
-  --color-accent-500: #545E36;
-  --color-accent-600: #5D633A;
-  --color-accent-700: #545E36;
-  --color-accent-glow: #545E36;
-  --color-success: #355D4A;
-  --color-warning: #545E36;
+  --glass-shadow: 0 22px 58px -36px rgba(8, 20, 38, .24);
+  --color-brand-300: #E7D8B8;
+  --color-brand-400: #315575;
+  --color-brand-500: #315575;
+  --color-brand-600: #193653;
+  --color-brand-700: #10243E;
+  --color-accent-300: #F4F1E9;
+  --color-accent-400: #10243E;
+  --color-accent-500: #10243E;
+  --color-accent-600: #10243E;
+  --color-accent-700: #10243E;
+  --color-accent-glow: #10243E;
+  --color-success: #315575;
+  --color-warning: #10243E;
   --color-error: #963F3B;
-  --color-info: #355D4A;
-  --gradient-border: linear-gradient(140deg, rgba(53,93,74,.56), transparent 42%, transparent 62%, rgba(116,131,116,.4));
+  --color-info: #315575;
+  --gradient-border: linear-gradient(140deg, rgba(49,85,117,.56), transparent 42%, transparent 62%, rgba(49,85,117,.4));
 }
 :root.doomsday-edition:not(.dark) .philosophy-header-panel {
   color: var(--text);
-  border-color: rgba(53, 93, 74, .24);
-  background: rgba(248, 248, 241, .92);
-  box-shadow: 0 14px 42px rgba(27,43,32,.12), inset 0 1px 0 rgba(255,255,255,.86);
+  border-color: rgba(49, 85, 117, .24);
+  background: rgba(244, 241, 233, .92);
+  box-shadow: 0 14px 42px rgba(8,20,38,.12), inset 0 1px 0 rgba(244,241,233,.86);
 }
-:root.doomsday-edition:not(.dark) .doomsday-route-marker { color: #355D4A; }
+:root.doomsday-edition:not(.dark) .doomsday-route-marker { color: #315575; }
 :root.doomsday-edition:not(.dark) .multipage-intro {
-  border-color: rgba(53, 93, 74, .2);
-  background: radial-gradient(ellipse at 8% 0%, rgba(196,191,124,.16), transparent 48%), linear-gradient(140deg, rgba(248,248,241,.97), rgba(232,238,229,.95));
+  border-color: rgba(49, 85, 117, .2);
+  background: radial-gradient(ellipse at 8% 0%, rgba(198,166,107,.16), transparent 48%), linear-gradient(140deg, rgba(244,241,233,.97), rgba(231,216,184,.95));
 }
 html.doomsday-edition body {
-  background-image: radial-gradient(ellipse at 82% -18rem, rgba(196,191,124,.12), transparent 38rem), radial-gradient(ellipse at 18% -18rem, rgba(53,93,74,.16), transparent 54rem), linear-gradient(180deg, var(--bg), var(--bg-2) 55%, var(--bg));
+  background-image: radial-gradient(ellipse at 82% -18rem, rgba(198,166,107,.12), transparent 38rem), radial-gradient(ellipse at 18% -18rem, rgba(49,85,117,.16), transparent 54rem), linear-gradient(180deg, var(--bg), var(--bg-2) 55%, var(--bg));
 }
 .doomsday-splash {
   position: relative;
@@ -201,10 +201,10 @@ html.doomsday-edition body {
   overflow: hidden;
   margin: 6.8rem auto 1.5rem;
   padding: clamp(1.5rem, 5vw, 4.5rem);
-  border: 1px solid rgba(174,187,175,.26);
+  border: 1px solid rgba(174,187,201,.26);
   border-radius: clamp(1.25rem, 3vw, 2rem);
-  background: #0E2318;
-  box-shadow: 0 35px 100px -52px rgba(0,0,0,.86), inset 0 1px 0 rgba(233,235,221,.14);
+  background: #081426;
+  box-shadow: 0 35px 100px -52px rgba(0,0,0,.86), inset 0 1px 0 rgba(244,241,233,.14);
 }
 .doomsday-splash-art,
 .doomsday-splash-veil,
@@ -212,47 +212,47 @@ html.doomsday-edition body {
 .doomsday-splash-art { object-fit: cover; object-position: 62% 52%; }
 .doomsday-splash[dir="rtl"] .doomsday-splash-art { transform: scaleX(-1); }
 .doomsday-splash-veil {
-  background: linear-gradient(90deg, rgba(9,26,17,.9) 0%, rgba(9,26,17,.7) 42%, rgba(9,26,17,.18) 100%), linear-gradient(0deg, rgba(9,26,17,.66), transparent 42%);
+  background: linear-gradient(90deg, rgba(8,20,38,.9) 0%, rgba(8,20,38,.7) 42%, rgba(8,20,38,.18) 100%), linear-gradient(0deg, rgba(8,20,38,.66), transparent 42%);
 }
-.doomsday-splash[dir="rtl"] .doomsday-splash-veil { background: linear-gradient(270deg, rgba(9,26,17,.9) 0%, rgba(9,26,17,.7) 42%, rgba(9,26,17,.18) 100%), linear-gradient(0deg, rgba(9,26,17,.66), transparent 42%); }
+.doomsday-splash[dir="rtl"] .doomsday-splash-veil { background: linear-gradient(270deg, rgba(8,20,38,.9) 0%, rgba(8,20,38,.7) 42%, rgba(8,20,38,.18) 100%), linear-gradient(0deg, rgba(8,20,38,.66), transparent 42%); }
 .doomsday-splash-grid {
   opacity: .2;
-  background-image: linear-gradient(rgba(196,191,124,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(196,191,124,.12) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(198,166,107,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(198,166,107,.12) 1px, transparent 1px);
   background-size: 54px 54px;
   mask-image: linear-gradient(to bottom, transparent, black 24%, black 76%, transparent);
 }
 .doomsday-splash-content { width: min(100%, 44rem); animation: doomsday-arrive 800ms cubic-bezier(.2,.8,.2,1) both; }
-.doomsday-kicker { display: flex; align-items: center; gap: .65rem; color: #AEBBAF; font-size: .76rem; font-weight: 850; letter-spacing: .16em; }
-.doomsday-kicker svg { width: 1rem; height: 1rem; color: #C4BF7C; }
-.doomsday-splash h1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35em; margin: 1.1rem 0 .2rem; color: #E9EBDD; font-size: clamp(3.25rem, 10vw, 7.6rem); font-weight: 950; letter-spacing: -.075em; line-height: .94; text-shadow: 0 12px 50px rgba(0,0,0,.7); }
-.doomsday-splash h1 span { background: linear-gradient(105deg, #E9EBDD, #AEBBAF 48%, #C4BF7C 82%); background-clip: text; -webkit-text-fill-color: transparent; }
-.doomsday-splash h1 small { color: #C4BF7C; font-size: .24em; letter-spacing: .18em; line-height: 1.4; }
+.doomsday-kicker { display: flex; align-items: center; gap: .65rem; color: #AEBBC9; font-size: .76rem; font-weight: 850; letter-spacing: .16em; }
+.doomsday-kicker svg { width: 1rem; height: 1rem; color: #C6A66B; }
+.doomsday-splash h1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35em; margin: 1.1rem 0 .2rem; color: #F4F1E9; font-size: clamp(3.25rem, 10vw, 7.6rem); font-weight: 950; letter-spacing: -.075em; line-height: .94; text-shadow: 0 12px 50px rgba(0,0,0,.7); }
+.doomsday-splash h1 span { background: linear-gradient(105deg, #F4F1E9, #AEBBC9 48%, #C6A66B 82%); background-clip: text; -webkit-text-fill-color: transparent; }
+.doomsday-splash h1 small { color: #C6A66B; font-size: .24em; letter-spacing: .18em; line-height: 1.4; }
 .doomsday-splash[dir="rtl"] h1 small { font-size: .29em; letter-spacing: 0; }
-.doomsday-tagline { color: #E9EBDD; font-size: clamp(.8rem, 1.2vw, .98rem); font-weight: 900; letter-spacing: .18em; }
+.doomsday-tagline { color: #F4F1E9; font-size: clamp(.8rem, 1.2vw, .98rem); font-weight: 900; letter-spacing: .18em; }
 .doomsday-splash[dir="rtl"] .doomsday-tagline { letter-spacing: 0; line-height: 1.8; }
-.doomsday-description { max-width: 38rem; margin-block-start: 1rem; color: #DCE3D9; font-size: clamp(.95rem, 1.7vw, 1.12rem); line-height: 1.9; }
+.doomsday-description { max-width: 38rem; margin-block-start: 1rem; color: #AEBBC9; font-size: clamp(.95rem, 1.7vw, 1.12rem); line-height: 1.9; }
 .doomsday-splash-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-block-start: 1.75rem; }
 .doomsday-action-primary,
-.doomsday-action-secondary { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; gap: .65rem; padding: .75rem 1rem; border: 1px solid rgba(174,187,175,.32); border-radius: .85rem; font-size: .86rem; font-weight: 850; text-decoration: none; transition: transform 220ms ease, background 220ms ease, border-color 220ms ease, box-shadow 220ms ease; }
-.doomsday-action-primary { color: #E9EBDD; border-color: rgba(196,191,124,.55); background: linear-gradient(135deg, #355D4A, #193126); box-shadow: 0 12px 28px -18px rgba(196,191,124,.72), inset 0 1px 0 rgba(233,235,221,.2); }
-.doomsday-action-secondary { color: #E9EBDD; background: rgba(14,35,24,.52); backdrop-filter: blur(12px); }
+.doomsday-action-secondary { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; gap: .65rem; padding: .75rem 1rem; border: 1px solid rgba(174,187,201,.32); border-radius: .85rem; font-size: .86rem; font-weight: 850; text-decoration: none; transition: transform 220ms ease, background 220ms ease, border-color 220ms ease, box-shadow 220ms ease; }
+.doomsday-action-primary { color: #F4F1E9; border-color: rgba(198,166,107,.55); background: linear-gradient(135deg, #315575, #193653); box-shadow: 0 12px 28px -18px rgba(198,166,107,.72), inset 0 1px 0 rgba(244,241,233,.2); }
+.doomsday-action-secondary { color: #F4F1E9; background: rgba(8,20,38,.52); backdrop-filter: blur(12px); }
 .doomsday-action-primary:hover,
-.doomsday-action-secondary:hover { transform: translateY(-2px); border-color: #C4BF7C; }
+.doomsday-action-secondary:hover { transform: translateY(-2px); border-color: #C6A66B; }
 .doomsday-action-primary:focus-visible,
-.doomsday-action-secondary:focus-visible { outline: 3px solid #C4BF7C; outline-offset: 3px; }
+.doomsday-action-secondary:focus-visible { outline: 3px solid #C6A66B; outline-offset: 3px; }
 .doomsday-action-primary svg,
 .doomsday-action-secondary svg { width: 1rem; height: 1rem; }
 .doomsday-quick-links { display: flex; flex-wrap: wrap; gap: .45rem; margin-block-start: 1.1rem; }
-.doomsday-quick-links a { min-height: 2.25rem; padding: .48rem .76rem; border: 1px solid rgba(233,235,221,.22); border-radius: 999px; color: #E9EBDD; background: rgba(14,35,24,.44); backdrop-filter: blur(9px); font-size: .73rem; font-weight: 750; text-decoration: none; transition: background 180ms ease, border-color 180ms ease, transform 180ms ease; }
-.doomsday-quick-links a:hover { transform: translateY(-1px); border-color: rgba(196,191,124,.78); background: rgba(53,93,74,.62); }
-.doomsday-quick-links a:focus-visible { outline: 3px solid #C4BF7C; outline-offset: 3px; }
-.doomsday-event-note { margin-block-start: 1.4rem; color: rgba(233,235,221,.68); font-size: .65rem; font-weight: 750; letter-spacing: .1em; }
-.doomsday-splash-coordinate { position: absolute; z-index: 1; inset-block-end: 1.3rem; inset-inline-end: 1.5rem; color: rgba(233,235,221,.46); font: 700 .62rem ui-monospace, monospace; letter-spacing: .16em; }
-.doomsday-route-marker { display: flex; align-items: center; gap: .55rem; margin-block: -.35rem 1.1rem; color: #AEBBAF; font-size: .68rem; font-weight: 850; letter-spacing: .1em; }
-.doomsday-route-marker span { width: .45rem; height: .45rem; border-radius: 50%; background: #C4BF7C; box-shadow: 0 0 16px rgba(196,191,124,.7); }
-.doomsday-edition .philosophy-header-panel { border-color: rgba(174,187,175,.24); background: rgba(14,35,24,.88); box-shadow: 0 14px 46px rgba(0,0,0,.45), inset 0 1px 0 rgba(233,235,221,.08); }
-.doomsday-edition .philosophy-hero-frame { border-color: rgba(174,187,175,.25); background: radial-gradient(ellipse at 78% 2%, rgba(196,191,124,.12), transparent 45%), var(--bg-2); box-shadow: 0 28px 82px rgba(0,0,0,.5), inset 0 1px 0 rgba(233,235,221,.08); }
-.doomsday-edition .philosophy-hero-section::before { background: radial-gradient(ellipse at 50% 0%, rgba(53,93,74,.3), transparent 68%); }
+.doomsday-quick-links a { min-height: 2.25rem; padding: .48rem .76rem; border: 1px solid rgba(244,241,233,.22); border-radius: 999px; color: #F4F1E9; background: rgba(8,20,38,.44); backdrop-filter: blur(9px); font-size: .73rem; font-weight: 750; text-decoration: none; transition: background 180ms ease, border-color 180ms ease, transform 180ms ease; }
+.doomsday-quick-links a:hover { transform: translateY(-1px); border-color: rgba(198,166,107,.78); background: rgba(49,85,117,.62); }
+.doomsday-quick-links a:focus-visible { outline: 3px solid #C6A66B; outline-offset: 3px; }
+.doomsday-event-note { margin-block-start: 1.4rem; color: rgba(244,241,233,.68); font-size: .65rem; font-weight: 750; letter-spacing: .1em; }
+.doomsday-splash-coordinate { position: absolute; z-index: 1; inset-block-end: 1.3rem; inset-inline-end: 1.5rem; color: rgba(244,241,233,.46); font: 700 .62rem ui-monospace, monospace; letter-spacing: .16em; }
+.doomsday-route-marker { display: flex; align-items: center; gap: .55rem; margin-block: -.35rem 1.1rem; color: #AEBBC9; font-size: .68rem; font-weight: 850; letter-spacing: .1em; }
+.doomsday-route-marker span { width: .45rem; height: .45rem; border-radius: 50%; background: #C6A66B; box-shadow: 0 0 16px rgba(198,166,107,.7); }
+.doomsday-edition .philosophy-header-panel { border-color: rgba(174,187,201,.24); background: rgba(8,20,38,.88); box-shadow: 0 14px 46px rgba(0,0,0,.45), inset 0 1px 0 rgba(244,241,233,.08); }
+.doomsday-edition .philosophy-hero-frame { border-color: rgba(174,187,201,.25); background: radial-gradient(ellipse at 78% 2%, rgba(198,166,107,.12), transparent 45%), var(--bg-2); box-shadow: 0 28px 82px rgba(0,0,0,.5), inset 0 1px 0 rgba(244,241,233,.08); }
+.doomsday-edition .philosophy-hero-section::before { background: radial-gradient(ellipse at 50% 0%, rgba(49,85,117,.3), transparent 68%); }
 .doomsday-edition .philosophy-hero-frame + * { border-color: var(--border); }
 .doomsday-edition .multipage-intro,
 .doomsday-edition .multipage-card,
@@ -260,12 +260,12 @@ html.doomsday-edition body {
 .doomsday-edition .multipage-feature-panel,
 .doomsday-edition .multipage-lab-topic,
 .doomsday-edition .multipage-contact-card,
-.doomsday-edition .resource-callout { border-color: rgba(174,187,175,.24); }
-.doomsday-edition .multipage-intro { background: radial-gradient(ellipse at 8% 0%, rgba(196,191,124,.14), transparent 48%), linear-gradient(140deg, rgba(25,49,38,.9), rgba(14,35,24,.88)); }
+.doomsday-edition .resource-callout { border-color: rgba(174,187,201,.24); }
+.doomsday-edition .multipage-intro { background: radial-gradient(ellipse at 8% 0%, rgba(198,166,107,.14), transparent 48%), linear-gradient(140deg, rgba(25,54,83,.9), rgba(8,20,38,.88)); }
 .doomsday-edition .multipage-card:hover,
 .doomsday-edition .multipage-feature-panel:hover,
-.doomsday-edition .multipage-chapter-card:hover { box-shadow: 0 26px 58px -36px rgba(196,191,124,.34), inset 0 1px 0 rgba(233,235,221,.12); }
-.doomsday-edition .site-footer-shell { border-color: rgba(174,187,175,.24); }
+.doomsday-edition .multipage-chapter-card:hover { box-shadow: 0 26px 58px -36px rgba(198,166,107,.34), inset 0 1px 0 rgba(244,241,233,.12); }
+.doomsday-edition .site-footer-shell { border-color: rgba(174,187,201,.24); }
 .doomsday-splash[dir="rtl"] .doomsday-kicker,
 .doomsday-splash[dir="rtl"] .doomsday-event-note { letter-spacing: 0; }
 @keyframes doomsday-arrive { from { opacity: 0; transform: translateY(18px); filter: blur(4px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
@@ -276,8 +276,8 @@ html.doomsday-edition body {
   /* Keep the central figure in the responsive crop; the matching RTL rule compensates for mirrored artwork. */
   .doomsday-splash-art,
   .doomsday-splash[dir="rtl"] .doomsday-splash-art { object-position: 100% 50%; }
-  .doomsday-splash-veil { background: linear-gradient(90deg, rgba(9,26,17,.84), rgba(9,26,17,.34)), linear-gradient(0deg, rgba(9,26,17,.78), transparent 72%); }
-  .doomsday-splash[dir="rtl"] .doomsday-splash-veil { background: linear-gradient(270deg, rgba(9,26,17,.84), rgba(9,26,17,.34)), linear-gradient(0deg, rgba(9,26,17,.78), transparent 72%); }
+  .doomsday-splash-veil { background: linear-gradient(90deg, rgba(8,20,38,.84), rgba(8,20,38,.34)), linear-gradient(0deg, rgba(8,20,38,.78), transparent 72%); }
+  .doomsday-splash[dir="rtl"] .doomsday-splash-veil { background: linear-gradient(270deg, rgba(8,20,38,.84), rgba(8,20,38,.34)), linear-gradient(0deg, rgba(8,20,38,.78), transparent 72%); }
   .doomsday-splash-actions { display: grid; }
   .doomsday-action-primary, .doomsday-action-secondary { width: 100%; }
   .doomsday-splash-coordinate { inset-block-end: .8rem; inset-inline-end: .9rem; font-size: .55rem; }
@@ -295,68 +295,68 @@ html.doomsday-edition body {
   gap: .9rem;
   margin-block-start: 1.2rem;
   padding: .7rem;
-  border: 1px solid rgba(174,187,175,.28);
+  border: 1px solid rgba(174,187,201,.28);
   border-radius: 1rem;
-  background: rgba(14,35,24,.66);
-  box-shadow: 0 16px 38px -30px rgba(0,0,0,.7), inset 0 1px 0 rgba(233,235,221,.1);
+  background: rgba(8,20,38,.66);
+  box-shadow: 0 16px 38px -30px rgba(0,0,0,.7), inset 0 1px 0 rgba(244,241,233,.1);
   backdrop-filter: blur(14px);
 }
-.doomsday-countdown-art { position: relative; width: 4.8rem; height: 7rem; overflow: hidden; margin: 0; border: 1px solid rgba(196,191,124,.5); border-radius: .72rem; background: #0E2318; }
+.doomsday-countdown-art { position: relative; width: 4.8rem; height: 7rem; overflow: hidden; margin: 0; border: 1px solid rgba(198,166,107,.5); border-radius: .72rem; background: #081426; }
 .doomsday-countdown-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
-.doomsday-countdown-art figcaption { position: absolute; inset-inline: .2rem; inset-block-end: .25rem; padding: .18rem .2rem; border-radius: .28rem; color: #E9EBDD; background: rgba(14,35,24,.72); font-size: .42rem; font-weight: 850; text-align: center; }
+.doomsday-countdown-art figcaption { position: absolute; inset-inline: .2rem; inset-block-end: .25rem; padding: .18rem .2rem; border-radius: .28rem; color: #F4F1E9; background: rgba(8,20,38,.72); font-size: .42rem; font-weight: 850; text-align: center; }
 .doomsday-countdown-copy { min-width: 0; }
-.doomsday-countdown-label { margin: 0 0 .5rem; color: #C4BF7C; font-size: .66rem; font-weight: 900; letter-spacing: .08em; }
+.doomsday-countdown-label { margin: 0 0 .5rem; color: #C6A66B; font-size: .66rem; font-weight: 900; letter-spacing: .08em; }
 .doomsday-countdown-clock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; }
-.doomsday-countdown-unit { display: grid; min-width: 0; justify-items: center; gap: .16rem; padding: .38rem .2rem; border: 1px solid rgba(174,187,175,.18); border-radius: .58rem; background: rgba(36,72,55,.62); }
-.doomsday-countdown-unit strong { color: #E9EBDD; font-size: clamp(.9rem, 2vw, 1.25rem); font-variant-numeric: tabular-nums; font-weight: 900; line-height: 1; }
-.doomsday-countdown-unit small { color: #AEBBAF; font-size: .48rem; font-weight: 800; letter-spacing: .06em; }
+.doomsday-countdown-unit { display: grid; min-width: 0; justify-items: center; gap: .16rem; padding: .38rem .2rem; border: 1px solid rgba(174,187,201,.18); border-radius: .58rem; background: rgba(25,54,83,.62); }
+.doomsday-countdown-unit strong { color: #F4F1E9; font-size: clamp(.9rem, 2vw, 1.25rem); font-variant-numeric: tabular-nums; font-weight: 900; line-height: 1; }
+.doomsday-countdown-unit small { color: #AEBBC9; font-size: .48rem; font-weight: 800; letter-spacing: .06em; }
 :root.doomsday-edition:not(.dark) .doomsday-splash {
-  color: #1B2B20;
-  border-color: rgba(53,93,74,.28);
-  background-color: #E8EEE5;
-  box-shadow: 0 35px 100px -52px rgba(27,43,32,.34), inset 0 1px 0 rgba(255,255,255,.85);
+  color: #081426;
+  border-color: rgba(49,85,117,.28);
+  background-color: #F4F1E9;
+  box-shadow: 0 35px 100px -52px rgba(8,20,38,.34), inset 0 1px 0 rgba(255,255,255,.85);
 }
 :root.doomsday-edition:not(.dark) .doomsday-splash-veil {
-  background: linear-gradient(90deg, rgba(241,243,234,.98) 0%, rgba(241,243,234,.96) 38%, rgba(241,243,234,.82) 57%, rgba(241,243,234,.18) 100%), linear-gradient(0deg, rgba(232,238,229,.82), transparent 46%);
+  background: linear-gradient(90deg, rgba(244,241,233,.98) 0%, rgba(244,241,233,.96) 38%, rgba(244,241,233,.82) 57%, rgba(244,241,233,.18) 100%), linear-gradient(0deg, rgba(231,216,184,.82), transparent 46%);
 }
 :root.doomsday-edition:not(.dark) .doomsday-splash[dir="rtl"] .doomsday-splash-veil {
-  background: linear-gradient(270deg, rgba(241,243,234,.98) 0%, rgba(241,243,234,.96) 38%, rgba(241,243,234,.82) 57%, rgba(241,243,234,.18) 100%), linear-gradient(0deg, rgba(232,238,229,.82), transparent 46%);
+  background: linear-gradient(270deg, rgba(244,241,233,.98) 0%, rgba(244,241,233,.96) 38%, rgba(244,241,233,.82) 57%, rgba(244,241,233,.18) 100%), linear-gradient(0deg, rgba(231,216,184,.82), transparent 46%);
 }
 :root.doomsday-edition:not(.dark) .doomsday-splash-grid {
   opacity: .13;
-  background-image: linear-gradient(rgba(84,94,54,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(84,94,54,.18) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(16,36,62,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(16,36,62,.18) 1px, transparent 1px);
 }
-:root.doomsday-edition:not(.dark) .doomsday-kicker { color: #355D4A; }
-:root.doomsday-edition:not(.dark) .doomsday-kicker svg { color: #545E36; }
-:root.doomsday-edition:not(.dark) .doomsday-splash h1 { color: #1B2B20; text-shadow: 0 5px 24px rgba(27,43,32,.12); }
-:root.doomsday-edition:not(.dark) .doomsday-splash h1 span { background-image: linear-gradient(105deg, #1B2B20 0%, #355D4A 58%, #545E36 100%); }
-:root.doomsday-edition:not(.dark) .doomsday-splash h1 small { color: #545E36; }
-:root.doomsday-edition:not(.dark) .doomsday-tagline { color: #1B2B20; }
-:root.doomsday-edition:not(.dark) .doomsday-description { color: #405847; }
-:root.doomsday-edition:not(.dark) .doomsday-action-primary { color: #F8F8F1; border-color: rgba(36,72,55,.55); background: linear-gradient(135deg, #355D4A, #193126); box-shadow: 0 12px 28px -18px rgba(53,93,74,.48), inset 0 1px 0 rgba(255,255,255,.24); }
-:root.doomsday-edition:not(.dark) .doomsday-action-secondary { color: #244837; border-color: rgba(53,93,74,.28); background: rgba(248,248,241,.82); }
+:root.doomsday-edition:not(.dark) .doomsday-kicker { color: #315575; }
+:root.doomsday-edition:not(.dark) .doomsday-kicker svg { color: #10243E; }
+:root.doomsday-edition:not(.dark) .doomsday-splash h1 { color: #081426; text-shadow: 0 5px 24px rgba(8,20,38,.12); }
+:root.doomsday-edition:not(.dark) .doomsday-splash h1 span { background-image: linear-gradient(105deg, #081426 0%, #315575 58%, #10243E 100%); }
+:root.doomsday-edition:not(.dark) .doomsday-splash h1 small { color: #10243E; }
+:root.doomsday-edition:not(.dark) .doomsday-tagline { color: #081426; }
+:root.doomsday-edition:not(.dark) .doomsday-description { color: #315575; }
+:root.doomsday-edition:not(.dark) .doomsday-action-primary { color: #F4F1E9; border-color: rgba(25,54,83,.55); background: linear-gradient(135deg, #315575, #193653); box-shadow: 0 12px 28px -18px rgba(49,85,117,.48), inset 0 1px 0 rgba(244,241,233,.24); }
+:root.doomsday-edition:not(.dark) .doomsday-action-secondary { color: #193653; border-color: rgba(49,85,117,.28); background: rgba(244,241,233,.82); }
 :root.doomsday-edition:not(.dark) .doomsday-action-primary:hover,
-:root.doomsday-edition:not(.dark) .doomsday-action-secondary:hover { border-color: #545E36; }
+:root.doomsday-edition:not(.dark) .doomsday-action-secondary:hover { border-color: #10243E; }
 :root.doomsday-edition:not(.dark) .doomsday-action-primary:focus-visible,
-:root.doomsday-edition:not(.dark) .doomsday-action-secondary:focus-visible { outline-color: #545E36; }
-:root.doomsday-edition:not(.dark) .doomsday-quick-links a { color: #244837; border-color: rgba(53,93,74,.26); background: rgba(248,248,241,.78); }
-:root.doomsday-edition:not(.dark) .doomsday-quick-links a:hover { border-color: #545E36; background: rgba(220,230,220,.92); }
-:root.doomsday-edition:not(.dark) .doomsday-quick-links a:focus-visible { outline-color: #545E36; }
+:root.doomsday-edition:not(.dark) .doomsday-action-secondary:focus-visible { outline-color: #10243E; }
+:root.doomsday-edition:not(.dark) .doomsday-quick-links a { color: #193653; border-color: rgba(49,85,117,.26); background: rgba(244,241,233,.78); }
+:root.doomsday-edition:not(.dark) .doomsday-quick-links a:hover { border-color: #10243E; background: rgba(231,216,184,.92); }
+:root.doomsday-edition:not(.dark) .doomsday-quick-links a:focus-visible { outline-color: #10243E; }
 :root.doomsday-edition:not(.dark) .doomsday-event-note,
-:root.doomsday-edition:not(.dark) .doomsday-splash-coordinate { color: rgba(27,43,32,.74); }
-:root.doomsday-edition:not(.dark) .doomsday-route-marker { color: #355D4A; }
-:root.doomsday-edition:not(.dark) .doomsday-route-marker span { background: #545E36; box-shadow: 0 0 16px rgba(104,113,68,.46); }
+:root.doomsday-edition:not(.dark) .doomsday-splash-coordinate { color: rgba(8,20,38,.74); }
+:root.doomsday-edition:not(.dark) .doomsday-route-marker { color: #315575; }
+:root.doomsday-edition:not(.dark) .doomsday-route-marker span { background: #10243E; box-shadow: 0 0 16px rgba(16,36,62,.46); }
 :root.doomsday-edition:not(.dark) .doomsday-countdown {
-  border-color: rgba(53,93,74,.26);
-  background: rgba(248,248,241,.9);
-  box-shadow: 0 16px 38px -30px rgba(27,43,32,.32), inset 0 1px 0 rgba(255,255,255,.85);
+  border-color: rgba(49,85,117,.26);
+  background: rgba(244,241,233,.9);
+  box-shadow: 0 16px 38px -30px rgba(8,20,38,.32), inset 0 1px 0 rgba(255,255,255,.85);
 }
-:root.doomsday-edition:not(.dark) .doomsday-countdown-art { border-color: rgba(84,94,54,.46); background: #193126; }
-:root.doomsday-edition:not(.dark) .doomsday-countdown-art figcaption { color: #F8F8F1; background: rgba(25,49,38,.82); }
-:root.doomsday-edition:not(.dark) .doomsday-countdown-label { color: #545E36; }
-:root.doomsday-edition:not(.dark) .doomsday-countdown-unit { border-color: rgba(53,93,74,.18); background: #E8EEE5; }
-:root.doomsday-edition:not(.dark) .doomsday-countdown-unit strong { color: #193126; }
-:root.doomsday-edition:not(.dark) .doomsday-countdown-unit small { color: #506F5D; }
+:root.doomsday-edition:not(.dark) .doomsday-countdown-art { border-color: rgba(16,36,62,.46); background: #10243E; }
+:root.doomsday-edition:not(.dark) .doomsday-countdown-art figcaption { color: #F4F1E9; background: rgba(25,54,83,.82); }
+:root.doomsday-edition:not(.dark) .doomsday-countdown-label { color: #10243E; }
+:root.doomsday-edition:not(.dark) .doomsday-countdown-unit { border-color: rgba(49,85,117,.18); background: #F4F1E9; }
+:root.doomsday-edition:not(.dark) .doomsday-countdown-unit strong { color: #10243E; }
+:root.doomsday-edition:not(.dark) .doomsday-countdown-unit small { color: #315575; }
 @media (max-width: 640px) {
   .doomsday-countdown { grid-template-columns: 4rem minmax(0,1fr); gap: .62rem; padding: .58rem; }
   .doomsday-countdown-art { width: 4rem; height: 6.25rem; }
@@ -366,8 +366,8 @@ html.doomsday-edition body {
   .doomsday-countdown-unit small { font-size: .43rem; }
   .doomsday-splash-art { object-position: 62% 50%; }
   .doomsday-splash[dir="rtl"] .doomsday-splash-art { object-position: 38% 50%; }
-  :root.doomsday-edition:not(.dark) .doomsday-splash-veil { background: linear-gradient(90deg, rgba(241,243,234,.97), rgba(241,243,234,.88) 68%, rgba(241,243,234,.5)), linear-gradient(0deg, rgba(232,238,229,.92), rgba(232,238,229,.12) 70%); }
-  :root.doomsday-edition:not(.dark) .doomsday-splash[dir="rtl"] .doomsday-splash-veil { background: linear-gradient(270deg, rgba(241,243,234,.97), rgba(241,243,234,.88) 68%, rgba(241,243,234,.5)), linear-gradient(0deg, rgba(232,238,229,.92), rgba(232,238,229,.12) 70%); }
+  :root.doomsday-edition:not(.dark) .doomsday-splash-veil { background: linear-gradient(90deg, rgba(244,241,233,.97), rgba(244,241,233,.88) 68%, rgba(244,241,233,.5)), linear-gradient(0deg, rgba(231,216,184,.92), rgba(231,216,184,.12) 70%); }
+  :root.doomsday-edition:not(.dark) .doomsday-splash[dir="rtl"] .doomsday-splash-veil { background: linear-gradient(270deg, rgba(244,241,233,.97), rgba(244,241,233,.88) 68%, rgba(244,241,233,.5)), linear-gradient(0deg, rgba(231,216,184,.92), rgba(231,216,184,.12) 70%); }
 }
 @media (max-width: 380px) {
   .doomsday-countdown { grid-template-columns: 3.4rem minmax(0,1fr); gap: .48rem; }
@@ -419,12 +419,12 @@ html.doomsday-edition body {
 }
 @keyframes doomsday-orbit { to { transform: rotate(360deg); } }
 @keyframes doomsday-signal-pulse {
-  0%, 100% { box-shadow: 0 0 8px rgba(196,191,124,.38); transform: scale(.92); }
-  50% { box-shadow: 0 0 18px rgba(196,191,124,.82); transform: scale(1.12); }
+  0%, 100% { box-shadow: 0 0 8px rgba(198,166,107,.38); transform: scale(.92); }
+  50% { box-shadow: 0 0 18px rgba(198,166,107,.82); transform: scale(1.12); }
 }
 @keyframes doomsday-signal-pulse-light {
-  0%, 100% { box-shadow: 0 0 7px rgba(84,94,54,.24); transform: scale(.92); }
-  50% { box-shadow: 0 0 15px rgba(84,94,54,.54); transform: scale(1.1); }
+  0%, 100% { box-shadow: 0 0 7px rgba(16,36,62,.24); transform: scale(.92); }
+  50% { box-shadow: 0 0 15px rgba(16,36,62,.54); transform: scale(1.1); }
 }
 @keyframes doomsday-countdown-tick {
   from { opacity: .35; transform: translateY(-5px); }
