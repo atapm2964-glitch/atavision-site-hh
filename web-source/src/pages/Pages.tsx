@@ -3,7 +3,7 @@ import { lazy, Suspense, useEffect, useMemo, useState, type ComponentType, type 
 import { DeferredMount } from "../components/ui";
 import ErrorTelevision from "../components/ErrorTelevision";
 type PlatformComponentModule = { default: ComponentType; QuickQuiz?: ComponentType };
-const platformComponentLoaders = import.meta.glob<PlatformComponentModule>("../components/{Hero,PhysicsStudioCard,Features,StudyPath,LearningDashboard,Lab,FormulaLibrary,Download,Books,HeritageExperience}.tsx");
+const platformComponentLoaders = import.meta.glob<PlatformComponentModule>("../components/{Hero,PhysicsStudioCard,Features,StudyPath,LearningDashboard,Lab,FormulaLibrary,Download,Books}.tsx");
 function loadPlatformComponent(name: string) {
   const load = platformComponentLoaders[`../components/${name}.tsx`];
   if (!load) return Promise.reject(new Error(`Unknown platform component: ${name}`));
@@ -22,7 +22,6 @@ const QuickQuiz = lazy(() => loadPlatformComponent("Lab").then((module) => {
 const FormulaLibrary = lazy(() => loadPlatformComponent("FormulaLibrary"));
 const DownloadSection = lazy(() => loadPlatformComponent("Download"));
 const Books = lazy(() => loadPlatformComponent("Books"));
-const HeritageExperience = lazy(() => loadPlatformComponent("HeritageExperience"));
 import { HeritageMark } from "../components/Heritage";
 import { SectionHeading } from "../components/ui";
 import { CONTACT_EMAIL } from "../data";
@@ -321,7 +320,7 @@ function HomePage() {
         <div className="multipage-feature-panel"><p className="multipage-eyebrow"><BookOpen aria-hidden="true"/>{tr("از نقشهٔ فصل‌ها", "FROM THE CHAPTER MAP")}</p><h2>{tr("نقشهٔ فصل‌های هر پایه", "Chapter maps for each grade")}</h2><p className="muted">{tr("از چند فصل منتخب پایهٔ دهم شروع کن یا نقشهٔ کامل پایه‌ها و رشته‌ها را ببین.", "Start with selected Grade 10 chapters or browse the full map for every grade and track.")}</p><ul className="multipage-topic-list">{featured.map((chapter) => <li key={chapter.id}><span>{english()?chapter.titleEn:chapter.titleFa}</span><span className="muted">{(english()?chapter.scopeEn:chapter.scopeFa).slice(0,2).join(" · ")}</span></li>)}</ul><PageLink href={gradePath(10)}>{tr("همهٔ فصل‌های دهم", "All Grade 10 chapters")}</PageLink></div>
         <div className="multipage-feature-panel exam-preview"><p className="multipage-eyebrow"><CircleHelp aria-hidden="true"/>{tr("مرور کوتاه", "QUICK REVIEW")}</p><h2>{tr("یک آزمون چهارپرسشی", "A four-question quiz")}</h2><p className="muted">{tr("پاسخ‌ها با توضیح همراه‌اند؛ در نسخهٔ وب آزمون پایه‌ای یا فصل‌بندی‌شده نداریم.", "Answers include explanations. The web edition does not offer grade- or chapter-specific tests.")}</p><PageLink href={pathFor("exams")}>{tr("رفتن به مرکز آزمون", "Open practice center")}</PageLink></div>
       </section>
-      <section className="multipage-home-block grid gap-5 lg:grid-cols-[1fr_auto] lg:items-center"><div><p className="multipage-eyebrow"><Landmark aria-hidden="true"/>{tr("علم امروز · ریشه‌های ایرانی", "MODERN SCIENCE · PERSIAN HERITAGE")}</p><h2 className="mt-3 text-2xl font-black">{tr("هویت سرمه‌ای قطبی، میراث با ارجاع روشن", "Arctic Navy, with clearly attributed heritage references")}</h2><p className="muted mt-3 max-w-3xl leading-8">{tr("جزئیات هخامنشی و هندسهٔ ایرانی الهام‌بخش زبان بصری‌اند؛ طرح‌های معاصر به‌عنوان بازسازی تاریخی معرفی نمی‌شوند.", "Achaemenid and Persian geometric references inform the visual language; contemporary motifs are not presented as historical reconstructions.")}</p></div><PageLink href={pathFor("about")} secondary>{tr("دربارهٔ پروژه", "About the project")}</PageLink></section>
+      <section id="heritage" className="multipage-home-block grid gap-5 lg:grid-cols-[1fr_auto] lg:items-center"><div><p className="multipage-eyebrow"><Landmark aria-hidden="true"/>{tr("علم امروز · ریشه‌های ایرانی", "MODERN SCIENCE · PERSIAN HERITAGE")}</p><h2 className="mt-3 text-2xl font-black">{tr("هویت سرمه‌ای قطبی، میراث با ارجاع روشن", "Arctic Navy, with clearly attributed heritage references")}</h2><p className="muted mt-3 max-w-3xl leading-8">{tr("جزئیات هخامنشی و هندسهٔ ایرانی الهام‌بخش زبان بصری‌اند؛ طرح‌های معاصر به‌عنوان بازسازی تاریخی معرفی نمی‌شوند.", "Achaemenid and Persian geometric references inform the visual language; contemporary motifs are not presented as historical reconstructions.")}</p></div><PageLink href={pathFor("about")} secondary>{tr("دربارهٔ پروژه", "About the project")}</PageLink></section>
     </PageLayout>
     <DeferredMount minHeight="18rem" placeholder={<RouteChunkFallback id="download" className="route-chunk-fallback-download" />}><Suspense fallback={<RouteChunkFallback id="download" className="route-chunk-fallback-download" />}><DownloadSection /></Suspense></DeferredMount>
   </>;
@@ -537,38 +536,36 @@ function AboutPage() {
       </div>
     </section>
 
-    <section className="multipage-home-block" aria-labelledby="about-visual-identity">
-      <SectionHeading
-        eyebrow={tr("هویت بصری", "VISUAL IDENTITY")}
-        title={<>{tr("امروز، با الهام از ", "Contemporary design, informed by ")}<span className="gradient-text">{tr("میراث ایران", "Iranian heritage")}</span></>}
-        desc={tr("سرمه‌ای قطبی با جزئیات آبی یخی، سطوح نیمه‌شفاف و نقش‌های هندسی زبان بصری معاصر پروژه را می‌سازند. ارجاع‌های تاریخی در بخش زیر همراه با منبع آمده‌اند؛ نقش‌های معاصر بازسازی تاریخی معرفی نمی‌شوند.", "Arctic Navy with restrained Arctic Blue accents, translucent surfaces, and geometric motifs form a contemporary visual language. The historical references below include sources; contemporary motifs are not presented as historical reconstructions.")}
-      />
-      <DeferredMount minHeight="clamp(28rem, 58vw, 40rem)" placeholder={<RouteChunkFallback id="heritage" className="route-chunk-fallback-heritage" />}><Suspense fallback={<RouteChunkFallback id="heritage" className="route-chunk-fallback-heritage" />}><HeritageExperience /></Suspense></DeferredMount>
-    </section>
   </PageLayout>;
 }
-const CONTACT_HANDLE = "Atapm1390";
+const CONTACT_HANDLE = "MRAtapm";
+const WHATSAPP_PHONE = "989303134882";
+const WHATSAPP_PHONE_DISPLAY = "09303134882";
 
 function WhatsAppContactCard() {
   const [copyStatus, setCopyStatus] = useState("");
-  const copyHandle = async () => {
+  const copyPhone = async () => {
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
-      await navigator.clipboard.writeText(CONTACT_HANDLE);
-      setCopyStatus(tr("شناسه کپی شد.", "ID copied."));
+      await navigator.clipboard.writeText(WHATSAPP_PHONE_DISPLAY);
+      setCopyStatus(tr("شماره کپی شد.", "Phone number copied."));
     } catch {
-      setCopyStatus(tr("کپی خودکار در دسترس نیست؛ شناسه را انتخاب و کپی کن.", "Copy is unavailable; select and copy the ID above."));
+      setCopyStatus(tr("کپی خودکار در دسترس نیست؛ شماره را انتخاب و کپی کن.", "Copy is unavailable; select and copy the number above."));
     }
   };
 
   return <article className="multipage-card contact-channel-card">
     <span className="contact-channel-icon" aria-hidden="true"><MessageCircle /></span>
     <h3>WhatsApp</h3>
-    <p className="muted text-sm leading-7">{tr("برای حفظ نشانی درست، شناسه را کپی کن؛ لینک مستقیم واتساپ به شمارهٔ تلفن نیاز دارد.", "Copy the handle here; a direct WhatsApp chat link requires a phone number.")}</p>
-    <p className="contact-channel-handle" dir="ltr">{CONTACT_HANDLE}</p>
-    <button type="button" className="multipage-link multipage-link-secondary contact-copy-button" onClick={copyHandle}>
+    <p className="muted text-sm leading-7">{tr("برای گفت‌وگوی مستقیم، پیوند واتساپ را باز کن یا شماره را کپی کن.", "Open the direct WhatsApp chat or copy the phone number.")}</p>
+    <p className="contact-channel-handle" dir="ltr">{WHATSAPP_PHONE_DISPLAY}</p>
+    <a className="multipage-link multipage-link-secondary contact-copy-button" href={`https://wa.me/${WHATSAPP_PHONE}`} target="_blank" rel="noopener noreferrer" aria-label={tr("شروع گفت‌وگو در واتساپ", "Start a WhatsApp chat")}>
+      <MessageCircle aria-hidden="true" className="h-4 w-4" />
+      {tr("شروع گفت‌وگو", "Chat on WhatsApp")}
+    </a>
+    <button type="button" className="multipage-link multipage-link-secondary contact-copy-button" onClick={copyPhone}>
       <Copy aria-hidden="true" className="h-4 w-4" />
-      {tr("کپی شناسه", "Copy ID")}
+      {tr("کپی شماره", "Copy number")}
     </button>
     <span className="contact-copy-status" aria-live="polite" role="status">{copyStatus}</span>
   </article>;
@@ -613,7 +610,7 @@ function ContactPage() {
       <div className="mb-5 max-w-3xl">
         <p className="multipage-eyebrow"><MessageCircle aria-hidden="true" />{tr("پیام‌رسان‌ها", "MESSAGING APPS")}</p>
         <h2 id="contact-messaging-heading" className="mt-3 text-2xl font-black">{tr("با شناسهٔ عطاویژن در ارتباط باش", "Find AtaVision on messaging apps")}</h2>
-        <p className="muted mt-2 leading-8">{tr("شناسهٔ عمومی در تلگرام، روبیکا، بله و شاد یکسان است. برای واتساپ شناسه را کپی کن؛ لینک مستقیم چت به شمارهٔ تلفن نیاز دارد.", "The public handle is the same on Telegram, Rubika, Bale, and Shad. Copy the ID for WhatsApp; a direct chat link requires a phone number.")}</p>
+        <p className="muted mt-2 leading-8">{tr("شناسهٔ عمومی در تلگرام، روبیکا، بله و شاد یکسان است. پیوند مستقیم واتساپ نیز با شمارهٔ تماس فعال شده است.", "The public handle is the same on Telegram, Rubika, Bale, and Shad. The WhatsApp direct-chat link is also available.")}</p>
       </div>
       <div className="contact-channel-grid">
         {[
