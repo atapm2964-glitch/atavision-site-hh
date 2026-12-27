@@ -334,12 +334,29 @@ export function ProgressIcon(props: SymbolProps) {
   return <Motif {...props}><path d="M15 77H85M20 69V77M40 54V77M60 38V77M80 20V77" /><path d="M18 59L40 44L59 30L80 18" /><circle cx="80" cy="18" r="5" fill="currentColor" /><path d="M69 18H74M80 29V24" opacity=".7" /></Motif>;
 }
 
-/** Symmetric beast-support vocabulary as a new interpretation, not a specific capital replica. */
+/** Symmetric animal-capital vocabulary as a contemporary study, not a specific capital replica. */
 export function LionProtomeStudy(props: SymbolProps) {
-  return <Motif {...props}><path d="M18 35C18 25 27 19 39 22L48 29H52L61 22C73 19 82 25 82 35C82 44 75 50 68 52L65 65H35L32 52C25 50 18 44 18 35Z" /><path d="M26 31C31 27 37 28 42 33L36 39H28M74 31C69 27 63 28 58 33L64 39H72" /><path d="M38 46C44 42 56 42 62 46L57 54H43Z" /><path d="M30 66H70M23 73H77M36 55V66M64 55V66" /></Motif>;
+  return <Motif {...props}>
+    <path d="M12 62V43C12 23 28 11 50 11S88 23 88 43V62M17 62V44C17 27 31 17 50 17S83 27 83 44V62" opacity=".42" />
+    <path d="M50 26V17M50 22C44 18 42 14 43 10C47 12 50 15 50 19C50 15 53 12 57 10C58 14 56 18 50 22Z" />
+    <path d="M18 35C18 25 27 19 39 22L48 29H52L61 22C73 19 82 25 82 35C82 44 75 50 68 52L65 65H35L32 52C25 50 18 44 18 35Z" />
+    <path d="M26 31C31 27 37 28 42 33L36 39H28M74 31C69 27 63 28 58 33L64 39H72" />
+    <circle cx="35.5" cy="33.5" r="1.6" fill="currentColor" /><circle cx="64.5" cy="33.5" r="1.6" fill="currentColor" />
+    <path d="M38 46C44 42 56 42 62 46L57 54H43Z" />
+    <path d="M44 47L46 49M56 47L54 49M50 54V59M44 60C47 63 53 63 56 60M27 42L34 44M73 42L66 44M30 66H70M26 70H74M22 75H78M36 55V66M64 55V66" />
+  </Motif>;
 }
 export function BullProtomeStudy(props: SymbolProps) {
-  return <Motif {...props}><path d="M23 35C23 26 34 22 45 27L50 31L55 27C66 22 77 26 77 35V50C77 58 68 64 60 65H40C32 64 23 58 23 50Z" /><path d="M29 32C18 27 14 20 15 14C25 16 31 21 34 29M71 32C82 27 86 20 85 14C75 16 69 21 66 29" /><path d="M38 42H43M57 42H62M42 54C46 57 54 57 58 54" /><path d="M34 67H66M28 74H72M39 63V67M61 63V67" /></Motif>;
+  return <Motif {...props}>
+    <path d="M12 62V43C12 23 28 11 50 11S88 23 88 43V62M17 62V44C17 27 31 17 50 17S83 27 83 44V62" opacity=".42" />
+    <path d="M50 30V19M50 24C45 21 43 17 44 14C48 16 50 19 50 22C50 19 52 16 56 14C57 17 55 21 50 24Z" />
+    <path d="M23 35C23 26 34 22 45 27L50 31L55 27C66 22 77 26 77 35V50C77 58 68 64 60 65H40C32 64 23 58 23 50Z" />
+    <path d="M29 32C18 27 14 20 15 14C25 16 31 21 34 29M71 32C82 27 86 20 85 14C75 16 69 21 66 29" />
+    <path d="M22 25C19 21 17 18 16 14M78 25C81 21 83 18 84 14" opacity=".58" />
+    <circle cx="39" cy="42" r="1.6" fill="currentColor" /><circle cx="61" cy="42" r="1.6" fill="currentColor" />
+    <circle cx="50" cy="33" r="5" /><path d="M50 28V38M45 33H55M46.5 29.5L53.5 36.5M53.5 29.5L46.5 36.5" />
+    <path d="M42 54C46 57 54 57 58 54M45 58H55M34 67H66M31 71H69M27 76H73M39 63V67M61 63V67" />
+  </Motif>;
 }
 
 /** Free-form tomb outline; dimensions and placement are not a site survey. */

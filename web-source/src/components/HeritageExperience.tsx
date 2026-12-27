@@ -17,11 +17,20 @@ function PersepolisElevation() {
         <path d="M48 77H392M38 71H402M58 65H382" />
         {columns.map((x) => (
           <g key={x}>
-            <path d={`M${x - 25} 76H${x + 25}M${x - 18} 81H${x + 18}M${x - 12} 84V180M${x + 12} 84V180M${x - 19} 183H${x + 19}M${x - 24} 188H${x + 24}`} />
+            <path d={`M${x - 25} 76H${x + 25}M${x - 18} 81H${x + 18}M${x - 12} 84V180M${x + 12} 84V180M${x - 19} 183H${x + 19}M${x - 24} 188H${x + 24}M${x - 21} 191H${x + 21}`} />
             <path d={`M${x - 20} 75C${x - 36} 75 ${x - 35} 58 ${x - 25} 57C${x - 17} 56 ${x - 18} 67 ${x - 25} 67M${x + 20} 75C${x + 36} 75 ${x + 35} 58 ${x + 25} 57C${x + 17} 56 ${x + 18} 67 ${x + 25} 67`} />
             <path d={`M${x - 9} 73Q${x - 14} 63 ${x - 7} 55M${x} 73V48M${x + 9} 73Q${x + 14} 63 ${x + 7} 55M${x - 7} 55Q${x} 49 ${x + 7} 55`} />
+            <g className="heritage-capital-engraving">
+              <path d={`M${x - 6} 86V177M${x - 2} 85V179M${x + 2} 85V179M${x + 6} 86V177`} />
+              <path d={`M${x} 68V56M${x} 62C${x - 5} 58 ${x - 7} 54 ${x - 7} 51C${x - 2} 53 ${x} 56 ${x} 60C${x} 56 ${x + 2} 53 ${x + 7} 51C${x + 7} 54 ${x + 5} 58 ${x} 62Z`} />
+              <path d={`M${x - 21} 69C${x - 27} 67 ${x - 27} 61 ${x - 23} 60C${x - 19} 59 ${x - 18} 64 ${x - 22} 65M${x + 21} 69C${x + 27} 67 ${x + 27} 61 ${x + 23} 60C${x + 19} 59 ${x + 18} 64 ${x + 22} 65`} />
+            </g>
           </g>
         ))}
+        {[124, 188, 252, 316].map((x) => <g key={`frieze-rosette-${x}`} className="heritage-frieze-rosette" transform={`translate(${x} 69)`}>
+          <circle r="2.8" />
+          <path d="M0 -3.8V3.8M-3.8 0H3.8M-2.7 -2.7L2.7 2.7M2.7 -2.7L-2.7 2.7" />
+        </g>)}
         <path d="M118 190H176V184H190V178H204V172H236V178H250V184H264V190H322" />
         <path d="M176 190V184M190 184V178M204 178V172M236 172V178M250 178V184M264 184V190" />
       </g>
@@ -265,8 +274,8 @@ export default function HeritageExperience() {
             </div>
           </div>
           <div className="heritage-animal-pair">
-            <div><LionProtomeStudy /><span>{tr("شیر · طرح انتزاعی", "Lion · abstract study")}</span></div>
-            <div><BullProtomeStudy /><span>{tr("گاو · طرح انتزاعی", "Bull · abstract study")}</span></div>
+            <div><LionProtomeStudy /><span>{tr("شیر · برداشت انتزاعی سرستون", "Lion · abstract capital study")}</span></div>
+            <div><BullProtomeStudy /><span>{tr("گاو · برداشت انتزاعی سرستون", "Bull · abstract capital study")}</span></div>
           </div>
           <SourceLink href="https://www.iranicaonline.org/articles/capitals/">{tr("ایرانیکا · سرستون‌ها", "Encyclopaedia Iranica · Capitals")}</SourceLink>
         </section>

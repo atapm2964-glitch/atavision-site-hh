@@ -4,6 +4,7 @@ import { cn } from "../utils/cn";
 import { fa } from "../data";
 import { isEnglish, tr } from "../utils/i18n";
 import { ColumnFrieze } from "./HeritageAssets";
+import { HeritageMark } from "./Heritage";
 import { matchesMediaQuery } from "../utils/media";
 
 export function Reveal({
@@ -122,7 +123,7 @@ export function SectionHeading({
         className={cn("section-eyebrow card mb-5 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-bold text-brand-600 dark:text-brand-300", isEnglish() ? "uppercase tracking-[0.16em]" : "tracking-normal")}
         dir={isEnglish() ? "ltr" : "rtl"}
       >
-        <span className="h-1.5 w-1.5 rounded-full bg-accent-400" />
+        <HeritageMark className="section-heading-mark" />
         {eyebrow}
       </div>
       <h2 id={id} className="section-heading-title text-[clamp(1.9rem,4.5vw,3rem)] font-black leading-[1.35] tracking-tight">{title}</h2>

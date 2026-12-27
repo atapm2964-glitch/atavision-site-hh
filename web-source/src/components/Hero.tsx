@@ -28,23 +28,27 @@ function WaveField() {
     const motionPreference = getMediaQueryList("(prefers-reduced-motion: reduce)");
     const lite = document.documentElement.classList.contains("performance-lite");
     let staticFrame = motionPreference?.matches ?? false;
-    const dpr = Math.min(window.devicePixelRatio || 1, lite ? 1 : 2);
-    const gap = lite ? 40 : 30;
+    const dpr = Math.min(window.devicePixelRatio || 1, lite ? 1 : 1.5);
+    const gap = lite ? 48 : 36;
     const pointer = { x: -9999, y: -9999, active: false };
     let width = 0, height = 0, raf = 0, visible = true, pageVisible = !document.hidden;
     let lastDraw = Number.NEGATIVE_INFINITY;
-    let points: { x: number; y: number; phase1: number; phase2: number; hue: number }[] = [];
+    let points: { x: number; y: number; sin1: number; cos1: number; sin2: number; cos2: number; hue: number }[] = [];
     const rebuildPoints = () => {
       const sx1 = width * 0.28, sy1 = height * 0.4;
       const sx2 = width * 0.82, sy2 = height * 0.68;
       points = [];
       for (let y = gap / 2; y < height; y += gap) {
         for (let x = gap / 2; x < width; x += gap) {
+          const phase1 = Math.hypot(x - sx1, y - sy1) / 36;
+          const phase2 = Math.hypot(x - sx2, y - sy2) / 44;
           points.push({
             x,
             y,
-            phase1: Math.hypot(x - sx1, y - sy1) / 36,
-            phase2: Math.hypot(x - sx2, y - sy2) / 44,
+            sin1: Math.sin(phase1),
+            cos1: Math.cos(phase1),
+            sin2: Math.sin(phase2),
+            cos2: Math.cos(phase2),
             hue: 82 + (x / Math.max(width, 1)) * 30,
           });
         }
@@ -58,10 +62,14 @@ function WaveField() {
       lastDraw = time;
       context.clearRect(0, 0, width, height);
       const t = staticFrame ? 900 : time;
+      const phase1 = t / 1000 * 1.7;
+      const phase2 = t / 1000 * 1.3;
+      const sinPhase1 = Math.sin(phase1), cosPhase1 = Math.cos(phase1);
+      const sinPhase2 = Math.sin(phase2), cosPhase2 = Math.cos(phase2);
       const darkTheme = document.documentElement.classList.contains("dark");
       for (const point of points) {
-        const wave = (Math.sin(point.phase1 - t / 1000 * 1.7)
-          + Math.sin(point.phase2 - t / 1000 * 1.3)) / 2;
+        const wave = ((point.sin1 * cosPhase1 - point.cos1 * sinPhase1)
+          + (point.sin2 * cosPhase2 - point.cos2 * sinPhase2)) / 2;
         const boost = pointer.active ? Math.max(0, 1 - Math.hypot(point.x - pointer.x, point.y - pointer.y) / 170) : 0;
         const radius = 1 + (wave + 1) * 0.95 + boost * 2.6;
         const alpha = 0.1 + (wave + 1) * 0.24 + boost * 0.55;
@@ -223,6 +231,8 @@ function BiruniPortrait({ active }: { active: boolean }) {
             <mComponent.img
               className="philosophy-portrait"
               src={biruniPortrait}
+              width={384}
+              height={476}
               alt=""
               aria-hidden="true"
               draggable={false}

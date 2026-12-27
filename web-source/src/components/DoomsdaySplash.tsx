@@ -47,7 +47,7 @@ export default function DoomsdaySplash() {
   ];
 
   return <section id="top" className="doomsday-splash" aria-labelledby="doomsday-title" dir={english ? "ltr" : "rtl"}>
-    <img className="doomsday-splash-art" src={wideArtwork} alt="" fetchPriority="high" decoding="async" />
+    <img className="doomsday-splash-art" src={wideArtwork} alt="" width={1680} height={945} fetchPriority="high" decoding="async" />
     <div className="doomsday-splash-veil" aria-hidden="true" />
     <div className="doomsday-splash-grid" aria-hidden="true" />
     <div className="doomsday-splash-content">
@@ -57,7 +57,7 @@ export default function DoomsdaySplash() {
       <p className="doomsday-description">{tr("فیزیک، میراث و یادگیری در روایتی سینمایی؛ با تمام مسیرها و ابزارهای آموزشی عطاویژن در دسترس.", "Physics, heritage, and learning in a cinematic chapter—with every AtaVision learning path and tool still within reach.")}</p>
       <div className="doomsday-countdown" aria-labelledby="doomsday-countdown-title">
         <figure className="doomsday-countdown-art">
-          <img src={portraitArtwork} alt={tr("تصویر دکتر دوم با زره و شنل در میان مه سبز", "Doctor Doom in armor and a dark cloak against green mist")} loading="lazy" decoding="async" />
+          <img src={portraitArtwork} alt={tr("تصویر دکتر دوم با زره و شنل در میان مه سبز", "Doctor Doom in armor and a dark cloak against green mist")} width={320} height={530} loading="lazy" decoding="async" />
           <figcaption>{tr("نسخهٔ ویژهٔ ۲۰۲۷", "2027 SPECIAL EDITION")}</figcaption>
         </figure>
         <div className="doomsday-countdown-copy">
