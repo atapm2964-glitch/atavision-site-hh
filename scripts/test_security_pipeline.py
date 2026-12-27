@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from check_inline_js import validate_authored_source, validate_inline_script
 from finalize_site import finalize_document
-from validate_site import DocumentAudit, composite_rgba_over_hex, validate_bilingual_app, validate_blank_target_rel, validate_csp, validate_english_focus_contrast, validate_displayed_download_facts, validate_lab_controls, validate_no_external_css, validate_no_remote_resources, validate_referrer_policy, validate_react_skip_link, validate_no_inline_handlers, validate_reduced_motion, validate_safe_url_attributes, validate_skip_link, validate_smooth_motion, validate_theme_contrast, validate_theme_modes, validate_navigation_and_scroll_progress, validate_theme_system, validate_drive_platform_links
+from validate_site import DocumentAudit, composite_rgba_over_hex, contrast_ratio, validate_bilingual_app, validate_blank_target_rel, validate_csp, validate_english_focus_contrast, validate_displayed_download_facts, validate_lab_controls, validate_no_external_css, validate_no_remote_resources, validate_referrer_policy, validate_react_skip_link, validate_no_inline_handlers, validate_reduced_motion, validate_safe_url_attributes, validate_skip_link, validate_smooth_motion, validate_theme_contrast, validate_theme_modes, validate_navigation_and_scroll_progress, validate_theme_system, validate_drive_platform_links
 
 
 class SecurityPipelineTests(unittest.TestCase):
@@ -452,21 +452,69 @@ window.localStorage.setItem("theme", nextDark ? "dark" : "light")'''
         self.assertIn('href="#download"', hero)
         self.assertIn('href="#lab"', hero)
 
-    def test_section_status_accents_stay_in_the_royal_navy_champagne_palette(self):
+    def test_arctic_navy_light_dark_text_actions_and_focus_pairs_meet_wcag_aa(self):
+        pairs = (
+            ("#0B1424", "#F7F9FC"),  # Light body text
+            ("#526174", "#F7F9FC"),  # Light muted text
+            ("#3F6383", "#F7F9FC"),  # Light links and focus ring
+            ("#F7F9FC", "#14263D"),  # Light primary action
+            ("#F7F9FC", "#0B1424"),  # Light hover action
+            ("#F7F9FC", "#0B1424"),  # Dark body text
+            ("#E2E9F0", "#0B1424"),  # Dark muted text
+            ("#6F91B3", "#0B1424"),  # Dark links and focus ring
+            ("#F7F9FC", "#3F6383"),  # Dark primary action
+            ("#F7F9FC", "#203A56"),  # Dark hover action
+            ("#E2E9F0", "#14263D"),  # Dark active labels on Midnight
+            ("#E2E9F0", "#203A56"),  # Dark active labels on Deep Slate
+            ("#E2E9F0", "#3F6383"),  # Dark active labels on Steel Blue
+            ("#347044", "#E2E9F0"),  # Light success on Silver Mist
+            ("#8A6022", "#E2E9F0"),  # Light warning on Silver Mist
+            ("#A64039", "#E2E9F0"),  # Light error on Silver Mist
+            ("#81B887", "#203A56"),  # Dark success on Deep Slate
+            ("#D7AA58", "#203A56"),  # Dark warning on Deep Slate
+            ("#F08A7F", "#203A56"),  # Dark error on Deep Slate
+        )
+        for foreground, background in pairs:
+            with self.subTest(foreground=foreground, background=background):
+                self.assertGreaterEqual(contrast_ratio(foreground, background), 4.5)
+        css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
+        self.assertIn("--dark-primary-hover: #E2E9F0", css)
+        self.assertIn("--dark-info: #E2E9F0", css)
+        self.assertIn("--dark-border: #6F91B3", css)
+        self.assertIn("--dark-control-border: #6F91B3", css)
+        for dark_surface in ("#0B1424", "#14263D", "#203A56"):
+            self.assertGreaterEqual(contrast_ratio("#6F91B3", dark_surface), 3.0)
+
+    def test_stylesheets_use_only_the_arctic_palette_and_functional_status_colors(self):
+        stylesheets = list((ROOT / "web-source/src").rglob("*.css"))
+        css = "\n".join(path.read_text(encoding="utf-8") for path in stylesheets)
+        palette = {
+            "#0B1424", "#14263D", "#203A56", "#3F6383", "#6F91B3", "#526174", "#E2E9F0", "#F7F9FC",
+        }
+        functional_status = {
+            "#347044", "#81B887", "#88A88E", "#8A6022", "#D7AA58", "#A64039", "#963F3B", "#D08176", "#F08A7F",
+        }
+        used = {color.upper() for color in re.findall(r"#[0-9A-Fa-f]{3,8}\b", css)}
+        self.assertFalse(used - palette - functional_status - {"#000", "#000000"}, sorted(used - palette - functional_status - {"#000", "#000000"}))
+        self.assertNotRegex(css, r"(?<![-\w])white\b(?!-)")
+
+    def test_section_status_accents_stay_in_the_arctic_navy_palette(self):
         sources = "\n".join(path.read_text(encoding="utf-8") for path in (ROOT / "web-source/src/components").glob("*.tsx"))
         css = (ROOT / "web-source/src/index.css").read_text(encoding="utf-8")
-        self.assertNotRegex(sources, r"(?:emerald|orange|amber|rose)-(?:50|100|200|300|400|500|600|700|800|900)")
-        self.assertIn("--color-brand-500: #10243E", css)
-        self.assertIn("--color-accent-400: #315575", css)
-        self.assertIn("--light-background: #F4F1E9", css)
-        self.assertIn("--dark-background: #081426", css)
-        self.assertIn("--heritage-stone: #E7D8B8", css)
-        self.assertIn("--heritage-gold: #C6A66B", css)
-        self.assertIn("--heritage-bronze: #C6A66B", css)
-        self.assertIn("--dark-surface: #193653", css)
-        self.assertIn("--dark-text-secondary: #AEBBC9", css)
-        self.assertIn("--glass-surface: rgba(25, 54, 83, 0.88)", css)
-        self.assertIn("--glass-raised: rgba(49, 85, 117, 0.94)", css)
+        self.assertNotRegex(sources, r"(?:emerald|orange|amber|rose|gray|slate|zinc|stone|neutral)-(?:50|100|200|300|400|500|600|700|800|900)")
+        self.assertIn("--color-white: #F7F9FC", css)
+        self.assertIn("--color-black: #0B1424", css)
+        self.assertIn("--color-brand-500: #14263D", css)
+        self.assertIn("--color-accent-400: #3F6383", css)
+        self.assertIn("--light-background: #F7F9FC", css)
+        self.assertIn("--dark-background: #0B1424", css)
+        self.assertIn("--heritage-stone: #E2E9F0", css)
+        self.assertIn("--heritage-gold: #3F6383", css)
+        self.assertIn("--heritage-bronze: #3F6383", css)
+        self.assertIn("--dark-surface: #14263D", css)
+        self.assertIn("--dark-text-secondary: #E2E9F0", css)
+        self.assertIn("--glass-surface: rgba(20, 38, 61, 0.92)", css)
+        self.assertIn("--glass-raised: rgba(32, 58, 86, 0.96)", css)
         for retired_olive in ("#556B2F", "#71864B", "#39491F", "#91A96C"):
             self.assertNotIn(retired_olive, css)
         for retired_glass_rgb in ("25, 34, 25", "40, 58, 39", "185, 184, 168"):
@@ -495,7 +543,7 @@ window.localStorage.setItem("theme", nextDark ? "dark" : "light")'''
         for token in ("--glass-surface", "--glass-raised", "--glass-edge", "--glass-shine", "--glass-shadow"):
             self.assertIn(token, css)
         self.assertRegex(css, r"\.dark\s*\{[^}]*--glass-surface:")
-        self.assertRegex(css, r":root\s*\{[^}]*--glass-surface: rgba\(255, 255, 255, 0\.76\)")
+        self.assertRegex(css, r":root\s*\{[^}]*--glass-surface: rgba\(247, 249, 252, 0\.76\)")
         self.assertIn("saturate(1.28)", css)
         self.assertIn("@supports not ((backdrop-filter:", css)
         self.assertIn("@media (prefers-reduced-motion: reduce)", css)
@@ -1119,9 +1167,9 @@ window.localStorage.setItem("theme", nextDark ? "dark" : "light")'''
         self.assertIn("not a map, route, or elevation dataset", experience)
         self.assertIn("Pasargadae entry", notes)
         self.assertIn("six-tier receding plinth", notes)
-        self.assertIn("--heritage-bronze: #C6A66B", css)
-        self.assertIn("--heritage-gold: #C6A66B", css)
-        self.assertIn("--heritage-stone: #E7D8B8", css)
+        self.assertIn("--heritage-bronze: #3F6383", css)
+        self.assertIn("--heritage-gold: #3F6383", css)
+        self.assertIn("--heritage-stone: #E2E9F0", css)
         self.assertIn("@media (prefers-reduced-motion: reduce)", css)
         self.assertIn("stroke-dashoffset: 0", css)
         self.assertIn("not a Persepolitan emblem", notes)

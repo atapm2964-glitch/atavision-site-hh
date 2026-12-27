@@ -1,4 +1,4 @@
-/* From Uiverse.io by Praashoo7 — adapted to AtaVision's Royal Navy & Champagne theme. */
+/* From Uiverse.io by Praashoo7 — adapted to AtaVision's Arctic Navy theme. */
 .error-tv-art {
   --tv-case: color-mix(in srgb, var(--bg-2) 88%, var(--color-brand-300));
   --tv-edge: color-mix(in srgb, var(--text) 24%, var(--border));
@@ -97,7 +97,7 @@
     linear-gradient(145deg, var(--tv-case), color-mix(in srgb, var(--tv-case) 75%, var(--color-brand-300)));
   box-shadow:
     0 1.1rem 2rem color-mix(in srgb, var(--text) 15%, transparent),
-    inset 0 1px 0 color-mix(in srgb, white 72%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #F7F9FC 72%, transparent),
     inset 0 -0.3rem 0 color-mix(in srgb, var(--text) 8%, transparent);
 }
 
@@ -119,7 +119,7 @@
   border: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
   border-radius: 1rem 0.85rem 1rem 0.85rem;
   background: color-mix(in srgb, var(--text) 12%, var(--tv-case));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, white 50%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #F7F9FC 50%, transparent);
 }
 
 .error-tv-screen {
@@ -182,7 +182,7 @@
   border: 2px solid color-mix(in srgb, var(--color-brand-600) 55%, var(--tv-edge));
   border-radius: 50%;
   background: linear-gradient(145deg, var(--color-accent-300), var(--color-brand-300));
-  box-shadow: 0 2px 3px color-mix(in srgb, var(--text) 18%, transparent), inset 0 1px 1px white;
+  box-shadow: 0 2px 3px color-mix(in srgb, var(--text) 18%, transparent), inset 0 1px 1px #F7F9FC;
 }
 
 .error-tv-knob i {

@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="theme-color" content="#F4F1E9" />
+    <meta name="theme-color" content="#F7F9FC" />
     <script>
       let savedTheme = null;
       try {
@@ -14,9 +14,9 @@
       const doomsdayEdition = "%VITE_DOOMSDAY_EDITION%" === "1";
       document.documentElement.classList.toggle("dark", darkTheme);
       document.documentElement.classList.toggle("doomsday-edition", doomsdayEdition);
-      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", darkTheme ? "#081426" : "#F4F1E9");
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", darkTheme ? "#0B1424" : "#F7F9FC");
       if (doomsdayEdition) {
-        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", darkTheme ? "#081426" : "#F4F1E9");
+        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", darkTheme ? "#0B1424" : "#F7F9FC");
       }
       let readingSize = "normal";
       try {
