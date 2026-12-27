@@ -67,13 +67,13 @@
 }
 .ata-phone-card:hover,
 .ata-phone-card:focus-visible {
-  border-color: color-mix(in srgb, var(--color-accent-300) 64%, #1f2937);
+  border-color: color-mix(in srgb, var(--color-accent-300) 64%, var(--dark-border));
   box-shadow: 0 32px 70px -34px color-mix(in srgb, var(--color-accent-400) 48%, transparent), 0 16px 35px -26px rgba(0,0,0,.72), inset 0 1px 0 rgba(255,255,255,.3);
 }
 @media (hover: hover) and (pointer: fine) {
   .ata-phone-card:hover { transform: rotateY(-5deg) rotateX(2.5deg) translateY(-4px); }
 }
-.ata-phone-card:focus-visible { outline: 2px solid #faf8f1; outline-offset: 5px; }
+.ata-phone-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; }
 .ata-phone-screen {
   position: relative;
   width: 100%;
@@ -103,7 +103,7 @@
   height: 8px;
   border: 1px solid rgba(255,255,255,.16);
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #344338, #080b09 68%);
+  background: radial-gradient(circle at 35% 35%, #315575, #081426 68%);
   box-shadow: 0 0 0 4px rgba(0,0,0,.88);
   transform: translateX(-50%);
   pointer-events: none;

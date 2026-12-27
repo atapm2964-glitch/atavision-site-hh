@@ -126,7 +126,7 @@ export default function Features({ edition = "web" }: { edition?: "web" | "singl
           <Spot className="flex h-full items-center justify-between gap-5 rounded-3xl p-7">
             <div>
               <h3 className="text-lg font-black">{tr("تم روشن و تیره", "Light and dark themes")}</h3>
-              <p className="muted mt-2 text-sm leading-7">{tr("میان زمینهٔ کرم و زیتونی، یا زمینهٔ نزدیک به مشکی با سبز انتخاب کن.", "Choose a cream-and-olive theme or a near-black theme with green accents.")}</p>
+              <p className="muted mt-2 text-sm leading-7">{tr("میان زمینهٔ روشن کرم‌ـ‌شامپاینی، یا زمینهٔ سرمه‌ای تیره با جزئیات طلایی محدود انتخاب کن.", "Choose the bright champagne light theme or deep navy dark theme, with restrained gold accents.")}</p>
             </div>
             <div className="flex shrink-0 gap-2">
               {[Sun, Moon].map((I, i) => (
