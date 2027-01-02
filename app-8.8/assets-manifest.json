@@ -575,73 +575,73 @@
    "width": 1280
   },
   "ai-083-satellite-orbit": {
-   "bytes": 17090,
+   "bytes": 21054,
    "file": "art/ai-083-satellite-orbit.webp",
-   "height": 796,
-   "sha256": "48dcee6c9673aec69bf5daac94e4107bc49e6e11d75e7a54d54845162e299b72",
+   "height": 800,
+   "sha256": "90c2b067cbb7f4a3a07a3ce16f55cf9c0ae1d7bd0e403253da5f5f97290b9f72",
    "width": 1280
   },
   "ai-084-inertia-seatbelt": {
-   "bytes": 31950,
+   "bytes": 20876,
    "file": "art/ai-084-inertia-seatbelt.webp",
-   "height": 796,
-   "sha256": "c908ef280cafd7ada99487601893ead634f70095b0db54f95470d4f572615dcc",
+   "height": 800,
+   "sha256": "a930c5eeef2c5ffeb3d2885d6c34980df57a4a172941f3c61f66a877b675ba2d",
    "width": 1280
   },
   "ai-085-inclined-plane-forces": {
-   "bytes": 44882,
+   "bytes": 14464,
    "file": "art/ai-085-inclined-plane-forces.webp",
-   "height": 796,
-   "sha256": "652bf2fd6584f06c4be90a7bbc261783324a2fbb5de1ebf01cffdd8662dde82d",
+   "height": 800,
+   "sha256": "831c827fae742df13102cbb577dd69a8cd776ec404127b23d12af3141c7b903b",
    "width": 1280
   },
   "ai-086-pulley-mechanical-advantage": {
-   "bytes": 24262,
+   "bytes": 19402,
    "file": "art/ai-086-pulley-mechanical-advantage.webp",
-   "height": 796,
-   "sha256": "f138ecff29538053b7ea3a6958564895c9108f32bd15c1076608226e302b8c67",
+   "height": 800,
+   "sha256": "a420d582858f926a9ac32c596a191086f747eb5a382f98d17869dd5b5e4bf69f",
    "width": 1280
   },
   "ai-087-spring-potential-energy": {
-   "bytes": 20336,
+   "bytes": 28320,
    "file": "art/ai-087-spring-potential-energy.webp",
-   "height": 796,
-   "sha256": "f78109b2d204dbc22c58293abbb7143b56d8648be8d4743ef6b181a564953973",
+   "height": 800,
+   "sha256": "aa4674cd973d2fd708ab243ae5f0603b5dc9ddee7203afe151747fe81bb7629d",
    "width": 1280
   },
   "ai-088-specific-heat-capacity": {
-   "bytes": 22936,
+   "bytes": 17608,
    "file": "art/ai-088-specific-heat-capacity.webp",
-   "height": 796,
-   "sha256": "c4c86127096ccebc94a0e72635147e4bd93125db81c56370fcbe7f1501fef802",
+   "height": 800,
+   "sha256": "64d60e832ca574cc03241b76fcda7934220bd757d4b7ee71a4c56ec742a717c7",
    "width": 1280
   },
   "ai-089-phase-change-latent-heat": {
-   "bytes": 20630,
+   "bytes": 16690,
    "file": "art/ai-089-phase-change-latent-heat.webp",
-   "height": 796,
-   "sha256": "f866e859d89c33bf56f36e7b87709d7aa4f95ea7a5d3f88c7fba35f443e5b83f",
+   "height": 800,
+   "sha256": "0ea843fe9dd138c327d4e9c4fac8c8280101610b5d21b0f072538f4cb2c19637",
    "width": 1280
   },
   "ai-090-conduction-thermal-equilibrium": {
-   "bytes": 22342,
+   "bytes": 17132,
    "file": "art/ai-090-conduction-thermal-equilibrium.webp",
-   "height": 796,
-   "sha256": "5504ecd86278f3e5eaaae2c9e76e999e4765a55b3320b7a9038c44a919cf3d68",
+   "height": 800,
+   "sha256": "a6e9b2db4906044ab9166f7a2da57c3bd28345255ec0f857a7c8d8cd9fae24bb",
    "width": 1280
   },
   "ai-091-continuity-equation-pipe": {
-   "bytes": 23216,
+   "bytes": 14796,
    "file": "art/ai-091-continuity-equation-pipe.webp",
-   "height": 796,
-   "sha256": "d2b0bf260e757ec5c7d23ab68708d2f618b0d9632a9e661c90fca86ace87b329",
+   "height": 800,
+   "sha256": "f8b6c111287d36ed4716b7262fcf60f5a2d197a44e5d0b448171556e425820b9",
    "width": 1280
   },
   "ai-092-manometer-pressure": {
-   "bytes": 15572,
+   "bytes": 20264,
    "file": "art/ai-092-manometer-pressure.webp",
-   "height": 796,
-   "sha256": "b4a1c325e61699ff9561f6ec9603946885ff0ed1c5829ba0f77c6abcef97ca5b",
+   "height": 800,
+   "sha256": "8b03ef5ed8c8a569692dbc01bdb655de76fb0c5c16277bf3661f4c8e8151219b",
    "width": 1280
   },
   "ai-093-longitudinal-wave-spring": {
