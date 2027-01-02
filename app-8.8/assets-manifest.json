@@ -295,73 +295,73 @@
    "width": 1280
   },
   "ai-043-series-circuit": {
-   "bytes": 13028,
+   "bytes": 14432,
    "file": "art/ai-043-series-circuit.webp",
-   "height": 796,
-   "sha256": "fce44f858682ff4c87f955c47ac78524d416af0cd5cf5af60acbe2246e0fbbfc",
+   "height": 800,
+   "sha256": "09b04574bf4683f26ff923e74fde9e50a9118fdb9ea04116bb4001853360e3d4",
    "width": 1280
   },
   "ai-044-parallel-circuit": {
-   "bytes": 21168,
+   "bytes": 18098,
    "file": "art/ai-044-parallel-circuit.webp",
-   "height": 796,
-   "sha256": "a783c48ec2a317270a7bea21294717c442ee42d46fd0e832519bb4b6d0b87581",
+   "height": 800,
+   "sha256": "1d2588f946986792facededc245d8bde3eab90d2cb3a4915808ebcb78372126a",
    "width": 1280
   },
   "ai-045-ohm-law-resistor": {
-   "bytes": 20256,
+   "bytes": 16136,
    "file": "art/ai-045-ohm-law-resistor.webp",
-   "height": 796,
-   "sha256": "a8fd0d27e0f502cd37cea0f63230674d23334c1f63960d7df244a0476c617900",
+   "height": 800,
+   "sha256": "2855c2d5a478408cf57765085ca7f275995d58753ba68343481293b144f61340",
    "width": 1280
   },
   "ai-046-kirchhoff-circuit-loop": {
-   "bytes": 29776,
+   "bytes": 13946,
    "file": "art/ai-046-kirchhoff-circuit-loop.webp",
-   "height": 796,
-   "sha256": "48525bf0e6320107f41a2b180319f16f0d8acc507a34c22b616ab7555fe0fba3",
+   "height": 800,
+   "sha256": "828d6db2b98b321085b35ef176f09e1f42394c94735d53621c9449ee195947f4",
    "width": 1280
   },
   "ai-047-solenoid-electromagnet": {
-   "bytes": 47908,
+   "bytes": 25768,
    "file": "art/ai-047-solenoid-electromagnet.webp",
-   "height": 796,
-   "sha256": "b728cd846a7165a6dd2b9da7478769fc507335e66a573dd57a1654e7637bff3e",
+   "height": 800,
+   "sha256": "89ffe3c7c7b2a56a448d183ab867a3137846e38275c8a890d6ca596e105bf137",
    "width": 1280
   },
   "ai-048-magnetic-field-current-wire": {
-   "bytes": 21596,
+   "bytes": 21302,
    "file": "art/ai-048-magnetic-field-current-wire.webp",
-   "height": 796,
-   "sha256": "20df62dc9de4a48951d1e7887f20088de6db8470e64faf529c2beddf98993aec",
+   "height": 800,
+   "sha256": "6f2c536e9723aa59e68f53e2a22e55842ee7431b134704557c75357cf88b0eea",
    "width": 1280
   },
   "ai-049-lorentz-force-charge": {
-   "bytes": 14194,
+   "bytes": 31178,
    "file": "art/ai-049-lorentz-force-charge.webp",
-   "height": 796,
-   "sha256": "08db3657f5c03d56e53c388b0717571ab542bbd2f10e8ae5abd9282d4da0aba9",
+   "height": 800,
+   "sha256": "ff76d045e9ed52154d97c335a8636f2e7d0b554eb146111ad8bceca7c47c7751",
    "width": 1280
   },
   "ai-050-dc-motor": {
-   "bytes": 33078,
+   "bytes": 24400,
    "file": "art/ai-050-dc-motor.webp",
-   "height": 796,
-   "sha256": "06128a5801e6716cbe937ac62457fb2160bdf26d1652b07691518682eb46ee54",
+   "height": 800,
+   "sha256": "f6caa1449887cf4a75a3ba4f196ea1e3fcd6cbfc45bda355bc18fc69333c533d",
    "width": 1280
   },
   "ai-051-faraday-induction-coil": {
-   "bytes": 36336,
+   "bytes": 21248,
    "file": "art/ai-051-faraday-induction-coil.webp",
-   "height": 796,
-   "sha256": "ab466e49f9ab522e0ff5a92bd03b104b29ccb28c9602a3bec537977dea2b1731",
+   "height": 800,
+   "sha256": "047dd512a87b876bdcc38d0473155a2ece33d91cf7308cea4fc52d27524e5baa",
    "width": 1280
   },
   "ai-052-lenz-law-ring": {
-   "bytes": 15622,
+   "bytes": 28084,
    "file": "art/ai-052-lenz-law-ring.webp",
-   "height": 796,
-   "sha256": "8538e14b6e766259868f12775d4ba39df486aed1c35e47049607035a804f4f81",
+   "height": 800,
+   "sha256": "0542685a5bab61862e306ff39ed3daa100f0daab66cba00c1aff407354c91984",
    "width": 1280
   },
   "ai-053-transformer-coils": {
