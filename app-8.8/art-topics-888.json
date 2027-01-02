@@ -1,0 +1,6218 @@
+[
+ {
+  "id": "c-g10c1",
+  "fa": "ترازوی جرم، ظرف مدرج و مکعب برای چگالی",
+  "en": "Scale, graduated vessel and cube for density",
+  "subject": "Scale, graduated vessel and cube for density",
+  "source": "existing"
+ },
+ {
+  "id": "g-g10c1-a",
+  "fa": "اندازه‌گیری جرم مکعب و حجم جابه‌جاشده",
+  "en": "Cube mass and displaced volume measurements",
+  "subject": "Cube mass and displaced volume measurements",
+  "source": "existing"
+ },
+ {
+  "id": "g-g10c1-b",
+  "fa": "مکعب در ظرف مدرج برای پیش‌بینی چگالی",
+  "en": "Cube immersed for a density prediction",
+  "subject": "Cube immersed for a density prediction",
+  "source": "existing"
+ },
+ {
+  "id": "c-g10c2",
+  "fa": "پیستون عمودی بر سطح مشخص برای نمایش فشار",
+  "en": "Piston pressing normally on a marked surface",
+  "subject": "Piston pressing normally on a marked surface",
+  "source": "existing"
+ },
+ {
+  "id": "g-g10c2-a",
+  "fa": "نیروی عمود بر سطح و مساحت تماس پیستون",
+  "en": "Perpendicular force and contact area on a plate",
+  "subject": "Perpendicular force and contact area on a plate",
+  "source": "existing"
+ },
+ {
+  "id": "g-g10c2-b",
+  "fa": "کاهش مساحت تماس برای پیش‌بینی فشار",
+  "en": "Smaller contact area under the same force",
+  "subject": "Smaller contact area under the same force",
+  "source": "existing"
+ },
+ {
+  "id": "c-g10c3",
+  "fa": "توپ متحرک و حسگر سرعت برای انرژی جنبشی",
+  "en": "Moving ball and speed gate for kinetic energy",
+  "subject": "Moving ball and speed gate for kinetic energy",
+  "source": "existing"
+ },
+ {
+  "id": "g-g10c3-a",
+  "fa": "اندازه‌گیری سرعت توپ روی مسیر آزمون",
+  "en": "Ball speed measured on a test track",
+  "subject": "Ball speed measured on a test track",
+  "source": "existing"
+ },
+ {
+  "id": "g-g10c3-b",
+  "fa": "تندی بیشتر توپ برای پیش‌بینی انرژی جنبشی",
+  "en": "Faster ball for kinetic-energy prediction",
+  "subject": "Faster ball for kinetic-energy prediction",
+  "source": "existing"
+ },
+ {
+  "id": "c-g10c4",
+  "fa": "گرماسنج و دماسنج در آزمایش افزایش دما",
+  "en": "Water calorimeter and thermometer",
+  "subject": "Water calorimeter and thermometer",
+  "source": "existing"
+ },
+ {
+  "id": "g-g10c4-a",
+  "fa": "دماسنج در آب و منبع گرما برای سنجش دما",
+  "en": "Temperature measurement in heated water",
+  "subject": "Temperature measurement in heated water",
+  "source": "existing"
+ },
+ {
+  "id": "g-g10c4-b",
+  "fa": "افزایش دمای آب برای پیش‌بینی گرمای دریافتی",
+  "en": "Heated water and a change in temperature",
+  "subject": "Heated water and a change in temperature",
+  "source": "existing"
+ },
+ {
+  "id": "c-g10c5",
+  "fa": "مخزن گرم، ماشین گرمایی و مخزن سرد",
+  "en": "Hot reservoir, engine and cold reservoir",
+  "subject": "Hot reservoir, engine and cold reservoir",
+  "source": "existing"
+ },
+ {
+  "id": "g-g10c5-a",
+  "fa": "ورود گرما و خروج کار در ماشین گرمایی",
+  "en": "Heat input and work output of an engine",
+  "subject": "Heat input and work output of an engine",
+  "source": "existing"
+ },
+ {
+  "id": "g-g10c5-b",
+  "fa": "گرمای دفع‌شده و کار برای تحلیل بازده",
+  "en": "Waste heat and work in an engine",
+  "subject": "Waste heat and work in an engine",
+  "source": "existing"
+ },
+ {
+  "id": "c-g11c1",
+  "fa": "دو بار مثبت با نیروی دافعه روی خط واصل",
+  "en": "Two positive charges with repulsive forces",
+  "subject": "Two positive charges with repulsive forces",
+  "source": "existing"
+ },
+ {
+  "id": "g-g11c1-a",
+  "fa": "اندازه‌گیری فاصلهٔ دو بار و نیروی کولنی",
+  "en": "Distance and Coulomb forces between two charges",
+  "subject": "Distance and Coulomb forces between two charges",
+  "source": "existing"
+ },
+ {
+  "id": "g-g11c1-b",
+  "fa": "فاصلهٔ بیشتر دو بار برای پیش‌بینی نیرو",
+  "en": "Increased separation and weaker repulsion",
+  "subject": "Increased separation and weaker repulsion",
+  "source": "existing"
+ },
+ {
+  "id": "c-g11c2",
+  "fa": "مدار بسته با منبع، مقاومت و آمپرسنج سری",
+  "en": "Closed battery, resistor and series ammeter circuit",
+  "subject": "Closed battery, resistor and series ammeter circuit",
+  "source": "existing"
+ },
+ {
+  "id": "g-g11c2-a",
+  "fa": "آمپرسنج سری برای سنجش جریان مقاومت",
+  "en": "Ammeter in series with an ohmic resistor",
+  "subject": "Ammeter in series with an ohmic resistor",
+  "source": "existing"
+ },
+ {
+  "id": "g-g11c2-b",
+  "fa": "تغییر ولتاژ برای پیش‌بینی جریان",
+  "en": "Higher applied voltage on the same resistor",
+  "subject": "Higher applied voltage on the same resistor",
+  "source": "existing"
+ },
+ {
+  "id": "c-g11c3",
+  "fa": "ذرهٔ مثبت و میدان عمود برای نیروی مغناطیسی",
+  "en": "Positive charge crossing a magnetic field",
+  "subject": "Positive charge crossing a magnetic field",
+  "source": "existing"
+ },
+ {
+  "id": "g-g11c3-a",
+  "fa": "بردارهای سرعت، میدان و نیرو در زاویهٔ قائمه",
+  "en": "Orthogonal velocity, field and force vectors",
+  "subject": "Orthogonal velocity, field and force vectors",
+  "source": "existing"
+ },
+ {
+  "id": "g-g11c3-b",
+  "fa": "حرکت موازی میدان و نیروی مغناطیسی صفر",
+  "en": "Parallel motion with zero magnetic force",
+  "subject": "Parallel motion with zero magnetic force",
+  "source": "existing"
+ },
+ {
+  "id": "c-g11c4",
+  "fa": "هسته و دو سیم‌پیچ ترانسفورماتور متناوب",
+  "en": "AC transformer with two separate coils",
+  "subject": "AC transformer with two separate coils",
+  "source": "existing"
+ },
+ {
+  "id": "g-g11c4-a",
+  "fa": "تغذیهٔ متناوب اولیه و ولت‌متر ثانویه",
+  "en": "AC input and secondary voltage measurement",
+  "subject": "AC input and secondary voltage measurement",
+  "source": "existing"
+ },
+ {
+  "id": "g-g11c4-b",
+  "fa": "دورهای بیشتر ثانویه و پیش‌بینی ولتاژ",
+  "en": "More secondary turns and a higher AC voltage",
+  "subject": "More secondary turns and a higher AC voltage",
+  "source": "existing"
+ },
+ {
+  "id": "c-g12c1",
+  "fa": "خودرو با جابه‌جایی و سرعت روی مسیر راست",
+  "en": "Starting and ending positions of an accelerating car",
+  "subject": "Starting and ending positions of an accelerating car",
+  "source": "existing"
+ },
+ {
+  "id": "g-g12c1-a",
+  "fa": "دو جایگاه خودرو برای اندازه‌گیری جابه‌جایی",
+  "en": "Car displacement measured over an elapsed time",
+  "subject": "Car displacement measured over an elapsed time",
+  "source": "existing"
+ },
+ {
+  "id": "g-g12c1-b",
+  "fa": "زمان بعدی و پیش‌بینی سرعت نهایی خودرو",
+  "en": "Final velocity of an accelerating car",
+  "subject": "Final velocity of an accelerating car",
+  "source": "existing"
+ },
+ {
+  "id": "c-g12c2",
+  "fa": "گاری با نیروی خالص و شتاب هم‌جهت",
+  "en": "Cart with aligned net force and acceleration",
+  "subject": "Cart with aligned net force and acceleration",
+  "source": "existing"
+ },
+ {
+  "id": "g-g12c2-a",
+  "fa": "حسگر نیروی خالص روی یک گاری",
+  "en": "Net force measured on a cart",
+  "subject": "Net force measured on a cart",
+  "source": "existing"
+ },
+ {
+  "id": "g-g12c2-b",
+  "fa": "افزایش نیرو و پیش‌بینی شتاب گاری",
+  "en": "Higher net force and predicted acceleration",
+  "subject": "Higher net force and predicted acceleration",
+  "source": "existing"
+ },
+ {
+  "id": "c-g12c3",
+  "fa": "موج عرضی و فاصلهٔ دو قلهٔ هم‌فاز",
+  "en": "Traveling wave with consecutive crests",
+  "subject": "Traveling wave with consecutive crests",
+  "source": "existing"
+ },
+ {
+  "id": "g-g12c3-a",
+  "fa": "اندازه‌گیری طول موج روی طناب مرتعش",
+  "en": "Wavelength measurement on a vibrating string",
+  "subject": "Wavelength measurement on a vibrating string",
+  "source": "existing"
+ },
+ {
+  "id": "g-g12c3-b",
+  "fa": "بسامد بیشتر برای پیش‌بینی طول موج",
+  "en": "Different frequency on the same string",
+  "subject": "Different frequency on the same string",
+  "source": "existing"
+ },
+ {
+  "id": "c-g12c4",
+  "fa": "پرتوی شکست در مرز هوا و شیشه با خط عمود",
+  "en": "Light refracted at an air-glass boundary",
+  "subject": "Light refracted at an air-glass boundary",
+  "source": "existing"
+ },
+ {
+  "id": "g-g12c4-a",
+  "fa": "پرتوهای تابش و شکست در کنار عمود بر مرز",
+  "en": "Incident and refracted rays beside the surface normal",
+  "subject": "Incident and refracted rays beside the surface normal",
+  "source": "existing"
+ },
+ {
+  "id": "g-g12c4-b",
+  "fa": "خم‌شدن نور به سوی عمود در شیشه",
+  "en": "Ray bending toward the normal in glass",
+  "subject": "Ray bending toward the normal in glass",
+  "source": "existing"
+ },
+ {
+  "id": "c-g12c5",
+  "fa": "هستهٔ هیدروژن در ابر احتمال الکترون؛ نمایش شماتیک",
+  "en": "Hydrogen nucleus in a schematic electron probability cloud",
+  "subject": "Hydrogen nucleus in a schematic electron probability cloud",
+  "source": "existing"
+ },
+ {
+  "id": "g-g12c5-a",
+  "fa": "ابر احتمال هیدروژن و نشانهٔ فوتون گسیل‌شده",
+  "en": "Hydrogen probability cloud and schematic emitted photon",
+  "subject": "Hydrogen probability cloud and schematic emitted photon",
+  "source": "existing"
+ },
+ {
+  "id": "g-g12c5-b",
+  "fa": "ابر احتمال هیدروژن و نشانهٔ فوتون ورودی",
+  "en": "Hydrogen probability cloud with a schematic incoming photon",
+  "subject": "Hydrogen probability cloud with a schematic incoming photon",
+  "source": "existing"
+ },
+ {
+  "id": "c-g12c6",
+  "fa": "نمای آموزشیِ هم‌ارزی جرم و انرژی",
+  "en": "Educational model of mass and nuclear energy",
+  "subject": "Educational model of mass and nuclear energy",
+  "source": "existing"
+ },
+ {
+  "id": "g-g12c6-a",
+  "fa": "آشکارساز انرژی در فرایند هسته‌ای کنترل‌شده",
+  "en": "Energy detector in a controlled nuclear process",
+  "subject": "Energy detector in a controlled nuclear process",
+  "source": "existing"
+ },
+ {
+  "id": "g-g12c6-b",
+  "fa": "هسته و پیکان‌های خروج انرژی در مدل شماتیک کاستی جرم",
+  "en": "Nuclear cluster with outward energy arrows, schematic mass deficit",
+  "subject": "Nuclear cluster with outward energy arrows, schematic mass deficit",
+  "source": "existing"
+ },
+ {
+  "id": "c-e10c1",
+  "fa": "ترازوی سنگ‌ریزه و ظرف سرریز برای چگالی",
+  "en": "Scale and overflow vessel for pebble density",
+  "subject": "Scale and overflow vessel for pebble density",
+  "source": "existing"
+ },
+ {
+  "id": "g-e10c1-a",
+  "fa": "سنگ‌ریزه روی ترازو در کنار ظرف آب با خروجی سرریز",
+  "en": "Pebble on a scale beside a water vessel and overflow spout",
+  "subject": "Pebble on a scale beside a water vessel and overflow spout",
+  "source": "existing"
+ },
+ {
+  "id": "g-e10c1-b",
+  "fa": "افزایش حجم آب برای برآورد چگالی سنگ‌ریزه",
+  "en": "Pebble immersion for a density estimate",
+  "subject": "Pebble immersion for a density estimate",
+  "source": "existing"
+ },
+ {
+  "id": "c-e10c2",
+  "fa": "مخزن شاره و حسگر فشار در عمق مشخص",
+  "en": "Fluid tank and pressure sensor at depth",
+  "subject": "Fluid tank and pressure sensor at depth",
+  "source": "existing"
+ },
+ {
+  "id": "g-e10c2-a",
+  "fa": "اندازه‌گیری فشار گیج در عمق شاره",
+  "en": "Gauge pressure measured below a fluid surface",
+  "subject": "Gauge pressure measured below a fluid surface",
+  "source": "existing"
+ },
+ {
+  "id": "g-e10c2-b",
+  "fa": "عمق بیشتر و فشار گیج بیشتر در شاره",
+  "en": "Deeper probe and higher gauge pressure",
+  "subject": "Deeper probe and higher gauge pressure",
+  "source": "existing"
+ },
+ {
+  "id": "c-e10c3",
+  "fa": "گاری آزمایشگاهی و سنجش تندی",
+  "en": "Cart and speed gate for kinetic energy",
+  "subject": "Cart and speed gate for kinetic energy",
+  "source": "existing"
+ },
+ {
+  "id": "g-e10c3-a",
+  "fa": "سنجش تندی گاری با دروازهٔ نوری",
+  "en": "Cart speed measured by a motion gate",
+  "subject": "Cart speed measured by a motion gate",
+  "source": "existing"
+ },
+ {
+  "id": "g-e10c3-b",
+  "fa": "تندی بیشتر گاری و انرژی جنبشی بیشتر",
+  "en": "Higher cart speed and greater kinetic energy",
+  "subject": "Higher cart speed and greater kinetic energy",
+  "source": "existing"
+ },
+ {
+  "id": "c-e10c4",
+  "fa": "گرماسنج، دماسنج و نمونه‌های متفاوت",
+  "en": "Calorimeter with water and a separate material sample",
+  "subject": "Calorimeter with water and a separate material sample",
+  "source": "existing"
+ },
+ {
+  "id": "g-e10c4-a",
+  "fa": "اندازه‌گیری گرمای دریافتی آب در آزمایشگاه",
+  "en": "Water temperature measurement in a calorimeter",
+  "subject": "Water temperature measurement in a calorimeter",
+  "source": "existing"
+ },
+ {
+  "id": "g-e10c4-b",
+  "fa": "پیش‌بینی Q برای نمونه با گرمای ویژهٔ متفاوت",
+  "en": "Heat prediction for a material-specific sample",
+  "subject": "Heat prediction for a material-specific sample",
+  "source": "existing"
+ },
+ {
+  "id": "c-e11c1",
+  "fa": "دو بار مثبت و نیروهای دافعه",
+  "en": "Two positive charges repelling in a vacuum",
+  "subject": "Two positive charges repelling in a vacuum",
+  "source": "existing"
+ },
+ {
+  "id": "g-e11c1-a",
+  "fa": "سنجش فاصلهٔ دو بار مثبت",
+  "en": "Distance measured between two positive charges",
+  "subject": "Distance measured between two positive charges",
+  "source": "existing"
+ },
+ {
+  "id": "g-e11c1-b",
+  "fa": "فاصلهٔ بیشتر و نیروی دافعهٔ کمتر",
+  "en": "Greater separation and weaker repulsive force",
+  "subject": "Greater separation and weaker repulsive force",
+  "source": "existing"
+ },
+ {
+  "id": "c-e11c2",
+  "fa": "مدار مقاومتی با دو ابزار اندازه‌گیری درست",
+  "en": "Ohmic circuit with correctly connected meters",
+  "subject": "Ohmic circuit with correctly connected meters",
+  "source": "existing"
+ },
+ {
+  "id": "g-e11c2-a",
+  "fa": "ولت‌متر موازی و آمپرسنج سری روی مقاومت",
+  "en": "Parallel voltmeter and series ammeter",
+  "subject": "Parallel voltmeter and series ammeter",
+  "source": "existing"
+ },
+ {
+  "id": "g-e11c2-b",
+  "fa": "افزایش ولتاژ برای پیش‌بینی جریان اهمی",
+  "en": "Increased voltage across an ohmic resistor",
+  "subject": "Increased voltage across an ohmic resistor",
+  "source": "existing"
+ },
+ {
+  "id": "c-e11c3",
+  "fa": "آهن‌ربا، حلقه و شار در حال تغییر",
+  "en": "Magnet approaching a conducting induction loop",
+  "subject": "Magnet approaching a conducting induction loop",
+  "source": "existing"
+ },
+ {
+  "id": "g-e11c3-a",
+  "fa": "آهن‌ربای نزدیک‌شونده و تغییر شار از پیچه",
+  "en": "Approaching magnet and changing flux through a coil",
+  "subject": "Approaching magnet and changing flux through a coil",
+  "source": "existing"
+ },
+ {
+  "id": "g-e11c3-b",
+  "fa": "دورشدن آهن‌ربا و تغییر جهت جریان القایی",
+  "en": "Receding magnet and reversed induced direction",
+  "subject": "Receding magnet and reversed induced direction",
+  "source": "existing"
+ },
+ {
+  "id": "c-e12c1",
+  "fa": "مبدأ و پایان جابه‌جایی گاری در حرکت خطی",
+  "en": "Straight-line displacement of an accelerating cart",
+  "subject": "Straight-line displacement of an accelerating cart",
+  "source": "existing"
+ },
+ {
+  "id": "g-e12c1-a",
+  "fa": "سنجش جابه‌جایی گاری پس از زمان مشخص",
+  "en": "Starting and ending cart positions over time",
+  "subject": "Starting and ending cart positions over time",
+  "source": "existing"
+ },
+ {
+  "id": "g-e12c1-b",
+  "fa": "زمان بیشتر و پیش‌بینی جابه‌جایی گاری",
+  "en": "Longer elapsed time and predicted displacement",
+  "subject": "Longer elapsed time and predicted displacement",
+  "source": "existing"
+ },
+ {
+  "id": "c-e12c2",
+  "fa": "بلوک روی سطح و بردارهای نیروی خالص و شتاب",
+  "en": "Block with net force and acceleration arrows",
+  "subject": "Block with net force and acceleration arrows",
+  "source": "existing"
+ },
+ {
+  "id": "g-e12c2-a",
+  "fa": "اندازه‌گیری نیروی وارد بر بلوک و جرم آن",
+  "en": "Force probe and block mass measurement",
+  "subject": "Force probe and block mass measurement",
+  "source": "existing"
+ },
+ {
+  "id": "g-e12c2-b",
+  "fa": "نیروی خالص بیشتر و شتاب بیشترِ بلوک",
+  "en": "Greater net force on the same block",
+  "subject": "Greater net force on the same block",
+  "source": "existing"
+ },
+ {
+  "id": "c-e12c3",
+  "fa": "موج روی طناب و فاصلهٔ قله‌ها",
+  "en": "Traveling string wave and successive crests",
+  "subject": "Traveling string wave and successive crests",
+  "source": "existing"
+ },
+ {
+  "id": "g-e12c3-a",
+  "fa": "سنجش بسامد و طول موج روی طناب",
+  "en": "Frequency and wavelength measurement on a string",
+  "subject": "Frequency and wavelength measurement on a string",
+  "source": "existing"
+ },
+ {
+  "id": "g-e12c3-b",
+  "fa": "تغییر بسامد و پیش‌بینی طول موج",
+  "en": "Changed frequency and predicted wavelength",
+  "subject": "Changed frequency and predicted wavelength",
+  "source": "existing"
+ },
+ {
+  "id": "c-e12c4",
+  "fa": "نمونهٔ پرتوزا و روند کاهشی میانگین هسته‌ها",
+  "en": "Nuclear population and an average decay curve",
+  "subject": "Nuclear population and an average decay curve",
+  "source": "existing"
+ },
+ {
+  "id": "g-e12c4-a",
+  "fa": "شمارش آماری هسته‌های باقی‌مانده در نمونه",
+  "en": "Statistical count of remaining nuclei",
+  "subject": "Statistical count of remaining nuclei",
+  "source": "existing"
+ },
+ {
+  "id": "g-e12c4-b",
+  "fa": "نزدیک نصف‌شدن میانگین جمعیت پس از یک نیمه‌عمر",
+  "en": "Approximate population halving after a half-life",
+  "subject": "Approximate population halving after a half-life",
+  "source": "existing"
+ },
+ {
+  "id": "ui-home",
+  "fa": "پرتوی سفید و پراکندگی آن در منشور آموزشی",
+  "en": "White light dispersed by a teaching prism",
+  "subject": "White light dispersed by a teaching prism",
+  "source": "existing"
+ },
+ {
+  "id": "ui-wizard",
+  "fa": "نشانی تمثیلی از اتم برای آغاز برنامه",
+  "en": "Decorative atom-inspired welcome emblem",
+  "subject": "Decorative atom-inspired welcome emblem",
+  "source": "existing"
+ },
+ {
+  "id": "ui-chapters",
+  "fa": "کتاب فصل‌ها با خط‌کش اندازه‌گیری",
+  "en": "Physics chapter atlas with a ruler",
+  "subject": "Physics chapter atlas with a ruler",
+  "source": "existing"
+ },
+ {
+  "id": "ui-quiz",
+  "fa": "چهار صفحهٔ بی‌نوشته برای گزینه‌های آزمون",
+  "en": "Four unlabelled panels for quiz choices",
+  "subject": "Four unlabelled panels for quiz choices",
+  "source": "existing"
+ },
+ {
+  "id": "ui-formulas",
+  "fa": "موج آموزشی کنار جایگاه خالی رابطهٔ فیزیکی",
+  "en": "Teaching wave beside an empty formula pane",
+  "subject": "Teaching wave beside an empty formula pane",
+  "source": "existing"
+ },
+ {
+  "id": "ui-analysis",
+  "fa": "نمودار میله‌ای نمادینِ پیشرفت بدون نمرهٔ ساختگی",
+  "en": "Decorative progress bars without invented scores",
+  "subject": "Decorative progress bars without invented scores",
+  "source": "existing"
+ },
+ {
+  "id": "ui-badges",
+  "fa": "ستارهٔ دستاورد علمی در قاب شفاف",
+  "en": "Science achievement star in a glass frame",
+  "subject": "Science achievement star in a glass frame",
+  "source": "existing"
+ },
+ {
+  "id": "ui-settings",
+  "fa": "کنترل‌های رنگ و شفافیت در قاب تنظیمات",
+  "en": "Theme and transparency controls in settings",
+  "subject": "Theme and transparency controls in settings",
+  "source": "existing"
+ },
+ {
+  "id": "ui-help",
+  "fa": "کالریمتر و دماسنج در نقش نماد آزمایشگاه",
+  "en": "Calorimeter and thermometer as a laboratory motif",
+  "subject": "Calorimeter and thermometer as a laboratory motif",
+  "source": "existing"
+ },
+ {
+  "id": "ui-about",
+  "fa": "نقش علمی عطاویژن با ابر احتمال شماتیک هیدروژن",
+  "en": "AtaVision science motif with a schematic hydrogen cloud",
+  "subject": "AtaVision science motif with a schematic hydrogen cloud",
+  "source": "existing"
+ },
+ {
+  "id": "ai-001-measure-vernier",
+  "fa": "اندازه‌گیری با کولیس ورنیه",
+  "en": "Vernier caliper measurement",
+  "subject": "Vernier caliper measurement",
+  "source": "existing"
+ },
+ {
+  "id": "ai-002-measure-micrometer",
+  "fa": "اندازه‌گیری قطر سیم با میکرومتر",
+  "en": "Wire diameter with a micrometer",
+  "subject": "Wire diameter with a micrometer",
+  "source": "existing"
+ },
+ {
+  "id": "ai-003-density-displacement",
+  "fa": "چگالی از جرم و حجم جابه‌جاشده",
+  "en": "Density from mass and displaced volume",
+  "subject": "Density from mass and displaced volume",
+  "source": "existing"
+ },
+ {
+  "id": "ai-004-si-prefixes",
+  "fa": "پیشوندهای SI و مقیاس اندازه‌گیری",
+  "en": "SI prefixes and measurement scales",
+  "subject": "SI prefixes and measurement scales",
+  "source": "existing"
+ },
+ {
+  "id": "ai-005-vector-components",
+  "fa": "مولفه‌های عمود برهم بردار",
+  "en": "Perpendicular vector components",
+  "subject": "Perpendicular vector components",
+  "source": "existing"
+ },
+ {
+  "id": "ai-006-position-time-graph",
+  "fa": "نمودار مکان ـ زمان و شیب آن",
+  "en": "Position-time graph and slope",
+  "subject": "Position-time graph and slope",
+  "source": "existing"
+ },
+ {
+  "id": "ai-007-velocity-time-area",
+  "fa": "جابجایی از نمودار سرعت ـ زمان",
+  "en": "Displacement from a velocity-time graph",
+  "subject": "Displacement from a velocity-time graph",
+  "source": "existing"
+ },
+ {
+  "id": "ai-008-acceleration-cart",
+  "fa": "شتاب گاری روی ریل آزمایشگاهی",
+  "en": "Acceleration of a laboratory dynamics cart",
+  "subject": "Acceleration of a laboratory dynamics cart",
+  "source": "existing"
+ },
+ {
+  "id": "ai-009-free-fall",
+  "fa": "آزمایش سقوط آزاد",
+  "en": "Free-fall experiment",
+  "subject": "Free-fall experiment",
+  "source": "existing"
+ },
+ {
+  "id": "ai-010-relative-motion-trains",
+  "fa": "حرکت نسبی دو قطار",
+  "en": "Relative motion of two trains",
+  "subject": "Relative motion of two trains",
+  "source": "existing"
+ },
+ {
+  "id": "ai-011-projectile-trajectory",
+  "fa": "مسیر سهمی‌وار پرتابه",
+  "en": "Parabolic projectile trajectory",
+  "subject": "Parabolic projectile trajectory",
+  "source": "existing"
+ },
+ {
+  "id": "ai-012-circular-motion",
+  "fa": "حرکت دایره‌ای و شتاب مرکزگرا",
+  "en": "Circular motion and centripetal acceleration",
+  "subject": "Circular motion and centripetal acceleration",
+  "source": "existing"
+ },
+ {
+  "id": "ai-013-newton-inertia",
+  "fa": "قانون لَختی نیوتون",
+  "en": "Newtonian inertia",
+  "subject": "Newtonian inertia",
+  "source": "existing"
+ },
+ {
+  "id": "ai-014-newton-second-force-cart",
+  "fa": "قانون دوم نیوتون و گاری",
+  "en": "Newton’s second law and a cart",
+  "subject": "Newton’s second law and a cart",
+  "source": "existing"
+ },
+ {
+  "id": "ai-015-action-reaction",
+  "fa": "کنش و واکنش در دو جسم",
+  "en": "Action and reaction between two bodies",
+  "subject": "Action and reaction between two bodies",
+  "source": "existing"
+ },
+ {
+  "id": "ai-016-incline-force-components",
+  "fa": "تجزیهٔ نیرو روی سطح شیب‌دار",
+  "en": "Force components on an inclined plane",
+  "subject": "Force components on an inclined plane",
+  "source": "existing"
+ },
+ {
+  "id": "ai-017-friction-block",
+  "fa": "نیروی اصطکاک و حرکت بلوک",
+  "en": "Friction and block motion",
+  "subject": "Friction and block motion",
+  "source": "existing"
+ },
+ {
+  "id": "ai-018-pulley-tension",
+  "fa": "کشش نخ در دستگاه قرقره",
+  "en": "String tension in a pulley system",
+  "subject": "String tension in a pulley system",
+  "source": "existing"
+ },
+ {
+  "id": "ai-019-momentum-collision-carts",
+  "fa": "پایستگی تکانه در برخورد گاری‌ها",
+  "en": "Momentum conservation in cart collisions",
+  "subject": "Momentum conservation in cart collisions",
+  "source": "existing"
+ },
+ {
+  "id": "ai-020-impulse-airbag",
+  "fa": "ضربه و افزایش زمان برخورد",
+  "en": "Impulse and increased collision time",
+  "subject": "Impulse and increased collision time",
+  "source": "existing"
+ },
+ {
+  "id": "ai-021-torque-lever",
+  "fa": "گشتاور نیرو روی اهرم",
+  "en": "Torque on a lever",
+  "subject": "Torque on a lever",
+  "source": "existing"
+ },
+ {
+  "id": "ai-022-mechanical-work",
+  "fa": "کار نیروی ثابت در جابه‌جایی",
+  "en": "Work by a constant force over displacement",
+  "subject": "Work by a constant force over displacement",
+  "source": "existing"
+ },
+ {
+  "id": "ai-023-mechanical-energy-conservation",
+  "fa": "پایستگی انرژی مکانیکی در مسیر",
+  "en": "Mechanical energy conservation on a track",
+  "subject": "Mechanical energy conservation on a track",
+  "source": "existing"
+ },
+ {
+  "id": "ai-024-gravitational-potential-energy",
+  "fa": "انرژی پتانسیل گرانشی",
+  "en": "Gravitational potential energy",
+  "subject": "Gravitational potential energy",
+  "source": "existing"
+ },
+ {
+  "id": "ai-025-center-of-mass-balance",
+  "fa": "مرکز جرم و تعادل اجسام",
+  "en": "Center of mass and balance",
+  "subject": "Center of mass and balance",
+  "source": "existing"
+ },
+ {
+  "id": "ai-026-hydrostatic-pressure",
+  "fa": "فشار شاره با عمق",
+  "en": "Fluid pressure with depth",
+  "subject": "Fluid pressure with depth",
+  "source": "existing"
+ },
+ {
+  "id": "ai-027-hydraulic-press",
+  "fa": "اصل پاسکال در جک هیدرولیکی",
+  "en": "Pascal’s principle in a hydraulic press",
+  "subject": "Pascal’s principle in a hydraulic press",
+  "source": "existing"
+ },
+ {
+  "id": "ai-028-buoyancy-archimedes",
+  "fa": "نیروی شناوری و اصل ارشمیدس",
+  "en": "Buoyancy and Archimedes’ principle",
+  "subject": "Buoyancy and Archimedes’ principle",
+  "source": "existing"
+ },
+ {
+  "id": "ai-029-bernoulli-airfoil",
+  "fa": "اصل برنولی پیرامون بال هواپیما",
+  "en": "Bernoulli flow around an airfoil",
+  "subject": "Bernoulli flow around an airfoil",
+  "source": "existing"
+ },
+ {
+  "id": "ai-030-fluid-flow-laminar-turbulent",
+  "fa": "جریان آرام و آشفتهٔ شاره",
+  "en": "Laminar and turbulent fluid flow",
+  "subject": "Laminar and turbulent fluid flow",
+  "source": "existing"
+ },
+ {
+  "id": "ai-031-thermal-expansion-bridge",
+  "fa": "انبساط گرمایی پل و درز انبساط",
+  "en": "Thermal expansion and a bridge joint",
+  "subject": "Thermal expansion and a bridge joint",
+  "source": "existing"
+ },
+ {
+  "id": "ai-032-calorimetry-mixing",
+  "fa": "آزمایش گرماسنجی و تعادل دمایی",
+  "en": "Calorimetry and thermal equilibrium",
+  "subject": "Calorimetry and thermal equilibrium",
+  "source": "existing"
+ },
+ {
+  "id": "ai-033-conduction-metal-rods",
+  "fa": "رسانش گرما در میله‌های فلزی",
+  "en": "Heat conduction in metal rods",
+  "subject": "Heat conduction in metal rods",
+  "source": "existing"
+ },
+ {
+  "id": "ai-034-heat-transfer-convection-radiation",
+  "fa": "همرفت و تابش گرمایی",
+  "en": "Convection and thermal radiation",
+  "subject": "Convection and thermal radiation",
+  "source": "existing"
+ },
+ {
+  "id": "ai-035-kinetic-theory-gas",
+  "fa": "جنب‌وجوش ذرات گاز",
+  "en": "Kinetic theory of gas particles",
+  "subject": "Kinetic theory of gas particles",
+  "source": "existing"
+ },
+ {
+  "id": "ai-036-piston-isothermal-cycle",
+  "fa": "چرخهٔ ترمودینامیکی پیستون",
+  "en": "Thermodynamic piston cycle",
+  "subject": "Thermodynamic piston cycle",
+  "source": "existing"
+ },
+ {
+  "id": "ai-037-heat-engine-carnot",
+  "fa": "موتور گرمایی و انتقال انرژی",
+  "en": "Heat engine and energy transfer",
+  "subject": "Heat engine and energy transfer",
+  "source": "existing"
+ },
+ {
+  "id": "ai-038-ideal-gas-pressure-volume",
+  "fa": "گاز آرمانی و تغییر حجم",
+  "en": "Ideal gas and changing volume",
+  "subject": "Ideal gas and changing volume",
+  "source": "existing"
+ },
+ {
+  "id": "ai-039-coulomb-force-charges",
+  "fa": "قانون کولن میان دو بار",
+  "en": "Coulomb force between two charges",
+  "subject": "Coulomb force between two charges",
+  "source": "existing"
+ },
+ {
+  "id": "ai-040-electric-field-dipole",
+  "fa": "میدان الکتریکی دوقطبی",
+  "en": "Electric field of a dipole",
+  "subject": "Electric field of a dipole",
+  "source": "existing"
+ },
+ {
+  "id": "ai-041-equipotential-surfaces",
+  "fa": "سطوح هم‌پتانسیل پیرامون بارها",
+  "en": "Equipotential surfaces around charges",
+  "subject": "Equipotential surfaces around charges",
+  "source": "existing"
+ },
+ {
+  "id": "ai-042-parallel-plate-capacitor",
+  "fa": "خازن تخت و میدان یکنواخت",
+  "en": "Parallel-plate capacitor and uniform field",
+  "subject": "Parallel-plate capacitor and uniform field",
+  "source": "existing"
+ },
+ {
+  "id": "ai-043-series-circuit",
+  "fa": "مدار الکتریکی سری",
+  "en": "Series electrical circuit",
+  "subject": "Series electrical circuit",
+  "source": "existing"
+ },
+ {
+  "id": "ai-044-parallel-circuit",
+  "fa": "مدار الکتریکی موازی",
+  "en": "Parallel electrical circuit",
+  "subject": "Parallel electrical circuit",
+  "source": "existing"
+ },
+ {
+  "id": "ai-045-ohm-law-resistor",
+  "fa": "قانون اهم و مقاومت",
+  "en": "Ohm’s law and a resistor",
+  "subject": "Ohm’s law and a resistor",
+  "source": "existing"
+ },
+ {
+  "id": "ai-046-kirchhoff-circuit-loop",
+  "fa": "قانون کیرشهف در مدار حلقه‌ای",
+  "en": "Kirchhoff’s law in a loop circuit",
+  "subject": "Kirchhoff’s law in a loop circuit",
+  "source": "existing"
+ },
+ {
+  "id": "ai-047-solenoid-electromagnet",
+  "fa": "میدان آهنربای الکتریکی سیم‌پیچ",
+  "en": "Solenoid electromagnet field",
+  "subject": "Solenoid electromagnet field",
+  "source": "existing"
+ },
+ {
+  "id": "ai-048-magnetic-field-current-wire",
+  "fa": "میدان مغناطیسی سیم حامل جریان",
+  "en": "Magnetic field around a current-carrying wire",
+  "subject": "Magnetic field around a current-carrying wire",
+  "source": "existing"
+ },
+ {
+  "id": "ai-049-lorentz-force-charge",
+  "fa": "نیروی لورنتس بر ذرهٔ باردار",
+  "en": "Lorentz force on a charged particle",
+  "subject": "Lorentz force on a charged particle",
+  "source": "existing"
+ },
+ {
+  "id": "ai-050-dc-motor",
+  "fa": "موتور جریان مستقیم",
+  "en": "Direct-current motor",
+  "subject": "Direct-current motor",
+  "source": "existing"
+ },
+ {
+  "id": "ai-051-faraday-induction-coil",
+  "fa": "القای فاراده با آهنربا و سیم‌پیچ",
+  "en": "Faraday induction with a magnet and coil",
+  "subject": "Faraday induction with a magnet and coil",
+  "source": "existing"
+ },
+ {
+  "id": "ai-052-lenz-law-ring",
+  "fa": "قانون لنز و حلقهٔ رسانا",
+  "en": "Lenz’s law and a conducting ring",
+  "subject": "Lenz’s law and a conducting ring",
+  "source": "existing"
+ },
+ {
+  "id": "ai-053-transformer-coils",
+  "fa": "ترانسفورماتور و نسبت دورها",
+  "en": "Transformer and coil turns",
+  "subject": "Transformer and coil turns",
+  "source": "existing"
+ },
+ {
+  "id": "ai-054-ac-waveform",
+  "fa": "جریان متناوب و شکل موج",
+  "en": "Alternating current and waveform",
+  "subject": "Alternating current and waveform",
+  "source": "existing"
+ },
+ {
+  "id": "ai-055-spring-mass-oscillation",
+  "fa": "نوسان جرم و فنر",
+  "en": "Mass-spring oscillation",
+  "subject": "Mass-spring oscillation",
+  "source": "existing"
+ },
+ {
+  "id": "ai-056-simple-pendulum",
+  "fa": "آونگ ساده و حرکت هماهنگ",
+  "en": "Simple pendulum and harmonic motion",
+  "subject": "Simple pendulum and harmonic motion",
+  "source": "existing"
+ },
+ {
+  "id": "ai-057-transverse-wave-string",
+  "fa": "موج عرضی روی ریسمان",
+  "en": "Transverse wave on a string",
+  "subject": "Transverse wave on a string",
+  "source": "existing"
+ },
+ {
+  "id": "ai-058-standing-wave-resonance",
+  "fa": "موج ایستاده و تشدید ریسمان",
+  "en": "Standing wave and string resonance",
+  "subject": "Standing wave and string resonance",
+  "source": "existing"
+ },
+ {
+  "id": "ai-059-doppler-sound",
+  "fa": "اثر دوپلر برای موج صوتی",
+  "en": "Doppler effect for sound",
+  "subject": "Doppler effect for sound",
+  "source": "existing"
+ },
+ {
+  "id": "ai-060-interference-ripple-tank",
+  "fa": "تداخل موج‌ها در مخزن موج",
+  "en": "Wave interference in a ripple tank",
+  "subject": "Wave interference in a ripple tank",
+  "source": "existing"
+ },
+ {
+  "id": "ai-061-diffraction-single-slit",
+  "fa": "پراش موج از شکاف باریک",
+  "en": "Wave diffraction through a narrow slit",
+  "subject": "Wave diffraction through a narrow slit",
+  "source": "existing"
+ },
+ {
+  "id": "ai-062-wave-refraction-prism",
+  "fa": "شکست موج در مرز دو محیط",
+  "en": "Wave refraction at a boundary",
+  "subject": "Wave refraction at a boundary",
+  "source": "existing"
+ },
+ {
+  "id": "ai-063-total-internal-reflection-fiber",
+  "fa": "بازتاب کلی در فیبر نوری",
+  "en": "Total internal reflection in an optical fiber",
+  "subject": "Total internal reflection in an optical fiber",
+  "source": "existing"
+ },
+ {
+  "id": "ai-064-young-double-slit",
+  "fa": "آزمایش دوشکاف یانگ",
+  "en": "Young’s double-slit experiment",
+  "subject": "Young’s double-slit experiment",
+  "source": "existing"
+ },
+ {
+  "id": "ai-065-convex-lens-ray-diagram",
+  "fa": "همگرایی پرتوها در عدسی محدب",
+  "en": "Converging rays in a convex lens",
+  "subject": "Converging rays in a convex lens",
+  "source": "existing"
+ },
+ {
+  "id": "ai-066-electromagnetic-spectrum",
+  "fa": "طیف الکترومغناطیسی",
+  "en": "Electromagnetic spectrum",
+  "subject": "Electromagnetic spectrum",
+  "source": "existing"
+ },
+ {
+  "id": "ai-067-photoelectric-effect",
+  "fa": "اثر فوتوالکتریک در سطح فلز",
+  "en": "Photoelectric effect at a metal surface",
+  "subject": "Photoelectric effect at a metal surface",
+  "source": "existing"
+ },
+ {
+  "id": "ai-068-bohr-energy-levels",
+  "fa": "گذار الکترون میان ترازهای بور",
+  "en": "Electron transitions between Bohr levels",
+  "subject": "Electron transitions between Bohr levels",
+  "source": "existing"
+ },
+ {
+  "id": "ai-069-hydrogen-emission-spectrum",
+  "fa": "طیف خطی گسیل هیدروژن",
+  "en": "Hydrogen emission line spectrum",
+  "subject": "Hydrogen emission line spectrum",
+  "source": "existing"
+ },
+ {
+  "id": "ai-070-laser-coherent-light",
+  "fa": "پرتو همدوس لیزر",
+  "en": "Coherent laser light",
+  "subject": "Coherent laser light",
+  "source": "existing"
+ },
+ {
+  "id": "ai-071-rutherford-scattering",
+  "fa": "پراکندگی رادرفورد در اتم",
+  "en": "Rutherford scattering in an atom",
+  "subject": "Rutherford scattering in an atom",
+  "source": "existing"
+ },
+ {
+  "id": "ai-072-radioactive-decay-half-life",
+  "fa": "واپاشی پرتوزا و نیمه‌عمر",
+  "en": "Radioactive decay and half-life",
+  "subject": "Radioactive decay and half-life",
+  "source": "existing"
+ },
+ {
+  "id": "ai-073-nuclear-fission-chain",
+  "fa": "واکنش زنجیره‌ای شکافت هسته‌ای",
+  "en": "Nuclear fission chain reaction",
+  "subject": "Nuclear fission chain reaction",
+  "source": "existing"
+ },
+ {
+  "id": "ai-074-nuclear-fusion-stars",
+  "fa": "گداخت هسته‌ای در ستاره",
+  "en": "Nuclear fusion inside a star",
+  "subject": "Nuclear fusion inside a star",
+  "source": "existing"
+ },
+ {
+  "id": "ai-075-mass-energy-equivalence",
+  "fa": "هم‌ارزی جرم و انرژی",
+  "en": "Mass-energy equivalence",
+  "subject": "Mass-energy equivalence",
+  "source": "existing"
+ },
+ {
+  "id": "ai-076-induction-coil-magnet",
+  "fa": "القای جریان با حرکت آهنربا",
+  "en": "Induced current from a moving magnet",
+  "subject": "Induced current from a moving magnet",
+  "source": "existing"
+ },
+ {
+  "id": "ai-077-eddy-current-brake",
+  "fa": "ترمز جریان گردابی",
+  "en": "Eddy-current braking",
+  "subject": "Eddy-current braking",
+  "source": "existing"
+ },
+ {
+  "id": "ai-078-force-current-wire",
+  "fa": "نیروی مغناطیسی بر سیم حامل جریان",
+  "en": "Magnetic force on a current-carrying wire",
+  "subject": "Magnetic force on a current-carrying wire",
+  "source": "existing"
+ },
+ {
+  "id": "ai-079-capacitor-charging-rc",
+  "fa": "شارژ خازن در مدار RC",
+  "en": "Capacitor charging in an RC circuit",
+  "subject": "Capacitor charging in an RC circuit",
+  "source": "existing"
+ },
+ {
+  "id": "ai-080-resistance-wire-resistivity",
+  "fa": "مقاومت ویژهٔ سیم و قانون اهم",
+  "en": "Wire resistivity and electrical resistance",
+  "subject": "Wire resistivity and electrical resistance",
+  "source": "existing"
+ },
+ {
+  "id": "ai-081-kepler-elliptical-orbit",
+  "fa": "مدار بیضوی و قانون کپلر",
+  "en": "Elliptical orbit and Kepler’s law",
+  "subject": "Elliptical orbit and Kepler’s law",
+  "source": "existing"
+ },
+ {
+  "id": "ai-082-gravitational-field-lines",
+  "fa": "میدان گرانشی پیرامون سیاره",
+  "en": "Gravitational field around a planet",
+  "subject": "Gravitational field around a planet",
+  "source": "existing"
+ },
+ {
+  "id": "ai-083-satellite-orbit",
+  "fa": "مدار ماهواره پیرامون زمین",
+  "en": "Satellite orbit around Earth",
+  "subject": "Satellite orbit around Earth",
+  "source": "existing"
+ },
+ {
+  "id": "ai-084-inertia-seatbelt",
+  "fa": "لختی و نقش کمربند ایمنی",
+  "en": "Inertia and the role of a seat belt",
+  "subject": "Inertia and the role of a seat belt",
+  "source": "existing"
+ },
+ {
+  "id": "ai-085-inclined-plane-forces",
+  "fa": "نیروهای وارد بر جسم روی سطح شیب‌دار",
+  "en": "Forces on an object on an incline",
+  "subject": "Forces on an object on an incline",
+  "source": "existing"
+ },
+ {
+  "id": "ai-086-pulley-mechanical-advantage",
+  "fa": "مزیت مکانیکی قرقره‌ها",
+  "en": "Mechanical advantage of pulleys",
+  "subject": "Mechanical advantage of pulleys",
+  "source": "existing"
+ },
+ {
+  "id": "ai-087-spring-potential-energy",
+  "fa": "انرژی پتانسیل فنر",
+  "en": "Elastic potential energy in a spring",
+  "subject": "Elastic potential energy in a spring",
+  "source": "existing"
+ },
+ {
+  "id": "ai-088-specific-heat-capacity",
+  "fa": "گرمای ویژهٔ مواد",
+  "en": "Specific heat capacity of materials",
+  "subject": "Specific heat capacity of materials",
+  "source": "existing"
+ },
+ {
+  "id": "ai-089-phase-change-latent-heat",
+  "fa": "گرمای نهان و تغییر حالت ماده",
+  "en": "Latent heat and phase change",
+  "subject": "Latent heat and phase change",
+  "source": "existing"
+ },
+ {
+  "id": "ai-090-conduction-thermal-equilibrium",
+  "fa": "رسانش گرما تا تعادل گرمایی",
+  "en": "Conduction toward thermal equilibrium",
+  "subject": "Conduction toward thermal equilibrium",
+  "source": "existing"
+ },
+ {
+  "id": "ai-091-continuity-equation-pipe",
+  "fa": "پیوستگی جریان و تغییر سطح مقطع",
+  "en": "Continuity of flow through changing pipe area",
+  "subject": "Continuity of flow through changing pipe area",
+  "source": "existing"
+ },
+ {
+  "id": "ai-092-manometer-pressure",
+  "fa": "اندازه‌گیری فشار با مانومتر",
+  "en": "Pressure measurement with a manometer",
+  "subject": "Pressure measurement with a manometer",
+  "source": "existing"
+ },
+ {
+  "id": "ai-093-longitudinal-wave-spring",
+  "fa": "موج طولی در فنر",
+  "en": "Longitudinal wave in a spring",
+  "subject": "Longitudinal wave in a spring",
+  "source": "existing"
+ },
+ {
+  "id": "ai-094-resonance-tube",
+  "fa": "تشدید صوت در لولهٔ هوا",
+  "en": "Sound resonance in an air column",
+  "subject": "Sound resonance in an air column",
+  "source": "existing"
+ },
+ {
+  "id": "ai-095-reflection-plane-mirror",
+  "fa": "بازتاب نور از آینهٔ تخت",
+  "en": "Light reflection from a plane mirror",
+  "subject": "Light reflection from a plane mirror",
+  "source": "existing"
+ },
+ {
+  "id": "ai-096-concave-mirror-image",
+  "fa": "تشکیل تصویر در آینهٔ مقعر",
+  "en": "Image formation in a concave mirror",
+  "subject": "Image formation in a concave mirror",
+  "source": "existing"
+ },
+ {
+  "id": "ai-097-photon-transition",
+  "fa": "گسیل فوتون در گذار اتمی",
+  "en": "Photon emission in an atomic transition",
+  "subject": "Photon emission in an atomic transition",
+  "source": "existing"
+ },
+ {
+  "id": "ai-098-cloud-chamber-tracks",
+  "fa": "رد ذرات در محفظهٔ ابر",
+  "en": "Particle tracks in a cloud chamber",
+  "subject": "Particle tracks in a cloud chamber",
+  "source": "existing"
+ },
+ {
+  "id": "ai-099-photovoltaic-solar-cell",
+  "fa": "تبدیل نور به برق در سلول خورشیدی",
+  "en": "Light-to-electricity conversion in a solar cell",
+  "subject": "Light-to-electricity conversion in a solar cell",
+  "source": "existing"
+ },
+ {
+  "id": "ai-100-electron-diffraction",
+  "fa": "پراش الکترون و دوگانگی موج ـ ذره",
+  "en": "Electron diffraction and wave-particle duality",
+  "subject": "Electron diffraction and wave-particle duality",
+  "source": "existing"
+ },
+ {
+  "id": "ai-101-measurement-uncertainty",
+  "fa": "عدم‌قطعیت در اندازه‌گیری",
+  "en": "Measurement uncertainty",
+  "subject": "Measurement uncertainty",
+  "source": "existing"
+ },
+ {
+  "id": "ai-102-parallax-reading",
+  "fa": "خطای دیدِ اختلاف منظر",
+  "en": "Parallax and scale reading",
+  "subject": "Parallax and scale reading",
+  "source": "existing"
+ },
+ {
+  "id": "ai-103-dimensional-analysis",
+  "fa": "تحلیل ابعادی کمیت‌ها",
+  "en": "Dimensional analysis of physical quantities",
+  "subject": "Dimensional analysis of physical quantities",
+  "source": "existing"
+ },
+ {
+  "id": "ai-104-calibrated-balance",
+  "fa": "کالیبره‌کردن ترازو",
+  "en": "Calibrating a precision balance",
+  "subject": "Calibrating a precision balance",
+  "source": "existing"
+ },
+ {
+  "id": "ai-105-significant-figures",
+  "fa": "دقت رقم‌های معنادار",
+  "en": "Precision and significant figures",
+  "subject": "Precision and significant figures",
+  "source": "existing"
+ },
+ {
+  "id": "ai-106-capillary-action",
+  "fa": "بالاروی موئینگی در لولهٔ باریک",
+  "en": "Capillary rise in a narrow tube",
+  "subject": "Capillary rise in a narrow tube",
+  "source": "existing"
+ },
+ {
+  "id": "ai-107-viscosity-flow",
+  "fa": "گرانروی و جریان لایه‌ای",
+  "en": "Viscosity and laminar flow",
+  "subject": "Viscosity and laminar flow",
+  "source": "existing"
+ },
+ {
+  "id": "ai-108-terminal-velocity-fluid",
+  "fa": "سرعت حدی در شاره",
+  "en": "Terminal velocity in a fluid",
+  "subject": "Terminal velocity in a fluid",
+  "source": "existing"
+ },
+ {
+  "id": "ai-109-surface-tension-droplet",
+  "fa": "کشش سطحی و قطرهٔ کروی",
+  "en": "Surface tension and a spherical droplet",
+  "subject": "Surface tension and a spherical droplet",
+  "source": "existing"
+ },
+ {
+  "id": "ai-110-hydraulic-lift",
+  "fa": "انتقال فشار در بالابر هیدرولیکی",
+  "en": "Pressure transfer in a hydraulic lift",
+  "subject": "Pressure transfer in a hydraulic lift",
+  "source": "existing"
+ },
+ {
+  "id": "ai-111-kinetic-energy-rolling",
+  "fa": "انرژی جنبشی جسم غلتان",
+  "en": "Kinetic energy of a rolling body",
+  "subject": "Kinetic energy of a rolling body",
+  "source": "existing"
+ },
+ {
+  "id": "ai-112-spring-energy-storage",
+  "fa": "ذخیرهٔ انرژی در فنر",
+  "en": "Energy stored in a spring",
+  "subject": "Energy stored in a spring",
+  "source": "existing"
+ },
+ {
+  "id": "ai-113-work-energy-ramp",
+  "fa": "تبدیل کار به انرژی جنبشی",
+  "en": "Work converted into kinetic energy",
+  "subject": "Work converted into kinetic energy",
+  "source": "existing"
+ },
+ {
+  "id": "ai-114-mechanical-power-winch",
+  "fa": "توان در بالابر آزمایشگاهی",
+  "en": "Mechanical power in a laboratory winch",
+  "subject": "Mechanical power in a laboratory winch",
+  "source": "existing"
+ },
+ {
+  "id": "ai-115-energy-efficiency",
+  "fa": "بازده و اتلاف انرژی",
+  "en": "Energy efficiency and dissipation",
+  "subject": "Energy efficiency and dissipation",
+  "source": "existing"
+ },
+ {
+  "id": "ai-116-thermometer-equilibrium",
+  "fa": "تعادل دمایی در دماسنج",
+  "en": "Thermal equilibrium in a thermometer",
+  "subject": "Thermal equilibrium in a thermometer",
+  "source": "existing"
+ },
+ {
+  "id": "ai-117-conduction-compare",
+  "fa": "مقایسهٔ رسانش در مواد",
+  "en": "Comparing thermal conduction in materials",
+  "subject": "Comparing thermal conduction in materials",
+  "source": "existing"
+ },
+ {
+  "id": "ai-118-convection-current",
+  "fa": "چرخهٔ همرفت در مایع",
+  "en": "Convection currents in a liquid",
+  "subject": "Convection currents in a liquid",
+  "source": "existing"
+ },
+ {
+  "id": "ai-119-thermal-radiation",
+  "fa": "تابش گرمایی از جسم داغ",
+  "en": "Thermal radiation from a warm body",
+  "subject": "Thermal radiation from a warm body",
+  "source": "existing"
+ },
+ {
+  "id": "ai-120-latent-heat-melting",
+  "fa": "گرمای نهان هنگام ذوب",
+  "en": "Latent heat during melting",
+  "subject": "Latent heat during melting",
+  "source": "existing"
+ },
+ {
+  "id": "ai-121-piston-volume-gas",
+  "fa": "کار گاز در پیستون شفاف",
+  "en": "Gas work in a transparent piston",
+  "subject": "Gas work in a transparent piston",
+  "source": "existing"
+ },
+ {
+  "id": "ai-122-adiabatic-expansion",
+  "fa": "انبساط بی‌دررو گاز",
+  "en": "Adiabatic expansion of a gas",
+  "subject": "Adiabatic expansion of a gas",
+  "source": "existing"
+ },
+ {
+  "id": "ai-123-thermodynamic-cycle",
+  "fa": "چرخهٔ ترمودینامیکی پیستون",
+  "en": "A thermodynamic piston cycle",
+  "subject": "A thermodynamic piston cycle",
+  "source": "existing"
+ },
+ {
+  "id": "ai-124-heat-pump-cycle",
+  "fa": "انتقال گرما با پمپ حرارتی",
+  "en": "Heat transfer through a heat pump",
+  "subject": "Heat transfer through a heat pump",
+  "source": "existing"
+ },
+ {
+  "id": "ai-125-entropy-microscopic",
+  "fa": "پراکندگی انرژی در سامانه",
+  "en": "Microscopic spreading of energy",
+  "subject": "Microscopic spreading of energy",
+  "source": "existing"
+ },
+ {
+  "id": "ai-126-charging-by-contact",
+  "fa": "باردارشدن با تماس و مالش",
+  "en": "Charging by contact and friction",
+  "subject": "Charging by contact and friction",
+  "source": "existing"
+ },
+ {
+  "id": "ai-127-electroscope-induction",
+  "fa": "باردارشدن القایی الکتروسکوپ",
+  "en": "Electroscope charging by induction",
+  "subject": "Electroscope charging by induction",
+  "source": "existing"
+ },
+ {
+  "id": "ai-128-field-point-charge",
+  "fa": "میدان الکتریکی بار نقطه‌ای",
+  "en": "Electric field of a point charge",
+  "subject": "Electric field of a point charge",
+  "source": "existing"
+ },
+ {
+  "id": "ai-129-capacitor-dielectric",
+  "fa": "دی‌الکتریک میان صفحات خازن",
+  "en": "A dielectric between capacitor plates",
+  "subject": "A dielectric between capacitor plates",
+  "source": "existing"
+ },
+ {
+  "id": "ai-130-electric-potential-landscape",
+  "fa": "نقشهٔ پتانسیل پیرامون بارها",
+  "en": "Electric-potential landscape around charges",
+  "subject": "Electric-potential landscape around charges",
+  "source": "existing"
+ },
+ {
+  "id": "ai-131-battery-internal-resistance",
+  "fa": "نیروی محرکه و مقاومت درونی باتری",
+  "en": "EMF and internal resistance in a battery",
+  "subject": "EMF and internal resistance in a battery",
+  "source": "existing"
+ },
+ {
+  "id": "ai-132-mixed-resistor-network",
+  "fa": "ترکیب سری و موازی مقاومت‌ها",
+  "en": "Series-parallel resistor network",
+  "subject": "Series-parallel resistor network",
+  "source": "existing"
+ },
+ {
+  "id": "ai-133-joule-heating-wire",
+  "fa": "گرمایش ژولی در سیم",
+  "en": "Joule heating in a wire",
+  "subject": "Joule heating in a wire",
+  "source": "existing"
+ },
+ {
+  "id": "ai-134-filament-nonohmic",
+  "fa": "رفتار غیرخطی رشتهٔ لامپ",
+  "en": "Non-ohmic behavior of a lamp filament",
+  "subject": "Non-ohmic behavior of a lamp filament",
+  "source": "existing"
+ },
+ {
+  "id": "ai-135-electric-power-transfer",
+  "fa": "توان الکتریکی در مدار",
+  "en": "Electrical power in a circuit",
+  "subject": "Electrical power in a circuit",
+  "source": "existing"
+ },
+ {
+  "id": "ai-136-magnetic-parallel-wires",
+  "fa": "نیروی میان دو سیم موازی",
+  "en": "Force between parallel current-carrying wires",
+  "subject": "Force between parallel current-carrying wires",
+  "source": "existing"
+ },
+ {
+  "id": "ai-137-magnetic-domains",
+  "fa": "هم‌راستایی دامنه‌های مغناطیسی",
+  "en": "Alignment of magnetic domains",
+  "subject": "Alignment of magnetic domains",
+  "source": "existing"
+ },
+ {
+  "id": "ai-138-compass-field-mapping",
+  "fa": "قطب‌نما در میدان مغناطیسی",
+  "en": "Compass needles mapping a magnetic field",
+  "subject": "Compass needles mapping a magnetic field",
+  "source": "existing"
+ },
+ {
+  "id": "ai-139-magnetic-force-rail",
+  "fa": "نیروی مغناطیسی بر میلهٔ رسانا",
+  "en": "Magnetic force on a conducting rail",
+  "subject": "Magnetic force on a conducting rail",
+  "source": "existing"
+ },
+ {
+  "id": "ai-140-magnetic-flux-surface",
+  "fa": "شار مغناطیسی از سطح حلقه",
+  "en": "Magnetic flux through a loop",
+  "subject": "Magnetic flux through a loop",
+  "source": "existing"
+ },
+ {
+  "id": "ai-141-moving-magnet-induction",
+  "fa": "القای جریان با حرکت آهنربا",
+  "en": "Induction from a moving magnet",
+  "subject": "Induction from a moving magnet",
+  "source": "existing"
+ },
+ {
+  "id": "ai-142-ac-generator-rotation",
+  "fa": "ژنراتور جریان متناوب",
+  "en": "An alternating-current generator",
+  "subject": "An alternating-current generator",
+  "source": "existing"
+ },
+ {
+  "id": "ai-143-self-induction-coil",
+  "fa": "خودالقایی در سیم‌پیچ",
+  "en": "Self-induction in a coil",
+  "subject": "Self-induction in a coil",
+  "source": "existing"
+ },
+ {
+  "id": "ai-144-induction-cooktop",
+  "fa": "گرمایش القایی در ظرف فلزی",
+  "en": "Induction heating of a metal pan",
+  "subject": "Induction heating of a metal pan",
+  "source": "existing"
+ },
+ {
+  "id": "ai-145-magnetic-braking",
+  "fa": "ترمز مغناطیسی جریان گردابی",
+  "en": "Magnetic eddy-current braking",
+  "subject": "Magnetic eddy-current braking",
+  "source": "existing"
+ },
+ {
+  "id": "ai-146-photogate-motion",
+  "fa": "اندازه‌گیری حرکت با فتودروازه",
+  "en": "Measuring motion with a photogate",
+  "subject": "Measuring motion with a photogate",
+  "source": "existing"
+ },
+ {
+  "id": "ai-147-displacement-path",
+  "fa": "مسیر و جابه‌جایی در حرکت",
+  "en": "Path length and displacement",
+  "subject": "Path length and displacement",
+  "source": "existing"
+ },
+ {
+  "id": "ai-148-elevator-acceleration",
+  "fa": "شتاب آسانسور",
+  "en": "Acceleration in an elevator",
+  "subject": "Acceleration in an elevator",
+  "source": "existing"
+ },
+ {
+  "id": "ai-149-stroboscopic-motion",
+  "fa": "ثبت حرکت با نور چکشی",
+  "en": "Stroboscopic recording of motion",
+  "subject": "Stroboscopic recording of motion",
+  "source": "existing"
+ },
+ {
+  "id": "ai-150-velocity-reversal",
+  "fa": "تغییر جهت سرعت روی خط راست",
+  "en": "Velocity reversal along a straight line",
+  "subject": "Velocity reversal along a straight line",
+  "source": "existing"
+ },
+ {
+  "id": "ai-151-elevator-apparent-weight",
+  "fa": "وزن ظاهری در آسانسور شتاب‌دار",
+  "en": "Apparent weight in an accelerating elevator",
+  "subject": "Apparent weight in an accelerating elevator",
+  "source": "existing"
+ },
+ {
+  "id": "ai-152-drag-terminal-fall",
+  "fa": "مقاومت هوا و سقوط جسم",
+  "en": "Air resistance during a fall",
+  "subject": "Air resistance during a fall",
+  "source": "existing"
+ },
+ {
+  "id": "ai-153-spring-force-cart",
+  "fa": "نیروی فنر بر گاری",
+  "en": "Spring force on a dynamics cart",
+  "subject": "Spring force on a dynamics cart",
+  "source": "existing"
+ },
+ {
+  "id": "ai-154-two-mass-tension",
+  "fa": "کشش نخ در دو جرم متصل",
+  "en": "Tension between two connected masses",
+  "subject": "Tension between two connected masses",
+  "source": "existing"
+ },
+ {
+  "id": "ai-155-momentum-exchange",
+  "fa": "انتقال تکانه میان دو گاری",
+  "en": "Momentum transfer between two carts",
+  "subject": "Momentum transfer between two carts",
+  "source": "existing"
+ },
+ {
+  "id": "ai-156-banked-road-turn",
+  "fa": "حرکت خودرو در پیچ شیب‌دار",
+  "en": "A vehicle on a banked curve",
+  "subject": "A vehicle on a banked curve",
+  "source": "existing"
+ },
+ {
+  "id": "ai-157-escape-velocity",
+  "fa": "سرعت گریز از سیاره",
+  "en": "Escape velocity from a planet",
+  "subject": "Escape velocity from a planet",
+  "source": "existing"
+ },
+ {
+  "id": "ai-158-orbital-speed-comparison",
+  "fa": "سرعت ماهواره در مدارهای گوناگون",
+  "en": "Satellite speed at different orbital radii",
+  "subject": "Satellite speed at different orbital radii",
+  "source": "existing"
+ },
+ {
+  "id": "ai-159-centripetal-loop-track",
+  "fa": "شتاب مرکزگرا در حلقهٔ عمودی",
+  "en": "Centripetal acceleration on a vertical loop",
+  "subject": "Centripetal acceleration on a vertical loop",
+  "source": "existing"
+ },
+ {
+  "id": "ai-160-gravity-assist-probe",
+  "fa": "مانور گرانشی فضاپیما",
+  "en": "Gravitational assist of a spacecraft",
+  "subject": "Gravitational assist of a spacecraft",
+  "source": "existing"
+ },
+ {
+  "id": "ai-161-damped-oscillation",
+  "fa": "میرایی نوسانگر",
+  "en": "Damped oscillation",
+  "subject": "Damped oscillation",
+  "source": "existing"
+ },
+ {
+  "id": "ai-162-resonance-tuning-fork",
+  "fa": "تشدید در دو نوسانگر",
+  "en": "Resonance between two oscillators",
+  "subject": "Resonance between two oscillators",
+  "source": "existing"
+ },
+ {
+  "id": "ai-163-beat-frequency-waves",
+  "fa": "ضربان دو موج صوتی",
+  "en": "Beats from two sound waves",
+  "subject": "Beats from two sound waves",
+  "source": "existing"
+ },
+ {
+  "id": "ai-164-wave-pulse-string",
+  "fa": "انتشار تپ روی ریسمان",
+  "en": "A pulse traveling along a string",
+  "subject": "A pulse traveling along a string",
+  "source": "existing"
+ },
+ {
+  "id": "ai-165-wave-energy-transfer",
+  "fa": "انتقال انرژی به‌وسیلهٔ موج",
+  "en": "Energy transfer by a wave",
+  "subject": "Energy transfer by a wave",
+  "source": "existing"
+ },
+ {
+  "id": "ai-166-water-wave-reflection",
+  "fa": "بازتاب موج از دیواره",
+  "en": "Water-wave reflection from a wall",
+  "subject": "Water-wave reflection from a wall",
+  "source": "existing"
+ },
+ {
+  "id": "ai-167-snell-refraction",
+  "fa": "شکست نور در مرز دو محیط",
+  "en": "Refraction at a boundary between media",
+  "subject": "Refraction at a boundary between media",
+  "source": "existing"
+ },
+ {
+  "id": "ai-168-diffraction-aperture",
+  "fa": "پراش موج از دهانهٔ باریک",
+  "en": "Diffraction through a narrow aperture",
+  "subject": "Diffraction through a narrow aperture",
+  "source": "existing"
+ },
+ {
+  "id": "ai-169-thin-film-interference",
+  "fa": "تداخل رنگین در لایهٔ نازک",
+  "en": "Interference in a thin film",
+  "subject": "Interference in a thin film",
+  "source": "existing"
+ },
+ {
+  "id": "ai-170-polarization-light",
+  "fa": "قطبش نور با دو فیلتر",
+  "en": "Polarization with two optical filters",
+  "subject": "Polarization with two optical filters",
+  "source": "existing"
+ },
+ {
+  "id": "ai-171-photon-absorption-atom",
+  "fa": "جذب فوتون و برانگیختگی اتم",
+  "en": "Photon absorption and atomic excitation",
+  "subject": "Photon absorption and atomic excitation",
+  "source": "existing"
+ },
+ {
+  "id": "ai-172-electron-cloud-orbital",
+  "fa": "ابر احتمال الکترون",
+  "en": "Electron probability cloud",
+  "subject": "Electron probability cloud",
+  "source": "existing"
+ },
+ {
+  "id": "ai-173-atomic-absorption-emission",
+  "fa": "جذب و گسیل نور در اتم",
+  "en": "Atomic absorption and emission",
+  "subject": "Atomic absorption and emission",
+  "source": "existing"
+ },
+ {
+  "id": "ai-174-photoelectric-cell",
+  "fa": "سلول فوتوالکتریک",
+  "en": "A photoelectric cell",
+  "subject": "A photoelectric cell",
+  "source": "existing"
+ },
+ {
+  "id": "ai-175-laser-stimulated-emission",
+  "fa": "گسیل القایی در لیزر",
+  "en": "Stimulated emission in a laser",
+  "subject": "Stimulated emission in a laser",
+  "source": "existing"
+ },
+ {
+  "id": "ai-176-radiation-shielding",
+  "fa": "پرتوهای هسته‌ای و حفاظ",
+  "en": "Nuclear radiation and shielding",
+  "subject": "Nuclear radiation and shielding",
+  "source": "existing"
+ },
+ {
+  "id": "ai-177-half-life-decay-beads",
+  "fa": "نیمه‌عمر با مدل مهره‌ای",
+  "en": "Half-life with a bead model",
+  "subject": "Half-life with a bead model",
+  "source": "existing"
+ },
+ {
+  "id": "ai-178-nuclear-binding-energy",
+  "fa": "انرژی بستگی هسته",
+  "en": "Nuclear binding energy",
+  "subject": "Nuclear binding energy",
+  "source": "existing"
+ },
+ {
+  "id": "ai-179-fission-fragments",
+  "fa": "محصول‌های شکافت هسته",
+  "en": "Products of nuclear fission",
+  "subject": "Products of nuclear fission",
+  "source": "existing"
+ },
+ {
+  "id": "ai-180-fusion-plasma",
+  "fa": "همجوشی در پلاسمای ستاره‌ای",
+  "en": "Fusion in stellar plasma",
+  "subject": "Fusion in stellar plasma",
+  "source": "existing"
+ },
+ {
+  "id": "ai-181-measurement-error-bars",
+  "fa": "نمایش بازهٔ خطای آزمایش",
+  "en": "Experimental uncertainty interval",
+  "subject": "Experimental uncertainty interval",
+  "source": "existing"
+ },
+ {
+  "id": "ai-182-density-layered-fluids",
+  "fa": "چگالی لایه‌ای شاره‌ها",
+  "en": "Density layers in immiscible fluids",
+  "subject": "Density layers in immiscible fluids",
+  "source": "existing"
+ },
+ {
+  "id": "ai-183-energy-pendulum-transfer",
+  "fa": "تبادل انرژی در آونگ",
+  "en": "Energy exchange in a pendulum",
+  "subject": "Energy exchange in a pendulum",
+  "source": "existing"
+ },
+ {
+  "id": "ai-184-thermal-expansion-ring",
+  "fa": "انبساط گرمایی حلقه و کره",
+  "en": "Thermal expansion of a ring and sphere",
+  "subject": "Thermal expansion of a ring and sphere",
+  "source": "existing"
+ },
+ {
+  "id": "ai-185-induction-flux-change",
+  "fa": "تغییر شار و جریان القایی",
+  "en": "Changing flux and induced current",
+  "subject": "Changing flux and induced current",
+  "source": "existing"
+ },
+ {
+  "id": "ai-186-motion-camera-timer",
+  "fa": "زمان‌سنجی حرکت روی مسیر",
+  "en": "Timing motion along a track",
+  "subject": "Timing motion along a track",
+  "source": "existing"
+ },
+ {
+  "id": "ai-187-wave-two-source-interference",
+  "fa": "تداخل دو چشمهٔ موج",
+  "en": "Interference from two wave sources",
+  "subject": "Interference from two wave sources",
+  "source": "existing"
+ },
+ {
+  "id": "ai-188-photoelectric-threshold",
+  "fa": "بسامد آستانه در اثر فوتوالکتریک",
+  "en": "Threshold frequency in the photoelectric effect",
+  "subject": "Threshold frequency in the photoelectric effect",
+  "source": "existing"
+ },
+ {
+  "id": "ai-189-rolling-without-slipping",
+  "fa": "غلتش بدون لغزش روی سطح",
+  "en": "Rolling without slipping on a surface",
+  "subject": "Rolling without slipping on a surface",
+  "source": "existing"
+ },
+ {
+  "id": "ai-190-angular-momentum-skater",
+  "fa": "پایستگی تکانهٔ زاویه‌ای اسکیت‌باز",
+  "en": "Angular momentum conservation in a spinning skater",
+  "subject": "Angular momentum conservation in a spinning skater",
+  "source": "existing"
+ },
+ {
+  "id": "ai-191-gyroscope-precession",
+  "fa": "تقدیم محور ژیروسکوپ",
+  "en": "Precession of a gyroscope axis",
+  "subject": "Precession of a gyroscope axis",
+  "source": "existing"
+ },
+ {
+  "id": "ai-192-venturi-effect",
+  "fa": "اثر ونتوری در لولهٔ باریک‌شونده",
+  "en": "Venturi effect in a narrowing pipe",
+  "subject": "Venturi effect in a narrowing pipe",
+  "source": "existing"
+ },
+ {
+  "id": "ai-193-heat-pump-refrigerator",
+  "fa": "چرخهٔ یخچال و پمپ حرارتی",
+  "en": "Refrigerator and heat-pump cycle",
+  "subject": "Refrigerator and heat-pump cycle",
+  "source": "existing"
+ },
+ {
+  "id": "ai-194-gauss-electric-flux",
+  "fa": "شار الکتریکی از سطح گاوسی",
+  "en": "Electric flux through a Gaussian surface",
+  "subject": "Electric flux through a Gaussian surface",
+  "source": "existing"
+ },
+ {
+  "id": "ai-195-hall-effect",
+  "fa": "اثر هال در رسانای حامل جریان",
+  "en": "Hall effect in a current-carrying conductor",
+  "subject": "Hall effect in a current-carrying conductor",
+  "source": "existing"
+ },
+ {
+  "id": "ai-196-light-polarization",
+  "fa": "قطبش نور با دو قطبنده",
+  "en": "Polarization of light through two polarizers",
+  "subject": "Polarization of light through two polarizers",
+  "source": "existing"
+ },
+ {
+  "id": "ai-197-meissner-effect",
+  "fa": "اثر مایسنر و شناوری مغناطیسی",
+  "en": "Meissner effect and magnetic levitation",
+  "subject": "Meissner effect and magnetic levitation",
+  "source": "existing"
+ },
+ {
+  "id": "ai-198-compton-scattering",
+  "fa": "پراکندگی کامپتون فوتون از الکترون",
+  "en": "Compton scattering of a photon by an electron",
+  "subject": "Compton scattering of a photon by an electron",
+  "source": "existing"
+ },
+ {
+  "id": "ai-199-michelson-interferometer",
+  "fa": "تداخل‌سنج مایکلسون",
+  "en": "Michelson interferometer",
+  "subject": "Michelson interferometer",
+  "source": "existing"
+ },
+ {
+  "id": "ai-200-coriolis-effect",
+  "fa": "اثر کوریولیس در چارچوب چرخان",
+  "en": "Coriolis effect in a rotating reference frame",
+  "subject": "Coriolis effect in a rotating reference frame",
+  "source": "existing"
+ },
+ {
+  "id": "t001",
+  "fa": "حرکت",
+  "en": "Motion",
+  "subject": "Motion",
+  "source": "new"
+ },
+ {
+  "id": "t002",
+  "fa": "حرکت در زندگی روزمره",
+  "en": "Motion in everyday life",
+  "subject": "Motion",
+  "source": "new"
+ },
+ {
+  "id": "t003",
+  "fa": "آزمایش حرکت",
+  "en": "Experiment: Motion",
+  "subject": "Motion",
+  "source": "new"
+ },
+ {
+  "id": "t004",
+  "fa": "اندازه‌گیری حرکت",
+  "en": "Measuring Motion",
+  "subject": "Motion",
+  "source": "new"
+ },
+ {
+  "id": "t005",
+  "fa": "مدل‌سازی حرکت",
+  "en": "Modeling Motion",
+  "subject": "Motion",
+  "source": "new"
+ },
+ {
+  "id": "t006",
+  "fa": "سرعت",
+  "en": "Speed",
+  "subject": "Speed",
+  "source": "new"
+ },
+ {
+  "id": "t007",
+  "fa": "سرعت در زندگی روزمره",
+  "en": "Speed in everyday life",
+  "subject": "Speed",
+  "source": "new"
+ },
+ {
+  "id": "t008",
+  "fa": "آزمایش سرعت",
+  "en": "Experiment: Speed",
+  "subject": "Speed",
+  "source": "new"
+ },
+ {
+  "id": "t009",
+  "fa": "اندازه‌گیری سرعت",
+  "en": "Measuring Speed",
+  "subject": "Speed",
+  "source": "new"
+ },
+ {
+  "id": "t010",
+  "fa": "مدل‌سازی سرعت",
+  "en": "Modeling Speed",
+  "subject": "Speed",
+  "source": "new"
+ },
+ {
+  "id": "t011",
+  "fa": "شتاب",
+  "en": "Acceleration",
+  "subject": "Acceleration",
+  "source": "new"
+ },
+ {
+  "id": "t012",
+  "fa": "شتاب در زندگی روزمره",
+  "en": "Acceleration in everyday life",
+  "subject": "Acceleration",
+  "source": "new"
+ },
+ {
+  "id": "t013",
+  "fa": "آزمایش شتاب",
+  "en": "Experiment: Acceleration",
+  "subject": "Acceleration",
+  "source": "new"
+ },
+ {
+  "id": "t014",
+  "fa": "اندازه‌گیری شتاب",
+  "en": "Measuring Acceleration",
+  "subject": "Acceleration",
+  "source": "new"
+ },
+ {
+  "id": "t015",
+  "fa": "مدل‌سازی شتاب",
+  "en": "Modeling Acceleration",
+  "subject": "Acceleration",
+  "source": "new"
+ },
+ {
+  "id": "t016",
+  "fa": "بردار جابه‌جایی",
+  "en": "Displacement vector",
+  "subject": "Displacement vector",
+  "source": "new"
+ },
+ {
+  "id": "t017",
+  "fa": "بردار جابه‌جایی در زندگی روزمره",
+  "en": "Displacement vector in everyday life",
+  "subject": "Displacement vector",
+  "source": "new"
+ },
+ {
+  "id": "t018",
+  "fa": "آزمایش بردار جابه‌جایی",
+  "en": "Experiment: Displacement vector",
+  "subject": "Displacement vector",
+  "source": "new"
+ },
+ {
+  "id": "t019",
+  "fa": "اندازه‌گیری بردار جابه‌جایی",
+  "en": "Measuring Displacement vector",
+  "subject": "Displacement vector",
+  "source": "new"
+ },
+ {
+  "id": "t020",
+  "fa": "مدل‌سازی بردار جابه‌جایی",
+  "en": "Modeling Displacement vector",
+  "subject": "Displacement vector",
+  "source": "new"
+ },
+ {
+  "id": "t021",
+  "fa": "نمودار مکان-زمان",
+  "en": "Position-time graph",
+  "subject": "Position-time graph",
+  "source": "new"
+ },
+ {
+  "id": "t022",
+  "fa": "نمودار مکان-زمان در زندگی روزمره",
+  "en": "Position-time graph in everyday life",
+  "subject": "Position-time graph",
+  "source": "new"
+ },
+ {
+  "id": "t023",
+  "fa": "آزمایش نمودار مکان-زمان",
+  "en": "Experiment: Position-time graph",
+  "subject": "Position-time graph",
+  "source": "new"
+ },
+ {
+  "id": "t024",
+  "fa": "اندازه‌گیری نمودار مکان-زمان",
+  "en": "Measuring Position-time graph",
+  "subject": "Position-time graph",
+  "source": "new"
+ },
+ {
+  "id": "t025",
+  "fa": "مدل‌سازی نمودار مکان-زمان",
+  "en": "Modeling Position-time graph",
+  "subject": "Position-time graph",
+  "source": "new"
+ },
+ {
+  "id": "t026",
+  "fa": "نمودار سرعت-زمان",
+  "en": "Velocity-time graph",
+  "subject": "Velocity-time graph",
+  "source": "new"
+ },
+ {
+  "id": "t027",
+  "fa": "نمودار سرعت-زمان در زندگی روزمره",
+  "en": "Velocity-time graph in everyday life",
+  "subject": "Velocity-time graph",
+  "source": "new"
+ },
+ {
+  "id": "t028",
+  "fa": "آزمایش نمودار سرعت-زمان",
+  "en": "Experiment: Velocity-time graph",
+  "subject": "Velocity-time graph",
+  "source": "new"
+ },
+ {
+  "id": "t029",
+  "fa": "اندازه‌گیری نمودار سرعت-زمان",
+  "en": "Measuring Velocity-time graph",
+  "subject": "Velocity-time graph",
+  "source": "new"
+ },
+ {
+  "id": "t030",
+  "fa": "مدل‌سازی نمودار سرعت-زمان",
+  "en": "Modeling Velocity-time graph",
+  "subject": "Velocity-time graph",
+  "source": "new"
+ },
+ {
+  "id": "t031",
+  "fa": "سقوط آزاد",
+  "en": "Free fall",
+  "subject": "Free fall",
+  "source": "new"
+ },
+ {
+  "id": "t032",
+  "fa": "سقوط آزاد در زندگی روزمره",
+  "en": "Free fall in everyday life",
+  "subject": "Free fall",
+  "source": "new"
+ },
+ {
+  "id": "t033",
+  "fa": "آزمایش سقوط آزاد",
+  "en": "Experiment: Free fall",
+  "subject": "Free fall",
+  "source": "new"
+ },
+ {
+  "id": "t034",
+  "fa": "اندازه‌گیری سقوط آزاد",
+  "en": "Measuring Free fall",
+  "subject": "Free fall",
+  "source": "new"
+ },
+ {
+  "id": "t035",
+  "fa": "مدل‌سازی سقوط آزاد",
+  "en": "Modeling Free fall",
+  "subject": "Free fall",
+  "source": "new"
+ },
+ {
+  "id": "t036",
+  "fa": "پرتابه",
+  "en": "Projectile motion",
+  "subject": "Projectile motion",
+  "source": "new"
+ },
+ {
+  "id": "t037",
+  "fa": "پرتابه در زندگی روزمره",
+  "en": "Projectile motion in everyday life",
+  "subject": "Projectile motion",
+  "source": "new"
+ },
+ {
+  "id": "t038",
+  "fa": "آزمایش پرتابه",
+  "en": "Experiment: Projectile motion",
+  "subject": "Projectile motion",
+  "source": "new"
+ },
+ {
+  "id": "t039",
+  "fa": "اندازه‌گیری پرتابه",
+  "en": "Measuring Projectile motion",
+  "subject": "Projectile motion",
+  "source": "new"
+ },
+ {
+  "id": "t040",
+  "fa": "مدل‌سازی پرتابه",
+  "en": "Modeling Projectile motion",
+  "subject": "Projectile motion",
+  "source": "new"
+ },
+ {
+  "id": "t041",
+  "fa": "حرکت دایره‌ای",
+  "en": "Circular motion",
+  "subject": "Circular motion",
+  "source": "new"
+ },
+ {
+  "id": "t042",
+  "fa": "حرکت دایره‌ای در زندگی روزمره",
+  "en": "Circular motion in everyday life",
+  "subject": "Circular motion",
+  "source": "new"
+ },
+ {
+  "id": "t043",
+  "fa": "آزمایش حرکت دایره‌ای",
+  "en": "Experiment: Circular motion",
+  "subject": "Circular motion",
+  "source": "new"
+ },
+ {
+  "id": "t044",
+  "fa": "اندازه‌گیری حرکت دایره‌ای",
+  "en": "Measuring Circular motion",
+  "subject": "Circular motion",
+  "source": "new"
+ },
+ {
+  "id": "t045",
+  "fa": "مدل‌سازی حرکت دایره‌ای",
+  "en": "Modeling Circular motion",
+  "subject": "Circular motion",
+  "source": "new"
+ },
+ {
+  "id": "t046",
+  "fa": "نیرو",
+  "en": "Force",
+  "subject": "Force",
+  "source": "new"
+ },
+ {
+  "id": "t047",
+  "fa": "نیرو در زندگی روزمره",
+  "en": "Force in everyday life",
+  "subject": "Force",
+  "source": "new"
+ },
+ {
+  "id": "t048",
+  "fa": "آزمایش نیرو",
+  "en": "Experiment: Force",
+  "subject": "Force",
+  "source": "new"
+ },
+ {
+  "id": "t049",
+  "fa": "اندازه‌گیری نیرو",
+  "en": "Measuring Force",
+  "subject": "Force",
+  "source": "new"
+ },
+ {
+  "id": "t050",
+  "fa": "مدل‌سازی نیرو",
+  "en": "Modeling Force",
+  "subject": "Force",
+  "source": "new"
+ },
+ {
+  "id": "t051",
+  "fa": "قانون اول نیوتن",
+  "en": "Newton's first law",
+  "subject": "Newton's first law",
+  "source": "new"
+ },
+ {
+  "id": "t052",
+  "fa": "قانون اول نیوتن در زندگی روزمره",
+  "en": "Newton's first law in everyday life",
+  "subject": "Newton's first law",
+  "source": "new"
+ },
+ {
+  "id": "t053",
+  "fa": "آزمایش قانون اول نیوتن",
+  "en": "Experiment: Newton's first law",
+  "subject": "Newton's first law",
+  "source": "new"
+ },
+ {
+  "id": "t054",
+  "fa": "اندازه‌گیری قانون اول نیوتن",
+  "en": "Measuring Newton's first law",
+  "subject": "Newton's first law",
+  "source": "new"
+ },
+ {
+  "id": "t055",
+  "fa": "مدل‌سازی قانون اول نیوتن",
+  "en": "Modeling Newton's first law",
+  "subject": "Newton's first law",
+  "source": "new"
+ },
+ {
+  "id": "t056",
+  "fa": "قانون دوم نیوتن",
+  "en": "Newton's second law",
+  "subject": "Newton's second law",
+  "source": "new"
+ },
+ {
+  "id": "t057",
+  "fa": "قانون دوم نیوتن در زندگی روزمره",
+  "en": "Newton's second law in everyday life",
+  "subject": "Newton's second law",
+  "source": "new"
+ },
+ {
+  "id": "t058",
+  "fa": "آزمایش قانون دوم نیوتن",
+  "en": "Experiment: Newton's second law",
+  "subject": "Newton's second law",
+  "source": "new"
+ },
+ {
+  "id": "t059",
+  "fa": "اندازه‌گیری قانون دوم نیوتن",
+  "en": "Measuring Newton's second law",
+  "subject": "Newton's second law",
+  "source": "new"
+ },
+ {
+  "id": "t060",
+  "fa": "مدل‌سازی قانون دوم نیوتن",
+  "en": "Modeling Newton's second law",
+  "subject": "Newton's second law",
+  "source": "new"
+ },
+ {
+  "id": "t061",
+  "fa": "کنش و واکنش",
+  "en": "Action and reaction",
+  "subject": "Action and reaction",
+  "source": "new"
+ },
+ {
+  "id": "t062",
+  "fa": "کنش و واکنش در زندگی روزمره",
+  "en": "Action and reaction in everyday life",
+  "subject": "Action and reaction",
+  "source": "new"
+ },
+ {
+  "id": "t063",
+  "fa": "آزمایش کنش و واکنش",
+  "en": "Experiment: Action and reaction",
+  "subject": "Action and reaction",
+  "source": "new"
+ },
+ {
+  "id": "t064",
+  "fa": "اندازه‌گیری کنش و واکنش",
+  "en": "Measuring Action and reaction",
+  "subject": "Action and reaction",
+  "source": "new"
+ },
+ {
+  "id": "t065",
+  "fa": "مدل‌سازی کنش و واکنش",
+  "en": "Modeling Action and reaction",
+  "subject": "Action and reaction",
+  "source": "new"
+ },
+ {
+  "id": "t066",
+  "fa": "اصطکاک",
+  "en": "Friction",
+  "subject": "Friction",
+  "source": "new"
+ },
+ {
+  "id": "t067",
+  "fa": "اصطکاک در زندگی روزمره",
+  "en": "Friction in everyday life",
+  "subject": "Friction",
+  "source": "new"
+ },
+ {
+  "id": "t068",
+  "fa": "آزمایش اصطکاک",
+  "en": "Experiment: Friction",
+  "subject": "Friction",
+  "source": "new"
+ },
+ {
+  "id": "t069",
+  "fa": "اندازه‌گیری اصطکاک",
+  "en": "Measuring Friction",
+  "subject": "Friction",
+  "source": "new"
+ },
+ {
+  "id": "t070",
+  "fa": "مدل‌سازی اصطکاک",
+  "en": "Modeling Friction",
+  "subject": "Friction",
+  "source": "new"
+ },
+ {
+  "id": "t071",
+  "fa": "کشش طناب",
+  "en": "Tension",
+  "subject": "Tension",
+  "source": "new"
+ },
+ {
+  "id": "t072",
+  "fa": "کشش طناب در زندگی روزمره",
+  "en": "Tension in everyday life",
+  "subject": "Tension",
+  "source": "new"
+ },
+ {
+  "id": "t073",
+  "fa": "آزمایش کشش طناب",
+  "en": "Experiment: Tension",
+  "subject": "Tension",
+  "source": "new"
+ },
+ {
+  "id": "t074",
+  "fa": "اندازه‌گیری کشش طناب",
+  "en": "Measuring Tension",
+  "subject": "Tension",
+  "source": "new"
+ },
+ {
+  "id": "t075",
+  "fa": "مدل‌سازی کشش طناب",
+  "en": "Modeling Tension",
+  "subject": "Tension",
+  "source": "new"
+ },
+ {
+  "id": "t076",
+  "fa": "گشتاور",
+  "en": "Torque",
+  "subject": "Torque",
+  "source": "new"
+ },
+ {
+  "id": "t077",
+  "fa": "گشتاور در زندگی روزمره",
+  "en": "Torque in everyday life",
+  "subject": "Torque",
+  "source": "new"
+ },
+ {
+  "id": "t078",
+  "fa": "آزمایش گشتاور",
+  "en": "Experiment: Torque",
+  "subject": "Torque",
+  "source": "new"
+ },
+ {
+  "id": "t079",
+  "fa": "اندازه‌گیری گشتاور",
+  "en": "Measuring Torque",
+  "subject": "Torque",
+  "source": "new"
+ },
+ {
+  "id": "t080",
+  "fa": "مدل‌سازی گشتاور",
+  "en": "Modeling Torque",
+  "subject": "Torque",
+  "source": "new"
+ },
+ {
+  "id": "t081",
+  "fa": "تعادل",
+  "en": "Equilibrium",
+  "subject": "Equilibrium",
+  "source": "new"
+ },
+ {
+  "id": "t082",
+  "fa": "تعادل در زندگی روزمره",
+  "en": "Equilibrium in everyday life",
+  "subject": "Equilibrium",
+  "source": "new"
+ },
+ {
+  "id": "t083",
+  "fa": "آزمایش تعادل",
+  "en": "Experiment: Equilibrium",
+  "subject": "Equilibrium",
+  "source": "new"
+ },
+ {
+  "id": "t084",
+  "fa": "اندازه‌گیری تعادل",
+  "en": "Measuring Equilibrium",
+  "subject": "Equilibrium",
+  "source": "new"
+ },
+ {
+  "id": "t085",
+  "fa": "مدل‌سازی تعادل",
+  "en": "Modeling Equilibrium",
+  "subject": "Equilibrium",
+  "source": "new"
+ },
+ {
+  "id": "t086",
+  "fa": "مرکز جرم",
+  "en": "Center of mass",
+  "subject": "Center of mass",
+  "source": "new"
+ },
+ {
+  "id": "t087",
+  "fa": "مرکز جرم در زندگی روزمره",
+  "en": "Center of mass in everyday life",
+  "subject": "Center of mass",
+  "source": "new"
+ },
+ {
+  "id": "t088",
+  "fa": "آزمایش مرکز جرم",
+  "en": "Experiment: Center of mass",
+  "subject": "Center of mass",
+  "source": "new"
+ },
+ {
+  "id": "t089",
+  "fa": "اندازه‌گیری مرکز جرم",
+  "en": "Measuring Center of mass",
+  "subject": "Center of mass",
+  "source": "new"
+ },
+ {
+  "id": "t090",
+  "fa": "مدل‌سازی مرکز جرم",
+  "en": "Modeling Center of mass",
+  "subject": "Center of mass",
+  "source": "new"
+ },
+ {
+  "id": "t091",
+  "fa": "تکانه",
+  "en": "Momentum",
+  "subject": "Momentum",
+  "source": "new"
+ },
+ {
+  "id": "t092",
+  "fa": "تکانه در زندگی روزمره",
+  "en": "Momentum in everyday life",
+  "subject": "Momentum",
+  "source": "new"
+ },
+ {
+  "id": "t093",
+  "fa": "آزمایش تکانه",
+  "en": "Experiment: Momentum",
+  "subject": "Momentum",
+  "source": "new"
+ },
+ {
+  "id": "t094",
+  "fa": "اندازه‌گیری تکانه",
+  "en": "Measuring Momentum",
+  "subject": "Momentum",
+  "source": "new"
+ },
+ {
+  "id": "t095",
+  "fa": "مدل‌سازی تکانه",
+  "en": "Modeling Momentum",
+  "subject": "Momentum",
+  "source": "new"
+ },
+ {
+  "id": "t096",
+  "fa": "برخورد کشسان",
+  "en": "Elastic collision",
+  "subject": "Elastic collision",
+  "source": "new"
+ },
+ {
+  "id": "t097",
+  "fa": "برخورد کشسان در زندگی روزمره",
+  "en": "Elastic collision in everyday life",
+  "subject": "Elastic collision",
+  "source": "new"
+ },
+ {
+  "id": "t098",
+  "fa": "آزمایش برخورد کشسان",
+  "en": "Experiment: Elastic collision",
+  "subject": "Elastic collision",
+  "source": "new"
+ },
+ {
+  "id": "t099",
+  "fa": "اندازه‌گیری برخورد کشسان",
+  "en": "Measuring Elastic collision",
+  "subject": "Elastic collision",
+  "source": "new"
+ },
+ {
+  "id": "t100",
+  "fa": "مدل‌سازی برخورد کشسان",
+  "en": "Modeling Elastic collision",
+  "subject": "Elastic collision",
+  "source": "new"
+ },
+ {
+  "id": "t101",
+  "fa": "برخورد ناکشسان",
+  "en": "Inelastic collision",
+  "subject": "Inelastic collision",
+  "source": "new"
+ },
+ {
+  "id": "t102",
+  "fa": "برخورد ناکشسان در زندگی روزمره",
+  "en": "Inelastic collision in everyday life",
+  "subject": "Inelastic collision",
+  "source": "new"
+ },
+ {
+  "id": "t103",
+  "fa": "آزمایش برخورد ناکشسان",
+  "en": "Experiment: Inelastic collision",
+  "subject": "Inelastic collision",
+  "source": "new"
+ },
+ {
+  "id": "t104",
+  "fa": "اندازه‌گیری برخورد ناکشسان",
+  "en": "Measuring Inelastic collision",
+  "subject": "Inelastic collision",
+  "source": "new"
+ },
+ {
+  "id": "t105",
+  "fa": "مدل‌سازی برخورد ناکشسان",
+  "en": "Modeling Inelastic collision",
+  "subject": "Inelastic collision",
+  "source": "new"
+ },
+ {
+  "id": "t106",
+  "fa": "ضربه",
+  "en": "Impulse",
+  "subject": "Impulse",
+  "source": "new"
+ },
+ {
+  "id": "t107",
+  "fa": "ضربه در زندگی روزمره",
+  "en": "Impulse in everyday life",
+  "subject": "Impulse",
+  "source": "new"
+ },
+ {
+  "id": "t108",
+  "fa": "آزمایش ضربه",
+  "en": "Experiment: Impulse",
+  "subject": "Impulse",
+  "source": "new"
+ },
+ {
+  "id": "t109",
+  "fa": "اندازه‌گیری ضربه",
+  "en": "Measuring Impulse",
+  "subject": "Impulse",
+  "source": "new"
+ },
+ {
+  "id": "t110",
+  "fa": "مدل‌سازی ضربه",
+  "en": "Modeling Impulse",
+  "subject": "Impulse",
+  "source": "new"
+ },
+ {
+  "id": "t111",
+  "fa": "کار مکانیکی",
+  "en": "Mechanical work",
+  "subject": "Mechanical work",
+  "source": "new"
+ },
+ {
+  "id": "t112",
+  "fa": "کار مکانیکی در زندگی روزمره",
+  "en": "Mechanical work in everyday life",
+  "subject": "Mechanical work",
+  "source": "new"
+ },
+ {
+  "id": "t113",
+  "fa": "آزمایش کار مکانیکی",
+  "en": "Experiment: Mechanical work",
+  "subject": "Mechanical work",
+  "source": "new"
+ },
+ {
+  "id": "t114",
+  "fa": "اندازه‌گیری کار مکانیکی",
+  "en": "Measuring Mechanical work",
+  "subject": "Mechanical work",
+  "source": "new"
+ },
+ {
+  "id": "t115",
+  "fa": "مدل‌سازی کار مکانیکی",
+  "en": "Modeling Mechanical work",
+  "subject": "Mechanical work",
+  "source": "new"
+ },
+ {
+  "id": "t116",
+  "fa": "انرژی جنبشی",
+  "en": "Kinetic energy",
+  "subject": "Kinetic energy",
+  "source": "new"
+ },
+ {
+  "id": "t117",
+  "fa": "انرژی جنبشی در زندگی روزمره",
+  "en": "Kinetic energy in everyday life",
+  "subject": "Kinetic energy",
+  "source": "new"
+ },
+ {
+  "id": "t118",
+  "fa": "آزمایش انرژی جنبشی",
+  "en": "Experiment: Kinetic energy",
+  "subject": "Kinetic energy",
+  "source": "new"
+ },
+ {
+  "id": "t119",
+  "fa": "اندازه‌گیری انرژی جنبشی",
+  "en": "Measuring Kinetic energy",
+  "subject": "Kinetic energy",
+  "source": "new"
+ },
+ {
+  "id": "t120",
+  "fa": "مدل‌سازی انرژی جنبشی",
+  "en": "Modeling Kinetic energy",
+  "subject": "Kinetic energy",
+  "source": "new"
+ },
+ {
+  "id": "t121",
+  "fa": "انرژی پتانسیل",
+  "en": "Potential energy",
+  "subject": "Potential energy",
+  "source": "new"
+ },
+ {
+  "id": "t122",
+  "fa": "انرژی پتانسیل در زندگی روزمره",
+  "en": "Potential energy in everyday life",
+  "subject": "Potential energy",
+  "source": "new"
+ },
+ {
+  "id": "t123",
+  "fa": "آزمایش انرژی پتانسیل",
+  "en": "Experiment: Potential energy",
+  "subject": "Potential energy",
+  "source": "new"
+ },
+ {
+  "id": "t124",
+  "fa": "اندازه‌گیری انرژی پتانسیل",
+  "en": "Measuring Potential energy",
+  "subject": "Potential energy",
+  "source": "new"
+ },
+ {
+  "id": "t125",
+  "fa": "مدل‌سازی انرژی پتانسیل",
+  "en": "Modeling Potential energy",
+  "subject": "Potential energy",
+  "source": "new"
+ },
+ {
+  "id": "t126",
+  "fa": "بقای انرژی",
+  "en": "Conservation of energy",
+  "subject": "Conservation of energy",
+  "source": "new"
+ },
+ {
+  "id": "t127",
+  "fa": "بقای انرژی در زندگی روزمره",
+  "en": "Conservation of energy in everyday life",
+  "subject": "Conservation of energy",
+  "source": "new"
+ },
+ {
+  "id": "t128",
+  "fa": "آزمایش بقای انرژی",
+  "en": "Experiment: Conservation of energy",
+  "subject": "Conservation of energy",
+  "source": "new"
+ },
+ {
+  "id": "t129",
+  "fa": "اندازه‌گیری بقای انرژی",
+  "en": "Measuring Conservation of energy",
+  "subject": "Conservation of energy",
+  "source": "new"
+ },
+ {
+  "id": "t130",
+  "fa": "مدل‌سازی بقای انرژی",
+  "en": "Modeling Conservation of energy",
+  "subject": "Conservation of energy",
+  "source": "new"
+ },
+ {
+  "id": "t131",
+  "fa": "توان",
+  "en": "Power",
+  "subject": "Power",
+  "source": "new"
+ },
+ {
+  "id": "t132",
+  "fa": "توان در زندگی روزمره",
+  "en": "Power in everyday life",
+  "subject": "Power",
+  "source": "new"
+ },
+ {
+  "id": "t133",
+  "fa": "آزمایش توان",
+  "en": "Experiment: Power",
+  "subject": "Power",
+  "source": "new"
+ },
+ {
+  "id": "t134",
+  "fa": "اندازه‌گیری توان",
+  "en": "Measuring Power",
+  "subject": "Power",
+  "source": "new"
+ },
+ {
+  "id": "t135",
+  "fa": "مدل‌سازی توان",
+  "en": "Modeling Power",
+  "subject": "Power",
+  "source": "new"
+ },
+ {
+  "id": "t136",
+  "fa": "چگالی",
+  "en": "Density",
+  "subject": "Density",
+  "source": "new"
+ },
+ {
+  "id": "t137",
+  "fa": "چگالی در زندگی روزمره",
+  "en": "Density in everyday life",
+  "subject": "Density",
+  "source": "new"
+ },
+ {
+  "id": "t138",
+  "fa": "آزمایش چگالی",
+  "en": "Experiment: Density",
+  "subject": "Density",
+  "source": "new"
+ },
+ {
+  "id": "t139",
+  "fa": "اندازه‌گیری چگالی",
+  "en": "Measuring Density",
+  "subject": "Density",
+  "source": "new"
+ },
+ {
+  "id": "t140",
+  "fa": "مدل‌سازی چگالی",
+  "en": "Modeling Density",
+  "subject": "Density",
+  "source": "new"
+ },
+ {
+  "id": "t141",
+  "fa": "فشار",
+  "en": "Pressure",
+  "subject": "Pressure",
+  "source": "new"
+ },
+ {
+  "id": "t142",
+  "fa": "فشار در زندگی روزمره",
+  "en": "Pressure in everyday life",
+  "subject": "Pressure",
+  "source": "new"
+ },
+ {
+  "id": "t143",
+  "fa": "آزمایش فشار",
+  "en": "Experiment: Pressure",
+  "subject": "Pressure",
+  "source": "new"
+ },
+ {
+  "id": "t144",
+  "fa": "اندازه‌گیری فشار",
+  "en": "Measuring Pressure",
+  "subject": "Pressure",
+  "source": "new"
+ },
+ {
+  "id": "t145",
+  "fa": "مدل‌سازی فشار",
+  "en": "Modeling Pressure",
+  "subject": "Pressure",
+  "source": "new"
+ },
+ {
+  "id": "t146",
+  "fa": "فشار هیدروستاتیک",
+  "en": "Hydrostatic pressure",
+  "subject": "Hydrostatic pressure",
+  "source": "new"
+ },
+ {
+  "id": "t147",
+  "fa": "فشار هیدروستاتیک در زندگی روزمره",
+  "en": "Hydrostatic pressure in everyday life",
+  "subject": "Hydrostatic pressure",
+  "source": "new"
+ },
+ {
+  "id": "t148",
+  "fa": "آزمایش فشار هیدروستاتیک",
+  "en": "Experiment: Hydrostatic pressure",
+  "subject": "Hydrostatic pressure",
+  "source": "new"
+ },
+ {
+  "id": "t149",
+  "fa": "اندازه‌گیری فشار هیدروستاتیک",
+  "en": "Measuring Hydrostatic pressure",
+  "subject": "Hydrostatic pressure",
+  "source": "new"
+ },
+ {
+  "id": "t150",
+  "fa": "مدل‌سازی فشار هیدروستاتیک",
+  "en": "Modeling Hydrostatic pressure",
+  "subject": "Hydrostatic pressure",
+  "source": "new"
+ },
+ {
+  "id": "t151",
+  "fa": "اصل پاسکال",
+  "en": "Pascal's principle",
+  "subject": "Pascal's principle",
+  "source": "new"
+ },
+ {
+  "id": "t152",
+  "fa": "اصل پاسکال در زندگی روزمره",
+  "en": "Pascal's principle in everyday life",
+  "subject": "Pascal's principle",
+  "source": "new"
+ },
+ {
+  "id": "t153",
+  "fa": "آزمایش اصل پاسکال",
+  "en": "Experiment: Pascal's principle",
+  "subject": "Pascal's principle",
+  "source": "new"
+ },
+ {
+  "id": "t154",
+  "fa": "اندازه‌گیری اصل پاسکال",
+  "en": "Measuring Pascal's principle",
+  "subject": "Pascal's principle",
+  "source": "new"
+ },
+ {
+  "id": "t155",
+  "fa": "مدل‌سازی اصل پاسکال",
+  "en": "Modeling Pascal's principle",
+  "subject": "Pascal's principle",
+  "source": "new"
+ },
+ {
+  "id": "t156",
+  "fa": "شناوری",
+  "en": "Buoyancy",
+  "subject": "Buoyancy",
+  "source": "new"
+ },
+ {
+  "id": "t157",
+  "fa": "شناوری در زندگی روزمره",
+  "en": "Buoyancy in everyday life",
+  "subject": "Buoyancy",
+  "source": "new"
+ },
+ {
+  "id": "t158",
+  "fa": "آزمایش شناوری",
+  "en": "Experiment: Buoyancy",
+  "subject": "Buoyancy",
+  "source": "new"
+ },
+ {
+  "id": "t159",
+  "fa": "اندازه‌گیری شناوری",
+  "en": "Measuring Buoyancy",
+  "subject": "Buoyancy",
+  "source": "new"
+ },
+ {
+  "id": "t160",
+  "fa": "مدل‌سازی شناوری",
+  "en": "Modeling Buoyancy",
+  "subject": "Buoyancy",
+  "source": "new"
+ },
+ {
+  "id": "t161",
+  "fa": "اصل ارشمیدس",
+  "en": "Archimedes' principle",
+  "subject": "Archimedes' principle",
+  "source": "new"
+ },
+ {
+  "id": "t162",
+  "fa": "اصل ارشمیدس در زندگی روزمره",
+  "en": "Archimedes' principle in everyday life",
+  "subject": "Archimedes' principle",
+  "source": "new"
+ },
+ {
+  "id": "t163",
+  "fa": "آزمایش اصل ارشمیدس",
+  "en": "Experiment: Archimedes' principle",
+  "subject": "Archimedes' principle",
+  "source": "new"
+ },
+ {
+  "id": "t164",
+  "fa": "اندازه‌گیری اصل ارشمیدس",
+  "en": "Measuring Archimedes' principle",
+  "subject": "Archimedes' principle",
+  "source": "new"
+ },
+ {
+  "id": "t165",
+  "fa": "مدل‌سازی اصل ارشمیدس",
+  "en": "Modeling Archimedes' principle",
+  "subject": "Archimedes' principle",
+  "source": "new"
+ },
+ {
+  "id": "t166",
+  "fa": "جریان سیال",
+  "en": "Fluid flow",
+  "subject": "Fluid flow",
+  "source": "new"
+ },
+ {
+  "id": "t167",
+  "fa": "جریان سیال در زندگی روزمره",
+  "en": "Fluid flow in everyday life",
+  "subject": "Fluid flow",
+  "source": "new"
+ },
+ {
+  "id": "t168",
+  "fa": "آزمایش جریان سیال",
+  "en": "Experiment: Fluid flow",
+  "subject": "Fluid flow",
+  "source": "new"
+ },
+ {
+  "id": "t169",
+  "fa": "اندازه‌گیری جریان سیال",
+  "en": "Measuring Fluid flow",
+  "subject": "Fluid flow",
+  "source": "new"
+ },
+ {
+  "id": "t170",
+  "fa": "مدل‌سازی جریان سیال",
+  "en": "Modeling Fluid flow",
+  "subject": "Fluid flow",
+  "source": "new"
+ },
+ {
+  "id": "t171",
+  "fa": "گرانش",
+  "en": "Gravity",
+  "subject": "Gravity",
+  "source": "new"
+ },
+ {
+  "id": "t172",
+  "fa": "گرانش در زندگی روزمره",
+  "en": "Gravity in everyday life",
+  "subject": "Gravity",
+  "source": "new"
+ },
+ {
+  "id": "t173",
+  "fa": "آزمایش گرانش",
+  "en": "Experiment: Gravity",
+  "subject": "Gravity",
+  "source": "new"
+ },
+ {
+  "id": "t174",
+  "fa": "اندازه‌گیری گرانش",
+  "en": "Measuring Gravity",
+  "subject": "Gravity",
+  "source": "new"
+ },
+ {
+  "id": "t175",
+  "fa": "مدل‌سازی گرانش",
+  "en": "Modeling Gravity",
+  "subject": "Gravity",
+  "source": "new"
+ },
+ {
+  "id": "t176",
+  "fa": "قانون گرانش نیوتن",
+  "en": "Newton's law of gravitation",
+  "subject": "Newton's law of gravitation",
+  "source": "new"
+ },
+ {
+  "id": "t177",
+  "fa": "قانون گرانش نیوتن در زندگی روزمره",
+  "en": "Newton's law of gravitation in everyday life",
+  "subject": "Newton's law of gravitation",
+  "source": "new"
+ },
+ {
+  "id": "t178",
+  "fa": "آزمایش قانون گرانش نیوتن",
+  "en": "Experiment: Newton's law of gravitation",
+  "subject": "Newton's law of gravitation",
+  "source": "new"
+ },
+ {
+  "id": "t179",
+  "fa": "اندازه‌گیری قانون گرانش نیوتن",
+  "en": "Measuring Newton's law of gravitation",
+  "subject": "Newton's law of gravitation",
+  "source": "new"
+ },
+ {
+  "id": "t180",
+  "fa": "مدل‌سازی قانون گرانش نیوتن",
+  "en": "Modeling Newton's law of gravitation",
+  "subject": "Newton's law of gravitation",
+  "source": "new"
+ },
+ {
+  "id": "t181",
+  "fa": "مدار دایره‌ای",
+  "en": "Circular orbit",
+  "subject": "Circular orbit",
+  "source": "new"
+ },
+ {
+  "id": "t182",
+  "fa": "مدار دایره‌ای در زندگی روزمره",
+  "en": "Circular orbit in everyday life",
+  "subject": "Circular orbit",
+  "source": "new"
+ },
+ {
+  "id": "t183",
+  "fa": "آزمایش مدار دایره‌ای",
+  "en": "Experiment: Circular orbit",
+  "subject": "Circular orbit",
+  "source": "new"
+ },
+ {
+  "id": "t184",
+  "fa": "اندازه‌گیری مدار دایره‌ای",
+  "en": "Measuring Circular orbit",
+  "subject": "Circular orbit",
+  "source": "new"
+ },
+ {
+  "id": "t185",
+  "fa": "مدل‌سازی مدار دایره‌ای",
+  "en": "Modeling Circular orbit",
+  "subject": "Circular orbit",
+  "source": "new"
+ },
+ {
+  "id": "t186",
+  "fa": "انرژی گرانشی",
+  "en": "Gravitational energy",
+  "subject": "Gravitational energy",
+  "source": "new"
+ },
+ {
+  "id": "t187",
+  "fa": "انرژی گرانشی در زندگی روزمره",
+  "en": "Gravitational energy in everyday life",
+  "subject": "Gravitational energy",
+  "source": "new"
+ },
+ {
+  "id": "t188",
+  "fa": "آزمایش انرژی گرانشی",
+  "en": "Experiment: Gravitational energy",
+  "subject": "Gravitational energy",
+  "source": "new"
+ },
+ {
+  "id": "t189",
+  "fa": "اندازه‌گیری انرژی گرانشی",
+  "en": "Measuring Gravitational energy",
+  "subject": "Gravitational energy",
+  "source": "new"
+ },
+ {
+  "id": "t190",
+  "fa": "مدل‌سازی انرژی گرانشی",
+  "en": "Modeling Gravitational energy",
+  "subject": "Gravitational energy",
+  "source": "new"
+ },
+ {
+  "id": "t191",
+  "fa": "سیاره",
+  "en": "Planet",
+  "subject": "Planet",
+  "source": "new"
+ },
+ {
+  "id": "t192",
+  "fa": "سیاره در زندگی روزمره",
+  "en": "Planet in everyday life",
+  "subject": "Planet",
+  "source": "new"
+ },
+ {
+  "id": "t193",
+  "fa": "آزمایش سیاره",
+  "en": "Experiment: Planet",
+  "subject": "Planet",
+  "source": "new"
+ },
+ {
+  "id": "t194",
+  "fa": "اندازه‌گیری سیاره",
+  "en": "Measuring Planet",
+  "subject": "Planet",
+  "source": "new"
+ },
+ {
+  "id": "t195",
+  "fa": "مدل‌سازی سیاره",
+  "en": "Modeling Planet",
+  "subject": "Planet",
+  "source": "new"
+ },
+ {
+  "id": "t196",
+  "fa": "ماهواره",
+  "en": "Satellite",
+  "subject": "Satellite",
+  "source": "new"
+ },
+ {
+  "id": "t197",
+  "fa": "ماهواره در زندگی روزمره",
+  "en": "Satellite in everyday life",
+  "subject": "Satellite",
+  "source": "new"
+ },
+ {
+  "id": "t198",
+  "fa": "آزمایش ماهواره",
+  "en": "Experiment: Satellite",
+  "subject": "Satellite",
+  "source": "new"
+ },
+ {
+  "id": "t199",
+  "fa": "اندازه‌گیری ماهواره",
+  "en": "Measuring Satellite",
+  "subject": "Satellite",
+  "source": "new"
+ },
+ {
+  "id": "t200",
+  "fa": "مدل‌سازی ماهواره",
+  "en": "Modeling Satellite",
+  "subject": "Satellite",
+  "source": "new"
+ },
+ {
+  "id": "t201",
+  "fa": "نوسان",
+  "en": "Oscillation",
+  "subject": "Oscillation",
+  "source": "new"
+ },
+ {
+  "id": "t202",
+  "fa": "نوسان در زندگی روزمره",
+  "en": "Oscillation in everyday life",
+  "subject": "Oscillation",
+  "source": "new"
+ },
+ {
+  "id": "t203",
+  "fa": "آزمایش نوسان",
+  "en": "Experiment: Oscillation",
+  "subject": "Oscillation",
+  "source": "new"
+ },
+ {
+  "id": "t204",
+  "fa": "اندازه‌گیری نوسان",
+  "en": "Measuring Oscillation",
+  "subject": "Oscillation",
+  "source": "new"
+ },
+ {
+  "id": "t205",
+  "fa": "مدل‌سازی نوسان",
+  "en": "Modeling Oscillation",
+  "subject": "Oscillation",
+  "source": "new"
+ },
+ {
+  "id": "t206",
+  "fa": "آونگ ساده",
+  "en": "Simple pendulum",
+  "subject": "Simple pendulum",
+  "source": "new"
+ },
+ {
+  "id": "t207",
+  "fa": "آونگ ساده در زندگی روزمره",
+  "en": "Simple pendulum in everyday life",
+  "subject": "Simple pendulum",
+  "source": "new"
+ },
+ {
+  "id": "t208",
+  "fa": "آزمایش آونگ ساده",
+  "en": "Experiment: Simple pendulum",
+  "subject": "Simple pendulum",
+  "source": "new"
+ },
+ {
+  "id": "t209",
+  "fa": "اندازه‌گیری آونگ ساده",
+  "en": "Measuring Simple pendulum",
+  "subject": "Simple pendulum",
+  "source": "new"
+ },
+ {
+  "id": "t210",
+  "fa": "مدل‌سازی آونگ ساده",
+  "en": "Modeling Simple pendulum",
+  "subject": "Simple pendulum",
+  "source": "new"
+ },
+ {
+  "id": "t211",
+  "fa": "فنر",
+  "en": "Spring",
+  "subject": "Spring",
+  "source": "new"
+ },
+ {
+  "id": "t212",
+  "fa": "فنر در زندگی روزمره",
+  "en": "Spring in everyday life",
+  "subject": "Spring",
+  "source": "new"
+ },
+ {
+  "id": "t213",
+  "fa": "آزمایش فنر",
+  "en": "Experiment: Spring",
+  "subject": "Spring",
+  "source": "new"
+ },
+ {
+  "id": "t214",
+  "fa": "اندازه‌گیری فنر",
+  "en": "Measuring Spring",
+  "subject": "Spring",
+  "source": "new"
+ },
+ {
+  "id": "t215",
+  "fa": "مدل‌سازی فنر",
+  "en": "Modeling Spring",
+  "subject": "Spring",
+  "source": "new"
+ },
+ {
+  "id": "t216",
+  "fa": "موج",
+  "en": "Wave",
+  "subject": "Wave",
+  "source": "new"
+ },
+ {
+  "id": "t217",
+  "fa": "موج در زندگی روزمره",
+  "en": "Wave in everyday life",
+  "subject": "Wave",
+  "source": "new"
+ },
+ {
+  "id": "t218",
+  "fa": "آزمایش موج",
+  "en": "Experiment: Wave",
+  "subject": "Wave",
+  "source": "new"
+ },
+ {
+  "id": "t219",
+  "fa": "اندازه‌گیری موج",
+  "en": "Measuring Wave",
+  "subject": "Wave",
+  "source": "new"
+ },
+ {
+  "id": "t220",
+  "fa": "مدل‌سازی موج",
+  "en": "Modeling Wave",
+  "subject": "Wave",
+  "source": "new"
+ },
+ {
+  "id": "t221",
+  "fa": "طول موج",
+  "en": "Wavelength",
+  "subject": "Wavelength",
+  "source": "new"
+ },
+ {
+  "id": "t222",
+  "fa": "طول موج در زندگی روزمره",
+  "en": "Wavelength in everyday life",
+  "subject": "Wavelength",
+  "source": "new"
+ },
+ {
+  "id": "t223",
+  "fa": "آزمایش طول موج",
+  "en": "Experiment: Wavelength",
+  "subject": "Wavelength",
+  "source": "new"
+ },
+ {
+  "id": "t224",
+  "fa": "اندازه‌گیری طول موج",
+  "en": "Measuring Wavelength",
+  "subject": "Wavelength",
+  "source": "new"
+ },
+ {
+  "id": "t225",
+  "fa": "مدل‌سازی طول موج",
+  "en": "Modeling Wavelength",
+  "subject": "Wavelength",
+  "source": "new"
+ },
+ {
+  "id": "t226",
+  "fa": "فرکانس",
+  "en": "Frequency",
+  "subject": "Frequency",
+  "source": "new"
+ },
+ {
+  "id": "t227",
+  "fa": "فرکانس در زندگی روزمره",
+  "en": "Frequency in everyday life",
+  "subject": "Frequency",
+  "source": "new"
+ },
+ {
+  "id": "t228",
+  "fa": "آزمایش فرکانس",
+  "en": "Experiment: Frequency",
+  "subject": "Frequency",
+  "source": "new"
+ },
+ {
+  "id": "t229",
+  "fa": "اندازه‌گیری فرکانس",
+  "en": "Measuring Frequency",
+  "subject": "Frequency",
+  "source": "new"
+ },
+ {
+  "id": "t230",
+  "fa": "مدل‌سازی فرکانس",
+  "en": "Modeling Frequency",
+  "subject": "Frequency",
+  "source": "new"
+ },
+ {
+  "id": "t231",
+  "fa": "دامنه",
+  "en": "Amplitude",
+  "subject": "Amplitude",
+  "source": "new"
+ },
+ {
+  "id": "t232",
+  "fa": "دامنه در زندگی روزمره",
+  "en": "Amplitude in everyday life",
+  "subject": "Amplitude",
+  "source": "new"
+ },
+ {
+  "id": "t233",
+  "fa": "آزمایش دامنه",
+  "en": "Experiment: Amplitude",
+  "subject": "Amplitude",
+  "source": "new"
+ },
+ {
+  "id": "t234",
+  "fa": "اندازه‌گیری دامنه",
+  "en": "Measuring Amplitude",
+  "subject": "Amplitude",
+  "source": "new"
+ },
+ {
+  "id": "t235",
+  "fa": "مدل‌سازی دامنه",
+  "en": "Modeling Amplitude",
+  "subject": "Amplitude",
+  "source": "new"
+ },
+ {
+  "id": "t236",
+  "fa": "موج عرضی",
+  "en": "Transverse wave",
+  "subject": "Transverse wave",
+  "source": "new"
+ },
+ {
+  "id": "t237",
+  "fa": "موج عرضی در زندگی روزمره",
+  "en": "Transverse wave in everyday life",
+  "subject": "Transverse wave",
+  "source": "new"
+ },
+ {
+  "id": "t238",
+  "fa": "آزمایش موج عرضی",
+  "en": "Experiment: Transverse wave",
+  "subject": "Transverse wave",
+  "source": "new"
+ },
+ {
+  "id": "t239",
+  "fa": "اندازه‌گیری موج عرضی",
+  "en": "Measuring Transverse wave",
+  "subject": "Transverse wave",
+  "source": "new"
+ },
+ {
+  "id": "t240",
+  "fa": "مدل‌سازی موج عرضی",
+  "en": "Modeling Transverse wave",
+  "subject": "Transverse wave",
+  "source": "new"
+ },
+ {
+  "id": "t241",
+  "fa": "موج طولی",
+  "en": "Longitudinal wave",
+  "subject": "Longitudinal wave",
+  "source": "new"
+ },
+ {
+  "id": "t242",
+  "fa": "موج طولی در زندگی روزمره",
+  "en": "Longitudinal wave in everyday life",
+  "subject": "Longitudinal wave",
+  "source": "new"
+ },
+ {
+  "id": "t243",
+  "fa": "آزمایش موج طولی",
+  "en": "Experiment: Longitudinal wave",
+  "subject": "Longitudinal wave",
+  "source": "new"
+ },
+ {
+  "id": "t244",
+  "fa": "اندازه‌گیری موج طولی",
+  "en": "Measuring Longitudinal wave",
+  "subject": "Longitudinal wave",
+  "source": "new"
+ },
+ {
+  "id": "t245",
+  "fa": "مدل‌سازی موج طولی",
+  "en": "Modeling Longitudinal wave",
+  "subject": "Longitudinal wave",
+  "source": "new"
+ },
+ {
+  "id": "t246",
+  "fa": "صوت",
+  "en": "Sound",
+  "subject": "Sound",
+  "source": "new"
+ },
+ {
+  "id": "t247",
+  "fa": "صوت در زندگی روزمره",
+  "en": "Sound in everyday life",
+  "subject": "Sound",
+  "source": "new"
+ },
+ {
+  "id": "t248",
+  "fa": "آزمایش صوت",
+  "en": "Experiment: Sound",
+  "subject": "Sound",
+  "source": "new"
+ },
+ {
+  "id": "t249",
+  "fa": "اندازه‌گیری صوت",
+  "en": "Measuring Sound",
+  "subject": "Sound",
+  "source": "new"
+ },
+ {
+  "id": "t250",
+  "fa": "مدل‌سازی صوت",
+  "en": "Modeling Sound",
+  "subject": "Sound",
+  "source": "new"
+ },
+ {
+  "id": "t251",
+  "fa": "شدت صوت",
+  "en": "Sound intensity",
+  "subject": "Sound intensity",
+  "source": "new"
+ },
+ {
+  "id": "t252",
+  "fa": "شدت صوت در زندگی روزمره",
+  "en": "Sound intensity in everyday life",
+  "subject": "Sound intensity",
+  "source": "new"
+ },
+ {
+  "id": "t253",
+  "fa": "آزمایش شدت صوت",
+  "en": "Experiment: Sound intensity",
+  "subject": "Sound intensity",
+  "source": "new"
+ },
+ {
+  "id": "t254",
+  "fa": "اندازه‌گیری شدت صوت",
+  "en": "Measuring Sound intensity",
+  "subject": "Sound intensity",
+  "source": "new"
+ },
+ {
+  "id": "t255",
+  "fa": "مدل‌سازی شدت صوت",
+  "en": "Modeling Sound intensity",
+  "subject": "Sound intensity",
+  "source": "new"
+ },
+ {
+  "id": "t256",
+  "fa": "طنین",
+  "en": "Echo",
+  "subject": "Echo",
+  "source": "new"
+ },
+ {
+  "id": "t257",
+  "fa": "طنین در زندگی روزمره",
+  "en": "Echo in everyday life",
+  "subject": "Echo",
+  "source": "new"
+ },
+ {
+  "id": "t258",
+  "fa": "آزمایش طنین",
+  "en": "Experiment: Echo",
+  "subject": "Echo",
+  "source": "new"
+ },
+ {
+  "id": "t259",
+  "fa": "اندازه‌گیری طنین",
+  "en": "Measuring Echo",
+  "subject": "Echo",
+  "source": "new"
+ },
+ {
+  "id": "t260",
+  "fa": "مدل‌سازی طنین",
+  "en": "Modeling Echo",
+  "subject": "Echo",
+  "source": "new"
+ },
+ {
+  "id": "t261",
+  "fa": "رزونانس",
+  "en": "Resonance",
+  "subject": "Resonance",
+  "source": "new"
+ },
+ {
+  "id": "t262",
+  "fa": "رزونانس در زندگی روزمره",
+  "en": "Resonance in everyday life",
+  "subject": "Resonance",
+  "source": "new"
+ },
+ {
+  "id": "t263",
+  "fa": "آزمایش رزونانس",
+  "en": "Experiment: Resonance",
+  "subject": "Resonance",
+  "source": "new"
+ },
+ {
+  "id": "t264",
+  "fa": "اندازه‌گیری رزونانس",
+  "en": "Measuring Resonance",
+  "subject": "Resonance",
+  "source": "new"
+ },
+ {
+  "id": "t265",
+  "fa": "مدل‌سازی رزونانس",
+  "en": "Modeling Resonance",
+  "subject": "Resonance",
+  "source": "new"
+ },
+ {
+  "id": "t266",
+  "fa": "دما",
+  "en": "Temperature",
+  "subject": "Temperature",
+  "source": "new"
+ },
+ {
+  "id": "t267",
+  "fa": "دما در زندگی روزمره",
+  "en": "Temperature in everyday life",
+  "subject": "Temperature",
+  "source": "new"
+ },
+ {
+  "id": "t268",
+  "fa": "آزمایش دما",
+  "en": "Experiment: Temperature",
+  "subject": "Temperature",
+  "source": "new"
+ },
+ {
+  "id": "t269",
+  "fa": "اندازه‌گیری دما",
+  "en": "Measuring Temperature",
+  "subject": "Temperature",
+  "source": "new"
+ },
+ {
+  "id": "t270",
+  "fa": "مدل‌سازی دما",
+  "en": "Modeling Temperature",
+  "subject": "Temperature",
+  "source": "new"
+ },
+ {
+  "id": "t271",
+  "fa": "گرما",
+  "en": "Heat",
+  "subject": "Heat",
+  "source": "new"
+ },
+ {
+  "id": "t272",
+  "fa": "گرما در زندگی روزمره",
+  "en": "Heat in everyday life",
+  "subject": "Heat",
+  "source": "new"
+ },
+ {
+  "id": "t273",
+  "fa": "آزمایش گرما",
+  "en": "Experiment: Heat",
+  "subject": "Heat",
+  "source": "new"
+ },
+ {
+  "id": "t274",
+  "fa": "اندازه‌گیری گرما",
+  "en": "Measuring Heat",
+  "subject": "Heat",
+  "source": "new"
+ },
+ {
+  "id": "t275",
+  "fa": "مدل‌سازی گرما",
+  "en": "Modeling Heat",
+  "subject": "Heat",
+  "source": "new"
+ },
+ {
+  "id": "t276",
+  "fa": "انبساط گرمایی",
+  "en": "Thermal expansion",
+  "subject": "Thermal expansion",
+  "source": "new"
+ },
+ {
+  "id": "t277",
+  "fa": "انبساط گرمایی در زندگی روزمره",
+  "en": "Thermal expansion in everyday life",
+  "subject": "Thermal expansion",
+  "source": "new"
+ },
+ {
+  "id": "t278",
+  "fa": "آزمایش انبساط گرمایی",
+  "en": "Experiment: Thermal expansion",
+  "subject": "Thermal expansion",
+  "source": "new"
+ },
+ {
+  "id": "t279",
+  "fa": "اندازه‌گیری انبساط گرمایی",
+  "en": "Measuring Thermal expansion",
+  "subject": "Thermal expansion",
+  "source": "new"
+ },
+ {
+  "id": "t280",
+  "fa": "مدل‌سازی انبساط گرمایی",
+  "en": "Modeling Thermal expansion",
+  "subject": "Thermal expansion",
+  "source": "new"
+ },
+ {
+  "id": "t281",
+  "fa": "ذوب و انجماد",
+  "en": "Melting and freezing",
+  "subject": "Melting and freezing",
+  "source": "new"
+ },
+ {
+  "id": "t282",
+  "fa": "ذوب و انجماد در زندگی روزمره",
+  "en": "Melting and freezing in everyday life",
+  "subject": "Melting and freezing",
+  "source": "new"
+ },
+ {
+  "id": "t283",
+  "fa": "آزمایش ذوب و انجماد",
+  "en": "Experiment: Melting and freezing",
+  "subject": "Melting and freezing",
+  "source": "new"
+ },
+ {
+  "id": "t284",
+  "fa": "اندازه‌گیری ذوب و انجماد",
+  "en": "Measuring Melting and freezing",
+  "subject": "Melting and freezing",
+  "source": "new"
+ },
+ {
+  "id": "t285",
+  "fa": "مدل‌سازی ذوب و انجماد",
+  "en": "Modeling Melting and freezing",
+  "subject": "Melting and freezing",
+  "source": "new"
+ },
+ {
+  "id": "t286",
+  "fa": "تبخیر و میعان",
+  "en": "Evaporation and condensation",
+  "subject": "Evaporation and condensation",
+  "source": "new"
+ },
+ {
+  "id": "t287",
+  "fa": "تبخیر و میعان در زندگی روزمره",
+  "en": "Evaporation and condensation in everyday life",
+  "subject": "Evaporation and condensation",
+  "source": "new"
+ },
+ {
+  "id": "t288",
+  "fa": "آزمایش تبخیر و میعان",
+  "en": "Experiment: Evaporation and condensation",
+  "subject": "Evaporation and condensation",
+  "source": "new"
+ },
+ {
+  "id": "t289",
+  "fa": "اندازه‌گیری تبخیر و میعان",
+  "en": "Measuring Evaporation and condensation",
+  "subject": "Evaporation and condensation",
+  "source": "new"
+ },
+ {
+  "id": "t290",
+  "fa": "مدل‌سازی تبخیر و میعان",
+  "en": "Modeling Evaporation and condensation",
+  "subject": "Evaporation and condensation",
+  "source": "new"
+ },
+ {
+  "id": "t291",
+  "fa": "ظرفیت گرمایی",
+  "en": "Heat capacity",
+  "subject": "Heat capacity",
+  "source": "new"
+ },
+ {
+  "id": "t292",
+  "fa": "ظرفیت گرمایی در زندگی روزمره",
+  "en": "Heat capacity in everyday life",
+  "subject": "Heat capacity",
+  "source": "new"
+ },
+ {
+  "id": "t293",
+  "fa": "آزمایش ظرفیت گرمایی",
+  "en": "Experiment: Heat capacity",
+  "subject": "Heat capacity",
+  "source": "new"
+ },
+ {
+  "id": "t294",
+  "fa": "اندازه‌گیری ظرفیت گرمایی",
+  "en": "Measuring Heat capacity",
+  "subject": "Heat capacity",
+  "source": "new"
+ },
+ {
+  "id": "t295",
+  "fa": "مدل‌سازی ظرفیت گرمایی",
+  "en": "Modeling Heat capacity",
+  "subject": "Heat capacity",
+  "source": "new"
+ },
+ {
+  "id": "t296",
+  "fa": "رسانش گرمایی",
+  "en": "Thermal conduction",
+  "subject": "Thermal conduction",
+  "source": "new"
+ },
+ {
+  "id": "t297",
+  "fa": "رسانش گرمایی در زندگی روزمره",
+  "en": "Thermal conduction in everyday life",
+  "subject": "Thermal conduction",
+  "source": "new"
+ },
+ {
+  "id": "t298",
+  "fa": "آزمایش رسانش گرمایی",
+  "en": "Experiment: Thermal conduction",
+  "subject": "Thermal conduction",
+  "source": "new"
+ },
+ {
+  "id": "t299",
+  "fa": "اندازه‌گیری رسانش گرمایی",
+  "en": "Measuring Thermal conduction",
+  "subject": "Thermal conduction",
+  "source": "new"
+ },
+ {
+  "id": "t300",
+  "fa": "مدل‌سازی رسانش گرمایی",
+  "en": "Modeling Thermal conduction",
+  "subject": "Thermal conduction",
+  "source": "new"
+ },
+ {
+  "id": "t301",
+  "fa": "همرفت",
+  "en": "Convection",
+  "subject": "Convection",
+  "source": "new"
+ },
+ {
+  "id": "t302",
+  "fa": "همرفت در زندگی روزمره",
+  "en": "Convection in everyday life",
+  "subject": "Convection",
+  "source": "new"
+ },
+ {
+  "id": "t303",
+  "fa": "آزمایش همرفت",
+  "en": "Experiment: Convection",
+  "subject": "Convection",
+  "source": "new"
+ },
+ {
+  "id": "t304",
+  "fa": "اندازه‌گیری همرفت",
+  "en": "Measuring Convection",
+  "subject": "Convection",
+  "source": "new"
+ },
+ {
+  "id": "t305",
+  "fa": "مدل‌سازی همرفت",
+  "en": "Modeling Convection",
+  "subject": "Convection",
+  "source": "new"
+ },
+ {
+  "id": "t306",
+  "fa": "تابش گرمایی",
+  "en": "Thermal radiation",
+  "subject": "Thermal radiation",
+  "source": "new"
+ },
+ {
+  "id": "t307",
+  "fa": "تابش گرمایی در زندگی روزمره",
+  "en": "Thermal radiation in everyday life",
+  "subject": "Thermal radiation",
+  "source": "new"
+ },
+ {
+  "id": "t308",
+  "fa": "آزمایش تابش گرمایی",
+  "en": "Experiment: Thermal radiation",
+  "subject": "Thermal radiation",
+  "source": "new"
+ },
+ {
+  "id": "t309",
+  "fa": "اندازه‌گیری تابش گرمایی",
+  "en": "Measuring Thermal radiation",
+  "subject": "Thermal radiation",
+  "source": "new"
+ },
+ {
+  "id": "t310",
+  "fa": "مدل‌سازی تابش گرمایی",
+  "en": "Modeling Thermal radiation",
+  "subject": "Thermal radiation",
+  "source": "new"
+ },
+ {
+  "id": "t311",
+  "fa": "گاز ایده‌آل",
+  "en": "Ideal gas",
+  "subject": "Ideal gas",
+  "source": "new"
+ },
+ {
+  "id": "t312",
+  "fa": "گاز ایده‌آل در زندگی روزمره",
+  "en": "Ideal gas in everyday life",
+  "subject": "Ideal gas",
+  "source": "new"
+ },
+ {
+  "id": "t313",
+  "fa": "آزمایش گاز ایده‌آل",
+  "en": "Experiment: Ideal gas",
+  "subject": "Ideal gas",
+  "source": "new"
+ },
+ {
+  "id": "t314",
+  "fa": "اندازه‌گیری گاز ایده‌آل",
+  "en": "Measuring Ideal gas",
+  "subject": "Ideal gas",
+  "source": "new"
+ },
+ {
+  "id": "t315",
+  "fa": "مدل‌سازی گاز ایده‌آل",
+  "en": "Modeling Ideal gas",
+  "subject": "Ideal gas",
+  "source": "new"
+ },
+ {
+  "id": "t316",
+  "fa": "قانون بویل",
+  "en": "Boyle's law",
+  "subject": "Boyle's law",
+  "source": "new"
+ },
+ {
+  "id": "t317",
+  "fa": "قانون بویل در زندگی روزمره",
+  "en": "Boyle's law in everyday life",
+  "subject": "Boyle's law",
+  "source": "new"
+ },
+ {
+  "id": "t318",
+  "fa": "آزمایش قانون بویل",
+  "en": "Experiment: Boyle's law",
+  "subject": "Boyle's law",
+  "source": "new"
+ },
+ {
+  "id": "t319",
+  "fa": "اندازه‌گیری قانون بویل",
+  "en": "Measuring Boyle's law",
+  "subject": "Boyle's law",
+  "source": "new"
+ },
+ {
+  "id": "t320",
+  "fa": "مدل‌سازی قانون بویل",
+  "en": "Modeling Boyle's law",
+  "subject": "Boyle's law",
+  "source": "new"
+ },
+ {
+  "id": "t321",
+  "fa": "ماشین گرمایی",
+  "en": "Heat engine",
+  "subject": "Heat engine",
+  "source": "new"
+ },
+ {
+  "id": "t322",
+  "fa": "ماشین گرمایی در زندگی روزمره",
+  "en": "Heat engine in everyday life",
+  "subject": "Heat engine",
+  "source": "new"
+ },
+ {
+  "id": "t323",
+  "fa": "آزمایش ماشین گرمایی",
+  "en": "Experiment: Heat engine",
+  "subject": "Heat engine",
+  "source": "new"
+ },
+ {
+  "id": "t324",
+  "fa": "اندازه‌گیری ماشین گرمایی",
+  "en": "Measuring Heat engine",
+  "subject": "Heat engine",
+  "source": "new"
+ },
+ {
+  "id": "t325",
+  "fa": "مدل‌سازی ماشین گرمایی",
+  "en": "Modeling Heat engine",
+  "subject": "Heat engine",
+  "source": "new"
+ },
+ {
+  "id": "t326",
+  "fa": "بازده ماشین گرمایی",
+  "en": "Engine efficiency",
+  "subject": "Engine efficiency",
+  "source": "new"
+ },
+ {
+  "id": "t327",
+  "fa": "بازده ماشین گرمایی در زندگی روزمره",
+  "en": "Engine efficiency in everyday life",
+  "subject": "Engine efficiency",
+  "source": "new"
+ },
+ {
+  "id": "t328",
+  "fa": "آزمایش بازده ماشین گرمایی",
+  "en": "Experiment: Engine efficiency",
+  "subject": "Engine efficiency",
+  "source": "new"
+ },
+ {
+  "id": "t329",
+  "fa": "اندازه‌گیری بازده ماشین گرمایی",
+  "en": "Measuring Engine efficiency",
+  "subject": "Engine efficiency",
+  "source": "new"
+ },
+ {
+  "id": "t330",
+  "fa": "مدل‌سازی بازده ماشین گرمایی",
+  "en": "Modeling Engine efficiency",
+  "subject": "Engine efficiency",
+  "source": "new"
+ },
+ {
+  "id": "t331",
+  "fa": "بار الکتریکی",
+  "en": "Electric charge",
+  "subject": "Electric charge",
+  "source": "new"
+ },
+ {
+  "id": "t332",
+  "fa": "بار الکتریکی در زندگی روزمره",
+  "en": "Electric charge in everyday life",
+  "subject": "Electric charge",
+  "source": "new"
+ },
+ {
+  "id": "t333",
+  "fa": "آزمایش بار الکتریکی",
+  "en": "Experiment: Electric charge",
+  "subject": "Electric charge",
+  "source": "new"
+ },
+ {
+  "id": "t334",
+  "fa": "اندازه‌گیری بار الکتریکی",
+  "en": "Measuring Electric charge",
+  "subject": "Electric charge",
+  "source": "new"
+ },
+ {
+  "id": "t335",
+  "fa": "مدل‌سازی بار الکتریکی",
+  "en": "Modeling Electric charge",
+  "subject": "Electric charge",
+  "source": "new"
+ },
+ {
+  "id": "t336",
+  "fa": "قانون کولن",
+  "en": "Coulomb's law",
+  "subject": "Coulomb's law",
+  "source": "new"
+ },
+ {
+  "id": "t337",
+  "fa": "قانون کولن در زندگی روزمره",
+  "en": "Coulomb's law in everyday life",
+  "subject": "Coulomb's law",
+  "source": "new"
+ },
+ {
+  "id": "t338",
+  "fa": "آزمایش قانون کولن",
+  "en": "Experiment: Coulomb's law",
+  "subject": "Coulomb's law",
+  "source": "new"
+ },
+ {
+  "id": "t339",
+  "fa": "اندازه‌گیری قانون کولن",
+  "en": "Measuring Coulomb's law",
+  "subject": "Coulomb's law",
+  "source": "new"
+ },
+ {
+  "id": "t340",
+  "fa": "مدل‌سازی قانون کولن",
+  "en": "Modeling Coulomb's law",
+  "subject": "Coulomb's law",
+  "source": "new"
+ },
+ {
+  "id": "t341",
+  "fa": "میدان الکتریکی",
+  "en": "Electric field",
+  "subject": "Electric field",
+  "source": "new"
+ },
+ {
+  "id": "t342",
+  "fa": "میدان الکتریکی در زندگی روزمره",
+  "en": "Electric field in everyday life",
+  "subject": "Electric field",
+  "source": "new"
+ },
+ {
+  "id": "t343",
+  "fa": "آزمایش میدان الکتریکی",
+  "en": "Experiment: Electric field",
+  "subject": "Electric field",
+  "source": "new"
+ },
+ {
+  "id": "t344",
+  "fa": "اندازه‌گیری میدان الکتریکی",
+  "en": "Measuring Electric field",
+  "subject": "Electric field",
+  "source": "new"
+ },
+ {
+  "id": "t345",
+  "fa": "مدل‌سازی میدان الکتریکی",
+  "en": "Modeling Electric field",
+  "subject": "Electric field",
+  "source": "new"
+ },
+ {
+  "id": "t346",
+  "fa": "پتانسیل الکتریکی",
+  "en": "Electric potential",
+  "subject": "Electric potential",
+  "source": "new"
+ },
+ {
+  "id": "t347",
+  "fa": "پتانسیل الکتریکی در زندگی روزمره",
+  "en": "Electric potential in everyday life",
+  "subject": "Electric potential",
+  "source": "new"
+ },
+ {
+  "id": "t348",
+  "fa": "آزمایش پتانسیل الکتریکی",
+  "en": "Experiment: Electric potential",
+  "subject": "Electric potential",
+  "source": "new"
+ },
+ {
+  "id": "t349",
+  "fa": "اندازه‌گیری پتانسیل الکتریکی",
+  "en": "Measuring Electric potential",
+  "subject": "Electric potential",
+  "source": "new"
+ },
+ {
+  "id": "t350",
+  "fa": "مدل‌سازی پتانسیل الکتریکی",
+  "en": "Modeling Electric potential",
+  "subject": "Electric potential",
+  "source": "new"
+ },
+ {
+  "id": "t351",
+  "fa": "اختلاف پتانسیل",
+  "en": "Potential difference",
+  "subject": "Potential difference",
+  "source": "new"
+ },
+ {
+  "id": "t352",
+  "fa": "اختلاف پتانسیل در زندگی روزمره",
+  "en": "Potential difference in everyday life",
+  "subject": "Potential difference",
+  "source": "new"
+ },
+ {
+  "id": "t353",
+  "fa": "آزمایش اختلاف پتانسیل",
+  "en": "Experiment: Potential difference",
+  "subject": "Potential difference",
+  "source": "new"
+ },
+ {
+  "id": "t354",
+  "fa": "اندازه‌گیری اختلاف پتانسیل",
+  "en": "Measuring Potential difference",
+  "subject": "Potential difference",
+  "source": "new"
+ },
+ {
+  "id": "t355",
+  "fa": "مدل‌سازی اختلاف پتانسیل",
+  "en": "Modeling Potential difference",
+  "subject": "Potential difference",
+  "source": "new"
+ },
+ {
+  "id": "t356",
+  "fa": "خازن",
+  "en": "Capacitor",
+  "subject": "Capacitor",
+  "source": "new"
+ },
+ {
+  "id": "t357",
+  "fa": "خازن در زندگی روزمره",
+  "en": "Capacitor in everyday life",
+  "subject": "Capacitor",
+  "source": "new"
+ },
+ {
+  "id": "t358",
+  "fa": "آزمایش خازن",
+  "en": "Experiment: Capacitor",
+  "subject": "Capacitor",
+  "source": "new"
+ },
+ {
+  "id": "t359",
+  "fa": "اندازه‌گیری خازن",
+  "en": "Measuring Capacitor",
+  "subject": "Capacitor",
+  "source": "new"
+ },
+ {
+  "id": "t360",
+  "fa": "مدل‌سازی خازن",
+  "en": "Modeling Capacitor",
+  "subject": "Capacitor",
+  "source": "new"
+ },
+ {
+  "id": "t361",
+  "fa": "ظرفیت خازن",
+  "en": "Capacitance",
+  "subject": "Capacitance",
+  "source": "new"
+ },
+ {
+  "id": "t362",
+  "fa": "ظرفیت خازن در زندگی روزمره",
+  "en": "Capacitance in everyday life",
+  "subject": "Capacitance",
+  "source": "new"
+ },
+ {
+  "id": "t363",
+  "fa": "آزمایش ظرفیت خازن",
+  "en": "Experiment: Capacitance",
+  "subject": "Capacitance",
+  "source": "new"
+ },
+ {
+  "id": "t364",
+  "fa": "اندازه‌گیری ظرفیت خازن",
+  "en": "Measuring Capacitance",
+  "subject": "Capacitance",
+  "source": "new"
+ },
+ {
+  "id": "t365",
+  "fa": "مدل‌سازی ظرفیت خازن",
+  "en": "Modeling Capacitance",
+  "subject": "Capacitance",
+  "source": "new"
+ },
+ {
+  "id": "t366",
+  "fa": "جریان الکتریکی",
+  "en": "Electric current",
+  "subject": "Electric current",
+  "source": "new"
+ },
+ {
+  "id": "t367",
+  "fa": "جریان الکتریکی در زندگی روزمره",
+  "en": "Electric current in everyday life",
+  "subject": "Electric current",
+  "source": "new"
+ },
+ {
+  "id": "t368",
+  "fa": "آزمایش جریان الکتریکی",
+  "en": "Experiment: Electric current",
+  "subject": "Electric current",
+  "source": "new"
+ },
+ {
+  "id": "t369",
+  "fa": "اندازه‌گیری جریان الکتریکی",
+  "en": "Measuring Electric current",
+  "subject": "Electric current",
+  "source": "new"
+ },
+ {
+  "id": "t370",
+  "fa": "مدل‌سازی جریان الکتریکی",
+  "en": "Modeling Electric current",
+  "subject": "Electric current",
+  "source": "new"
+ },
+ {
+  "id": "t371",
+  "fa": "ولتاژ",
+  "en": "Voltage",
+  "subject": "Voltage",
+  "source": "new"
+ },
+ {
+  "id": "t372",
+  "fa": "ولتاژ در زندگی روزمره",
+  "en": "Voltage in everyday life",
+  "subject": "Voltage",
+  "source": "new"
+ },
+ {
+  "id": "t373",
+  "fa": "آزمایش ولتاژ",
+  "en": "Experiment: Voltage",
+  "subject": "Voltage",
+  "source": "new"
+ },
+ {
+  "id": "t374",
+  "fa": "اندازه‌گیری ولتاژ",
+  "en": "Measuring Voltage",
+  "subject": "Voltage",
+  "source": "new"
+ },
+ {
+  "id": "t375",
+  "fa": "مدل‌سازی ولتاژ",
+  "en": "Modeling Voltage",
+  "subject": "Voltage",
+  "source": "new"
+ },
+ {
+  "id": "t376",
+  "fa": "مقاومت الکتریکی",
+  "en": "Resistance",
+  "subject": "Resistance",
+  "source": "new"
+ },
+ {
+  "id": "t377",
+  "fa": "مقاومت الکتریکی در زندگی روزمره",
+  "en": "Resistance in everyday life",
+  "subject": "Resistance",
+  "source": "new"
+ },
+ {
+  "id": "t378",
+  "fa": "آزمایش مقاومت الکتریکی",
+  "en": "Experiment: Resistance",
+  "subject": "Resistance",
+  "source": "new"
+ },
+ {
+  "id": "t379",
+  "fa": "اندازه‌گیری مقاومت الکتریکی",
+  "en": "Measuring Resistance",
+  "subject": "Resistance",
+  "source": "new"
+ },
+ {
+  "id": "t380",
+  "fa": "مدل‌سازی مقاومت الکتریکی",
+  "en": "Modeling Resistance",
+  "subject": "Resistance",
+  "source": "new"
+ },
+ {
+  "id": "t381",
+  "fa": "قانون اهم",
+  "en": "Ohm's law",
+  "subject": "Ohm's law",
+  "source": "new"
+ },
+ {
+  "id": "t382",
+  "fa": "قانون اهم در زندگی روزمره",
+  "en": "Ohm's law in everyday life",
+  "subject": "Ohm's law",
+  "source": "new"
+ },
+ {
+  "id": "t383",
+  "fa": "آزمایش قانون اهم",
+  "en": "Experiment: Ohm's law",
+  "subject": "Ohm's law",
+  "source": "new"
+ },
+ {
+  "id": "t384",
+  "fa": "اندازه‌گیری قانون اهم",
+  "en": "Measuring Ohm's law",
+  "subject": "Ohm's law",
+  "source": "new"
+ },
+ {
+  "id": "t385",
+  "fa": "مدل‌سازی قانون اهم",
+  "en": "Modeling Ohm's law",
+  "subject": "Ohm's law",
+  "source": "new"
+ },
+ {
+  "id": "t386",
+  "fa": "مدار سری",
+  "en": "Series circuit",
+  "subject": "Series circuit",
+  "source": "new"
+ },
+ {
+  "id": "t387",
+  "fa": "مدار سری در زندگی روزمره",
+  "en": "Series circuit in everyday life",
+  "subject": "Series circuit",
+  "source": "new"
+ },
+ {
+  "id": "t388",
+  "fa": "آزمایش مدار سری",
+  "en": "Experiment: Series circuit",
+  "subject": "Series circuit",
+  "source": "new"
+ },
+ {
+  "id": "t389",
+  "fa": "اندازه‌گیری مدار سری",
+  "en": "Measuring Series circuit",
+  "subject": "Series circuit",
+  "source": "new"
+ },
+ {
+  "id": "t390",
+  "fa": "مدل‌سازی مدار سری",
+  "en": "Modeling Series circuit",
+  "subject": "Series circuit",
+  "source": "new"
+ },
+ {
+  "id": "t391",
+  "fa": "مدار موازی",
+  "en": "Parallel circuit",
+  "subject": "Parallel circuit",
+  "source": "new"
+ },
+ {
+  "id": "t392",
+  "fa": "مدار موازی در زندگی روزمره",
+  "en": "Parallel circuit in everyday life",
+  "subject": "Parallel circuit",
+  "source": "new"
+ },
+ {
+  "id": "t393",
+  "fa": "آزمایش مدار موازی",
+  "en": "Experiment: Parallel circuit",
+  "subject": "Parallel circuit",
+  "source": "new"
+ },
+ {
+  "id": "t394",
+  "fa": "اندازه‌گیری مدار موازی",
+  "en": "Measuring Parallel circuit",
+  "subject": "Parallel circuit",
+  "source": "new"
+ },
+ {
+  "id": "t395",
+  "fa": "مدل‌سازی مدار موازی",
+  "en": "Modeling Parallel circuit",
+  "subject": "Parallel circuit",
+  "source": "new"
+ },
+ {
+  "id": "t396",
+  "fa": "توان الکتریکی",
+  "en": "Electric power",
+  "subject": "Electric power",
+  "source": "new"
+ },
+ {
+  "id": "t397",
+  "fa": "توان الکتریکی در زندگی روزمره",
+  "en": "Electric power in everyday life",
+  "subject": "Electric power",
+  "source": "new"
+ },
+ {
+  "id": "t398",
+  "fa": "آزمایش توان الکتریکی",
+  "en": "Experiment: Electric power",
+  "subject": "Electric power",
+  "source": "new"
+ },
+ {
+  "id": "t399",
+  "fa": "اندازه‌گیری توان الکتریکی",
+  "en": "Measuring Electric power",
+  "subject": "Electric power",
+  "source": "new"
+ },
+ {
+  "id": "t400",
+  "fa": "مدل‌سازی توان الکتریکی",
+  "en": "Modeling Electric power",
+  "subject": "Electric power",
+  "source": "new"
+ },
+ {
+  "id": "t401",
+  "fa": "انرژی الکتریکی",
+  "en": "Electric energy",
+  "subject": "Electric energy",
+  "source": "new"
+ },
+ {
+  "id": "t402",
+  "fa": "انرژی الکتریکی در زندگی روزمره",
+  "en": "Electric energy in everyday life",
+  "subject": "Electric energy",
+  "source": "new"
+ },
+ {
+  "id": "t403",
+  "fa": "آزمایش انرژی الکتریکی",
+  "en": "Experiment: Electric energy",
+  "subject": "Electric energy",
+  "source": "new"
+ },
+ {
+  "id": "t404",
+  "fa": "اندازه‌گیری انرژی الکتریکی",
+  "en": "Measuring Electric energy",
+  "subject": "Electric energy",
+  "source": "new"
+ },
+ {
+  "id": "t405",
+  "fa": "مدل‌سازی انرژی الکتریکی",
+  "en": "Modeling Electric energy",
+  "subject": "Electric energy",
+  "source": "new"
+ },
+ {
+  "id": "t406",
+  "fa": "آهنربا",
+  "en": "Magnet",
+  "subject": "Magnet",
+  "source": "new"
+ },
+ {
+  "id": "t407",
+  "fa": "آهنربا در زندگی روزمره",
+  "en": "Magnet in everyday life",
+  "subject": "Magnet",
+  "source": "new"
+ },
+ {
+  "id": "t408",
+  "fa": "آزمایش آهنربا",
+  "en": "Experiment: Magnet",
+  "subject": "Magnet",
+  "source": "new"
+ },
+ {
+  "id": "t409",
+  "fa": "اندازه‌گیری آهنربا",
+  "en": "Measuring Magnet",
+  "subject": "Magnet",
+  "source": "new"
+ },
+ {
+  "id": "t410",
+  "fa": "مدل‌سازی آهنربا",
+  "en": "Modeling Magnet",
+  "subject": "Magnet",
+  "source": "new"
+ },
+ {
+  "id": "t411",
+  "fa": "میدان مغناطیسی",
+  "en": "Magnetic field",
+  "subject": "Magnetic field",
+  "source": "new"
+ },
+ {
+  "id": "t412",
+  "fa": "میدان مغناطیسی در زندگی روزمره",
+  "en": "Magnetic field in everyday life",
+  "subject": "Magnetic field",
+  "source": "new"
+ },
+ {
+  "id": "t413",
+  "fa": "آزمایش میدان مغناطیسی",
+  "en": "Experiment: Magnetic field",
+  "subject": "Magnetic field",
+  "source": "new"
+ },
+ {
+  "id": "t414",
+  "fa": "اندازه‌گیری میدان مغناطیسی",
+  "en": "Measuring Magnetic field",
+  "subject": "Magnetic field",
+  "source": "new"
+ },
+ {
+  "id": "t415",
+  "fa": "مدل‌سازی میدان مغناطیسی",
+  "en": "Modeling Magnetic field",
+  "subject": "Magnetic field",
+  "source": "new"
+ },
+ {
+  "id": "t416",
+  "fa": "نیروی مغناطیسی",
+  "en": "Magnetic force",
+  "subject": "Magnetic force",
+  "source": "new"
+ },
+ {
+  "id": "t417",
+  "fa": "نیروی مغناطیسی در زندگی روزمره",
+  "en": "Magnetic force in everyday life",
+  "subject": "Magnetic force",
+  "source": "new"
+ },
+ {
+  "id": "t418",
+  "fa": "آزمایش نیروی مغناطیسی",
+  "en": "Experiment: Magnetic force",
+  "subject": "Magnetic force",
+  "source": "new"
+ },
+ {
+  "id": "t419",
+  "fa": "اندازه‌گیری نیروی مغناطیسی",
+  "en": "Measuring Magnetic force",
+  "subject": "Magnetic force",
+  "source": "new"
+ },
+ {
+  "id": "t420",
+  "fa": "مدل‌سازی نیروی مغناطیسی",
+  "en": "Modeling Magnetic force",
+  "subject": "Magnetic force",
+  "source": "new"
+ },
+ {
+  "id": "t421",
+  "fa": "سیم‌پیچ",
+  "en": "Solenoid",
+  "subject": "Solenoid",
+  "source": "new"
+ },
+ {
+  "id": "t422",
+  "fa": "سیم‌پیچ در زندگی روزمره",
+  "en": "Solenoid in everyday life",
+  "subject": "Solenoid",
+  "source": "new"
+ },
+ {
+  "id": "t423",
+  "fa": "آزمایش سیم‌پیچ",
+  "en": "Experiment: Solenoid",
+  "subject": "Solenoid",
+  "source": "new"
+ },
+ {
+  "id": "t424",
+  "fa": "اندازه‌گیری سیم‌پیچ",
+  "en": "Measuring Solenoid",
+  "subject": "Solenoid",
+  "source": "new"
+ },
+ {
+  "id": "t425",
+  "fa": "مدل‌سازی سیم‌پیچ",
+  "en": "Modeling Solenoid",
+  "subject": "Solenoid",
+  "source": "new"
+ },
+ {
+  "id": "t426",
+  "fa": "القای الکترومغناطیسی",
+  "en": "Electromagnetic induction",
+  "subject": "Electromagnetic induction",
+  "source": "new"
+ },
+ {
+  "id": "t427",
+  "fa": "القای الکترومغناطیسی در زندگی روزمره",
+  "en": "Electromagnetic induction in everyday life",
+  "subject": "Electromagnetic induction",
+  "source": "new"
+ },
+ {
+  "id": "t428",
+  "fa": "آزمایش القای الکترومغناطیسی",
+  "en": "Experiment: Electromagnetic induction",
+  "subject": "Electromagnetic induction",
+  "source": "new"
+ },
+ {
+  "id": "t429",
+  "fa": "اندازه‌گیری القای الکترومغناطیسی",
+  "en": "Measuring Electromagnetic induction",
+  "subject": "Electromagnetic induction",
+  "source": "new"
+ },
+ {
+  "id": "t430",
+  "fa": "مدل‌سازی القای الکترومغناطیسی",
+  "en": "Modeling Electromagnetic induction",
+  "subject": "Electromagnetic induction",
+  "source": "new"
+ },
+ {
+  "id": "t431",
+  "fa": "قانون لنز",
+  "en": "Lenz's law",
+  "subject": "Lenz's law",
+  "source": "new"
+ },
+ {
+  "id": "t432",
+  "fa": "قانون لنز در زندگی روزمره",
+  "en": "Lenz's law in everyday life",
+  "subject": "Lenz's law",
+  "source": "new"
+ },
+ {
+  "id": "t433",
+  "fa": "آزمایش قانون لنز",
+  "en": "Experiment: Lenz's law",
+  "subject": "Lenz's law",
+  "source": "new"
+ },
+ {
+  "id": "t434",
+  "fa": "اندازه‌گیری قانون لنز",
+  "en": "Measuring Lenz's law",
+  "subject": "Lenz's law",
+  "source": "new"
+ },
+ {
+  "id": "t435",
+  "fa": "مدل‌سازی قانون لنز",
+  "en": "Modeling Lenz's law",
+  "subject": "Lenz's law",
+  "source": "new"
+ },
+ {
+  "id": "t436",
+  "fa": "جریان متناوب",
+  "en": "Alternating current",
+  "subject": "Alternating current",
+  "source": "new"
+ },
+ {
+  "id": "t437",
+  "fa": "جریان متناوب در زندگی روزمره",
+  "en": "Alternating current in everyday life",
+  "subject": "Alternating current",
+  "source": "new"
+ },
+ {
+  "id": "t438",
+  "fa": "آزمایش جریان متناوب",
+  "en": "Experiment: Alternating current",
+  "subject": "Alternating current",
+  "source": "new"
+ },
+ {
+  "id": "t439",
+  "fa": "اندازه‌گیری جریان متناوب",
+  "en": "Measuring Alternating current",
+  "subject": "Alternating current",
+  "source": "new"
+ },
+ {
+  "id": "t440",
+  "fa": "مدل‌سازی جریان متناوب",
+  "en": "Modeling Alternating current",
+  "subject": "Alternating current",
+  "source": "new"
+ },
+ {
+  "id": "t441",
+  "fa": "ترانسفورماتور",
+  "en": "Transformer",
+  "subject": "Transformer",
+  "source": "new"
+ },
+ {
+  "id": "t442",
+  "fa": "ترانسفورماتور در زندگی روزمره",
+  "en": "Transformer in everyday life",
+  "subject": "Transformer",
+  "source": "new"
+ },
+ {
+  "id": "t443",
+  "fa": "آزمایش ترانسفورماتور",
+  "en": "Experiment: Transformer",
+  "subject": "Transformer",
+  "source": "new"
+ },
+ {
+  "id": "t444",
+  "fa": "اندازه‌گیری ترانسفورماتور",
+  "en": "Measuring Transformer",
+  "subject": "Transformer",
+  "source": "new"
+ },
+ {
+  "id": "t445",
+  "fa": "مدل‌سازی ترانسفورماتور",
+  "en": "Modeling Transformer",
+  "subject": "Transformer",
+  "source": "new"
+ },
+ {
+  "id": "t446",
+  "fa": "موج الکترومغناطیسی",
+  "en": "Electromagnetic wave",
+  "subject": "Electromagnetic wave",
+  "source": "new"
+ },
+ {
+  "id": "t447",
+  "fa": "موج الکترومغناطیسی در زندگی روزمره",
+  "en": "Electromagnetic wave in everyday life",
+  "subject": "Electromagnetic wave",
+  "source": "new"
+ },
+ {
+  "id": "t448",
+  "fa": "آزمایش موج الکترومغناطیسی",
+  "en": "Experiment: Electromagnetic wave",
+  "subject": "Electromagnetic wave",
+  "source": "new"
+ },
+ {
+  "id": "t449",
+  "fa": "اندازه‌گیری موج الکترومغناطیسی",
+  "en": "Measuring Electromagnetic wave",
+  "subject": "Electromagnetic wave",
+  "source": "new"
+ },
+ {
+  "id": "t450",
+  "fa": "مدل‌سازی موج الکترومغناطیسی",
+  "en": "Modeling Electromagnetic wave",
+  "subject": "Electromagnetic wave",
+  "source": "new"
+ },
+ {
+  "id": "t451",
+  "fa": "طیف الکترومغناطیسی",
+  "en": "Electromagnetic spectrum",
+  "subject": "Electromagnetic spectrum",
+  "source": "new"
+ },
+ {
+  "id": "t452",
+  "fa": "طیف الکترومغناطیسی در زندگی روزمره",
+  "en": "Electromagnetic spectrum in everyday life",
+  "subject": "Electromagnetic spectrum",
+  "source": "new"
+ },
+ {
+  "id": "t453",
+  "fa": "آزمایش طیف الکترومغناطیسی",
+  "en": "Experiment: Electromagnetic spectrum",
+  "subject": "Electromagnetic spectrum",
+  "source": "new"
+ },
+ {
+  "id": "t454",
+  "fa": "اندازه‌گیری طیف الکترومغناطیسی",
+  "en": "Measuring Electromagnetic spectrum",
+  "subject": "Electromagnetic spectrum",
+  "source": "new"
+ },
+ {
+  "id": "t455",
+  "fa": "مدل‌سازی طیف الکترومغناطیسی",
+  "en": "Modeling Electromagnetic spectrum",
+  "subject": "Electromagnetic spectrum",
+  "source": "new"
+ },
+ {
+  "id": "t456",
+  "fa": "سرعت نور",
+  "en": "Speed of light",
+  "subject": "Speed of light",
+  "source": "new"
+ },
+ {
+  "id": "t457",
+  "fa": "سرعت نور در زندگی روزمره",
+  "en": "Speed of light in everyday life",
+  "subject": "Speed of light",
+  "source": "new"
+ },
+ {
+  "id": "t458",
+  "fa": "آزمایش سرعت نور",
+  "en": "Experiment: Speed of light",
+  "subject": "Speed of light",
+  "source": "new"
+ },
+ {
+  "id": "t459",
+  "fa": "اندازه‌گیری سرعت نور",
+  "en": "Measuring Speed of light",
+  "subject": "Speed of light",
+  "source": "new"
+ },
+ {
+  "id": "t460",
+  "fa": "مدل‌سازی سرعت نور",
+  "en": "Modeling Speed of light",
+  "subject": "Speed of light",
+  "source": "new"
+ },
+ {
+  "id": "t461",
+  "fa": "بازتاب نور",
+  "en": "Reflection of light",
+  "subject": "Reflection of light",
+  "source": "new"
+ },
+ {
+  "id": "t462",
+  "fa": "بازتاب نور در زندگی روزمره",
+  "en": "Reflection of light in everyday life",
+  "subject": "Reflection of light",
+  "source": "new"
+ },
+ {
+  "id": "t463",
+  "fa": "آزمایش بازتاب نور",
+  "en": "Experiment: Reflection of light",
+  "subject": "Reflection of light",
+  "source": "new"
+ },
+ {
+  "id": "t464",
+  "fa": "اندازه‌گیری بازتاب نور",
+  "en": "Measuring Reflection of light",
+  "subject": "Reflection of light",
+  "source": "new"
+ },
+ {
+  "id": "t465",
+  "fa": "مدل‌سازی بازتاب نور",
+  "en": "Modeling Reflection of light",
+  "subject": "Reflection of light",
+  "source": "new"
+ },
+ {
+  "id": "t466",
+  "fa": "شکست نور",
+  "en": "Refraction of light",
+  "subject": "Refraction of light",
+  "source": "new"
+ },
+ {
+  "id": "t467",
+  "fa": "شکست نور در زندگی روزمره",
+  "en": "Refraction of light in everyday life",
+  "subject": "Refraction of light",
+  "source": "new"
+ },
+ {
+  "id": "t468",
+  "fa": "آزمایش شکست نور",
+  "en": "Experiment: Refraction of light",
+  "subject": "Refraction of light",
+  "source": "new"
+ },
+ {
+  "id": "t469",
+  "fa": "اندازه‌گیری شکست نور",
+  "en": "Measuring Refraction of light",
+  "subject": "Refraction of light",
+  "source": "new"
+ },
+ {
+  "id": "t470",
+  "fa": "مدل‌سازی شکست نور",
+  "en": "Modeling Refraction of light",
+  "subject": "Refraction of light",
+  "source": "new"
+ },
+ {
+  "id": "t471",
+  "fa": "آینه تخت",
+  "en": "Plane mirror",
+  "subject": "Plane mirror",
+  "source": "new"
+ },
+ {
+  "id": "t472",
+  "fa": "آینه تخت در زندگی روزمره",
+  "en": "Plane mirror in everyday life",
+  "subject": "Plane mirror",
+  "source": "new"
+ },
+ {
+  "id": "t473",
+  "fa": "آزمایش آینه تخت",
+  "en": "Experiment: Plane mirror",
+  "subject": "Plane mirror",
+  "source": "new"
+ },
+ {
+  "id": "t474",
+  "fa": "اندازه‌گیری آینه تخت",
+  "en": "Measuring Plane mirror",
+  "subject": "Plane mirror",
+  "source": "new"
+ },
+ {
+  "id": "t475",
+  "fa": "مدل‌سازی آینه تخت",
+  "en": "Modeling Plane mirror",
+  "subject": "Plane mirror",
+  "source": "new"
+ },
+ {
+  "id": "t476",
+  "fa": "آینه کروی",
+  "en": "Spherical mirror",
+  "subject": "Spherical mirror",
+  "source": "new"
+ },
+ {
+  "id": "t477",
+  "fa": "آینه کروی در زندگی روزمره",
+  "en": "Spherical mirror in everyday life",
+  "subject": "Spherical mirror",
+  "source": "new"
+ },
+ {
+  "id": "t478",
+  "fa": "آزمایش آینه کروی",
+  "en": "Experiment: Spherical mirror",
+  "subject": "Spherical mirror",
+  "source": "new"
+ },
+ {
+  "id": "t479",
+  "fa": "اندازه‌گیری آینه کروی",
+  "en": "Measuring Spherical mirror",
+  "subject": "Spherical mirror",
+  "source": "new"
+ },
+ {
+  "id": "t480",
+  "fa": "مدل‌سازی آینه کروی",
+  "en": "Modeling Spherical mirror",
+  "subject": "Spherical mirror",
+  "source": "new"
+ },
+ {
+  "id": "t481",
+  "fa": "عدسی همگرا",
+  "en": "Converging lens",
+  "subject": "Converging lens",
+  "source": "new"
+ },
+ {
+  "id": "t482",
+  "fa": "عدسی همگرا در زندگی روزمره",
+  "en": "Converging lens in everyday life",
+  "subject": "Converging lens",
+  "source": "new"
+ },
+ {
+  "id": "t483",
+  "fa": "آزمایش عدسی همگرا",
+  "en": "Experiment: Converging lens",
+  "subject": "Converging lens",
+  "source": "new"
+ },
+ {
+  "id": "t484",
+  "fa": "اندازه‌گیری عدسی همگرا",
+  "en": "Measuring Converging lens",
+  "subject": "Converging lens",
+  "source": "new"
+ },
+ {
+  "id": "t485",
+  "fa": "مدل‌سازی عدسی همگرا",
+  "en": "Modeling Converging lens",
+  "subject": "Converging lens",
+  "source": "new"
+ },
+ {
+  "id": "t486",
+  "fa": "عدسی واگرا",
+  "en": "Diverging lens",
+  "subject": "Diverging lens",
+  "source": "new"
+ },
+ {
+  "id": "t487",
+  "fa": "عدسی واگرا در زندگی روزمره",
+  "en": "Diverging lens in everyday life",
+  "subject": "Diverging lens",
+  "source": "new"
+ },
+ {
+  "id": "t488",
+  "fa": "آزمایش عدسی واگرا",
+  "en": "Experiment: Diverging lens",
+  "subject": "Diverging lens",
+  "source": "new"
+ },
+ {
+  "id": "t489",
+  "fa": "اندازه‌گیری عدسی واگرا",
+  "en": "Measuring Diverging lens",
+  "subject": "Diverging lens",
+  "source": "new"
+ },
+ {
+  "id": "t490",
+  "fa": "مدل‌سازی عدسی واگرا",
+  "en": "Modeling Diverging lens",
+  "subject": "Diverging lens",
+  "source": "new"
+ },
+ {
+  "id": "t491",
+  "fa": "منشور",
+  "en": "Prism",
+  "subject": "Prism",
+  "source": "new"
+ },
+ {
+  "id": "t492",
+  "fa": "منشور در زندگی روزمره",
+  "en": "Prism in everyday life",
+  "subject": "Prism",
+  "source": "new"
+ },
+ {
+  "id": "t493",
+  "fa": "آزمایش منشور",
+  "en": "Experiment: Prism",
+  "subject": "Prism",
+  "source": "new"
+ },
+ {
+  "id": "t494",
+  "fa": "اندازه‌گیری منشور",
+  "en": "Measuring Prism",
+  "subject": "Prism",
+  "source": "new"
+ },
+ {
+  "id": "t495",
+  "fa": "مدل‌سازی منشور",
+  "en": "Modeling Prism",
+  "subject": "Prism",
+  "source": "new"
+ },
+ {
+  "id": "t496",
+  "fa": "تداخل نور",
+  "en": "Light interference",
+  "subject": "Light interference",
+  "source": "new"
+ },
+ {
+  "id": "t497",
+  "fa": "تداخل نور در زندگی روزمره",
+  "en": "Light interference in everyday life",
+  "subject": "Light interference",
+  "source": "new"
+ },
+ {
+  "id": "t498",
+  "fa": "آزمایش تداخل نور",
+  "en": "Experiment: Light interference",
+  "subject": "Light interference",
+  "source": "new"
+ },
+ {
+  "id": "t499",
+  "fa": "اندازه‌گیری تداخل نور",
+  "en": "Measuring Light interference",
+  "subject": "Light interference",
+  "source": "new"
+ },
+ {
+  "id": "t500",
+  "fa": "مدل‌سازی تداخل نور",
+  "en": "Modeling Light interference",
+  "subject": "Light interference",
+  "source": "new"
+ },
+ {
+  "id": "t501",
+  "fa": "پراش نور",
+  "en": "Diffraction of light",
+  "subject": "Diffraction of light",
+  "source": "new"
+ },
+ {
+  "id": "t502",
+  "fa": "پراش نور در زندگی روزمره",
+  "en": "Diffraction of light in everyday life",
+  "subject": "Diffraction of light",
+  "source": "new"
+ },
+ {
+  "id": "t503",
+  "fa": "آزمایش پراش نور",
+  "en": "Experiment: Diffraction of light",
+  "subject": "Diffraction of light",
+  "source": "new"
+ },
+ {
+  "id": "t504",
+  "fa": "اندازه‌گیری پراش نور",
+  "en": "Measuring Diffraction of light",
+  "subject": "Diffraction of light",
+  "source": "new"
+ },
+ {
+  "id": "t505",
+  "fa": "مدل‌سازی پراش نور",
+  "en": "Modeling Diffraction of light",
+  "subject": "Diffraction of light",
+  "source": "new"
+ },
+ {
+  "id": "t506",
+  "fa": "قطبش نور",
+  "en": "Polarization of light",
+  "subject": "Polarization of light",
+  "source": "new"
+ },
+ {
+  "id": "t507",
+  "fa": "قطبش نور در زندگی روزمره",
+  "en": "Polarization of light in everyday life",
+  "subject": "Polarization of light",
+  "source": "new"
+ },
+ {
+  "id": "t508",
+  "fa": "آزمایش قطبش نور",
+  "en": "Experiment: Polarization of light",
+  "subject": "Polarization of light",
+  "source": "new"
+ },
+ {
+  "id": "t509",
+  "fa": "اندازه‌گیری قطبش نور",
+  "en": "Measuring Polarization of light",
+  "subject": "Polarization of light",
+  "source": "new"
+ },
+ {
+  "id": "t510",
+  "fa": "مدل‌سازی قطبش نور",
+  "en": "Modeling Polarization of light",
+  "subject": "Polarization of light",
+  "source": "new"
+ },
+ {
+  "id": "t511",
+  "fa": "فوتون",
+  "en": "Photon",
+  "subject": "Photon",
+  "source": "new"
+ },
+ {
+  "id": "t512",
+  "fa": "فوتون در زندگی روزمره",
+  "en": "Photon in everyday life",
+  "subject": "Photon",
+  "source": "new"
+ },
+ {
+  "id": "t513",
+  "fa": "آزمایش فوتون",
+  "en": "Experiment: Photon",
+  "subject": "Photon",
+  "source": "new"
+ },
+ {
+  "id": "t514",
+  "fa": "اندازه‌گیری فوتون",
+  "en": "Measuring Photon",
+  "subject": "Photon",
+  "source": "new"
+ },
+ {
+  "id": "t515",
+  "fa": "مدل‌سازی فوتون",
+  "en": "Modeling Photon",
+  "subject": "Photon",
+  "source": "new"
+ },
+ {
+  "id": "t516",
+  "fa": "اثر فوتوالکتریک",
+  "en": "Photoelectric effect",
+  "subject": "Photoelectric effect",
+  "source": "new"
+ },
+ {
+  "id": "t517",
+  "fa": "اثر فوتوالکتریک در زندگی روزمره",
+  "en": "Photoelectric effect in everyday life",
+  "subject": "Photoelectric effect",
+  "source": "new"
+ },
+ {
+  "id": "t518",
+  "fa": "آزمایش اثر فوتوالکتریک",
+  "en": "Experiment: Photoelectric effect",
+  "subject": "Photoelectric effect",
+  "source": "new"
+ },
+ {
+  "id": "t519",
+  "fa": "اندازه‌گیری اثر فوتوالکتریک",
+  "en": "Measuring Photoelectric effect",
+  "subject": "Photoelectric effect",
+  "source": "new"
+ },
+ {
+  "id": "t520",
+  "fa": "مدل‌سازی اثر فوتوالکتریک",
+  "en": "Modeling Photoelectric effect",
+  "subject": "Photoelectric effect",
+  "source": "new"
+ },
+ {
+  "id": "t521",
+  "fa": "مدل اتمی بور",
+  "en": "Bohr atomic model",
+  "subject": "Bohr atomic model",
+  "source": "new"
+ },
+ {
+  "id": "t522",
+  "fa": "مدل اتمی بور در زندگی روزمره",
+  "en": "Bohr atomic model in everyday life",
+  "subject": "Bohr atomic model",
+  "source": "new"
+ },
+ {
+  "id": "t523",
+  "fa": "آزمایش مدل اتمی بور",
+  "en": "Experiment: Bohr atomic model",
+  "subject": "Bohr atomic model",
+  "source": "new"
+ },
+ {
+  "id": "t524",
+  "fa": "اندازه‌گیری مدل اتمی بور",
+  "en": "Measuring Bohr atomic model",
+  "subject": "Bohr atomic model",
+  "source": "new"
+ },
+ {
+  "id": "t525",
+  "fa": "مدل‌سازی مدل اتمی بور",
+  "en": "Modeling Bohr atomic model",
+  "subject": "Bohr atomic model",
+  "source": "new"
+ },
+ {
+  "id": "t526",
+  "fa": "طیف گسیلی",
+  "en": "Emission spectrum",
+  "subject": "Emission spectrum",
+  "source": "new"
+ },
+ {
+  "id": "t527",
+  "fa": "طیف گسیلی در زندگی روزمره",
+  "en": "Emission spectrum in everyday life",
+  "subject": "Emission spectrum",
+  "source": "new"
+ },
+ {
+  "id": "t528",
+  "fa": "آزمایش طیف گسیلی",
+  "en": "Experiment: Emission spectrum",
+  "subject": "Emission spectrum",
+  "source": "new"
+ },
+ {
+  "id": "t529",
+  "fa": "اندازه‌گیری طیف گسیلی",
+  "en": "Measuring Emission spectrum",
+  "subject": "Emission spectrum",
+  "source": "new"
+ },
+ {
+  "id": "t530",
+  "fa": "مدل‌سازی طیف گسیلی",
+  "en": "Modeling Emission spectrum",
+  "subject": "Emission spectrum",
+  "source": "new"
+ },
+ {
+  "id": "t531",
+  "fa": "لیزر",
+  "en": "Laser",
+  "subject": "Laser",
+  "source": "new"
+ },
+ {
+  "id": "t532",
+  "fa": "لیزر در زندگی روزمره",
+  "en": "Laser in everyday life",
+  "subject": "Laser",
+  "source": "new"
+ },
+ {
+  "id": "t533",
+  "fa": "آزمایش لیزر",
+  "en": "Experiment: Laser",
+  "subject": "Laser",
+  "source": "new"
+ },
+ {
+  "id": "t534",
+  "fa": "اندازه‌گیری لیزر",
+  "en": "Measuring Laser",
+  "subject": "Laser",
+  "source": "new"
+ },
+ {
+  "id": "t535",
+  "fa": "مدل‌سازی لیزر",
+  "en": "Modeling Laser",
+  "subject": "Laser",
+  "source": "new"
+ },
+ {
+  "id": "t536",
+  "fa": "نیمه‌رسانا",
+  "en": "Semiconductor",
+  "subject": "Semiconductor",
+  "source": "new"
+ },
+ {
+  "id": "t537",
+  "fa": "نیمه‌رسانا در زندگی روزمره",
+  "en": "Semiconductor in everyday life",
+  "subject": "Semiconductor",
+  "source": "new"
+ },
+ {
+  "id": "t538",
+  "fa": "آزمایش نیمه‌رسانا",
+  "en": "Experiment: Semiconductor",
+  "subject": "Semiconductor",
+  "source": "new"
+ },
+ {
+  "id": "t539",
+  "fa": "اندازه‌گیری نیمه‌رسانا",
+  "en": "Measuring Semiconductor",
+  "subject": "Semiconductor",
+  "source": "new"
+ },
+ {
+  "id": "t540",
+  "fa": "مدل‌سازی نیمه‌رسانا",
+  "en": "Modeling Semiconductor",
+  "subject": "Semiconductor",
+  "source": "new"
+ },
+ {
+  "id": "t541",
+  "fa": "پرتوزایی",
+  "en": "Radioactivity",
+  "subject": "Radioactivity",
+  "source": "new"
+ },
+ {
+  "id": "t542",
+  "fa": "پرتوزایی در زندگی روزمره",
+  "en": "Radioactivity in everyday life",
+  "subject": "Radioactivity",
+  "source": "new"
+ },
+ {
+  "id": "t543",
+  "fa": "آزمایش پرتوزایی",
+  "en": "Experiment: Radioactivity",
+  "subject": "Radioactivity",
+  "source": "new"
+ },
+ {
+  "id": "t544",
+  "fa": "اندازه‌گیری پرتوزایی",
+  "en": "Measuring Radioactivity",
+  "subject": "Radioactivity",
+  "source": "new"
+ },
+ {
+  "id": "t545",
+  "fa": "مدل‌سازی پرتوزایی",
+  "en": "Modeling Radioactivity",
+  "subject": "Radioactivity",
+  "source": "new"
+ },
+ {
+  "id": "t546",
+  "fa": "نیمه‌عمر",
+  "en": "Half-life",
+  "subject": "Half-life",
+  "source": "new"
+ },
+ {
+  "id": "t547",
+  "fa": "نیمه‌عمر در زندگی روزمره",
+  "en": "Half-life in everyday life",
+  "subject": "Half-life",
+  "source": "new"
+ },
+ {
+  "id": "t548",
+  "fa": "آزمایش نیمه‌عمر",
+  "en": "Experiment: Half-life",
+  "subject": "Half-life",
+  "source": "new"
+ },
+ {
+  "id": "t549",
+  "fa": "اندازه‌گیری نیمه‌عمر",
+  "en": "Measuring Half-life",
+  "subject": "Half-life",
+  "source": "new"
+ },
+ {
+  "id": "t550",
+  "fa": "مدل‌سازی نیمه‌عمر",
+  "en": "Modeling Half-life",
+  "subject": "Half-life",
+  "source": "new"
+ },
+ {
+  "id": "t551",
+  "fa": "شکافت هسته‌ای",
+  "en": "Nuclear fission",
+  "subject": "Nuclear fission",
+  "source": "new"
+ },
+ {
+  "id": "t552",
+  "fa": "شکافت هسته‌ای در زندگی روزمره",
+  "en": "Nuclear fission in everyday life",
+  "subject": "Nuclear fission",
+  "source": "new"
+ },
+ {
+  "id": "t553",
+  "fa": "آزمایش شکافت هسته‌ای",
+  "en": "Experiment: Nuclear fission",
+  "subject": "Nuclear fission",
+  "source": "new"
+ },
+ {
+  "id": "t554",
+  "fa": "اندازه‌گیری شکافت هسته‌ای",
+  "en": "Measuring Nuclear fission",
+  "subject": "Nuclear fission",
+  "source": "new"
+ },
+ {
+  "id": "t555",
+  "fa": "مدل‌سازی شکافت هسته‌ای",
+  "en": "Modeling Nuclear fission",
+  "subject": "Nuclear fission",
+  "source": "new"
+ },
+ {
+  "id": "t556",
+  "fa": "همجوشی هسته‌ای",
+  "en": "Nuclear fusion",
+  "subject": "Nuclear fusion",
+  "source": "new"
+ },
+ {
+  "id": "t557",
+  "fa": "همجوشی هسته‌ای در زندگی روزمره",
+  "en": "Nuclear fusion in everyday life",
+  "subject": "Nuclear fusion",
+  "source": "new"
+ },
+ {
+  "id": "t558",
+  "fa": "آزمایش همجوشی هسته‌ای",
+  "en": "Experiment: Nuclear fusion",
+  "subject": "Nuclear fusion",
+  "source": "new"
+ },
+ {
+  "id": "t559",
+  "fa": "اندازه‌گیری همجوشی هسته‌ای",
+  "en": "Measuring Nuclear fusion",
+  "subject": "Nuclear fusion",
+  "source": "new"
+ },
+ {
+  "id": "t560",
+  "fa": "مدل‌سازی همجوشی هسته‌ای",
+  "en": "Modeling Nuclear fusion",
+  "subject": "Nuclear fusion",
+  "source": "new"
+ },
+ {
+  "id": "t561",
+  "fa": "انرژی هسته‌ای",
+  "en": "Nuclear energy",
+  "subject": "Nuclear energy",
+  "source": "new"
+ },
+ {
+  "id": "t562",
+  "fa": "انرژی هسته‌ای در زندگی روزمره",
+  "en": "Nuclear energy in everyday life",
+  "subject": "Nuclear energy",
+  "source": "new"
+ },
+ {
+  "id": "t563",
+  "fa": "آزمایش انرژی هسته‌ای",
+  "en": "Experiment: Nuclear energy",
+  "subject": "Nuclear energy",
+  "source": "new"
+ },
+ {
+  "id": "t564",
+  "fa": "اندازه‌گیری انرژی هسته‌ای",
+  "en": "Measuring Nuclear energy",
+  "subject": "Nuclear energy",
+  "source": "new"
+ },
+ {
+  "id": "t565",
+  "fa": "مدل‌سازی انرژی هسته‌ای",
+  "en": "Modeling Nuclear energy",
+  "subject": "Nuclear energy",
+  "source": "new"
+ },
+ {
+  "id": "t566",
+  "fa": "تابش آلفا",
+  "en": "Alpha radiation",
+  "subject": "Alpha radiation",
+  "source": "new"
+ },
+ {
+  "id": "t567",
+  "fa": "تابش آلفا در زندگی روزمره",
+  "en": "Alpha radiation in everyday life",
+  "subject": "Alpha radiation",
+  "source": "new"
+ },
+ {
+  "id": "t568",
+  "fa": "آزمایش تابش آلفا",
+  "en": "Experiment: Alpha radiation",
+  "subject": "Alpha radiation",
+  "source": "new"
+ },
+ {
+  "id": "t569",
+  "fa": "اندازه‌گیری تابش آلفا",
+  "en": "Measuring Alpha radiation",
+  "subject": "Alpha radiation",
+  "source": "new"
+ },
+ {
+  "id": "t570",
+  "fa": "مدل‌سازی تابش آلفا",
+  "en": "Modeling Alpha radiation",
+  "subject": "Alpha radiation",
+  "source": "new"
+ },
+ {
+  "id": "t571",
+  "fa": "تابش بتا",
+  "en": "Beta radiation",
+  "subject": "Beta radiation",
+  "source": "new"
+ },
+ {
+  "id": "t572",
+  "fa": "تابش بتا در زندگی روزمره",
+  "en": "Beta radiation in everyday life",
+  "subject": "Beta radiation",
+  "source": "new"
+ },
+ {
+  "id": "t573",
+  "fa": "آزمایش تابش بتا",
+  "en": "Experiment: Beta radiation",
+  "subject": "Beta radiation",
+  "source": "new"
+ },
+ {
+  "id": "t574",
+  "fa": "اندازه‌گیری تابش بتا",
+  "en": "Measuring Beta radiation",
+  "subject": "Beta radiation",
+  "source": "new"
+ },
+ {
+  "id": "t575",
+  "fa": "مدل‌سازی تابش بتا",
+  "en": "Modeling Beta radiation",
+  "subject": "Beta radiation",
+  "source": "new"
+ },
+ {
+  "id": "t576",
+  "fa": "تابش گاما",
+  "en": "Gamma radiation",
+  "subject": "Gamma radiation",
+  "source": "new"
+ },
+ {
+  "id": "t577",
+  "fa": "تابش گاما در زندگی روزمره",
+  "en": "Gamma radiation in everyday life",
+  "subject": "Gamma radiation",
+  "source": "new"
+ },
+ {
+  "id": "t578",
+  "fa": "آزمایش تابش گاما",
+  "en": "Experiment: Gamma radiation",
+  "subject": "Gamma radiation",
+  "source": "new"
+ },
+ {
+  "id": "t579",
+  "fa": "اندازه‌گیری تابش گاما",
+  "en": "Measuring Gamma radiation",
+  "subject": "Gamma radiation",
+  "source": "new"
+ },
+ {
+  "id": "t580",
+  "fa": "مدل‌سازی تابش گاما",
+  "en": "Modeling Gamma radiation",
+  "subject": "Gamma radiation",
+  "source": "new"
+ },
+ {
+  "id": "t581",
+  "fa": "حرکت براونی",
+  "en": "Brownian motion",
+  "subject": "Brownian motion",
+  "source": "new"
+ },
+ {
+  "id": "t582",
+  "fa": "حرکت براونی در زندگی روزمره",
+  "en": "Brownian motion in everyday life",
+  "subject": "Brownian motion",
+  "source": "new"
+ },
+ {
+  "id": "t583",
+  "fa": "آزمایش حرکت براونی",
+  "en": "Experiment: Brownian motion",
+  "subject": "Brownian motion",
+  "source": "new"
+ },
+ {
+  "id": "t584",
+  "fa": "اندازه‌گیری حرکت براونی",
+  "en": "Measuring Brownian motion",
+  "subject": "Brownian motion",
+  "source": "new"
+ },
+ {
+  "id": "t585",
+  "fa": "مدل‌سازی حرکت براونی",
+  "en": "Modeling Brownian motion",
+  "subject": "Brownian motion",
+  "source": "new"
+ },
+ {
+  "id": "t586",
+  "fa": "فشار اسمزی",
+  "en": "Osmotic pressure",
+  "subject": "Osmotic pressure",
+  "source": "new"
+ },
+ {
+  "id": "t587",
+  "fa": "فشار اسمزی در زندگی روزمره",
+  "en": "Osmotic pressure in everyday life",
+  "subject": "Osmotic pressure",
+  "source": "new"
+ },
+ {
+  "id": "t588",
+  "fa": "آزمایش فشار اسمزی",
+  "en": "Experiment: Osmotic pressure",
+  "subject": "Osmotic pressure",
+  "source": "new"
+ },
+ {
+  "id": "t589",
+  "fa": "اندازه‌گیری فشار اسمزی",
+  "en": "Measuring Osmotic pressure",
+  "subject": "Osmotic pressure",
+  "source": "new"
+ },
+ {
+  "id": "t590",
+  "fa": "مدل‌سازی فشار اسمزی",
+  "en": "Modeling Osmotic pressure",
+  "subject": "Osmotic pressure",
+  "source": "new"
+ },
+ {
+  "id": "t591",
+  "fa": "کشش سطحی",
+  "en": "Surface tension",
+  "subject": "Surface tension",
+  "source": "new"
+ },
+ {
+  "id": "t592",
+  "fa": "کشش سطحی در زندگی روزمره",
+  "en": "Surface tension in everyday life",
+  "subject": "Surface tension",
+  "source": "new"
+ },
+ {
+  "id": "t593",
+  "fa": "آزمایش کشش سطحی",
+  "en": "Experiment: Surface tension",
+  "subject": "Surface tension",
+  "source": "new"
+ },
+ {
+  "id": "t594",
+  "fa": "اندازه‌گیری کشش سطحی",
+  "en": "Measuring Surface tension",
+  "subject": "Surface tension",
+  "source": "new"
+ },
+ {
+  "id": "t595",
+  "fa": "مدل‌سازی کشش سطحی",
+  "en": "Modeling Surface tension",
+  "subject": "Surface tension",
+  "source": "new"
+ },
+ {
+  "id": "t596",
+  "fa": "ویسکوزیته",
+  "en": "Viscosity",
+  "subject": "Viscosity",
+  "source": "new"
+ },
+ {
+  "id": "t597",
+  "fa": "ویسکوزیته در زندگی روزمره",
+  "en": "Viscosity in everyday life",
+  "subject": "Viscosity",
+  "source": "new"
+ },
+ {
+  "id": "t598",
+  "fa": "آزمایش ویسکوزیته",
+  "en": "Experiment: Viscosity",
+  "subject": "Viscosity",
+  "source": "new"
+ },
+ {
+  "id": "t599",
+  "fa": "اندازه‌گیری ویسکوزیته",
+  "en": "Measuring Viscosity",
+  "subject": "Viscosity",
+  "source": "new"
+ },
+ {
+  "id": "t600",
+  "fa": "مدل‌سازی ویسکوزیته",
+  "en": "Modeling Viscosity",
+  "subject": "Viscosity",
+  "source": "new"
+ }
+]
