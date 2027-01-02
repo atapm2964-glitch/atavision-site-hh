@@ -855,73 +855,73 @@
    "width": 1280
   },
   "ai-123-thermodynamic-cycle": {
-   "bytes": 61130,
+   "bytes": 17306,
    "file": "art/ai-123-thermodynamic-cycle.webp",
-   "height": 796,
-   "sha256": "79885ea3128b13604db498946801431026ab267db12b44fd694d7a58b58da882",
+   "height": 800,
+   "sha256": "1e2f749f743b6c432b3c48281a81009b64486635d671e0d1944ea2de0dfe9109",
    "width": 1280
   },
   "ai-124-heat-pump-cycle": {
-   "bytes": 40230,
+   "bytes": 26516,
    "file": "art/ai-124-heat-pump-cycle.webp",
-   "height": 796,
-   "sha256": "211ac760319a765029b89beecf7ff9d8a96dca9dac6615a76f5b28feb507b6d9",
+   "height": 800,
+   "sha256": "62dabdd08d41f472585c5d9647c98d59ea11669af9694e9b0f395601e9b9673a",
    "width": 1280
   },
   "ai-125-entropy-microscopic": {
-   "bytes": 23606,
+   "bytes": 22146,
    "file": "art/ai-125-entropy-microscopic.webp",
-   "height": 796,
-   "sha256": "f8bd02332d6be7addc6b422bb2ebbc3677bf6ddbc86774de2a54ce766fc3067f",
+   "height": 800,
+   "sha256": "8d9e60378787b8f0493f5cba8f37b91b15fc88bda368ba758922974d99a6e723",
    "width": 1280
   },
   "ai-126-charging-by-contact": {
-   "bytes": 14856,
+   "bytes": 27312,
    "file": "art/ai-126-charging-by-contact.webp",
-   "height": 796,
-   "sha256": "abbe33ba2a182f3cf093f6c398404c9097824b268db6e30527244bca72739e82",
+   "height": 800,
+   "sha256": "60daf2c00fac9fc5a493d883572d5c2783f644228616dce3ccc8ee3e1f670c92",
    "width": 1280
   },
   "ai-127-electroscope-induction": {
-   "bytes": 15516,
+   "bytes": 13702,
    "file": "art/ai-127-electroscope-induction.webp",
-   "height": 796,
-   "sha256": "c70a89c3e39956ea0ccab8006600dd04fdae738d4fe2c40373488b42604e21d1",
+   "height": 800,
+   "sha256": "23a34012bd1b878f1fa06f38d55202a51dc4e223e5db5fb7fe41600e43c923e7",
    "width": 1280
   },
   "ai-128-field-point-charge": {
-   "bytes": 27564,
+   "bytes": 28978,
    "file": "art/ai-128-field-point-charge.webp",
-   "height": 796,
-   "sha256": "c6108cd5a2fb60f4d63a5c879c26eddf5cfb15508965cfbb9d75579ac3c085a8",
+   "height": 800,
+   "sha256": "a89a7e602bad0e54644c5a7bb9315011ddb4b972ec7510d569642be319f63e52",
    "width": 1280
   },
   "ai-129-capacitor-dielectric": {
-   "bytes": 24718,
+   "bytes": 26150,
    "file": "art/ai-129-capacitor-dielectric.webp",
-   "height": 796,
-   "sha256": "51ece33762d31a41380eea7a8557db3cd03d77145c70f291ed2b3d03dc2246bf",
+   "height": 800,
+   "sha256": "3604126f9d193c4e121a256a63bf438b80d3822d9fe3f3a12a99c02c944d7419",
    "width": 1280
   },
   "ai-130-electric-potential-landscape": {
-   "bytes": 31818,
+   "bytes": 29144,
    "file": "art/ai-130-electric-potential-landscape.webp",
-   "height": 796,
-   "sha256": "416995423799bcd917f1aa2ebac563fd613f7109df7e9553aa8369e377f21788",
+   "height": 800,
+   "sha256": "97e397af5b12ad0664d868f5ac4d3a659b6c99fe89417f01ec299ea697a2ce4c",
    "width": 1280
   },
   "ai-131-battery-internal-resistance": {
-   "bytes": 15040,
+   "bytes": 23068,
    "file": "art/ai-131-battery-internal-resistance.webp",
-   "height": 796,
-   "sha256": "44f97bd275a66e97cb17b1157cf410001ea8cc89694254c3f0e2837ed0afa662",
+   "height": 800,
+   "sha256": "332e5160b2e9287d34a9d9beed191712a93650304c2ed7ac8a04aefa6d7fe47b",
    "width": 1280
   },
   "ai-132-mixed-resistor-network": {
-   "bytes": 12846,
+   "bytes": 14476,
    "file": "art/ai-132-mixed-resistor-network.webp",
-   "height": 796,
-   "sha256": "2ff2726110d184496946096fc72ae341393b151f97f8de968c24624840906585",
+   "height": 800,
+   "sha256": "94e2240efbe079dd84095d1103a533f885ef5a89762b12d23c64e1442be6db54",
    "width": 1280
   },
   "ai-133-joule-heating-wire": {
