@@ -182,3 +182,5 @@ npm --prefix app-8.8 test
 - دستهٔ ۲۲ (۱۰ تصویر): `ai-123-thermodynamic-cycle`، `ai-124-heat-pump-cycle`، `ai-125-entropy-microscopic`، `ai-126-charging-by-contact`، `ai-127-electroscope-induction`، `ai-128-field-point-charge`، `ai-129-capacitor-dielectric`، `ai-130-electric-potential-landscape`، `ai-131-battery-internal-resistance`، `ai-132-mixed-resistor-network` — مجموع تا اینجا: ۲۲۰ از ۸۸۸.
 
 - دستهٔ ۲۳ (۱۰ تصویر): `ai-133-joule-heating-wire`، `ai-134-filament-nonohmic`، `ai-135-electric-power-transfer`، `ai-136-magnetic-parallel-wires`، `ai-137-magnetic-domains`، `ai-138-compass-field-mapping`، `ai-139-magnetic-force-rail`، `ai-140-magnetic-flux-surface`، `ai-141-moving-magnet-induction`، `ai-142-ac-generator-rotation` — مجموع تا اینجا: ۲۳۰ از ۸۸۸.
+
+- دستهٔ ۲۴ (۱۰ تصویر): `ai-143-self-induction-coil`، `ai-144-induction-cooktop`، `ai-145-magnetic-braking`، `ai-146-photogate-motion`، `ai-147-displacement-path`، `ai-148-elevator-acceleration`، `ai-149-stroboscopic-motion`، `ai-150-velocity-reversal`، `ai-151-elevator-apparent-weight`، `ai-152-drag-terminal-fall` — مجموع تا اینجا: ۲۴۰ از ۸۸۸.

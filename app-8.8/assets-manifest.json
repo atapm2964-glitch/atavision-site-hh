@@ -995,73 +995,73 @@
    "width": 1280
   },
   "ai-143-self-induction-coil": {
-   "bytes": 44102,
+   "bytes": 32086,
    "file": "art/ai-143-self-induction-coil.webp",
-   "height": 796,
-   "sha256": "ff6ec370a3c1acd7754f5ec5e4d680f4fe2cfdc6f97caa10490f0a6ac125ebe3",
+   "height": 800,
+   "sha256": "00a80470b73c81af78cb9bb2e1eb03c462610105063067724a584d5ace4bc13b",
    "width": 1280
   },
   "ai-144-induction-cooktop": {
-   "bytes": 33304,
+   "bytes": 19682,
    "file": "art/ai-144-induction-cooktop.webp",
-   "height": 796,
-   "sha256": "7616018764abcafc903d87539ec175031ff7b4cb83215d731fe1cd200cbe8cf0",
+   "height": 800,
+   "sha256": "6256f3bc25d5ade06263707bfb185949bda9c4ea0d6d053a9bb2941d964a7ec4",
    "width": 1280
   },
   "ai-145-magnetic-braking": {
-   "bytes": 19744,
+   "bytes": 15982,
    "file": "art/ai-145-magnetic-braking.webp",
-   "height": 796,
-   "sha256": "e776a4d1cf02774374bd4f4926d8545a66fd8aed66e3c5e7add63fd7a3baa8a2",
+   "height": 800,
+   "sha256": "a055c1789493e696151b7a05aaf295e694befe3e7886fbed82f5ef4739e41b5b",
    "width": 1280
   },
   "ai-146-photogate-motion": {
-   "bytes": 23650,
+   "bytes": 17420,
    "file": "art/ai-146-photogate-motion.webp",
-   "height": 796,
-   "sha256": "cc77d260f4eb74d63d71213a6bf192691d4772e4de3a869c9cc9ba3b99543f56",
+   "height": 800,
+   "sha256": "57fde8a92b4ee93af99b479fa6f102c5045eba5d80b15633f6426b48fae33618",
    "width": 1280
   },
   "ai-147-displacement-path": {
-   "bytes": 20000,
+   "bytes": 15634,
    "file": "art/ai-147-displacement-path.webp",
-   "height": 796,
-   "sha256": "866559eed3995e0b958c0c73bb62e51dfed6f0ac38e81644f501f54c6f41272a",
+   "height": 800,
+   "sha256": "c606ce205dccda64acf2c1966dafe1567a99bf89bec4871ab33a76395ed43140",
    "width": 1280
   },
   "ai-148-elevator-acceleration": {
-   "bytes": 8214,
+   "bytes": 18156,
    "file": "art/ai-148-elevator-acceleration.webp",
-   "height": 796,
-   "sha256": "1457fbf456b15cf77bf2ce240ba266949068b9ea4b110f12275a56b77c3c68ef",
+   "height": 800,
+   "sha256": "50e94706c83267665362d9e20d446b48019cbf349ab7ff579ba5fee120def8d0",
    "width": 1280
   },
   "ai-149-stroboscopic-motion": {
-   "bytes": 33232,
+   "bytes": 28486,
    "file": "art/ai-149-stroboscopic-motion.webp",
-   "height": 796,
-   "sha256": "4a7dedfe7e744a39cf2cf416e3f1fb4c46307dddd31942941d64820782e74339",
+   "height": 800,
+   "sha256": "c8e37278bab3ce53f908d22821499f72bc5612c438c043e7f5c435337788c782",
    "width": 1280
   },
   "ai-150-velocity-reversal": {
-   "bytes": 17554,
+   "bytes": 15696,
    "file": "art/ai-150-velocity-reversal.webp",
-   "height": 796,
-   "sha256": "c05cea63043ebe1d2211d5cfdba3bb2ca8c23e2ecc0616bda385b15754053d85",
+   "height": 800,
+   "sha256": "8c815dc3fb5d13bc5bf7f7a30c0cde976805e3063b3c96df01868337dc803bc1",
    "width": 1280
   },
   "ai-151-elevator-apparent-weight": {
-   "bytes": 19226,
+   "bytes": 20592,
    "file": "art/ai-151-elevator-apparent-weight.webp",
-   "height": 796,
-   "sha256": "a83277d5480741ab41aa4d4952b74f57bc6680088359e7238413132b2578c1e3",
+   "height": 800,
+   "sha256": "c0a5c6c47525f37b60e6a214a168fc4a63aab60cf7c6b956ae983d124a3ef929",
    "width": 1280
   },
   "ai-152-drag-terminal-fall": {
-   "bytes": 11168,
+   "bytes": 46810,
    "file": "art/ai-152-drag-terminal-fall.webp",
-   "height": 796,
-   "sha256": "0cf54a233240ef30e6e7b4ba4c90aa97dc36155b632df268c0af73948acf760f",
+   "height": 800,
+   "sha256": "74cc6b469b87bf14e8b035fdc60d87d2b0c5d5fdf24c5fd93cd11fb62b092e92",
    "width": 1280
   },
   "ai-153-spring-force-cart": {
