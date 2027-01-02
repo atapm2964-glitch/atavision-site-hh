@@ -1135,73 +1135,73 @@
    "width": 1280
   },
   "ai-163-beat-frequency-waves": {
-   "bytes": 17426,
+   "bytes": 25564,
    "file": "art/ai-163-beat-frequency-waves.webp",
-   "height": 796,
-   "sha256": "da8b4a82132e122246bf535edb8d32976a31dbce5148d3aea684f324d1d6fe33",
+   "height": 800,
+   "sha256": "2ca11e9695c887cc506130a828ec0a91e56ba4e06f154e277183c6efbd49f976",
    "width": 1280
   },
   "ai-164-wave-pulse-string": {
-   "bytes": 10842,
+   "bytes": 30210,
    "file": "art/ai-164-wave-pulse-string.webp",
-   "height": 796,
-   "sha256": "0ff8a9a555e88e46e7432971135e7a903b09d8b53bde100f618c8db388a1a5a8",
+   "height": 800,
+   "sha256": "6ec07729206d24dce9eb5aebb3a6b061aeeb876982dfa84b2a984d8afa5dc79e",
    "width": 1280
   },
   "ai-165-wave-energy-transfer": {
-   "bytes": 11502,
+   "bytes": 24646,
    "file": "art/ai-165-wave-energy-transfer.webp",
-   "height": 796,
-   "sha256": "36ca1ea9128f0593c4729eda16dc015d5164c8f9f766f8cc7dc3ae08257a2d07",
+   "height": 800,
+   "sha256": "de79a7ac2cb17f7014cefb84998b2ea7ee5aa1c609b9ee2300bd291156e6f59f",
    "width": 1280
   },
   "ai-166-water-wave-reflection": {
-   "bytes": 29020,
+   "bytes": 31112,
    "file": "art/ai-166-water-wave-reflection.webp",
-   "height": 796,
-   "sha256": "2c95f9596548489217732e29133559b1ad57aa7d67d4976756dacbbd7c1e55ef",
+   "height": 800,
+   "sha256": "21a2ebc9feb34f0f0c2151e34b4d95f669be5c8ee1800e9485b9767a95411df0",
    "width": 1280
   },
   "ai-167-snell-refraction": {
-   "bytes": 7486,
+   "bytes": 33578,
    "file": "art/ai-167-snell-refraction.webp",
-   "height": 796,
-   "sha256": "2ae446f12925dbd78b39e90762aaf62262f867d197b3fc0d1b7d82e0a67b318e",
+   "height": 800,
+   "sha256": "0935cf50b8ae8c735d55d3d8c632c12c00f7117b68a7f8e57523d436555249b9",
    "width": 1280
   },
   "ai-168-diffraction-aperture": {
-   "bytes": 29318,
+   "bytes": 26724,
    "file": "art/ai-168-diffraction-aperture.webp",
-   "height": 796,
-   "sha256": "4b93b6d0ad8de7e9af43041e9d58ca9034b9ddf1528a02f76003afd5dc989edc",
+   "height": 800,
+   "sha256": "be706f4f8fd81f26cba03a6e803c02fdccac2321d79caa9f8d24e4213c13c9aa",
    "width": 1280
   },
   "ai-169-thin-film-interference": {
-   "bytes": 19074,
+   "bytes": 16346,
    "file": "art/ai-169-thin-film-interference.webp",
-   "height": 796,
-   "sha256": "2acf64d8fbcf27a436da3cb72e4791d3c3e4414c5297b8f0b19f115c7e9f06a7",
+   "height": 800,
+   "sha256": "7e40a5e6fee2aea5067cdae91cf5e478b7d0f30f3ac9b6022835d4e1c5df0389",
    "width": 1280
   },
   "ai-170-polarization-light": {
-   "bytes": 12246,
+   "bytes": 21830,
    "file": "art/ai-170-polarization-light.webp",
-   "height": 796,
-   "sha256": "f4ba50b8ce9fd18b5b8c6a15cd0f4fd02f7d65870ad5b47cadb3fa636e9eb1d7",
+   "height": 800,
+   "sha256": "8c2d91a81b2632bd57758b2f7b64e02b5333921fee5aacd98c48a783a2c08e99",
    "width": 1280
   },
   "ai-171-photon-absorption-atom": {
-   "bytes": 19868,
+   "bytes": 26122,
    "file": "art/ai-171-photon-absorption-atom.webp",
-   "height": 796,
-   "sha256": "6f7fa7b8800e49d86b436e9805aa64130d7ac53b2a95e13bab189368b2fd0470",
+   "height": 800,
+   "sha256": "536114aa651d812e3729f2c916590d5c21ec4622be85e6f07ae43d8741673dda",
    "width": 1280
   },
   "ai-172-electron-cloud-orbital": {
-   "bytes": 12878,
+   "bytes": 51582,
    "file": "art/ai-172-electron-cloud-orbital.webp",
-   "height": 796,
-   "sha256": "cd68fec939cd8eee4b4ef66ef2e44b8987c2bd1d19a2a6db03bf16d4543c3159",
+   "height": 800,
+   "sha256": "187fb217fe5d48725a06b33678671d0e44f9245ef5d7fb8745d654f935f71948",
    "width": 1280
   },
   "ai-173-atomic-absorption-emission": {

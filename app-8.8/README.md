@@ -186,3 +186,5 @@ npm --prefix app-8.8 test
 - دستهٔ ۲۴ (۱۰ تصویر): `ai-143-self-induction-coil`، `ai-144-induction-cooktop`، `ai-145-magnetic-braking`، `ai-146-photogate-motion`، `ai-147-displacement-path`، `ai-148-elevator-acceleration`، `ai-149-stroboscopic-motion`، `ai-150-velocity-reversal`، `ai-151-elevator-apparent-weight`، `ai-152-drag-terminal-fall` — مجموع تا اینجا: ۲۴۰ از ۸۸۸.
 
 - دستهٔ ۲۵ (۱۰ تصویر): `ai-153-spring-force-cart`، `ai-154-two-mass-tension`، `ai-155-momentum-exchange`، `ai-156-banked-road-turn`، `ai-157-escape-velocity`، `ai-158-orbital-speed-comparison`، `ai-159-centripetal-loop-track`، `ai-160-gravity-assist-probe`، `ai-161-damped-oscillation`، `ai-162-resonance-tuning-fork` — مجموع تا اینجا: ۲۵۰ از ۸۸۸.
+
+- دستهٔ ۲۶ (۱۰ تصویر): `ai-163-beat-frequency-waves`، `ai-164-wave-pulse-string`، `ai-165-wave-energy-transfer`، `ai-166-water-wave-reflection`، `ai-167-snell-refraction`، `ai-168-diffraction-aperture`، `ai-169-thin-film-interference`، `ai-170-polarization-light`، `ai-171-photon-absorption-atom`، `ai-172-electron-cloud-orbital` — مجموع تا اینجا: ۲۶۰ از ۸۸۸.
