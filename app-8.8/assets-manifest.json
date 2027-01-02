@@ -365,73 +365,73 @@
    "width": 1280
   },
   "ai-053-transformer-coils": {
-   "bytes": 44074,
+   "bytes": 21998,
    "file": "art/ai-053-transformer-coils.webp",
-   "height": 796,
-   "sha256": "73aaf226bbde34d4ed926681a5a7f405a1434ea91bb19668e3281c852def9e22",
+   "height": 800,
+   "sha256": "855369d1e92eedb0c299b79cd182fbc68a8e20bd525f848ce35126cd43f6c231",
    "width": 1280
   },
   "ai-054-ac-waveform": {
-   "bytes": 22902,
+   "bytes": 39078,
    "file": "art/ai-054-ac-waveform.webp",
-   "height": 796,
-   "sha256": "a425ee91a0b69d730a1aa92b04c0798790cebeee7caf1971bc9f6359dad80bc9",
+   "height": 800,
+   "sha256": "c941e535f974092252661eaf66628e805e5837e3c6a30153019194a11c3507ca",
    "width": 1280
   },
   "ai-055-spring-mass-oscillation": {
-   "bytes": 16396,
+   "bytes": 19446,
    "file": "art/ai-055-spring-mass-oscillation.webp",
-   "height": 796,
-   "sha256": "1dc53537aa45b872f19a8f30d11ca97fd686b411a221d2b5864ef5ac636baad3",
+   "height": 800,
+   "sha256": "2add4ff5a34061f105eca644335af2451cb7d913d6174c496ce885f9c226ae32",
    "width": 1280
   },
   "ai-056-simple-pendulum": {
-   "bytes": 11506,
+   "bytes": 16236,
    "file": "art/ai-056-simple-pendulum.webp",
-   "height": 796,
-   "sha256": "958a60622d4ae234de8ba3005313c0f78fc1f42a58ed5798fb6905f1257ffd9e",
+   "height": 800,
+   "sha256": "f9e873d90740e3d2e3dd2adb3cdcedc10684f6a630e64ca49cc9d9f80aa60187",
    "width": 1280
   },
   "ai-057-transverse-wave-string": {
-   "bytes": 9774,
+   "bytes": 26076,
    "file": "art/ai-057-transverse-wave-string.webp",
-   "height": 796,
-   "sha256": "c09d0823a71ccea6f99e531aff46856419c47831eb99e80168feeb4412816f31",
+   "height": 800,
+   "sha256": "11abd35e895bee7aca3b20e1f1ebb046a864dec4ea014339c55cb6e401c49193",
    "width": 1280
   },
   "ai-058-standing-wave-resonance": {
-   "bytes": 25450,
+   "bytes": 18844,
    "file": "art/ai-058-standing-wave-resonance.webp",
-   "height": 796,
-   "sha256": "ca4db12ac441be57af1e4f4136db16d771f5ca7aa5a96d264a6afb24a9462c38",
+   "height": 800,
+   "sha256": "a82e659a2badfa18b4019305e999c03396aec381a2713d7ff4dd8b88d7c58c14",
    "width": 1280
   },
   "ai-059-doppler-sound": {
-   "bytes": 25558,
+   "bytes": 19140,
    "file": "art/ai-059-doppler-sound.webp",
-   "height": 796,
-   "sha256": "21fdc90424b135942bc471e9c4594ace97b0830d3e6215a97d744d055a6bf97b",
+   "height": 800,
+   "sha256": "598940b7db7a5762974ca925592ef1a7fb4078ed3822e1c172196da5e23ab6c6",
    "width": 1280
   },
   "ai-060-interference-ripple-tank": {
-   "bytes": 36506,
+   "bytes": 24258,
    "file": "art/ai-060-interference-ripple-tank.webp",
-   "height": 796,
-   "sha256": "51e751b26c83d79b263937068dc3816088a0b09e781e3a31d790cfa062d22b3e",
+   "height": 800,
+   "sha256": "6503ea53bf27e8e4e42e7c70b218f8b1ba25cb065fd26398be5478abb4a066b3",
    "width": 1280
   },
   "ai-061-diffraction-single-slit": {
-   "bytes": 44088,
+   "bytes": 43640,
    "file": "art/ai-061-diffraction-single-slit.webp",
-   "height": 796,
-   "sha256": "e233dc2c143bbbb760b82bbfd8cbac11396704c6ecd53606142cf565191df653",
+   "height": 800,
+   "sha256": "6b4099ec0fa38c6ffaea52fdb08f32d185b4315311db5f0673a7987e248c26fa",
    "width": 1280
   },
   "ai-062-wave-refraction-prism": {
-   "bytes": 26556,
+   "bytes": 28472,
    "file": "art/ai-062-wave-refraction-prism.webp",
-   "height": 796,
-   "sha256": "4da90020345ba87903ea2bab21cb880b0025d3496433d909a7d2119337184c51",
+   "height": 800,
+   "sha256": "6686e7c5a9aa476e80cd000aa452bd07db3591ac63f845635429c0c4694fa222",
    "width": 1280
   },
   "ai-063-total-internal-reflection-fiber": {
