@@ -1345,59 +1345,59 @@
    "width": 1280
   },
   "ai-193-heat-pump-refrigerator": {
-   "bytes": 35618,
+   "bytes": 24776,
    "file": "art/ai-193-heat-pump-refrigerator.webp",
-   "height": 796,
-   "sha256": "2afad7d32fab6cb9558a9224ed7908b4e21d19eb86cd7093606bd78694081bfd",
+   "height": 800,
+   "sha256": "f979cb6c48f7a4a3ec7b2cb1ce497fbdc80d0ed0641c79202005346334f188e2",
    "width": 1280
   },
   "ai-194-gauss-electric-flux": {
-   "bytes": 55704,
+   "bytes": 43458,
    "file": "art/ai-194-gauss-electric-flux.webp",
-   "height": 796,
-   "sha256": "efb72bee600f99407371b7855ed6d72e1a81de3a7867dc1fbe4e83b4bf820501",
+   "height": 800,
+   "sha256": "9719b756693b6a8905cf6aab52b8248e190774cf60cb023b492437297cfd1842",
    "width": 1280
   },
   "ai-195-hall-effect": {
-   "bytes": 21542,
+   "bytes": 20256,
    "file": "art/ai-195-hall-effect.webp",
-   "height": 796,
-   "sha256": "ae3827f9e388aa73f999076e3d7b8131f7362e96a6817421f5f97ce3b1dfad05",
+   "height": 800,
+   "sha256": "7bf8e8f0d6990b12770543104cfb94a9ffbe728d5b6895d75ef14292d1271fe3",
    "width": 1280
   },
   "ai-196-light-polarization": {
-   "bytes": 25596,
+   "bytes": 29210,
    "file": "art/ai-196-light-polarization.webp",
-   "height": 796,
-   "sha256": "1da5b395501d554d4218fe6343c1d9b09ccd2597d12fb1ceed5724bfbf5fd734",
+   "height": 800,
+   "sha256": "663eb69aa749d9820e1f5ad15957da18a9dd3a72f976b8c4cb86ccb869e52d66",
    "width": 1280
   },
   "ai-197-meissner-effect": {
-   "bytes": 44238,
+   "bytes": 26082,
    "file": "art/ai-197-meissner-effect.webp",
-   "height": 796,
-   "sha256": "686f577c298b4ec4fa41a3a57822957e30c958d67682abf247f37814427b8a70",
+   "height": 800,
+   "sha256": "a7a40e0178ba6964ad864bff7d22257db72b5f1cc3377e62c90bb43e3e747888",
    "width": 1280
   },
   "ai-198-compton-scattering": {
-   "bytes": 26502,
+   "bytes": 13094,
    "file": "art/ai-198-compton-scattering.webp",
-   "height": 796,
-   "sha256": "26c5a0df0b892ad12d375b3ab45faea4309968ef51d98db99a780ac3192e5d69",
+   "height": 800,
+   "sha256": "bc44fb0a273db40e1e088b30c7b07eacd016187939d15bdde78fe7894a87afa0",
    "width": 1280
   },
   "ai-199-michelson-interferometer": {
-   "bytes": 27642,
+   "bytes": 16598,
    "file": "art/ai-199-michelson-interferometer.webp",
-   "height": 796,
-   "sha256": "fff1fc56c97239e03de1da0b6ae2c82366244f5c8a0ae425a9c19f7c3296efcf",
+   "height": 800,
+   "sha256": "a292edf28009f19472f2c9ecf545b66daa4aee3d96dc7e8b5035ec499f18d1c0",
    "width": 1280
   },
   "ai-200-coriolis-effect": {
-   "bytes": 20186,
+   "bytes": 13564,
    "file": "art/ai-200-coriolis-effect.webp",
-   "height": 796,
-   "sha256": "5d3ae96b596c55dde1f46d1d41fa66eb59bb3579a2884959e3cef0e4ec83a931",
+   "height": 800,
+   "sha256": "ff5dbfbcaf6b9148ac3714827375eca2f130aa16f3512c50b78228d61fa03624",
    "width": 1280
   },
   "c-e10c1": {
