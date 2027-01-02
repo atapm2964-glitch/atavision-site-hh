@@ -190,3 +190,5 @@ npm --prefix app-8.8 test
 - دستهٔ ۲۶ (۱۰ تصویر): `ai-163-beat-frequency-waves`، `ai-164-wave-pulse-string`، `ai-165-wave-energy-transfer`، `ai-166-water-wave-reflection`، `ai-167-snell-refraction`، `ai-168-diffraction-aperture`، `ai-169-thin-film-interference`، `ai-170-polarization-light`، `ai-171-photon-absorption-atom`، `ai-172-electron-cloud-orbital` — مجموع تا اینجا: ۲۶۰ از ۸۸۸.
 
 - دستهٔ ۲۷ (۱۰ تصویر): `ai-173-atomic-absorption-emission`، `ai-174-photoelectric-cell`، `ai-175-laser-stimulated-emission`، `ai-176-radiation-shielding`، `ai-177-half-life-decay-beads`، `ai-178-nuclear-binding-energy`، `ai-179-fission-fragments`، `ai-180-fusion-plasma`، `ai-181-measurement-error-bars`، `ai-182-density-layered-fluids` — مجموع تا اینجا: ۲۷۰ از ۸۸۸.
+
+- دستهٔ ۲۸ (۱۰ تصویر): `ai-183-energy-pendulum-transfer`، `ai-184-thermal-expansion-ring`، `ai-185-induction-flux-change`، `ai-186-motion-camera-timer`، `ai-187-wave-two-source-interference`، `ai-188-photoelectric-threshold`، `ai-189-rolling-without-slipping`، `ai-190-angular-momentum-skater`، `ai-191-gyroscope-precession`، `ai-192-venturi-effect` — مجموع تا اینجا: ۲۸۰ از ۸۸۸.

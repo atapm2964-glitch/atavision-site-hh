@@ -1275,73 +1275,73 @@
    "width": 1280
   },
   "ai-183-energy-pendulum-transfer": {
-   "bytes": 12368,
+   "bytes": 18690,
    "file": "art/ai-183-energy-pendulum-transfer.webp",
-   "height": 796,
-   "sha256": "d9e64e8ef2ac3d21f48eb28abadd9847c1d959667c7289e7c8f2e1d154e4a60e",
+   "height": 800,
+   "sha256": "7b1945eace82d4a2f9d75bba3927e2bc25c1233870175714c8de2e8502745462",
    "width": 1280
   },
   "ai-184-thermal-expansion-ring": {
-   "bytes": 20100,
+   "bytes": 19018,
    "file": "art/ai-184-thermal-expansion-ring.webp",
-   "height": 796,
-   "sha256": "f04d0df65f0d8c3f2aafa69ec14a3177580cfa89ced12c683a525daf83357bc9",
+   "height": 800,
+   "sha256": "fd5a730d0496f17d9272b2162dafef3e727a80df8127e6f36354c9cc273b51a0",
    "width": 1280
   },
   "ai-185-induction-flux-change": {
-   "bytes": 42962,
+   "bytes": 27416,
    "file": "art/ai-185-induction-flux-change.webp",
-   "height": 796,
-   "sha256": "71073795564d73bcae97574e3c3e91fdd1ea1ca5e4cdf2efb377ef872c4fd5af",
+   "height": 800,
+   "sha256": "a87658738acf51f87132dcea6e8b70af7df56df6dc064044e6085d9b2bff8c02",
    "width": 1280
   },
   "ai-186-motion-camera-timer": {
-   "bytes": 28382,
+   "bytes": 26322,
    "file": "art/ai-186-motion-camera-timer.webp",
-   "height": 796,
-   "sha256": "090972c9f28d57bc41901c3e2b2837efd7e4675df685c74a34629b373c0cf100",
+   "height": 800,
+   "sha256": "d20461fe28b8dd2c5ce7cc24ce371f85b38ee92d875a9b69666a286b2ce73d10",
    "width": 1280
   },
   "ai-187-wave-two-source-interference": {
-   "bytes": 36980,
+   "bytes": 31880,
    "file": "art/ai-187-wave-two-source-interference.webp",
-   "height": 796,
-   "sha256": "c514344bfedba44c2ad7f25b4707d34985fcf86e88f23b2f8fe196371f0c768b",
+   "height": 800,
+   "sha256": "98afe6015ac65a4597d622650444bd3834c38af328657a18198199406bff9ed4",
    "width": 1280
   },
   "ai-188-photoelectric-threshold": {
-   "bytes": 22850,
+   "bytes": 22754,
    "file": "art/ai-188-photoelectric-threshold.webp",
-   "height": 796,
-   "sha256": "6102b81a1007379dc6f1cae7e497c6c2d455929861705e3ee3b3a65c3539fa49",
+   "height": 800,
+   "sha256": "3003b7c2e6e12b2df1d9374b31b4c61327463eb3c5bcff54bd32f97e594048ee",
    "width": 1280
   },
   "ai-189-rolling-without-slipping": {
-   "bytes": 26230,
+   "bytes": 33152,
    "file": "art/ai-189-rolling-without-slipping.webp",
-   "height": 796,
-   "sha256": "7cb01c2e555253b03142c25e51670cd803f8c665590ff1689347decda7ed39ac",
+   "height": 800,
+   "sha256": "56f10cbedd58267335553590c2d963c66c5b27e67c9d6308b62428996d0c389c",
    "width": 1280
   },
   "ai-190-angular-momentum-skater": {
-   "bytes": 17832,
+   "bytes": 23172,
    "file": "art/ai-190-angular-momentum-skater.webp",
-   "height": 796,
-   "sha256": "d9d002109a6471208b802c4fbf32509747b1c4ee1a2f35922d16a2c141fb289f",
+   "height": 800,
+   "sha256": "8e9b3188cf2414794ab7c70aa9a16831e27ab9a6d2bc7b6252d79124e136bd43",
    "width": 1280
   },
   "ai-191-gyroscope-precession": {
-   "bytes": 17188,
+   "bytes": 17924,
    "file": "art/ai-191-gyroscope-precession.webp",
-   "height": 796,
-   "sha256": "29b473266cc8f9a482a8e383e46ef3ac292eedaa95bfe920fa6602132054f127",
+   "height": 800,
+   "sha256": "13a0bc2c576f0f7f7246350621dea6032c443966f8e6ce832c9aea318a2b7ba8",
    "width": 1280
   },
   "ai-192-venturi-effect": {
-   "bytes": 21422,
+   "bytes": 17856,
    "file": "art/ai-192-venturi-effect.webp",
-   "height": 796,
-   "sha256": "b055ff99e591c142c514d76df27c7686843167453e1f30e15801e6413df7c04b",
+   "height": 800,
+   "sha256": "ab8a2077abaf491fa95db7b6367520be5ab138325883368169084199ae09575b",
    "width": 1280
   },
   "ai-193-heat-pump-refrigerator": {
