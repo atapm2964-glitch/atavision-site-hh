@@ -435,73 +435,73 @@
    "width": 1280
   },
   "ai-063-total-internal-reflection-fiber": {
-   "bytes": 21908,
+   "bytes": 14234,
    "file": "art/ai-063-total-internal-reflection-fiber.webp",
-   "height": 796,
-   "sha256": "bd489c0aeeb48f05e64e2a942822f7a5db3ee1a10a91b919f63a7a3e77aeb402",
+   "height": 800,
+   "sha256": "f3a44ff8359a442a7c9380623fdecb399bc26e4edc89a6920f1da32c44906d3e",
    "width": 1280
   },
   "ai-064-young-double-slit": {
-   "bytes": 31296,
+   "bytes": 19148,
    "file": "art/ai-064-young-double-slit.webp",
-   "height": 796,
-   "sha256": "8f9d189722d4e8a865d9a9939b31fd109f66f58cd0d193b0e1f062d9d2b1a33f",
+   "height": 800,
+   "sha256": "5d5eed922b26c56861d5e96cbdca009aeea46d8334b08ae24643442ba06f56f2",
    "width": 1280
   },
   "ai-065-convex-lens-ray-diagram": {
-   "bytes": 16456,
+   "bytes": 15500,
    "file": "art/ai-065-convex-lens-ray-diagram.webp",
-   "height": 796,
-   "sha256": "8d80a975d440dd3fc0adae58a5bb6f9f796a74910ece2affd5a6df1a17d3c81b",
+   "height": 800,
+   "sha256": "7502f7df46ca18c7bae461c362ef6310ad62fe226af51a30b22c62c79f64cea7",
    "width": 1280
   },
   "ai-066-electromagnetic-spectrum": {
-   "bytes": 24888,
+   "bytes": 17046,
    "file": "art/ai-066-electromagnetic-spectrum.webp",
-   "height": 796,
-   "sha256": "106fa85c7e802999568e29f6360c4a496bf64fddd152fc6720b3f29dacc69137",
+   "height": 800,
+   "sha256": "ed918046d9c2805f6dc0acb4e05330bb73eb5cdb0f555cbb8145b29222b37186",
    "width": 1280
   },
   "ai-067-photoelectric-effect": {
-   "bytes": 24944,
+   "bytes": 16614,
    "file": "art/ai-067-photoelectric-effect.webp",
-   "height": 796,
-   "sha256": "6631cdd53d858f0b09e8316160219d852a0358a0733cf2dc89767932ffbddd31",
+   "height": 800,
+   "sha256": "bc59d3b235cf4863c1f8eeeb8c39d96e47a846250e3aade38c36c9e6238ac126",
    "width": 1280
   },
   "ai-068-bohr-energy-levels": {
-   "bytes": 18066,
+   "bytes": 32506,
    "file": "art/ai-068-bohr-energy-levels.webp",
-   "height": 796,
-   "sha256": "71f13954496a9d5791ab6d41282a5a45e687e862cb4824ad84da80929ba93f8a",
+   "height": 800,
+   "sha256": "cee18b340df0807b3290914d13fecad575d6c9f24e268fd51a0a225d2bc8f2ce",
    "width": 1280
   },
   "ai-069-hydrogen-emission-spectrum": {
-   "bytes": 21560,
+   "bytes": 18010,
    "file": "art/ai-069-hydrogen-emission-spectrum.webp",
-   "height": 796,
-   "sha256": "ce9ef092f53a3d9e93ff92cfc311a3fd8eb2d820e993555f12449b209a10347e",
+   "height": 800,
+   "sha256": "4789e5c9f08173c4bd5ab0a1030c09ab7fc531eb0dcad7cef60a90b0f69ce0e2",
    "width": 1280
   },
   "ai-070-laser-coherent-light": {
-   "bytes": 29354,
+   "bytes": 19110,
    "file": "art/ai-070-laser-coherent-light.webp",
-   "height": 796,
-   "sha256": "a048ded20126a811d0f1335846f1e9a2ee875871c1b59784fbf3cea6a32ca0ec",
+   "height": 800,
+   "sha256": "161481a700a03061bdf86e5bce8c891d9e10ed147e6f20951accf5e6be968411",
    "width": 1280
   },
   "ai-071-rutherford-scattering": {
-   "bytes": 20348,
+   "bytes": 16756,
    "file": "art/ai-071-rutherford-scattering.webp",
-   "height": 796,
-   "sha256": "064b20d4e504e56d98a3136230a7c711b17550b904ca81f213ba077b5b2dab14",
+   "height": 800,
+   "sha256": "3d23e1cb5ad903d74186cfc8388045048c74ea190018e60e347cc4cb1067b22e",
    "width": 1280
   },
   "ai-072-radioactive-decay-half-life": {
-   "bytes": 27132,
+   "bytes": 26916,
    "file": "art/ai-072-radioactive-decay-half-life.webp",
-   "height": 796,
-   "sha256": "f6dee52d6de33f08aa957a498782d8ee5a52135d31a8a3f750eb34e8b6884bed",
+   "height": 800,
+   "sha256": "5dadb5bf7bc21b00d1c4e44d116a8fb936671cb421f93a466ee676a0dcf317d7",
    "width": 1280
   },
   "ai-073-nuclear-fission-chain": {
