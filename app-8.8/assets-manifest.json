@@ -645,73 +645,73 @@
    "width": 1280
   },
   "ai-093-longitudinal-wave-spring": {
-   "bytes": 29202,
+   "bytes": 21522,
    "file": "art/ai-093-longitudinal-wave-spring.webp",
-   "height": 796,
-   "sha256": "3ce5fc1b3a85784ecd2e09e5c7eff6ebb4e916ba09a2a56f36a02137160c545b",
+   "height": 800,
+   "sha256": "ef4cf66f5cf6b5a649b71c2a493e8d8f4ee35ee380be9423ae3cba3c92bed8e7",
    "width": 1280
   },
   "ai-094-resonance-tube": {
-   "bytes": 16292,
+   "bytes": 15306,
    "file": "art/ai-094-resonance-tube.webp",
-   "height": 796,
-   "sha256": "34438928fba3ab1b2afbd7add211f0e448322d253557d6d1db765d95902ff04d",
+   "height": 800,
+   "sha256": "807505c958f8d949c3633265ebf363482364033af75abcbb2f0e8695dc86b16d",
    "width": 1280
   },
   "ai-095-reflection-plane-mirror": {
-   "bytes": 29014,
+   "bytes": 12558,
    "file": "art/ai-095-reflection-plane-mirror.webp",
-   "height": 796,
-   "sha256": "dd5d9041dd5f97bac3c65cdd0b2b824d90d7e157155e820979c5b0e0bcbd50a0",
+   "height": 800,
+   "sha256": "f5a8db9368db6128fea734ddef5b14d6466cad2f61b735a723631279da71db1b",
    "width": 1280
   },
   "ai-096-concave-mirror-image": {
-   "bytes": 20606,
+   "bytes": 19934,
    "file": "art/ai-096-concave-mirror-image.webp",
-   "height": 796,
-   "sha256": "bc1186c7515cfdf2dc8614ad92fae8bcab1cf68b7e08166a18b1d1ca85301c5f",
+   "height": 800,
+   "sha256": "9145c5fd78cfc16e6647061328e42ea12a48469ab5dddf49930977daff8ca095",
    "width": 1280
   },
   "ai-097-photon-transition": {
-   "bytes": 24476,
+   "bytes": 22114,
    "file": "art/ai-097-photon-transition.webp",
-   "height": 796,
-   "sha256": "4d90a41d5e1502edc7b9333b804774dc2338ca834bc0b741a7c60fc79f8dc9b1",
+   "height": 800,
+   "sha256": "2255db43a2974b1546db0a30e01ae07252884669db59c7674124d233db872c63",
    "width": 1280
   },
   "ai-098-cloud-chamber-tracks": {
-   "bytes": 19926,
+   "bytes": 22410,
    "file": "art/ai-098-cloud-chamber-tracks.webp",
-   "height": 796,
-   "sha256": "6c4551e5deb74377a3c2cfdd54cc75c2d96015cdf4e7769113eb516fff016b8e",
+   "height": 800,
+   "sha256": "7c72f5e71c14e417599e2b2b74bd6c5a043eaa3f5e611fc699f68ac3a5c8550f",
    "width": 1280
   },
   "ai-099-photovoltaic-solar-cell": {
-   "bytes": 31272,
+   "bytes": 36724,
    "file": "art/ai-099-photovoltaic-solar-cell.webp",
-   "height": 796,
-   "sha256": "d655c1f6686ab8ab93d28773b09185507c037566e4cf83a1ca4c59715acaa00a",
+   "height": 800,
+   "sha256": "d21c127cae8b932ef273ac8de3247d164509f5a7e7224f7deb8cf556c0062c26",
    "width": 1280
   },
   "ai-100-electron-diffraction": {
-   "bytes": 25498,
+   "bytes": 33120,
    "file": "art/ai-100-electron-diffraction.webp",
-   "height": 796,
-   "sha256": "5b6f0c137fb2c15d71bf88652f4c532fe6eba0f4b3f6c0e586f3335aef88144d",
+   "height": 800,
+   "sha256": "e710e288d97ec46eb43e59eb8b794ffdd0a5ebfc98ad3e1662512090fbd2f9ba",
    "width": 1280
   },
   "ai-101-measurement-uncertainty": {
-   "bytes": 38740,
+   "bytes": 13898,
    "file": "art/ai-101-measurement-uncertainty.webp",
-   "height": 796,
-   "sha256": "6edd776ef7d3b9480dfb461292540f9ea1a079a79fe2257c1899ba2485b707f8",
+   "height": 800,
+   "sha256": "422267cc3283d81dae4abe97826747603ded818cfcdab9d2db3282cf11817706",
    "width": 1280
   },
   "ai-102-parallax-reading": {
-   "bytes": 17300,
+   "bytes": 15748,
    "file": "art/ai-102-parallax-reading.webp",
-   "height": 796,
-   "sha256": "d27e9858b031daa1abaa07b314a6fa3ea49c6fd28e09dd9aeb53777c645813d2",
+   "height": 800,
+   "sha256": "54229387120893fc187bf90bf6791adf00712d53f263af663b9cba33b1fb95d8",
    "width": 1280
   },
   "ai-103-dimensional-analysis": {
