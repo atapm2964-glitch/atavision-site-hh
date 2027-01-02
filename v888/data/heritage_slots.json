@@ -1,0 +1,42 @@
+[
+ {
+  "id": "SLOT-01",
+  "name": "chapter-header",
+  "ui_file": "chapter.html"
+ },
+ {
+  "id": "SLOT-02",
+  "name": "model-card",
+  "ui_file": "laboratory.html"
+ },
+ {
+  "id": "SLOT-03",
+  "name": "exam-badge",
+  "ui_file": "exams.html"
+ },
+ {
+  "id": "SLOT-04",
+  "name": "report-header",
+  "ui_file": "report.html"
+ },
+ {
+  "id": "SLOT-05",
+  "name": "lexicon-cover",
+  "ui_file": "lexicon.html"
+ },
+ {
+  "id": "SLOT-06",
+  "name": "lab-layer",
+  "ui_file": "laboratory.html"
+ },
+ {
+  "id": "SLOT-07",
+  "name": "featured-image-frame",
+  "ui_file": "gallery.html"
+ },
+ {
+  "id": "SLOT-08",
+  "name": "offline-final-mark",
+  "ui_file": "about.html"
+ }
+]

@@ -66,6 +66,21 @@ jobs:
           python3 scripts/check_inline_js.py
           after="$(sha256sum AtaVision-88.0.0.13-Offline-Release.zip index.html en/index.html site-release.json | sha256sum | cut -d ' ' -f 1)"
           test "$before" = "$after"
+      - name: Build and audit AtaVision 888 offline edition
+        run: |
+          python3 v888/src/parse_prompt.py
+          python3 v888/src/generate_assets.py
+          python3 v888/src/generate_questions.py
+          python3 v888/src/build.py
+          for a in features images heritage lexicon usage all; do python3 v888/scripts/audit.py "$a"; done
+          node --test v888/scripts/test_physics.js
+
+      - name: Publish AtaVision 888 at site root
+        run: |
+          cp v888/dist/index.html platform-dist/index.html
+          cp v888/dist/atavision-888.html platform-dist/atavision-888.html
+          cp v888/dist/SHA256SUMS.txt platform-dist/SHA256SUMS.txt
+
       - name: Package multi-page site for GitHub Pages
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
