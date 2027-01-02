@@ -925,73 +925,73 @@
    "width": 1280
   },
   "ai-133-joule-heating-wire": {
-   "bytes": 27920,
+   "bytes": 25072,
    "file": "art/ai-133-joule-heating-wire.webp",
-   "height": 796,
-   "sha256": "58979ec77fbba290988e7d725666a9cdb36974d2451c09c021067a72a9d2edc7",
+   "height": 800,
+   "sha256": "5899598b146628803558dfb927c7dff69401930ee93402c11786a72d81e9549e",
    "width": 1280
   },
   "ai-134-filament-nonohmic": {
-   "bytes": 14006,
+   "bytes": 19992,
    "file": "art/ai-134-filament-nonohmic.webp",
-   "height": 796,
-   "sha256": "eaa54a0765c1d292cfccf5e0f9a2d1479be706f98ebcebc30da4dd91344ca5e0",
+   "height": 800,
+   "sha256": "2db41942c3ced92207b80b1f3b88eb9d5f248c1cb660f367313b6ea107de563c",
    "width": 1280
   },
   "ai-135-electric-power-transfer": {
-   "bytes": 35366,
+   "bytes": 22264,
    "file": "art/ai-135-electric-power-transfer.webp",
-   "height": 796,
-   "sha256": "0a2800b9a9ffd88dfc6c7e9f96b81f47ef16ed772bd0fca056cbce5edf14f095",
+   "height": 800,
+   "sha256": "27be595d724c7938d6adabeb79abb2c998974c667168577284756fbc5860a17e",
    "width": 1280
   },
   "ai-136-magnetic-parallel-wires": {
-   "bytes": 64586,
+   "bytes": 34486,
    "file": "art/ai-136-magnetic-parallel-wires.webp",
-   "height": 796,
-   "sha256": "e9b250ba4f1b2c863a1eb8f82a2726f4563450eaf8d3f594fbb666bd092222e6",
+   "height": 800,
+   "sha256": "ca26e1995a8cf65a5b7f4c164e5fc38198be99171648390039ad791931f3e39a",
    "width": 1280
   },
   "ai-137-magnetic-domains": {
-   "bytes": 57832,
+   "bytes": 19868,
    "file": "art/ai-137-magnetic-domains.webp",
-   "height": 796,
-   "sha256": "e46c427f296646e3eac3d73d1db3e2f477f18fbb9dacb45b9315889bc9f18747",
+   "height": 800,
+   "sha256": "788c79ec45049cc90d043f21fd7e734da1ebe04e80d0217644bf23ee94382d7a",
    "width": 1280
   },
   "ai-138-compass-field-mapping": {
-   "bytes": 36546,
+   "bytes": 19850,
    "file": "art/ai-138-compass-field-mapping.webp",
-   "height": 796,
-   "sha256": "95b72b5a887c354e20d7aa8ba3045740c75ebc3ab5d87d9f7498ad4a3f7c1f1a",
+   "height": 800,
+   "sha256": "6a362754a3e94494d8f09a9348bce82d2df16218a21fe419b8564c92b8a4f968",
    "width": 1280
   },
   "ai-139-magnetic-force-rail": {
-   "bytes": 22264,
+   "bytes": 21124,
    "file": "art/ai-139-magnetic-force-rail.webp",
-   "height": 796,
-   "sha256": "1affefd3acc5bf1a0934b1bdfd3c045d0333ba5596c0fe9291bb8325b247cfa3",
+   "height": 800,
+   "sha256": "e5cf5f432f40c7c506a6e40395b6b9a3743373d05914d9577b894c21510d8c17",
    "width": 1280
   },
   "ai-140-magnetic-flux-surface": {
-   "bytes": 39918,
+   "bytes": 18394,
    "file": "art/ai-140-magnetic-flux-surface.webp",
-   "height": 796,
-   "sha256": "7e88d49a5180db2b51745cc8b3626661561ef35d6ed0d23e95f944eac3d6fbe9",
+   "height": 800,
+   "sha256": "11392b9f95547c3af91cb1fc5823f736d70d3a7156f3160193889fefea03cf99",
    "width": 1280
   },
   "ai-141-moving-magnet-induction": {
-   "bytes": 40912,
+   "bytes": 17020,
    "file": "art/ai-141-moving-magnet-induction.webp",
-   "height": 796,
-   "sha256": "b418b4faeae55b4a549aac95f373b884edd927d940f42bbb0cf0122d69f468c9",
+   "height": 800,
+   "sha256": "945461171615fe9f3c5dd7d3a2d2e46bb47e67faa91617f3e5ec08c618b0a331",
    "width": 1280
   },
   "ai-142-ac-generator-rotation": {
-   "bytes": 24412,
+   "bytes": 23994,
    "file": "art/ai-142-ac-generator-rotation.webp",
-   "height": 796,
-   "sha256": "dcd0c610d134690ed6e1481dd50983fa74f918119a85d8eeb422b06c3eccca0e",
+   "height": 800,
+   "sha256": "e449ec74f470dbb32528d1d534feeb705b5f089e5a9bff1fb257d5f5ee40d250",
    "width": 1280
   },
   "ai-143-self-induction-coil": {
