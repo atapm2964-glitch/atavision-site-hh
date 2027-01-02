@@ -1,0 +1,14 @@
+{
+  "name": "atavision-8.8-upgraded-assets",
+  "private": true,
+  "version": "8.8.0",
+  "type": "module",
+  "description": "Upgraded offline WebView assets for AtaVision 8.8 (performance r1).",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test tests/smoke.spec.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

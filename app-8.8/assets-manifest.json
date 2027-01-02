@@ -1,0 +1,2030 @@
+{
+ "artwork": {
+  "ai-001-measure-vernier": {
+   "bytes": 12608,
+   "file": "art/ai-001-measure-vernier.webp",
+   "height": 800,
+   "sha256": "e1f56afa7da60af521f2bc5139484f84cb5838efc53389f8380d62be9cba7818",
+   "width": 1280
+  },
+  "ai-002-measure-micrometer": {
+   "bytes": 13738,
+   "file": "art/ai-002-measure-micrometer.webp",
+   "height": 800,
+   "sha256": "c0e3cd3bd77ea25da10ab42b298b2e76e7ae45d46c00d586e917b82f5110277f",
+   "width": 1280
+  },
+  "ai-003-density-displacement": {
+   "bytes": 14908,
+   "file": "art/ai-003-density-displacement.webp",
+   "height": 800,
+   "sha256": "8b292ba7368b23d63a9031e964bd89c6cb93b4a9de0374a24451217d23100b49",
+   "width": 1280
+  },
+  "ai-004-si-prefixes": {
+   "bytes": 17032,
+   "file": "art/ai-004-si-prefixes.webp",
+   "height": 800,
+   "sha256": "04d7d716ceec5d434461786a7bca214d9f18f546ab020b981e1954730f795693",
+   "width": 1280
+  },
+  "ai-005-vector-components": {
+   "bytes": 18310,
+   "file": "art/ai-005-vector-components.webp",
+   "height": 800,
+   "sha256": "5dcf3cb17f2cb41f0a2f5eb8cb520962ad353d7ddd43d213ac9da8dd8d7be8f1",
+   "width": 1280
+  },
+  "ai-006-position-time-graph": {
+   "bytes": 30640,
+   "file": "art/ai-006-position-time-graph.webp",
+   "height": 800,
+   "sha256": "400ce748c428abf2ba0cd374db0d974181ee57994462c26b6c0667ba08359669",
+   "width": 1280
+  },
+  "ai-007-velocity-time-area": {
+   "bytes": 27628,
+   "file": "art/ai-007-velocity-time-area.webp",
+   "height": 800,
+   "sha256": "0ddb4d6a4b1f53f3916cb14d4cdd36b5add940db2ede4f460ba8edf8f994559e",
+   "width": 1280
+  },
+  "ai-008-acceleration-cart": {
+   "bytes": 18756,
+   "file": "art/ai-008-acceleration-cart.webp",
+   "height": 800,
+   "sha256": "9c76fb9d2c8ef5de2bc79036f99d045e9d9e832d6b5637f3ca16bf7e2709b01a",
+   "width": 1280
+  },
+  "ai-009-free-fall": {
+   "bytes": 18028,
+   "file": "art/ai-009-free-fall.webp",
+   "height": 800,
+   "sha256": "d724b03e64d151cd8eecbf7cd68bb9db2c1d03577e6b36884e9c9fae5600e6e7",
+   "width": 1280
+  },
+  "ai-010-relative-motion-trains": {
+   "bytes": 31228,
+   "file": "art/ai-010-relative-motion-trains.webp",
+   "height": 800,
+   "sha256": "8acf93f3893aca940450b8e0641739d1e32f673ac48d07661004abfa1de78c52",
+   "width": 1280
+  },
+  "ai-011-projectile-trajectory": {
+   "bytes": 18366,
+   "file": "art/ai-011-projectile-trajectory.webp",
+   "height": 800,
+   "sha256": "16c482289ca7d4a3710dfac71f23ce6cdd6b757bd95b0d6b1ffa490471d32896",
+   "width": 1280
+  },
+  "ai-012-circular-motion": {
+   "bytes": 22510,
+   "file": "art/ai-012-circular-motion.webp",
+   "height": 800,
+   "sha256": "218d1c9ff4f719aacceada1473acd8b52c3d3942a3943f82b004cb7e4452cd09",
+   "width": 1280
+  },
+  "ai-013-newton-inertia": {
+   "bytes": 13734,
+   "file": "art/ai-013-newton-inertia.webp",
+   "height": 800,
+   "sha256": "d5404128a2e73830fe80f853f848ff6305cc9d3dad2b366f13ccce05b1cf9d83",
+   "width": 1280
+  },
+  "ai-014-newton-second-force-cart": {
+   "bytes": 19328,
+   "file": "art/ai-014-newton-second-force-cart.webp",
+   "height": 800,
+   "sha256": "2699c1d6d256deed2e5c10da98a61d9ff509f8a945cd6894ea1a5f4c62b7acb7",
+   "width": 1280
+  },
+  "ai-015-action-reaction": {
+   "bytes": 39686,
+   "file": "art/ai-015-action-reaction.webp",
+   "height": 800,
+   "sha256": "13ddf2f57d323de40e8bfa555a605058e7558c5cbdb94b99b2e06c949f89ad5c",
+   "width": 1280
+  },
+  "ai-016-incline-force-components": {
+   "bytes": 19860,
+   "file": "art/ai-016-incline-force-components.webp",
+   "height": 800,
+   "sha256": "1f2476226a8977fb0272bf9520aac4cc7a7582801d8c5941b2927a3abebee2e3",
+   "width": 1280
+  },
+  "ai-017-friction-block": {
+   "bytes": 82424,
+   "file": "art/ai-017-friction-block.webp",
+   "height": 800,
+   "sha256": "5eef214701a41bd8113bb9709d16d632f04ef229bd7c9a290c9d0eec9d41d75e",
+   "width": 1280
+  },
+  "ai-018-pulley-tension": {
+   "bytes": 20780,
+   "file": "art/ai-018-pulley-tension.webp",
+   "height": 800,
+   "sha256": "9092e10edb0bd8f76c98ce5ba3b84e00545315b9f00f1d85558c4c02fa937b36",
+   "width": 1280
+  },
+  "ai-019-momentum-collision-carts": {
+   "bytes": 17662,
+   "file": "art/ai-019-momentum-collision-carts.webp",
+   "height": 800,
+   "sha256": "3def2e4f4dafb41d350946f57290d20a6de28239cc916865500715895483e920",
+   "width": 1280
+  },
+  "ai-020-impulse-airbag": {
+   "bytes": 16902,
+   "file": "art/ai-020-impulse-airbag.webp",
+   "height": 800,
+   "sha256": "3ab1c9096c6521f469f5b67494ab75c0a4d09dd6a40ff08a34baa6b79dd358f4",
+   "width": 1280
+  },
+  "ai-021-torque-lever": {
+   "bytes": 18390,
+   "file": "art/ai-021-torque-lever.webp",
+   "height": 800,
+   "sha256": "e6ed946cfe9669c247822073dd9d96b5b30e627b5bc473317e9ad51215afd44f",
+   "width": 1280
+  },
+  "ai-022-mechanical-work": {
+   "bytes": 15418,
+   "file": "art/ai-022-mechanical-work.webp",
+   "height": 800,
+   "sha256": "de8828b60a22ccfb843334d6a6a955416292c634db829517af0b3c82b5bb2229",
+   "width": 1280
+  },
+  "ai-023-mechanical-energy-conservation": {
+   "bytes": 26926,
+   "file": "art/ai-023-mechanical-energy-conservation.webp",
+   "height": 800,
+   "sha256": "2aac2f3c3e19e3eca0365d9f5455d3297c696799123dcc0d6e02f71d33fe5521",
+   "width": 1280
+  },
+  "ai-024-gravitational-potential-energy": {
+   "bytes": 22690,
+   "file": "art/ai-024-gravitational-potential-energy.webp",
+   "height": 800,
+   "sha256": "65d882a06a5577f3466581486cbf82502826f90ac75f776eb692b2d0ce4deef9",
+   "width": 1280
+  },
+  "ai-025-center-of-mass-balance": {
+   "bytes": 19012,
+   "file": "art/ai-025-center-of-mass-balance.webp",
+   "height": 800,
+   "sha256": "0ccfc08cdc5b5c1ec1dcd34ebdba6d2948ca9f815ef49980c04cbbdd9baa9efa",
+   "width": 1280
+  },
+  "ai-026-hydrostatic-pressure": {
+   "bytes": 11718,
+   "file": "art/ai-026-hydrostatic-pressure.webp",
+   "height": 800,
+   "sha256": "c8da46f37ba1cd84bb6f84799971c90e8b6531a5fc805a915808c84f25f41ab1",
+   "width": 1280
+  },
+  "ai-027-hydraulic-press": {
+   "bytes": 20036,
+   "file": "art/ai-027-hydraulic-press.webp",
+   "height": 800,
+   "sha256": "f2b278e02dccfa278a2db0984c6b698adee7c549eb3beb0bdf27141a3e119c52",
+   "width": 1280
+  },
+  "ai-028-buoyancy-archimedes": {
+   "bytes": 19922,
+   "file": "art/ai-028-buoyancy-archimedes.webp",
+   "height": 800,
+   "sha256": "b56aa657039e004d8067a23eb847b1cc6d89e4411d615ea863f53b8cb3f1c7f4",
+   "width": 1280
+  },
+  "ai-029-bernoulli-airfoil": {
+   "bytes": 23690,
+   "file": "art/ai-029-bernoulli-airfoil.webp",
+   "height": 800,
+   "sha256": "901a719cdfca6af6874f0249256ed00692b7caa36eceb3abc1a38acbd94bd60a",
+   "width": 1280
+  },
+  "ai-030-fluid-flow-laminar-turbulent": {
+   "bytes": 35850,
+   "file": "art/ai-030-fluid-flow-laminar-turbulent.webp",
+   "height": 800,
+   "sha256": "0b3fe5df430b07b6ddacc94e3e3d69c21ec04b64a7ab04d7ad9eb69197dc7d62",
+   "width": 1280
+  },
+  "ai-031-thermal-expansion-bridge": {
+   "bytes": 21294,
+   "file": "art/ai-031-thermal-expansion-bridge.webp",
+   "height": 800,
+   "sha256": "193647642c8ccbd15355b09af62d0842354f0b90184ba2176dbf08d289fee0e1",
+   "width": 1280
+  },
+  "ai-032-calorimetry-mixing": {
+   "bytes": 20940,
+   "file": "art/ai-032-calorimetry-mixing.webp",
+   "height": 800,
+   "sha256": "a3614c2a9aff8e905d64fc0f19f585efc4e7dd7f5bc1f1f67c965de087b121ab",
+   "width": 1280
+  },
+  "ai-033-conduction-metal-rods": {
+   "bytes": 15168,
+   "file": "art/ai-033-conduction-metal-rods.webp",
+   "height": 800,
+   "sha256": "36fbbedcaaa86b1f0340cf2fa9859e9c5ca06575dcbbfb095f409a6d76a03972",
+   "width": 1280
+  },
+  "ai-034-heat-transfer-convection-radiation": {
+   "bytes": 22832,
+   "file": "art/ai-034-heat-transfer-convection-radiation.webp",
+   "height": 800,
+   "sha256": "f25e75c521a32c7cd1b03b0b172653c1f3403366b4041dad005530e10c99ec3c",
+   "width": 1280
+  },
+  "ai-035-kinetic-theory-gas": {
+   "bytes": 20676,
+   "file": "art/ai-035-kinetic-theory-gas.webp",
+   "height": 800,
+   "sha256": "66fde0918aa38eba5d4776f216bc625aed2678a632086bc6b0bfd4c190b6e760",
+   "width": 1280
+  },
+  "ai-036-piston-isothermal-cycle": {
+   "bytes": 19114,
+   "file": "art/ai-036-piston-isothermal-cycle.webp",
+   "height": 800,
+   "sha256": "e73be98796dabdb809e3c7206fa1837ec25cea5c448b0645bb3483bbaff81001",
+   "width": 1280
+  },
+  "ai-037-heat-engine-carnot": {
+   "bytes": 23108,
+   "file": "art/ai-037-heat-engine-carnot.webp",
+   "height": 800,
+   "sha256": "854e749faf54d1603376ddb461ac033713e9a5db4f0222c83fe1a9c564c88ed1",
+   "width": 1280
+  },
+  "ai-038-ideal-gas-pressure-volume": {
+   "bytes": 17652,
+   "file": "art/ai-038-ideal-gas-pressure-volume.webp",
+   "height": 800,
+   "sha256": "60b60f46e907a8117569122bef21533a73f84d248b1dc930378eab7c2f901745",
+   "width": 1280
+  },
+  "ai-039-coulomb-force-charges": {
+   "bytes": 21364,
+   "file": "art/ai-039-coulomb-force-charges.webp",
+   "height": 800,
+   "sha256": "1f0714ac6125e6ea554d0be5c332b61c0d1634749a236f5024f225a1d1749750",
+   "width": 1280
+  },
+  "ai-040-electric-field-dipole": {
+   "bytes": 23384,
+   "file": "art/ai-040-electric-field-dipole.webp",
+   "height": 800,
+   "sha256": "86c8f30c3fc8c6a110a82b065263ef154ae8c90bed22cf4218abe68ee788eb6a",
+   "width": 1280
+  },
+  "ai-041-equipotential-surfaces": {
+   "bytes": 30908,
+   "file": "art/ai-041-equipotential-surfaces.webp",
+   "height": 800,
+   "sha256": "5b132dc0e36b77634fd1f89f6d5e21e2a01f77a72c11f3372281890268637645",
+   "width": 1280
+  },
+  "ai-042-parallel-plate-capacitor": {
+   "bytes": 20682,
+   "file": "art/ai-042-parallel-plate-capacitor.webp",
+   "height": 800,
+   "sha256": "d43a6ae7cb27fd3950e7297da878ea677e04f6c2ddb6f96606cd4f9bd6869553",
+   "width": 1280
+  },
+  "ai-043-series-circuit": {
+   "bytes": 13028,
+   "file": "art/ai-043-series-circuit.webp",
+   "height": 796,
+   "sha256": "fce44f858682ff4c87f955c47ac78524d416af0cd5cf5af60acbe2246e0fbbfc",
+   "width": 1280
+  },
+  "ai-044-parallel-circuit": {
+   "bytes": 21168,
+   "file": "art/ai-044-parallel-circuit.webp",
+   "height": 796,
+   "sha256": "a783c48ec2a317270a7bea21294717c442ee42d46fd0e832519bb4b6d0b87581",
+   "width": 1280
+  },
+  "ai-045-ohm-law-resistor": {
+   "bytes": 20256,
+   "file": "art/ai-045-ohm-law-resistor.webp",
+   "height": 796,
+   "sha256": "a8fd0d27e0f502cd37cea0f63230674d23334c1f63960d7df244a0476c617900",
+   "width": 1280
+  },
+  "ai-046-kirchhoff-circuit-loop": {
+   "bytes": 29776,
+   "file": "art/ai-046-kirchhoff-circuit-loop.webp",
+   "height": 796,
+   "sha256": "48525bf0e6320107f41a2b180319f16f0d8acc507a34c22b616ab7555fe0fba3",
+   "width": 1280
+  },
+  "ai-047-solenoid-electromagnet": {
+   "bytes": 47908,
+   "file": "art/ai-047-solenoid-electromagnet.webp",
+   "height": 796,
+   "sha256": "b728cd846a7165a6dd2b9da7478769fc507335e66a573dd57a1654e7637bff3e",
+   "width": 1280
+  },
+  "ai-048-magnetic-field-current-wire": {
+   "bytes": 21596,
+   "file": "art/ai-048-magnetic-field-current-wire.webp",
+   "height": 796,
+   "sha256": "20df62dc9de4a48951d1e7887f20088de6db8470e64faf529c2beddf98993aec",
+   "width": 1280
+  },
+  "ai-049-lorentz-force-charge": {
+   "bytes": 14194,
+   "file": "art/ai-049-lorentz-force-charge.webp",
+   "height": 796,
+   "sha256": "08db3657f5c03d56e53c388b0717571ab542bbd2f10e8ae5abd9282d4da0aba9",
+   "width": 1280
+  },
+  "ai-050-dc-motor": {
+   "bytes": 33078,
+   "file": "art/ai-050-dc-motor.webp",
+   "height": 796,
+   "sha256": "06128a5801e6716cbe937ac62457fb2160bdf26d1652b07691518682eb46ee54",
+   "width": 1280
+  },
+  "ai-051-faraday-induction-coil": {
+   "bytes": 36336,
+   "file": "art/ai-051-faraday-induction-coil.webp",
+   "height": 796,
+   "sha256": "ab466e49f9ab522e0ff5a92bd03b104b29ccb28c9602a3bec537977dea2b1731",
+   "width": 1280
+  },
+  "ai-052-lenz-law-ring": {
+   "bytes": 15622,
+   "file": "art/ai-052-lenz-law-ring.webp",
+   "height": 796,
+   "sha256": "8538e14b6e766259868f12775d4ba39df486aed1c35e47049607035a804f4f81",
+   "width": 1280
+  },
+  "ai-053-transformer-coils": {
+   "bytes": 44074,
+   "file": "art/ai-053-transformer-coils.webp",
+   "height": 796,
+   "sha256": "73aaf226bbde34d4ed926681a5a7f405a1434ea91bb19668e3281c852def9e22",
+   "width": 1280
+  },
+  "ai-054-ac-waveform": {
+   "bytes": 22902,
+   "file": "art/ai-054-ac-waveform.webp",
+   "height": 796,
+   "sha256": "a425ee91a0b69d730a1aa92b04c0798790cebeee7caf1971bc9f6359dad80bc9",
+   "width": 1280
+  },
+  "ai-055-spring-mass-oscillation": {
+   "bytes": 16396,
+   "file": "art/ai-055-spring-mass-oscillation.webp",
+   "height": 796,
+   "sha256": "1dc53537aa45b872f19a8f30d11ca97fd686b411a221d2b5864ef5ac636baad3",
+   "width": 1280
+  },
+  "ai-056-simple-pendulum": {
+   "bytes": 11506,
+   "file": "art/ai-056-simple-pendulum.webp",
+   "height": 796,
+   "sha256": "958a60622d4ae234de8ba3005313c0f78fc1f42a58ed5798fb6905f1257ffd9e",
+   "width": 1280
+  },
+  "ai-057-transverse-wave-string": {
+   "bytes": 9774,
+   "file": "art/ai-057-transverse-wave-string.webp",
+   "height": 796,
+   "sha256": "c09d0823a71ccea6f99e531aff46856419c47831eb99e80168feeb4412816f31",
+   "width": 1280
+  },
+  "ai-058-standing-wave-resonance": {
+   "bytes": 25450,
+   "file": "art/ai-058-standing-wave-resonance.webp",
+   "height": 796,
+   "sha256": "ca4db12ac441be57af1e4f4136db16d771f5ca7aa5a96d264a6afb24a9462c38",
+   "width": 1280
+  },
+  "ai-059-doppler-sound": {
+   "bytes": 25558,
+   "file": "art/ai-059-doppler-sound.webp",
+   "height": 796,
+   "sha256": "21fdc90424b135942bc471e9c4594ace97b0830d3e6215a97d744d055a6bf97b",
+   "width": 1280
+  },
+  "ai-060-interference-ripple-tank": {
+   "bytes": 36506,
+   "file": "art/ai-060-interference-ripple-tank.webp",
+   "height": 796,
+   "sha256": "51e751b26c83d79b263937068dc3816088a0b09e781e3a31d790cfa062d22b3e",
+   "width": 1280
+  },
+  "ai-061-diffraction-single-slit": {
+   "bytes": 44088,
+   "file": "art/ai-061-diffraction-single-slit.webp",
+   "height": 796,
+   "sha256": "e233dc2c143bbbb760b82bbfd8cbac11396704c6ecd53606142cf565191df653",
+   "width": 1280
+  },
+  "ai-062-wave-refraction-prism": {
+   "bytes": 26556,
+   "file": "art/ai-062-wave-refraction-prism.webp",
+   "height": 796,
+   "sha256": "4da90020345ba87903ea2bab21cb880b0025d3496433d909a7d2119337184c51",
+   "width": 1280
+  },
+  "ai-063-total-internal-reflection-fiber": {
+   "bytes": 21908,
+   "file": "art/ai-063-total-internal-reflection-fiber.webp",
+   "height": 796,
+   "sha256": "bd489c0aeeb48f05e64e2a942822f7a5db3ee1a10a91b919f63a7a3e77aeb402",
+   "width": 1280
+  },
+  "ai-064-young-double-slit": {
+   "bytes": 31296,
+   "file": "art/ai-064-young-double-slit.webp",
+   "height": 796,
+   "sha256": "8f9d189722d4e8a865d9a9939b31fd109f66f58cd0d193b0e1f062d9d2b1a33f",
+   "width": 1280
+  },
+  "ai-065-convex-lens-ray-diagram": {
+   "bytes": 16456,
+   "file": "art/ai-065-convex-lens-ray-diagram.webp",
+   "height": 796,
+   "sha256": "8d80a975d440dd3fc0adae58a5bb6f9f796a74910ece2affd5a6df1a17d3c81b",
+   "width": 1280
+  },
+  "ai-066-electromagnetic-spectrum": {
+   "bytes": 24888,
+   "file": "art/ai-066-electromagnetic-spectrum.webp",
+   "height": 796,
+   "sha256": "106fa85c7e802999568e29f6360c4a496bf64fddd152fc6720b3f29dacc69137",
+   "width": 1280
+  },
+  "ai-067-photoelectric-effect": {
+   "bytes": 24944,
+   "file": "art/ai-067-photoelectric-effect.webp",
+   "height": 796,
+   "sha256": "6631cdd53d858f0b09e8316160219d852a0358a0733cf2dc89767932ffbddd31",
+   "width": 1280
+  },
+  "ai-068-bohr-energy-levels": {
+   "bytes": 18066,
+   "file": "art/ai-068-bohr-energy-levels.webp",
+   "height": 796,
+   "sha256": "71f13954496a9d5791ab6d41282a5a45e687e862cb4824ad84da80929ba93f8a",
+   "width": 1280
+  },
+  "ai-069-hydrogen-emission-spectrum": {
+   "bytes": 21560,
+   "file": "art/ai-069-hydrogen-emission-spectrum.webp",
+   "height": 796,
+   "sha256": "ce9ef092f53a3d9e93ff92cfc311a3fd8eb2d820e993555f12449b209a10347e",
+   "width": 1280
+  },
+  "ai-070-laser-coherent-light": {
+   "bytes": 29354,
+   "file": "art/ai-070-laser-coherent-light.webp",
+   "height": 796,
+   "sha256": "a048ded20126a811d0f1335846f1e9a2ee875871c1b59784fbf3cea6a32ca0ec",
+   "width": 1280
+  },
+  "ai-071-rutherford-scattering": {
+   "bytes": 20348,
+   "file": "art/ai-071-rutherford-scattering.webp",
+   "height": 796,
+   "sha256": "064b20d4e504e56d98a3136230a7c711b17550b904ca81f213ba077b5b2dab14",
+   "width": 1280
+  },
+  "ai-072-radioactive-decay-half-life": {
+   "bytes": 27132,
+   "file": "art/ai-072-radioactive-decay-half-life.webp",
+   "height": 796,
+   "sha256": "f6dee52d6de33f08aa957a498782d8ee5a52135d31a8a3f750eb34e8b6884bed",
+   "width": 1280
+  },
+  "ai-073-nuclear-fission-chain": {
+   "bytes": 22760,
+   "file": "art/ai-073-nuclear-fission-chain.webp",
+   "height": 796,
+   "sha256": "9a938153c2227de8af2f11ace887e10bdbacb6154c5ed57f1c918d0d9c8ea1e0",
+   "width": 1280
+  },
+  "ai-074-nuclear-fusion-stars": {
+   "bytes": 19540,
+   "file": "art/ai-074-nuclear-fusion-stars.webp",
+   "height": 796,
+   "sha256": "60d7f9674a0aea58ffbcb200e4b98af05dd251910bfcc8b88247e63a8cb8a8c9",
+   "width": 1280
+  },
+  "ai-075-mass-energy-equivalence": {
+   "bytes": 27590,
+   "file": "art/ai-075-mass-energy-equivalence.webp",
+   "height": 796,
+   "sha256": "de1c7d4886c646ebb54f660697f5dc4be16a20289a6c74e8539c3be195823d89",
+   "width": 1280
+  },
+  "ai-076-induction-coil-magnet": {
+   "bytes": 41426,
+   "file": "art/ai-076-induction-coil-magnet.webp",
+   "height": 796,
+   "sha256": "452769b23f470479d12fc9b5efb77540773dd73547ee4760156f19e60dbde0de",
+   "width": 1280
+  },
+  "ai-077-eddy-current-brake": {
+   "bytes": 30152,
+   "file": "art/ai-077-eddy-current-brake.webp",
+   "height": 796,
+   "sha256": "42aae7df05512997c97ee032827d7d35fc95e6d893da6f782a2dff1aaca5fdb6",
+   "width": 1280
+  },
+  "ai-078-force-current-wire": {
+   "bytes": 31782,
+   "file": "art/ai-078-force-current-wire.webp",
+   "height": 796,
+   "sha256": "688d56b7ded246895bec8481baec53563e1060124325312cb2c8f047189284ac",
+   "width": 1280
+  },
+  "ai-079-capacitor-charging-rc": {
+   "bytes": 14474,
+   "file": "art/ai-079-capacitor-charging-rc.webp",
+   "height": 796,
+   "sha256": "f8d728c86fd1053b623f5d7de4f85384840e8a209cdf030f8b39bc33dfd2a994",
+   "width": 1280
+  },
+  "ai-080-resistance-wire-resistivity": {
+   "bytes": 17974,
+   "file": "art/ai-080-resistance-wire-resistivity.webp",
+   "height": 796,
+   "sha256": "0600ef8ab729bc79ffc3d7c78477cee63fc6207732b38a6440dce91454c6479d",
+   "width": 1280
+  },
+  "ai-081-kepler-elliptical-orbit": {
+   "bytes": 22902,
+   "file": "art/ai-081-kepler-elliptical-orbit.webp",
+   "height": 796,
+   "sha256": "d86b5bb7373837cd40e03a5b718a4560c70f1a9fd54235791fe0c304698f852c",
+   "width": 1280
+  },
+  "ai-082-gravitational-field-lines": {
+   "bytes": 31216,
+   "file": "art/ai-082-gravitational-field-lines.webp",
+   "height": 796,
+   "sha256": "0519315bcb3fd772dd9d8bfebd30dd0c1f19e983da5c1280931059b6fec7fbed",
+   "width": 1280
+  },
+  "ai-083-satellite-orbit": {
+   "bytes": 17090,
+   "file": "art/ai-083-satellite-orbit.webp",
+   "height": 796,
+   "sha256": "48dcee6c9673aec69bf5daac94e4107bc49e6e11d75e7a54d54845162e299b72",
+   "width": 1280
+  },
+  "ai-084-inertia-seatbelt": {
+   "bytes": 31950,
+   "file": "art/ai-084-inertia-seatbelt.webp",
+   "height": 796,
+   "sha256": "c908ef280cafd7ada99487601893ead634f70095b0db54f95470d4f572615dcc",
+   "width": 1280
+  },
+  "ai-085-inclined-plane-forces": {
+   "bytes": 44882,
+   "file": "art/ai-085-inclined-plane-forces.webp",
+   "height": 796,
+   "sha256": "652bf2fd6584f06c4be90a7bbc261783324a2fbb5de1ebf01cffdd8662dde82d",
+   "width": 1280
+  },
+  "ai-086-pulley-mechanical-advantage": {
+   "bytes": 24262,
+   "file": "art/ai-086-pulley-mechanical-advantage.webp",
+   "height": 796,
+   "sha256": "f138ecff29538053b7ea3a6958564895c9108f32bd15c1076608226e302b8c67",
+   "width": 1280
+  },
+  "ai-087-spring-potential-energy": {
+   "bytes": 20336,
+   "file": "art/ai-087-spring-potential-energy.webp",
+   "height": 796,
+   "sha256": "f78109b2d204dbc22c58293abbb7143b56d8648be8d4743ef6b181a564953973",
+   "width": 1280
+  },
+  "ai-088-specific-heat-capacity": {
+   "bytes": 22936,
+   "file": "art/ai-088-specific-heat-capacity.webp",
+   "height": 796,
+   "sha256": "c4c86127096ccebc94a0e72635147e4bd93125db81c56370fcbe7f1501fef802",
+   "width": 1280
+  },
+  "ai-089-phase-change-latent-heat": {
+   "bytes": 20630,
+   "file": "art/ai-089-phase-change-latent-heat.webp",
+   "height": 796,
+   "sha256": "f866e859d89c33bf56f36e7b87709d7aa4f95ea7a5d3f88c7fba35f443e5b83f",
+   "width": 1280
+  },
+  "ai-090-conduction-thermal-equilibrium": {
+   "bytes": 22342,
+   "file": "art/ai-090-conduction-thermal-equilibrium.webp",
+   "height": 796,
+   "sha256": "5504ecd86278f3e5eaaae2c9e76e999e4765a55b3320b7a9038c44a919cf3d68",
+   "width": 1280
+  },
+  "ai-091-continuity-equation-pipe": {
+   "bytes": 23216,
+   "file": "art/ai-091-continuity-equation-pipe.webp",
+   "height": 796,
+   "sha256": "d2b0bf260e757ec5c7d23ab68708d2f618b0d9632a9e661c90fca86ace87b329",
+   "width": 1280
+  },
+  "ai-092-manometer-pressure": {
+   "bytes": 15572,
+   "file": "art/ai-092-manometer-pressure.webp",
+   "height": 796,
+   "sha256": "b4a1c325e61699ff9561f6ec9603946885ff0ed1c5829ba0f77c6abcef97ca5b",
+   "width": 1280
+  },
+  "ai-093-longitudinal-wave-spring": {
+   "bytes": 29202,
+   "file": "art/ai-093-longitudinal-wave-spring.webp",
+   "height": 796,
+   "sha256": "3ce5fc1b3a85784ecd2e09e5c7eff6ebb4e916ba09a2a56f36a02137160c545b",
+   "width": 1280
+  },
+  "ai-094-resonance-tube": {
+   "bytes": 16292,
+   "file": "art/ai-094-resonance-tube.webp",
+   "height": 796,
+   "sha256": "34438928fba3ab1b2afbd7add211f0e448322d253557d6d1db765d95902ff04d",
+   "width": 1280
+  },
+  "ai-095-reflection-plane-mirror": {
+   "bytes": 29014,
+   "file": "art/ai-095-reflection-plane-mirror.webp",
+   "height": 796,
+   "sha256": "dd5d9041dd5f97bac3c65cdd0b2b824d90d7e157155e820979c5b0e0bcbd50a0",
+   "width": 1280
+  },
+  "ai-096-concave-mirror-image": {
+   "bytes": 20606,
+   "file": "art/ai-096-concave-mirror-image.webp",
+   "height": 796,
+   "sha256": "bc1186c7515cfdf2dc8614ad92fae8bcab1cf68b7e08166a18b1d1ca85301c5f",
+   "width": 1280
+  },
+  "ai-097-photon-transition": {
+   "bytes": 24476,
+   "file": "art/ai-097-photon-transition.webp",
+   "height": 796,
+   "sha256": "4d90a41d5e1502edc7b9333b804774dc2338ca834bc0b741a7c60fc79f8dc9b1",
+   "width": 1280
+  },
+  "ai-098-cloud-chamber-tracks": {
+   "bytes": 19926,
+   "file": "art/ai-098-cloud-chamber-tracks.webp",
+   "height": 796,
+   "sha256": "6c4551e5deb74377a3c2cfdd54cc75c2d96015cdf4e7769113eb516fff016b8e",
+   "width": 1280
+  },
+  "ai-099-photovoltaic-solar-cell": {
+   "bytes": 31272,
+   "file": "art/ai-099-photovoltaic-solar-cell.webp",
+   "height": 796,
+   "sha256": "d655c1f6686ab8ab93d28773b09185507c037566e4cf83a1ca4c59715acaa00a",
+   "width": 1280
+  },
+  "ai-100-electron-diffraction": {
+   "bytes": 25498,
+   "file": "art/ai-100-electron-diffraction.webp",
+   "height": 796,
+   "sha256": "5b6f0c137fb2c15d71bf88652f4c532fe6eba0f4b3f6c0e586f3335aef88144d",
+   "width": 1280
+  },
+  "ai-101-measurement-uncertainty": {
+   "bytes": 38740,
+   "file": "art/ai-101-measurement-uncertainty.webp",
+   "height": 796,
+   "sha256": "6edd776ef7d3b9480dfb461292540f9ea1a079a79fe2257c1899ba2485b707f8",
+   "width": 1280
+  },
+  "ai-102-parallax-reading": {
+   "bytes": 17300,
+   "file": "art/ai-102-parallax-reading.webp",
+   "height": 796,
+   "sha256": "d27e9858b031daa1abaa07b314a6fa3ea49c6fd28e09dd9aeb53777c645813d2",
+   "width": 1280
+  },
+  "ai-103-dimensional-analysis": {
+   "bytes": 34308,
+   "file": "art/ai-103-dimensional-analysis.webp",
+   "height": 796,
+   "sha256": "a8383d157a522636a0f05afaa194673798fb9faef9b0f78e587d56241d207bb0",
+   "width": 1280
+  },
+  "ai-104-calibrated-balance": {
+   "bytes": 18748,
+   "file": "art/ai-104-calibrated-balance.webp",
+   "height": 796,
+   "sha256": "1ef1e6903b3efcbb98bd1b0232b98e194ac5d9b9189af74d04aec950c23e2c22",
+   "width": 1280
+  },
+  "ai-105-significant-figures": {
+   "bytes": 15902,
+   "file": "art/ai-105-significant-figures.webp",
+   "height": 796,
+   "sha256": "47bf8c33e4cd6b1058574546ffd4f9dd49d77d22bff0111031cf2d29b86e3986",
+   "width": 1280
+  },
+  "ai-106-capillary-action": {
+   "bytes": 11334,
+   "file": "art/ai-106-capillary-action.webp",
+   "height": 796,
+   "sha256": "3583aaca00bea8059351b6b8e78f269e2724ec615f45ddfd8dbb7cc649611993",
+   "width": 1280
+  },
+  "ai-107-viscosity-flow": {
+   "bytes": 16680,
+   "file": "art/ai-107-viscosity-flow.webp",
+   "height": 796,
+   "sha256": "b72a908be0dcb589ed9c901fa7874cec9ca23a082df7e4405fce7e4bb8feeaaa",
+   "width": 1280
+  },
+  "ai-108-terminal-velocity-fluid": {
+   "bytes": 16226,
+   "file": "art/ai-108-terminal-velocity-fluid.webp",
+   "height": 796,
+   "sha256": "b45a8a5b017ce1f27a2baa98d1a51682678d6e6738749b78c6a191f1d283d5f5",
+   "width": 1280
+  },
+  "ai-109-surface-tension-droplet": {
+   "bytes": 23114,
+   "file": "art/ai-109-surface-tension-droplet.webp",
+   "height": 796,
+   "sha256": "9b79e803ee5be33f4d6e1083690e4ec61c801908f42aad5856ddf485b67be724",
+   "width": 1280
+  },
+  "ai-110-hydraulic-lift": {
+   "bytes": 23198,
+   "file": "art/ai-110-hydraulic-lift.webp",
+   "height": 796,
+   "sha256": "bb67c8e659f4f82d02c7a84a3509da355f27d6571260ea8b39f7eedfbc7bd1a1",
+   "width": 1280
+  },
+  "ai-111-kinetic-energy-rolling": {
+   "bytes": 23416,
+   "file": "art/ai-111-kinetic-energy-rolling.webp",
+   "height": 796,
+   "sha256": "264437dcaa8f52797879a2b0b3edd1d1402277d81794ded143ab1e87c9dcc800",
+   "width": 1280
+  },
+  "ai-112-spring-energy-storage": {
+   "bytes": 18970,
+   "file": "art/ai-112-spring-energy-storage.webp",
+   "height": 796,
+   "sha256": "ca195879a39248d76585bd6bf5879c807cbf286001684427a31c2575ac87b23e",
+   "width": 1280
+  },
+  "ai-113-work-energy-ramp": {
+   "bytes": 29584,
+   "file": "art/ai-113-work-energy-ramp.webp",
+   "height": 796,
+   "sha256": "a8507406bf9e56f0f849fcd50ac5ec6dad8b68680cb91a45a4381ca157b8dd32",
+   "width": 1280
+  },
+  "ai-114-mechanical-power-winch": {
+   "bytes": 25582,
+   "file": "art/ai-114-mechanical-power-winch.webp",
+   "height": 796,
+   "sha256": "e77d1b4121d37593d52c6e8105ebe132995f3aea1f448f394304d22e428fa9dd",
+   "width": 1280
+  },
+  "ai-115-energy-efficiency": {
+   "bytes": 19876,
+   "file": "art/ai-115-energy-efficiency.webp",
+   "height": 796,
+   "sha256": "13e087524608fbba75dfdd1aaaf70fb9e75cec20bc5a91b949c9e37842fbe070",
+   "width": 1280
+  },
+  "ai-116-thermometer-equilibrium": {
+   "bytes": 14008,
+   "file": "art/ai-116-thermometer-equilibrium.webp",
+   "height": 796,
+   "sha256": "8d8b8e413a20122e1c4a844e3ed3657f4fcc3000e482e8528b1fb870a8c47ad8",
+   "width": 1280
+  },
+  "ai-117-conduction-compare": {
+   "bytes": 29064,
+   "file": "art/ai-117-conduction-compare.webp",
+   "height": 796,
+   "sha256": "3eb1be77970f58b5fa86f92c501c45b5bbf8cecce3ff9e0f94588e9138c1ff2c",
+   "width": 1280
+  },
+  "ai-118-convection-current": {
+   "bytes": 45724,
+   "file": "art/ai-118-convection-current.webp",
+   "height": 796,
+   "sha256": "4bb423277a305fe80da9c1535d2ff3beb92c5f8d957a3c71d2ec26300d061ed5",
+   "width": 1280
+  },
+  "ai-119-thermal-radiation": {
+   "bytes": 15812,
+   "file": "art/ai-119-thermal-radiation.webp",
+   "height": 796,
+   "sha256": "6c835646432b6e3dbd22ec29a962df8c0bff8ee2d728769bcf7f7b1571738756",
+   "width": 1280
+  },
+  "ai-120-latent-heat-melting": {
+   "bytes": 16488,
+   "file": "art/ai-120-latent-heat-melting.webp",
+   "height": 796,
+   "sha256": "50b15d8e690aa522e51a30e3627160c7a47d0f08e1381a9d3462d391c2a17b9f",
+   "width": 1280
+  },
+  "ai-121-piston-volume-gas": {
+   "bytes": 17860,
+   "file": "art/ai-121-piston-volume-gas.webp",
+   "height": 796,
+   "sha256": "e0e876438a4f5ceeda4e684dae3ab456eb355a458a6917c862f678079bae7b8b",
+   "width": 1280
+  },
+  "ai-122-adiabatic-expansion": {
+   "bytes": 22952,
+   "file": "art/ai-122-adiabatic-expansion.webp",
+   "height": 796,
+   "sha256": "22f9699d447693ee87d5335753f40146502cec3e6d4c1952870accf5c8071bbc",
+   "width": 1280
+  },
+  "ai-123-thermodynamic-cycle": {
+   "bytes": 61130,
+   "file": "art/ai-123-thermodynamic-cycle.webp",
+   "height": 796,
+   "sha256": "79885ea3128b13604db498946801431026ab267db12b44fd694d7a58b58da882",
+   "width": 1280
+  },
+  "ai-124-heat-pump-cycle": {
+   "bytes": 40230,
+   "file": "art/ai-124-heat-pump-cycle.webp",
+   "height": 796,
+   "sha256": "211ac760319a765029b89beecf7ff9d8a96dca9dac6615a76f5b28feb507b6d9",
+   "width": 1280
+  },
+  "ai-125-entropy-microscopic": {
+   "bytes": 23606,
+   "file": "art/ai-125-entropy-microscopic.webp",
+   "height": 796,
+   "sha256": "f8bd02332d6be7addc6b422bb2ebbc3677bf6ddbc86774de2a54ce766fc3067f",
+   "width": 1280
+  },
+  "ai-126-charging-by-contact": {
+   "bytes": 14856,
+   "file": "art/ai-126-charging-by-contact.webp",
+   "height": 796,
+   "sha256": "abbe33ba2a182f3cf093f6c398404c9097824b268db6e30527244bca72739e82",
+   "width": 1280
+  },
+  "ai-127-electroscope-induction": {
+   "bytes": 15516,
+   "file": "art/ai-127-electroscope-induction.webp",
+   "height": 796,
+   "sha256": "c70a89c3e39956ea0ccab8006600dd04fdae738d4fe2c40373488b42604e21d1",
+   "width": 1280
+  },
+  "ai-128-field-point-charge": {
+   "bytes": 27564,
+   "file": "art/ai-128-field-point-charge.webp",
+   "height": 796,
+   "sha256": "c6108cd5a2fb60f4d63a5c879c26eddf5cfb15508965cfbb9d75579ac3c085a8",
+   "width": 1280
+  },
+  "ai-129-capacitor-dielectric": {
+   "bytes": 24718,
+   "file": "art/ai-129-capacitor-dielectric.webp",
+   "height": 796,
+   "sha256": "51ece33762d31a41380eea7a8557db3cd03d77145c70f291ed2b3d03dc2246bf",
+   "width": 1280
+  },
+  "ai-130-electric-potential-landscape": {
+   "bytes": 31818,
+   "file": "art/ai-130-electric-potential-landscape.webp",
+   "height": 796,
+   "sha256": "416995423799bcd917f1aa2ebac563fd613f7109df7e9553aa8369e377f21788",
+   "width": 1280
+  },
+  "ai-131-battery-internal-resistance": {
+   "bytes": 15040,
+   "file": "art/ai-131-battery-internal-resistance.webp",
+   "height": 796,
+   "sha256": "44f97bd275a66e97cb17b1157cf410001ea8cc89694254c3f0e2837ed0afa662",
+   "width": 1280
+  },
+  "ai-132-mixed-resistor-network": {
+   "bytes": 12846,
+   "file": "art/ai-132-mixed-resistor-network.webp",
+   "height": 796,
+   "sha256": "2ff2726110d184496946096fc72ae341393b151f97f8de968c24624840906585",
+   "width": 1280
+  },
+  "ai-133-joule-heating-wire": {
+   "bytes": 27920,
+   "file": "art/ai-133-joule-heating-wire.webp",
+   "height": 796,
+   "sha256": "58979ec77fbba290988e7d725666a9cdb36974d2451c09c021067a72a9d2edc7",
+   "width": 1280
+  },
+  "ai-134-filament-nonohmic": {
+   "bytes": 14006,
+   "file": "art/ai-134-filament-nonohmic.webp",
+   "height": 796,
+   "sha256": "eaa54a0765c1d292cfccf5e0f9a2d1479be706f98ebcebc30da4dd91344ca5e0",
+   "width": 1280
+  },
+  "ai-135-electric-power-transfer": {
+   "bytes": 35366,
+   "file": "art/ai-135-electric-power-transfer.webp",
+   "height": 796,
+   "sha256": "0a2800b9a9ffd88dfc6c7e9f96b81f47ef16ed772bd0fca056cbce5edf14f095",
+   "width": 1280
+  },
+  "ai-136-magnetic-parallel-wires": {
+   "bytes": 64586,
+   "file": "art/ai-136-magnetic-parallel-wires.webp",
+   "height": 796,
+   "sha256": "e9b250ba4f1b2c863a1eb8f82a2726f4563450eaf8d3f594fbb666bd092222e6",
+   "width": 1280
+  },
+  "ai-137-magnetic-domains": {
+   "bytes": 57832,
+   "file": "art/ai-137-magnetic-domains.webp",
+   "height": 796,
+   "sha256": "e46c427f296646e3eac3d73d1db3e2f477f18fbb9dacb45b9315889bc9f18747",
+   "width": 1280
+  },
+  "ai-138-compass-field-mapping": {
+   "bytes": 36546,
+   "file": "art/ai-138-compass-field-mapping.webp",
+   "height": 796,
+   "sha256": "95b72b5a887c354e20d7aa8ba3045740c75ebc3ab5d87d9f7498ad4a3f7c1f1a",
+   "width": 1280
+  },
+  "ai-139-magnetic-force-rail": {
+   "bytes": 22264,
+   "file": "art/ai-139-magnetic-force-rail.webp",
+   "height": 796,
+   "sha256": "1affefd3acc5bf1a0934b1bdfd3c045d0333ba5596c0fe9291bb8325b247cfa3",
+   "width": 1280
+  },
+  "ai-140-magnetic-flux-surface": {
+   "bytes": 39918,
+   "file": "art/ai-140-magnetic-flux-surface.webp",
+   "height": 796,
+   "sha256": "7e88d49a5180db2b51745cc8b3626661561ef35d6ed0d23e95f944eac3d6fbe9",
+   "width": 1280
+  },
+  "ai-141-moving-magnet-induction": {
+   "bytes": 40912,
+   "file": "art/ai-141-moving-magnet-induction.webp",
+   "height": 796,
+   "sha256": "b418b4faeae55b4a549aac95f373b884edd927d940f42bbb0cf0122d69f468c9",
+   "width": 1280
+  },
+  "ai-142-ac-generator-rotation": {
+   "bytes": 24412,
+   "file": "art/ai-142-ac-generator-rotation.webp",
+   "height": 796,
+   "sha256": "dcd0c610d134690ed6e1481dd50983fa74f918119a85d8eeb422b06c3eccca0e",
+   "width": 1280
+  },
+  "ai-143-self-induction-coil": {
+   "bytes": 44102,
+   "file": "art/ai-143-self-induction-coil.webp",
+   "height": 796,
+   "sha256": "ff6ec370a3c1acd7754f5ec5e4d680f4fe2cfdc6f97caa10490f0a6ac125ebe3",
+   "width": 1280
+  },
+  "ai-144-induction-cooktop": {
+   "bytes": 33304,
+   "file": "art/ai-144-induction-cooktop.webp",
+   "height": 796,
+   "sha256": "7616018764abcafc903d87539ec175031ff7b4cb83215d731fe1cd200cbe8cf0",
+   "width": 1280
+  },
+  "ai-145-magnetic-braking": {
+   "bytes": 19744,
+   "file": "art/ai-145-magnetic-braking.webp",
+   "height": 796,
+   "sha256": "e776a4d1cf02774374bd4f4926d8545a66fd8aed66e3c5e7add63fd7a3baa8a2",
+   "width": 1280
+  },
+  "ai-146-photogate-motion": {
+   "bytes": 23650,
+   "file": "art/ai-146-photogate-motion.webp",
+   "height": 796,
+   "sha256": "cc77d260f4eb74d63d71213a6bf192691d4772e4de3a869c9cc9ba3b99543f56",
+   "width": 1280
+  },
+  "ai-147-displacement-path": {
+   "bytes": 20000,
+   "file": "art/ai-147-displacement-path.webp",
+   "height": 796,
+   "sha256": "866559eed3995e0b958c0c73bb62e51dfed6f0ac38e81644f501f54c6f41272a",
+   "width": 1280
+  },
+  "ai-148-elevator-acceleration": {
+   "bytes": 8214,
+   "file": "art/ai-148-elevator-acceleration.webp",
+   "height": 796,
+   "sha256": "1457fbf456b15cf77bf2ce240ba266949068b9ea4b110f12275a56b77c3c68ef",
+   "width": 1280
+  },
+  "ai-149-stroboscopic-motion": {
+   "bytes": 33232,
+   "file": "art/ai-149-stroboscopic-motion.webp",
+   "height": 796,
+   "sha256": "4a7dedfe7e744a39cf2cf416e3f1fb4c46307dddd31942941d64820782e74339",
+   "width": 1280
+  },
+  "ai-150-velocity-reversal": {
+   "bytes": 17554,
+   "file": "art/ai-150-velocity-reversal.webp",
+   "height": 796,
+   "sha256": "c05cea63043ebe1d2211d5cfdba3bb2ca8c23e2ecc0616bda385b15754053d85",
+   "width": 1280
+  },
+  "ai-151-elevator-apparent-weight": {
+   "bytes": 19226,
+   "file": "art/ai-151-elevator-apparent-weight.webp",
+   "height": 796,
+   "sha256": "a83277d5480741ab41aa4d4952b74f57bc6680088359e7238413132b2578c1e3",
+   "width": 1280
+  },
+  "ai-152-drag-terminal-fall": {
+   "bytes": 11168,
+   "file": "art/ai-152-drag-terminal-fall.webp",
+   "height": 796,
+   "sha256": "0cf54a233240ef30e6e7b4ba4c90aa97dc36155b632df268c0af73948acf760f",
+   "width": 1280
+  },
+  "ai-153-spring-force-cart": {
+   "bytes": 15536,
+   "file": "art/ai-153-spring-force-cart.webp",
+   "height": 796,
+   "sha256": "69f8fde966e64fc173b47a40d104f7e2d065be1fa8bfdca7706e718adcd11c6d",
+   "width": 1280
+  },
+  "ai-154-two-mass-tension": {
+   "bytes": 14210,
+   "file": "art/ai-154-two-mass-tension.webp",
+   "height": 796,
+   "sha256": "a6b0e78eac661c1f52c73b9bd8073d4da33b9405c03a1d6329edd2fb28460096",
+   "width": 1280
+  },
+  "ai-155-momentum-exchange": {
+   "bytes": 16578,
+   "file": "art/ai-155-momentum-exchange.webp",
+   "height": 796,
+   "sha256": "636fd6b692832a7892ef349bb201daf14d676017146123463cc7a77a829296e1",
+   "width": 1280
+  },
+  "ai-156-banked-road-turn": {
+   "bytes": 40336,
+   "file": "art/ai-156-banked-road-turn.webp",
+   "height": 796,
+   "sha256": "b0ce757d045686a660bfb78bdedebb2689131beec8821f403d8f43220fe6e31b",
+   "width": 1280
+  },
+  "ai-157-escape-velocity": {
+   "bytes": 14624,
+   "file": "art/ai-157-escape-velocity.webp",
+   "height": 796,
+   "sha256": "b88f4bff93b50aea799341d93bfe97ca36bdf171834800152f9707282af88dbd",
+   "width": 1280
+  },
+  "ai-158-orbital-speed-comparison": {
+   "bytes": 48096,
+   "file": "art/ai-158-orbital-speed-comparison.webp",
+   "height": 796,
+   "sha256": "b1c68bed9a4b7693656188546bdd5ca9378f58bd345cab2d712f79c82349e311",
+   "width": 1280
+  },
+  "ai-159-centripetal-loop-track": {
+   "bytes": 14046,
+   "file": "art/ai-159-centripetal-loop-track.webp",
+   "height": 796,
+   "sha256": "b2d7185da7ed3e7b0e2afd623674ac7b42423114baf48c978f0cdb81e4022402",
+   "width": 1280
+  },
+  "ai-160-gravity-assist-probe": {
+   "bytes": 43844,
+   "file": "art/ai-160-gravity-assist-probe.webp",
+   "height": 796,
+   "sha256": "22b9ea49c9aafff47d1beea644d131c373285a38692b0a079ec0de8fca826aa0",
+   "width": 1280
+  },
+  "ai-161-damped-oscillation": {
+   "bytes": 11054,
+   "file": "art/ai-161-damped-oscillation.webp",
+   "height": 796,
+   "sha256": "3fd9ae2adf376aa7d0f52fc9a3719bc79f96e19e7bdcf3f68cd9120c817563db",
+   "width": 1280
+  },
+  "ai-162-resonance-tuning-fork": {
+   "bytes": 21644,
+   "file": "art/ai-162-resonance-tuning-fork.webp",
+   "height": 796,
+   "sha256": "f3bfe98248b43342a6a7c123950e8e3fe897aa13561c08a01a49f7160dc6696b",
+   "width": 1280
+  },
+  "ai-163-beat-frequency-waves": {
+   "bytes": 17426,
+   "file": "art/ai-163-beat-frequency-waves.webp",
+   "height": 796,
+   "sha256": "da8b4a82132e122246bf535edb8d32976a31dbce5148d3aea684f324d1d6fe33",
+   "width": 1280
+  },
+  "ai-164-wave-pulse-string": {
+   "bytes": 10842,
+   "file": "art/ai-164-wave-pulse-string.webp",
+   "height": 796,
+   "sha256": "0ff8a9a555e88e46e7432971135e7a903b09d8b53bde100f618c8db388a1a5a8",
+   "width": 1280
+  },
+  "ai-165-wave-energy-transfer": {
+   "bytes": 11502,
+   "file": "art/ai-165-wave-energy-transfer.webp",
+   "height": 796,
+   "sha256": "36ca1ea9128f0593c4729eda16dc015d5164c8f9f766f8cc7dc3ae08257a2d07",
+   "width": 1280
+  },
+  "ai-166-water-wave-reflection": {
+   "bytes": 29020,
+   "file": "art/ai-166-water-wave-reflection.webp",
+   "height": 796,
+   "sha256": "2c95f9596548489217732e29133559b1ad57aa7d67d4976756dacbbd7c1e55ef",
+   "width": 1280
+  },
+  "ai-167-snell-refraction": {
+   "bytes": 7486,
+   "file": "art/ai-167-snell-refraction.webp",
+   "height": 796,
+   "sha256": "2ae446f12925dbd78b39e90762aaf62262f867d197b3fc0d1b7d82e0a67b318e",
+   "width": 1280
+  },
+  "ai-168-diffraction-aperture": {
+   "bytes": 29318,
+   "file": "art/ai-168-diffraction-aperture.webp",
+   "height": 796,
+   "sha256": "4b93b6d0ad8de7e9af43041e9d58ca9034b9ddf1528a02f76003afd5dc989edc",
+   "width": 1280
+  },
+  "ai-169-thin-film-interference": {
+   "bytes": 19074,
+   "file": "art/ai-169-thin-film-interference.webp",
+   "height": 796,
+   "sha256": "2acf64d8fbcf27a436da3cb72e4791d3c3e4414c5297b8f0b19f115c7e9f06a7",
+   "width": 1280
+  },
+  "ai-170-polarization-light": {
+   "bytes": 12246,
+   "file": "art/ai-170-polarization-light.webp",
+   "height": 796,
+   "sha256": "f4ba50b8ce9fd18b5b8c6a15cd0f4fd02f7d65870ad5b47cadb3fa636e9eb1d7",
+   "width": 1280
+  },
+  "ai-171-photon-absorption-atom": {
+   "bytes": 19868,
+   "file": "art/ai-171-photon-absorption-atom.webp",
+   "height": 796,
+   "sha256": "6f7fa7b8800e49d86b436e9805aa64130d7ac53b2a95e13bab189368b2fd0470",
+   "width": 1280
+  },
+  "ai-172-electron-cloud-orbital": {
+   "bytes": 12878,
+   "file": "art/ai-172-electron-cloud-orbital.webp",
+   "height": 796,
+   "sha256": "cd68fec939cd8eee4b4ef66ef2e44b8987c2bd1d19a2a6db03bf16d4543c3159",
+   "width": 1280
+  },
+  "ai-173-atomic-absorption-emission": {
+   "bytes": 32636,
+   "file": "art/ai-173-atomic-absorption-emission.webp",
+   "height": 796,
+   "sha256": "6aafb3c32fcf932ec05e17baca98701d388afa3b49daeeb2fa9ba282440deeff",
+   "width": 1280
+  },
+  "ai-174-photoelectric-cell": {
+   "bytes": 11006,
+   "file": "art/ai-174-photoelectric-cell.webp",
+   "height": 796,
+   "sha256": "312fac38817f339be6d562316334034a08705a97f75fb886fd60f8150ceb68b1",
+   "width": 1280
+  },
+  "ai-175-laser-stimulated-emission": {
+   "bytes": 13148,
+   "file": "art/ai-175-laser-stimulated-emission.webp",
+   "height": 796,
+   "sha256": "627642c604a31c3788984d297572efa979428cff86d5e627b19c5adea9a301b1",
+   "width": 1280
+  },
+  "ai-176-radiation-shielding": {
+   "bytes": 11646,
+   "file": "art/ai-176-radiation-shielding.webp",
+   "height": 796,
+   "sha256": "df08b0f0f837e8d5fed2b3523825f76a5d4bbf3a2ea13e275ac297869b37e176",
+   "width": 1280
+  },
+  "ai-177-half-life-decay-beads": {
+   "bytes": 36310,
+   "file": "art/ai-177-half-life-decay-beads.webp",
+   "height": 796,
+   "sha256": "0f77f77cff908bf10de17ea8909ec186ba181a0ba2d20a8ae5b3ff01aaa34786",
+   "width": 1280
+  },
+  "ai-178-nuclear-binding-energy": {
+   "bytes": 9624,
+   "file": "art/ai-178-nuclear-binding-energy.webp",
+   "height": 796,
+   "sha256": "12dfe8f5be892fd5101d780485dd6b05931fd240cbebdb6d15867e4e972301fa",
+   "width": 1280
+  },
+  "ai-179-fission-fragments": {
+   "bytes": 9972,
+   "file": "art/ai-179-fission-fragments.webp",
+   "height": 796,
+   "sha256": "f57c40aa45e8803ff1a640bbd00296527acdee58da40ecb0dd9c1940c224f722",
+   "width": 1280
+  },
+  "ai-180-fusion-plasma": {
+   "bytes": 10158,
+   "file": "art/ai-180-fusion-plasma.webp",
+   "height": 796,
+   "sha256": "7c613f2a341fba15143190cfe1f31dbc9c552fe2f87d04df8e23d08bffe7ac13",
+   "width": 1280
+  },
+  "ai-181-measurement-error-bars": {
+   "bytes": 5730,
+   "file": "art/ai-181-measurement-error-bars.webp",
+   "height": 796,
+   "sha256": "4cccf9487b336c5dc95001f68af7d90598dd7a9adf1af59bf40669e663631bfb",
+   "width": 1280
+  },
+  "ai-182-density-layered-fluids": {
+   "bytes": 7448,
+   "file": "art/ai-182-density-layered-fluids.webp",
+   "height": 796,
+   "sha256": "68ca62202486a32eb10ad02cf64e8aad31950112347f258e3c49c2f0f15cd382",
+   "width": 1280
+  },
+  "ai-183-energy-pendulum-transfer": {
+   "bytes": 12368,
+   "file": "art/ai-183-energy-pendulum-transfer.webp",
+   "height": 796,
+   "sha256": "d9e64e8ef2ac3d21f48eb28abadd9847c1d959667c7289e7c8f2e1d154e4a60e",
+   "width": 1280
+  },
+  "ai-184-thermal-expansion-ring": {
+   "bytes": 20100,
+   "file": "art/ai-184-thermal-expansion-ring.webp",
+   "height": 796,
+   "sha256": "f04d0df65f0d8c3f2aafa69ec14a3177580cfa89ced12c683a525daf83357bc9",
+   "width": 1280
+  },
+  "ai-185-induction-flux-change": {
+   "bytes": 42962,
+   "file": "art/ai-185-induction-flux-change.webp",
+   "height": 796,
+   "sha256": "71073795564d73bcae97574e3c3e91fdd1ea1ca5e4cdf2efb377ef872c4fd5af",
+   "width": 1280
+  },
+  "ai-186-motion-camera-timer": {
+   "bytes": 28382,
+   "file": "art/ai-186-motion-camera-timer.webp",
+   "height": 796,
+   "sha256": "090972c9f28d57bc41901c3e2b2837efd7e4675df685c74a34629b373c0cf100",
+   "width": 1280
+  },
+  "ai-187-wave-two-source-interference": {
+   "bytes": 36980,
+   "file": "art/ai-187-wave-two-source-interference.webp",
+   "height": 796,
+   "sha256": "c514344bfedba44c2ad7f25b4707d34985fcf86e88f23b2f8fe196371f0c768b",
+   "width": 1280
+  },
+  "ai-188-photoelectric-threshold": {
+   "bytes": 22850,
+   "file": "art/ai-188-photoelectric-threshold.webp",
+   "height": 796,
+   "sha256": "6102b81a1007379dc6f1cae7e497c6c2d455929861705e3ee3b3a65c3539fa49",
+   "width": 1280
+  },
+  "ai-189-rolling-without-slipping": {
+   "bytes": 26230,
+   "file": "art/ai-189-rolling-without-slipping.webp",
+   "height": 796,
+   "sha256": "7cb01c2e555253b03142c25e51670cd803f8c665590ff1689347decda7ed39ac",
+   "width": 1280
+  },
+  "ai-190-angular-momentum-skater": {
+   "bytes": 17832,
+   "file": "art/ai-190-angular-momentum-skater.webp",
+   "height": 796,
+   "sha256": "d9d002109a6471208b802c4fbf32509747b1c4ee1a2f35922d16a2c141fb289f",
+   "width": 1280
+  },
+  "ai-191-gyroscope-precession": {
+   "bytes": 17188,
+   "file": "art/ai-191-gyroscope-precession.webp",
+   "height": 796,
+   "sha256": "29b473266cc8f9a482a8e383e46ef3ac292eedaa95bfe920fa6602132054f127",
+   "width": 1280
+  },
+  "ai-192-venturi-effect": {
+   "bytes": 21422,
+   "file": "art/ai-192-venturi-effect.webp",
+   "height": 796,
+   "sha256": "b055ff99e591c142c514d76df27c7686843167453e1f30e15801e6413df7c04b",
+   "width": 1280
+  },
+  "ai-193-heat-pump-refrigerator": {
+   "bytes": 35618,
+   "file": "art/ai-193-heat-pump-refrigerator.webp",
+   "height": 796,
+   "sha256": "2afad7d32fab6cb9558a9224ed7908b4e21d19eb86cd7093606bd78694081bfd",
+   "width": 1280
+  },
+  "ai-194-gauss-electric-flux": {
+   "bytes": 55704,
+   "file": "art/ai-194-gauss-electric-flux.webp",
+   "height": 796,
+   "sha256": "efb72bee600f99407371b7855ed6d72e1a81de3a7867dc1fbe4e83b4bf820501",
+   "width": 1280
+  },
+  "ai-195-hall-effect": {
+   "bytes": 21542,
+   "file": "art/ai-195-hall-effect.webp",
+   "height": 796,
+   "sha256": "ae3827f9e388aa73f999076e3d7b8131f7362e96a6817421f5f97ce3b1dfad05",
+   "width": 1280
+  },
+  "ai-196-light-polarization": {
+   "bytes": 25596,
+   "file": "art/ai-196-light-polarization.webp",
+   "height": 796,
+   "sha256": "1da5b395501d554d4218fe6343c1d9b09ccd2597d12fb1ceed5724bfbf5fd734",
+   "width": 1280
+  },
+  "ai-197-meissner-effect": {
+   "bytes": 44238,
+   "file": "art/ai-197-meissner-effect.webp",
+   "height": 796,
+   "sha256": "686f577c298b4ec4fa41a3a57822957e30c958d67682abf247f37814427b8a70",
+   "width": 1280
+  },
+  "ai-198-compton-scattering": {
+   "bytes": 26502,
+   "file": "art/ai-198-compton-scattering.webp",
+   "height": 796,
+   "sha256": "26c5a0df0b892ad12d375b3ab45faea4309968ef51d98db99a780ac3192e5d69",
+   "width": 1280
+  },
+  "ai-199-michelson-interferometer": {
+   "bytes": 27642,
+   "file": "art/ai-199-michelson-interferometer.webp",
+   "height": 796,
+   "sha256": "fff1fc56c97239e03de1da0b6ae2c82366244f5c8a0ae425a9c19f7c3296efcf",
+   "width": 1280
+  },
+  "ai-200-coriolis-effect": {
+   "bytes": 20186,
+   "file": "art/ai-200-coriolis-effect.webp",
+   "height": 796,
+   "sha256": "5d3ae96b596c55dde1f46d1d41fa66eb59bb3579a2884959e3cef0e4ec83a931",
+   "width": 1280
+  },
+  "c-e10c1": {
+   "bytes": 47346,
+   "file": "art/c-e10c1.webp",
+   "height": 800,
+   "sha256": "a688eac668aba4a966fabbf14062c7a8b25c003a1106ca800571ec0d59cfb06f",
+   "width": 1280
+  },
+  "c-e10c2": {
+   "bytes": 19154,
+   "file": "art/c-e10c2.webp",
+   "height": 800,
+   "sha256": "e55d0df04eb30cb9bd840626e071f7a0a17725b7a613922e2ccf51b71f4b150e",
+   "width": 1280
+  },
+  "c-e10c3": {
+   "bytes": 17560,
+   "file": "art/c-e10c3.webp",
+   "height": 800,
+   "sha256": "d21e04be79323827aff0df9b14a689cfc5fcdd035c2777a1fb1982abb6675a66",
+   "width": 1280
+  },
+  "c-e10c4": {
+   "bytes": 16574,
+   "file": "art/c-e10c4.webp",
+   "height": 800,
+   "sha256": "d28fa098b975929665fb38078bdba5eaf90838c85a0dbd9a0b9b6c3b31096985",
+   "width": 1280
+  },
+  "c-e11c1": {
+   "bytes": 14552,
+   "file": "art/c-e11c1.webp",
+   "height": 800,
+   "sha256": "627173b1aa9b7996382041e6f210c3c2a9e07acd2cca335d79a22827b615ef76",
+   "width": 1280
+  },
+  "c-e11c2": {
+   "bytes": 19702,
+   "file": "art/c-e11c2.webp",
+   "height": 800,
+   "sha256": "5edcd3ac613dfcdc6e7f879d70bd3efe40d182b4c4971e38e5a0d6ef5f4681e3",
+   "width": 1280
+  },
+  "c-e11c3": {
+   "bytes": 21854,
+   "file": "art/c-e11c3.webp",
+   "height": 800,
+   "sha256": "5ed43153ec40e5f38e88d624d25d3cf424e530733ae5f625a9cc83c20fef4c9b",
+   "width": 1280
+  },
+  "c-e12c1": {
+   "bytes": 23342,
+   "file": "art/c-e12c1.webp",
+   "height": 800,
+   "sha256": "46443a6bcffad375cbd1125681a6d1cc98396e1a8a49d8b83e0347563716d665",
+   "width": 1280
+  },
+  "c-e12c2": {
+   "bytes": 19186,
+   "file": "art/c-e12c2.webp",
+   "height": 800,
+   "sha256": "c7b54653e0647d7b373bd65a63116257342960f67bfb31b713168a35ce17e8b1",
+   "width": 1280
+  },
+  "c-e12c3": {
+   "bytes": 31194,
+   "file": "art/c-e12c3.webp",
+   "height": 800,
+   "sha256": "e8d3476e8682ff57da689555f4d1481bd266b9b24783232551fb865b2b8243ba",
+   "width": 1280
+  },
+  "c-e12c4": {
+   "bytes": 17350,
+   "file": "art/c-e12c4.webp",
+   "height": 800,
+   "sha256": "0284ef3c9b33fc94e40592b960b6260bd2e8b79c39932ba86f03f8a252e1e9de",
+   "width": 1280
+  },
+  "c-g10c1": {
+   "bytes": 16156,
+   "file": "art/c-g10c1.webp",
+   "height": 800,
+   "sha256": "3bc80aa5b8c1e6cf5917bfcc78d0e619cf18c00c7527b8d9e81a19c079a04379",
+   "width": 1280
+  },
+  "c-g10c2": {
+   "bytes": 21460,
+   "file": "art/c-g10c2.webp",
+   "height": 800,
+   "sha256": "5d87b9159a8aa4941494fc8055dcfe3105ca09d16bf4550f0cdf157c881ed014",
+   "width": 1280
+  },
+  "c-g10c3": {
+   "bytes": 14894,
+   "file": "art/c-g10c3.webp",
+   "height": 800,
+   "sha256": "3c21011ed4b8f5baa3dd002a2d0ad36a91be199b6928101833446b06dd92dcf4",
+   "width": 1280
+  },
+  "c-g10c4": {
+   "bytes": 14440,
+   "file": "art/c-g10c4.webp",
+   "height": 800,
+   "sha256": "f1ed26b8fe3c1ac9ab51975c9b9cb4feb807eb52b2267b3bb35ca8d5ca09e7af",
+   "width": 1280
+  },
+  "c-g10c5": {
+   "bytes": 25370,
+   "file": "art/c-g10c5.webp",
+   "height": 800,
+   "sha256": "e20d5691050db60d847d8568454479f454837e9d2c67002305cd0c051ef2b709",
+   "width": 1280
+  },
+  "c-g11c1": {
+   "bytes": 20630,
+   "file": "art/c-g11c1.webp",
+   "height": 800,
+   "sha256": "ea8a6e81e3b7423d690bea600c98164284abe663eedd88ec4d1bc15a1e69d3cf",
+   "width": 1280
+  },
+  "c-g11c2": {
+   "bytes": 18662,
+   "file": "art/c-g11c2.webp",
+   "height": 800,
+   "sha256": "4f31951824c26b06529ea5dd370a7a9218063d67487613741a9b47c53d32b53f",
+   "width": 1280
+  },
+  "c-g11c3": {
+   "bytes": 26216,
+   "file": "art/c-g11c3.webp",
+   "height": 800,
+   "sha256": "d2ca77fa9c12c57264d89744ff9a50fc84cc4c7498a282c1d909d4ed3866eadd",
+   "width": 1280
+  },
+  "c-g11c4": {
+   "bytes": 20646,
+   "file": "art/c-g11c4.webp",
+   "height": 800,
+   "sha256": "bfe86d4616fbcfc36c501eee3bbb5c18765c94f890426667a76da310c7dbdbc0",
+   "width": 1280
+  },
+  "c-g12c1": {
+   "bytes": 16248,
+   "file": "art/c-g12c1.webp",
+   "height": 800,
+   "sha256": "d0ae1e8f53fae5f88d6e41de7e2dace61bf3e078a63c27900a9fb0aa57ff8716",
+   "width": 1280
+  },
+  "c-g12c2": {
+   "bytes": 16452,
+   "file": "art/c-g12c2.webp",
+   "height": 800,
+   "sha256": "4e0ce2ecbd797c90e797de94de7492bfe2a495ecdfce50bdd149801d50eab810",
+   "width": 1280
+  },
+  "c-g12c3": {
+   "bytes": 21092,
+   "file": "art/c-g12c3.webp",
+   "height": 800,
+   "sha256": "c381cc243ad93cff567b069d24904d95a9f888d80534bd687a505a4acd963992",
+   "width": 1280
+  },
+  "c-g12c4": {
+   "bytes": 13592,
+   "file": "art/c-g12c4.webp",
+   "height": 800,
+   "sha256": "3b5ecd058febc258b9d034cdcfb5aed1e07c68fd4fbe9e75df087d9924033b2e",
+   "width": 1280
+  },
+  "c-g12c5": {
+   "bytes": 21332,
+   "file": "art/c-g12c5.webp",
+   "height": 800,
+   "sha256": "b7d2af359358edf25932c756d9c8adad2dff00569fac11f51720039556e9d752",
+   "width": 1280
+  },
+  "c-g12c6": {
+   "bytes": 65294,
+   "file": "art/c-g12c6.webp",
+   "height": 800,
+   "sha256": "4181da4228fc1ba3335530e8ba59e7b52bb89a72873d95ba89988daa25e4bce5",
+   "width": 1280
+  },
+  "g-e10c1-a": {
+   "bytes": 20710,
+   "file": "art/g-e10c1-a.webp",
+   "height": 800,
+   "sha256": "752488cd6e82a166def3d2821b26eacb625d59df35efe86a6bdc727e54dd83bc",
+   "width": 1280
+  },
+  "g-e10c1-b": {
+   "bytes": 17526,
+   "file": "art/g-e10c1-b.webp",
+   "height": 800,
+   "sha256": "c4cb70c9bcbd94fa0ca1d406fe04dcbaba30423cc61ba689e01545ca1a4691ad",
+   "width": 1280
+  },
+  "g-e10c2-a": {
+   "bytes": 18868,
+   "file": "art/g-e10c2-a.webp",
+   "height": 800,
+   "sha256": "b5e0c8312450d7aa65314f727368eb75e610b0cfc4cae5d11e5ab36999ba5732",
+   "width": 1280
+  },
+  "g-e10c2-b": {
+   "bytes": 14004,
+   "file": "art/g-e10c2-b.webp",
+   "height": 800,
+   "sha256": "1ee06af9204f304878332e3b4838b71879ca4d98efa760cc0b739e10f6bded36",
+   "width": 1280
+  },
+  "g-e10c3-a": {
+   "bytes": 21456,
+   "file": "art/g-e10c3-a.webp",
+   "height": 800,
+   "sha256": "6b13d1bb065d03a4f4014bfe2808362eed3c413fea10c96ef549fa73bc0b98b8",
+   "width": 1280
+  },
+  "g-e10c3-b": {
+   "bytes": 23060,
+   "file": "art/g-e10c3-b.webp",
+   "height": 800,
+   "sha256": "f0237640c9b1ac6ae29adce3f52492025d69660877ac26734730aedae82e29b6",
+   "width": 1280
+  },
+  "g-e10c4-a": {
+   "bytes": 16578,
+   "file": "art/g-e10c4-a.webp",
+   "height": 800,
+   "sha256": "cac6f061ca817e1ac4066699fba4a272a958ae37c0571b7212b0a00991f5c3fa",
+   "width": 1280
+  },
+  "g-e10c4-b": {
+   "bytes": 25726,
+   "file": "art/g-e10c4-b.webp",
+   "height": 800,
+   "sha256": "856e1bbadc099b748f52900680a500ad001194b57ba9700f1c60de345b6ae059",
+   "width": 1280
+  },
+  "g-e11c1-a": {
+   "bytes": 15974,
+   "file": "art/g-e11c1-a.webp",
+   "height": 800,
+   "sha256": "9038c9f4fba21d8bbfff91a54aadc9c531f77309618ec12fa0f835b8e279fcbd",
+   "width": 1280
+  },
+  "g-e11c1-b": {
+   "bytes": 23326,
+   "file": "art/g-e11c1-b.webp",
+   "height": 800,
+   "sha256": "13d9c4b3124ee718747d77da503948eb746f048ac29834f8cbf3c2a386d3623f",
+   "width": 1280
+  },
+  "g-e11c2-a": {
+   "bytes": 24556,
+   "file": "art/g-e11c2-a.webp",
+   "height": 800,
+   "sha256": "0e30793c95dafff2247cb790ce9d54f773bb3f76f8d6672f49f4a3b547fd80a1",
+   "width": 1280
+  },
+  "g-e11c2-b": {
+   "bytes": 19186,
+   "file": "art/g-e11c2-b.webp",
+   "height": 800,
+   "sha256": "eb7fca59a1cd4a90dacdd2857bece96d4ea058913ecdccb92b4d375e5392971d",
+   "width": 1280
+  },
+  "g-e11c3-a": {
+   "bytes": 23302,
+   "file": "art/g-e11c3-a.webp",
+   "height": 800,
+   "sha256": "a8a5378317771a9ba287a271aeeb1b40260b3790b416b62932f2408845c4339c",
+   "width": 1280
+  },
+  "g-e11c3-b": {
+   "bytes": 21516,
+   "file": "art/g-e11c3-b.webp",
+   "height": 800,
+   "sha256": "8089bf92d19db7c76e1521d29860f1c5c92d2af0e3d8f421ea2bd2acec0d5315",
+   "width": 1280
+  },
+  "g-e12c1-a": {
+   "bytes": 14858,
+   "file": "art/g-e12c1-a.webp",
+   "height": 800,
+   "sha256": "7b5296e7cfb82279c263335a6ffeaa66c39d007e68ce2691c9c05c5595f1e89f",
+   "width": 1280
+  },
+  "g-e12c1-b": {
+   "bytes": 31854,
+   "file": "art/g-e12c1-b.webp",
+   "height": 800,
+   "sha256": "e352e635a34ccea0ae5f3ad950807854a4326ee720d5ce7921711ce31fd70a60",
+   "width": 1280
+  },
+  "g-e12c2-a": {
+   "bytes": 14606,
+   "file": "art/g-e12c2-a.webp",
+   "height": 800,
+   "sha256": "51ccae82231e4acf7277363b4319b61cdec9cb88929a2978c9f45128d2de161e",
+   "width": 1280
+  },
+  "g-e12c2-b": {
+   "bytes": 27288,
+   "file": "art/g-e12c2-b.webp",
+   "height": 800,
+   "sha256": "31dc4581c542735b605d9588fd14ab5bf329de8b7ff52ce64658af0f48990d2f",
+   "width": 1280
+  },
+  "g-e12c3-a": {
+   "bytes": 27448,
+   "file": "art/g-e12c3-a.webp",
+   "height": 800,
+   "sha256": "05a5e03c97a155b93ebb0825d07493c27890f6f6c6f67f96f1e780d1436a4775",
+   "width": 1280
+  },
+  "g-e12c3-b": {
+   "bytes": 17130,
+   "file": "art/g-e12c3-b.webp",
+   "height": 800,
+   "sha256": "6032b01e8fd2cf377d8c68c962e329acc59dd16163c9c2000800558d1ee0660f",
+   "width": 1280
+  },
+  "g-e12c4-a": {
+   "bytes": 36210,
+   "file": "art/g-e12c4-a.webp",
+   "height": 800,
+   "sha256": "b1327eb6898af2a8c085d885364cad2fb6b2c48f0f1dbf5b10517792412000a5",
+   "width": 1280
+  },
+  "g-e12c4-b": {
+   "bytes": 18682,
+   "file": "art/g-e12c4-b.webp",
+   "height": 800,
+   "sha256": "24e7a166090359156bb25a392262398628abaf05f46bd10ca8b9dc8248c4ae20",
+   "width": 1280
+  },
+  "g-g10c1-a": {
+   "bytes": 17026,
+   "file": "art/g-g10c1-a.webp",
+   "height": 800,
+   "sha256": "566381f7b5ac623ff9d197762a47da06202707da00c74fce4540144bfcefdd58",
+   "width": 1280
+  },
+  "g-g10c1-b": {
+   "bytes": 26222,
+   "file": "art/g-g10c1-b.webp",
+   "height": 800,
+   "sha256": "9c26eb7c02a8a8f450991236cfd7543f7637498c49f2f7bfa043ba186d44db5f",
+   "width": 1280
+  },
+  "g-g10c2-a": {
+   "bytes": 23644,
+   "file": "art/g-g10c2-a.webp",
+   "height": 800,
+   "sha256": "b3cd8f3f62ba5afba165ccc4d9be1b0e6d6e5cb618a2c4c38778b0eda58b2049",
+   "width": 1280
+  },
+  "g-g10c2-b": {
+   "bytes": 12262,
+   "file": "art/g-g10c2-b.webp",
+   "height": 800,
+   "sha256": "9917b54b38fa53dd7f9949d30c5cc727081ea0358fef718b250942d0e33982ae",
+   "width": 1280
+  },
+  "g-g10c3-a": {
+   "bytes": 13736,
+   "file": "art/g-g10c3-a.webp",
+   "height": 800,
+   "sha256": "f5da2e478a4b124c6c8795d98424e6dde8d37386524a09c3ccef41f2acba76ac",
+   "width": 1280
+  },
+  "g-g10c3-b": {
+   "bytes": 24790,
+   "file": "art/g-g10c3-b.webp",
+   "height": 800,
+   "sha256": "a99cdb1748e36483e71b1b276188611b7ef8c095f49758686d5610388be0a6ae",
+   "width": 1280
+  },
+  "g-g10c4-a": {
+   "bytes": 16226,
+   "file": "art/g-g10c4-a.webp",
+   "height": 800,
+   "sha256": "f6e6d1963fee357de178ced101ef950b01193aae27331fcc061a4bef38ab1d3f",
+   "width": 1280
+  },
+  "g-g10c4-b": {
+   "bytes": 16970,
+   "file": "art/g-g10c4-b.webp",
+   "height": 800,
+   "sha256": "9fbf0d9511bb608a2a1bdbea2723a438de9e604a217649dae3dcb536d753ad59",
+   "width": 1280
+  },
+  "g-g10c5-a": {
+   "bytes": 28200,
+   "file": "art/g-g10c5-a.webp",
+   "height": 800,
+   "sha256": "ea6cf0cb20ee565d71926a8c818b9c5742e7f3e6a132b8e55ee9076e312471aa",
+   "width": 1280
+  },
+  "g-g10c5-b": {
+   "bytes": 23686,
+   "file": "art/g-g10c5-b.webp",
+   "height": 800,
+   "sha256": "a7f5585209063eb02adf56eb75a1301645884ca188b42599b4712152bd62b303",
+   "width": 1280
+  },
+  "g-g11c1-a": {
+   "bytes": 20300,
+   "file": "art/g-g11c1-a.webp",
+   "height": 800,
+   "sha256": "2676dff50c7e8e9f6b592273217d8b2eef80f9ac511fda623afbdb3e92823104",
+   "width": 1280
+  },
+  "g-g11c1-b": {
+   "bytes": 15870,
+   "file": "art/g-g11c1-b.webp",
+   "height": 800,
+   "sha256": "281320b516fdab39c0c8139acb93aa438aecd61c2ea801aa477806d93c6c5444",
+   "width": 1280
+  },
+  "g-g11c2-a": {
+   "bytes": 22034,
+   "file": "art/g-g11c2-a.webp",
+   "height": 800,
+   "sha256": "10435c6691ce7d3aa81f6fb34f1ff4aeffd7e61d1728b2379b879c578be31194",
+   "width": 1280
+  },
+  "g-g11c2-b": {
+   "bytes": 24622,
+   "file": "art/g-g11c2-b.webp",
+   "height": 800,
+   "sha256": "1aa2614e9942ac521e20ad92b7958629e532846ed72f14a85199fe09c2b6d7a9",
+   "width": 1280
+  },
+  "g-g11c3-a": {
+   "bytes": 24528,
+   "file": "art/g-g11c3-a.webp",
+   "height": 800,
+   "sha256": "293412f26f87024f6ef41d4fc68948fb3dd41261239701f14d86acce4b19a060",
+   "width": 1280
+  },
+  "g-g11c3-b": {
+   "bytes": 23610,
+   "file": "art/g-g11c3-b.webp",
+   "height": 800,
+   "sha256": "fad90b7a857809fd552e2da905cfec6bb3c1b1f38e7de9a77e26ab115dc6b62a",
+   "width": 1280
+  },
+  "g-g11c4-a": {
+   "bytes": 15462,
+   "file": "art/g-g11c4-a.webp",
+   "height": 800,
+   "sha256": "4bdc2025b35e7400f18ea9c333264703a1a314c30943973d573f9276c94bcb8f",
+   "width": 1280
+  },
+  "g-g11c4-b": {
+   "bytes": 23522,
+   "file": "art/g-g11c4-b.webp",
+   "height": 800,
+   "sha256": "a3d4601d84a46672c925a3399ee1d960ca18c036467e476139596db89e3979e0",
+   "width": 1280
+  },
+  "g-g12c1-a": {
+   "bytes": 20370,
+   "file": "art/g-g12c1-a.webp",
+   "height": 800,
+   "sha256": "43dbc2456a7d7f2655af7ac15f21462354771c414d26d6604e27078e9d4fc492",
+   "width": 1280
+  },
+  "g-g12c1-b": {
+   "bytes": 20148,
+   "file": "art/g-g12c1-b.webp",
+   "height": 800,
+   "sha256": "d34ba9c15e332fc7ef4c7e9c81258d0ff2957428fcec968671fcab9b7dcac64d",
+   "width": 1280
+  },
+  "g-g12c2-a": {
+   "bytes": 18920,
+   "file": "art/g-g12c2-a.webp",
+   "height": 800,
+   "sha256": "30af846ecbb5f675a82a14ca7bca0f0c89165f602070f02d33f352730d8f3938",
+   "width": 1280
+  },
+  "g-g12c2-b": {
+   "bytes": 21918,
+   "file": "art/g-g12c2-b.webp",
+   "height": 800,
+   "sha256": "65e4834af9d6b068cc03ab21dbe84c0b6a9c36250150f74f0c3123ee57844b8a",
+   "width": 1280
+  },
+  "g-g12c3-a": {
+   "bytes": 23240,
+   "file": "art/g-g12c3-a.webp",
+   "height": 800,
+   "sha256": "42d93c81374da4c5c13a4a65d9ba7c7961aaf5662c5ca746de70c1cfe1fd1e22",
+   "width": 1280
+  },
+  "g-g12c3-b": {
+   "bytes": 15034,
+   "file": "art/g-g12c3-b.webp",
+   "height": 800,
+   "sha256": "e00bfb78c67d7666d0e09917182586d44c47e86361982d32488952ace7e0301d",
+   "width": 1280
+  },
+  "g-g12c4-a": {
+   "bytes": 13728,
+   "file": "art/g-g12c4-a.webp",
+   "height": 800,
+   "sha256": "e2d4a06954af74af53a66381278d990708f9a6eaa646e5994b88380fb41bcf96",
+   "width": 1280
+  },
+  "g-g12c4-b": {
+   "bytes": 14936,
+   "file": "art/g-g12c4-b.webp",
+   "height": 800,
+   "sha256": "ae67269d15b86c69a8b5c6f9cd89da9606d40daed57b94db4c8e38b7e54b100f",
+   "width": 1280
+  },
+  "g-g12c5-a": {
+   "bytes": 24618,
+   "file": "art/g-g12c5-a.webp",
+   "height": 800,
+   "sha256": "215fd31fd7bbacac24bca3097bd5b074e5e0ca93f48391a5348c9f049098ac57",
+   "width": 1280
+  },
+  "g-g12c5-b": {
+   "bytes": 37808,
+   "file": "art/g-g12c5-b.webp",
+   "height": 800,
+   "sha256": "13e3274448a53e850215cd495634a18637526ef3c06e338ebc6707248da1a409",
+   "width": 1280
+  },
+  "g-g12c6-a": {
+   "bytes": 22050,
+   "file": "art/g-g12c6-a.webp",
+   "height": 800,
+   "sha256": "ed72c12e3c0302e254b06a80bb6e53eaf3cf70bf728139d9e61c8de5ac3dd213",
+   "width": 1280
+  },
+  "g-g12c6-b": {
+   "bytes": 26536,
+   "file": "art/g-g12c6-b.webp",
+   "height": 800,
+   "sha256": "9ff5104c11a15ecd3f3ebdd504d570954b86c606bf4ebeaadb666f580bbb31f5",
+   "width": 1280
+  },
+  "science-hero": {
+   "bytes": 35644,
+   "file": "art/science-hero.webp",
+   "height": 768,
+   "note": "main photo (عکس اصلی)",
+   "sha256": "9683466d4f6de244c42575229971528e88006e63823016be1ebd0f63d0ea9aa0",
+   "width": 1376
+  },
+  "ui-about": {
+   "bytes": 39584,
+   "file": "art/ui-about.webp",
+   "height": 800,
+   "sha256": "b51cb017b6f66edcc03c09512235938aa35b748675fa54b64760e852a9534b39",
+   "width": 1280
+  },
+  "ui-analysis": {
+   "bytes": 34146,
+   "file": "art/ui-analysis.webp",
+   "height": 800,
+   "sha256": "204265b36c723b776e82fcaac75191abde3e2d5b490c5ee33d2b3c55ee2be632",
+   "width": 1280
+  },
+  "ui-badges": {
+   "bytes": 26868,
+   "file": "art/ui-badges.webp",
+   "height": 800,
+   "sha256": "2998ee4fbcf2b51183fb2d734c6f2ca8700ecf3d990ef86f6ece687532a76915",
+   "width": 1280
+  },
+  "ui-chapters": {
+   "bytes": 19550,
+   "file": "art/ui-chapters.webp",
+   "height": 800,
+   "sha256": "489b9b709e554fb868e2443230e67ffb33d1b33b33ceb99704e78dc9e9aedc9f",
+   "width": 1280
+  },
+  "ui-formulas": {
+   "bytes": 26920,
+   "file": "art/ui-formulas.webp",
+   "height": 800,
+   "sha256": "b8293c81d1f66c5c2745186a640bfdeedce06805c6cbf8a3810e1e3f5ded3b82",
+   "width": 1280
+  },
+  "ui-help": {
+   "bytes": 16776,
+   "file": "art/ui-help.webp",
+   "height": 800,
+   "sha256": "85f29463d0f8dd3364014998ce470d3952d2399bb57809bd46f0ccfa0ae76af3",
+   "width": 1280
+  },
+  "ui-home": {
+   "bytes": 13368,
+   "file": "art/ui-home.webp",
+   "height": 800,
+   "sha256": "f55aa4acff82880fac4c982966700683a655aea1589e980d55ca43c3c621af36",
+   "width": 1280
+  },
+  "ui-quiz": {
+   "bytes": 13580,
+   "file": "art/ui-quiz.webp",
+   "height": 800,
+   "sha256": "49a35faad9022b86aac93bb889f089962936152f8a7b053ab28a125b5d53267f",
+   "width": 1280
+  },
+  "ui-settings": {
+   "bytes": 24320,
+   "file": "art/ui-settings.webp",
+   "height": 800,
+   "sha256": "b2b57c8e969c3ed59ea86b257f7e89d775b3d60f9cc4dd6742c37b4b517708c4",
+   "width": 1280
+  },
+  "ui-wizard": {
+   "bytes": 29816,
+   "file": "art/ui-wizard.webp",
+   "height": 800,
+   "sha256": "3ebb16a62a5d43e2f05031dba3fc14d7d2eb25e2de68476e8b72cb2509ecdf62",
+   "width": 1280
+  }
+ },
+ "sourceApk": "AtaVision-8.8.apk",
+ "upgrade": "8.8-performance-r1"
+}
