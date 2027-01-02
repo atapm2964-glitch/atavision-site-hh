@@ -505,73 +505,73 @@
    "width": 1280
   },
   "ai-073-nuclear-fission-chain": {
-   "bytes": 22760,
+   "bytes": 26572,
    "file": "art/ai-073-nuclear-fission-chain.webp",
-   "height": 796,
-   "sha256": "9a938153c2227de8af2f11ace887e10bdbacb6154c5ed57f1c918d0d9c8ea1e0",
+   "height": 800,
+   "sha256": "111b48eb375f4014ee27ee809449d567aa2699eda3de95495a5c9a7642d7c857",
    "width": 1280
   },
   "ai-074-nuclear-fusion-stars": {
-   "bytes": 19540,
+   "bytes": 25094,
    "file": "art/ai-074-nuclear-fusion-stars.webp",
-   "height": 796,
-   "sha256": "60d7f9674a0aea58ffbcb200e4b98af05dd251910bfcc8b88247e63a8cb8a8c9",
+   "height": 800,
+   "sha256": "edaa1783054640dcd16267756038d6ee44f38ed4da821e8f0127aa1885b43cb5",
    "width": 1280
   },
   "ai-075-mass-energy-equivalence": {
-   "bytes": 27590,
+   "bytes": 22494,
    "file": "art/ai-075-mass-energy-equivalence.webp",
-   "height": 796,
-   "sha256": "de1c7d4886c646ebb54f660697f5dc4be16a20289a6c74e8539c3be195823d89",
+   "height": 800,
+   "sha256": "a35b9b1f30e6e91fafa4b77b1e6c694ec8edf7029447f04c614196557af79b99",
    "width": 1280
   },
   "ai-076-induction-coil-magnet": {
-   "bytes": 41426,
+   "bytes": 23786,
    "file": "art/ai-076-induction-coil-magnet.webp",
-   "height": 796,
-   "sha256": "452769b23f470479d12fc9b5efb77540773dd73547ee4760156f19e60dbde0de",
+   "height": 800,
+   "sha256": "222b1e8e222a6cdb1e01f5e98feff3088c5660f617cbfabbc1287558dce964b1",
    "width": 1280
   },
   "ai-077-eddy-current-brake": {
-   "bytes": 30152,
+   "bytes": 25912,
    "file": "art/ai-077-eddy-current-brake.webp",
-   "height": 796,
-   "sha256": "42aae7df05512997c97ee032827d7d35fc95e6d893da6f782a2dff1aaca5fdb6",
+   "height": 800,
+   "sha256": "c049cf8c8e2c7504f1e3c05c8e1beec7c61c6e87bd49471e672110b71cb4b73e",
    "width": 1280
   },
   "ai-078-force-current-wire": {
-   "bytes": 31782,
+   "bytes": 32386,
    "file": "art/ai-078-force-current-wire.webp",
-   "height": 796,
-   "sha256": "688d56b7ded246895bec8481baec53563e1060124325312cb2c8f047189284ac",
+   "height": 800,
+   "sha256": "64c1ea44d0da89f5e121452c0d4f28e31ae2d397692f0c8cd7b53feb853ed041",
    "width": 1280
   },
   "ai-079-capacitor-charging-rc": {
-   "bytes": 14474,
+   "bytes": 15136,
    "file": "art/ai-079-capacitor-charging-rc.webp",
-   "height": 796,
-   "sha256": "f8d728c86fd1053b623f5d7de4f85384840e8a209cdf030f8b39bc33dfd2a994",
+   "height": 800,
+   "sha256": "75558414f140b0a4241dc9aa4a5d99504d142560342ee390a68a23d9db0a8926",
    "width": 1280
   },
   "ai-080-resistance-wire-resistivity": {
-   "bytes": 17974,
+   "bytes": 35266,
    "file": "art/ai-080-resistance-wire-resistivity.webp",
-   "height": 796,
-   "sha256": "0600ef8ab729bc79ffc3d7c78477cee63fc6207732b38a6440dce91454c6479d",
+   "height": 800,
+   "sha256": "c28421cfb17a8f2608950975b053317ccbcb0335a5053e10ea56f9c0e159458f",
    "width": 1280
   },
   "ai-081-kepler-elliptical-orbit": {
-   "bytes": 22902,
+   "bytes": 16856,
    "file": "art/ai-081-kepler-elliptical-orbit.webp",
-   "height": 796,
-   "sha256": "d86b5bb7373837cd40e03a5b718a4560c70f1a9fd54235791fe0c304698f852c",
+   "height": 800,
+   "sha256": "0cc60964b7e424dceaa204b46247d5a77398606a1762ce5cfe8c62e727659876",
    "width": 1280
   },
   "ai-082-gravitational-field-lines": {
-   "bytes": 31216,
+   "bytes": 72020,
    "file": "art/ai-082-gravitational-field-lines.webp",
-   "height": 796,
-   "sha256": "0519315bcb3fd772dd9d8bfebd30dd0c1f19e983da5c1280931059b6fec7fbed",
+   "height": 800,
+   "sha256": "83de3ee4a84b518076b136f4fdd02382fbba6ad1a1ea5ab8c6910e463b7c18eb",
    "width": 1280
   },
   "ai-083-satellite-orbit": {

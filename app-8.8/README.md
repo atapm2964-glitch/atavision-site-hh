@@ -168,3 +168,5 @@ npm --prefix app-8.8 test
 - دستهٔ ۱۵ (۱۰ تصویر): `ai-053-transformer-coils`، `ai-054-ac-waveform`، `ai-055-spring-mass-oscillation`، `ai-056-simple-pendulum`، `ai-057-transverse-wave-string`، `ai-058-standing-wave-resonance`، `ai-059-doppler-sound`، `ai-060-interference-ripple-tank`، `ai-061-diffraction-single-slit`، `ai-062-wave-refraction-prism` — مجموع تا اینجا: ۱۵۰ از ۸۸۸.
 
 - دستهٔ ۱۶ (۱۰ تصویر): `ai-063-total-internal-reflection-fiber`، `ai-064-young-double-slit`، `ai-065-convex-lens-ray-diagram`، `ai-066-electromagnetic-spectrum`، `ai-067-photoelectric-effect`، `ai-068-bohr-energy-levels`، `ai-069-hydrogen-emission-spectrum`، `ai-070-laser-coherent-light`، `ai-071-rutherford-scattering`، `ai-072-radioactive-decay-half-life` — مجموع تا اینجا: ۱۶۰ از ۸۸۸.
+
+- دستهٔ ۱۷ (۱۰ تصویر): `ai-073-nuclear-fission-chain`، `ai-074-nuclear-fusion-stars`، `ai-075-mass-energy-equivalence`، `ai-076-induction-coil-magnet`، `ai-077-eddy-current-brake`، `ai-078-force-current-wire`، `ai-079-capacitor-charging-rc`، `ai-080-resistance-wire-resistivity`، `ai-081-kepler-elliptical-orbit`، `ai-082-gravitational-field-lines` — مجموع تا اینجا: ۱۷۰ از ۸۸۸.
