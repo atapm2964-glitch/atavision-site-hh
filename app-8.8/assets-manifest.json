@@ -785,73 +785,73 @@
    "width": 1280
   },
   "ai-113-work-energy-ramp": {
-   "bytes": 29584,
+   "bytes": 21964,
    "file": "art/ai-113-work-energy-ramp.webp",
-   "height": 796,
-   "sha256": "a8507406bf9e56f0f849fcd50ac5ec6dad8b68680cb91a45a4381ca157b8dd32",
+   "height": 800,
+   "sha256": "150ae6e2ec1c564efc16657943c32e7701d95f4ea2beb305fc2d29d7abf749f3",
    "width": 1280
   },
   "ai-114-mechanical-power-winch": {
-   "bytes": 25582,
+   "bytes": 17480,
    "file": "art/ai-114-mechanical-power-winch.webp",
-   "height": 796,
-   "sha256": "e77d1b4121d37593d52c6e8105ebe132995f3aea1f448f394304d22e428fa9dd",
+   "height": 800,
+   "sha256": "09a5394ed670350a34979386a32c7f2723e77c92eaf0d0ed5dac72b84b96d839",
    "width": 1280
   },
   "ai-115-energy-efficiency": {
-   "bytes": 19876,
+   "bytes": 20124,
    "file": "art/ai-115-energy-efficiency.webp",
-   "height": 796,
-   "sha256": "13e087524608fbba75dfdd1aaaf70fb9e75cec20bc5a91b949c9e37842fbe070",
+   "height": 800,
+   "sha256": "93af721da6d528958a73cac8c5a8ca2633892e93c35c98549a78a3c6ebe8a153",
    "width": 1280
   },
   "ai-116-thermometer-equilibrium": {
-   "bytes": 14008,
+   "bytes": 14592,
    "file": "art/ai-116-thermometer-equilibrium.webp",
-   "height": 796,
-   "sha256": "8d8b8e413a20122e1c4a844e3ed3657f4fcc3000e482e8528b1fb870a8c47ad8",
+   "height": 800,
+   "sha256": "9dc3fd9ba2bb1fe035ca0367a755b39d672d8cfbc288bed19ae35069387ba76d",
    "width": 1280
   },
   "ai-117-conduction-compare": {
-   "bytes": 29064,
+   "bytes": 15738,
    "file": "art/ai-117-conduction-compare.webp",
-   "height": 796,
-   "sha256": "3eb1be77970f58b5fa86f92c501c45b5bbf8cecce3ff9e0f94588e9138c1ff2c",
+   "height": 800,
+   "sha256": "605bab308cd0bb9b9aaf1905e8770d2bea3a818cbd6fbde52be1f8d17def43e3",
    "width": 1280
   },
   "ai-118-convection-current": {
-   "bytes": 45724,
+   "bytes": 45990,
    "file": "art/ai-118-convection-current.webp",
-   "height": 796,
-   "sha256": "4bb423277a305fe80da9c1535d2ff3beb92c5f8d957a3c71d2ec26300d061ed5",
+   "height": 800,
+   "sha256": "ef44cedb0b9f44f57e1c26fc92bdc5a412f8c56a7db4cf6d36486f6b0d76c819",
    "width": 1280
   },
   "ai-119-thermal-radiation": {
-   "bytes": 15812,
+   "bytes": 27078,
    "file": "art/ai-119-thermal-radiation.webp",
-   "height": 796,
-   "sha256": "6c835646432b6e3dbd22ec29a962df8c0bff8ee2d728769bcf7f7b1571738756",
+   "height": 800,
+   "sha256": "1de616ab9a397b9e346557cafdc2056fa31fd3aad90db8c8762b05f18290cbec",
    "width": 1280
   },
   "ai-120-latent-heat-melting": {
-   "bytes": 16488,
+   "bytes": 20524,
    "file": "art/ai-120-latent-heat-melting.webp",
-   "height": 796,
-   "sha256": "50b15d8e690aa522e51a30e3627160c7a47d0f08e1381a9d3462d391c2a17b9f",
+   "height": 800,
+   "sha256": "2e969a6a2e6594942f1bbf1dbea915ae24357ab480a57198bde6b074c3bd9d81",
    "width": 1280
   },
   "ai-121-piston-volume-gas": {
-   "bytes": 17860,
+   "bytes": 16360,
    "file": "art/ai-121-piston-volume-gas.webp",
-   "height": 796,
-   "sha256": "e0e876438a4f5ceeda4e684dae3ab456eb355a458a6917c862f678079bae7b8b",
+   "height": 800,
+   "sha256": "b18086a8a1e1b66703ac9d2221a2be7d02f92e8157028ae49f3be8a3e2d10c89",
    "width": 1280
   },
   "ai-122-adiabatic-expansion": {
-   "bytes": 22952,
+   "bytes": 18492,
    "file": "art/ai-122-adiabatic-expansion.webp",
-   "height": 796,
-   "sha256": "22f9699d447693ee87d5335753f40146502cec3e6d4c1952870accf5c8071bbc",
+   "height": 800,
+   "sha256": "cb06c31cbe0fc2a8f70e4ac34dca9be3206086b88d5b4fd953c7546c8bb66466",
    "width": 1280
   },
   "ai-123-thermodynamic-cycle": {
