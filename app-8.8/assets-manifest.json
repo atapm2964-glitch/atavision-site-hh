@@ -1065,73 +1065,73 @@
    "width": 1280
   },
   "ai-153-spring-force-cart": {
-   "bytes": 15536,
+   "bytes": 23830,
    "file": "art/ai-153-spring-force-cart.webp",
-   "height": 796,
-   "sha256": "69f8fde966e64fc173b47a40d104f7e2d065be1fa8bfdca7706e718adcd11c6d",
+   "height": 800,
+   "sha256": "2350f7c6b9b0f04e08b24a3e9ffb3b5bb3b0912d62dff5f40525106a66b5f36b",
    "width": 1280
   },
   "ai-154-two-mass-tension": {
-   "bytes": 14210,
+   "bytes": 21252,
    "file": "art/ai-154-two-mass-tension.webp",
-   "height": 796,
-   "sha256": "a6b0e78eac661c1f52c73b9bd8073d4da33b9405c03a1d6329edd2fb28460096",
+   "height": 800,
+   "sha256": "fb09a5be09d262bf64a90024638dfb4a96ef91930d82193500680851407abd96",
    "width": 1280
   },
   "ai-155-momentum-exchange": {
-   "bytes": 16578,
+   "bytes": 23940,
    "file": "art/ai-155-momentum-exchange.webp",
-   "height": 796,
-   "sha256": "636fd6b692832a7892ef349bb201daf14d676017146123463cc7a77a829296e1",
+   "height": 800,
+   "sha256": "893b597d513c945e866a03493820c2ea651563a3053c39ce69d361a0e1dd58cf",
    "width": 1280
   },
   "ai-156-banked-road-turn": {
-   "bytes": 40336,
+   "bytes": 26908,
    "file": "art/ai-156-banked-road-turn.webp",
-   "height": 796,
-   "sha256": "b0ce757d045686a660bfb78bdedebb2689131beec8821f403d8f43220fe6e31b",
+   "height": 800,
+   "sha256": "7e2a26c7e1bde11b17e04a28d7bff61dbad6107b25d8383d9acc1e1ad2c93415",
    "width": 1280
   },
   "ai-157-escape-velocity": {
-   "bytes": 14624,
+   "bytes": 30190,
    "file": "art/ai-157-escape-velocity.webp",
-   "height": 796,
-   "sha256": "b88f4bff93b50aea799341d93bfe97ca36bdf171834800152f9707282af88dbd",
+   "height": 800,
+   "sha256": "5e4217172080794bdd6fe72f4e56b7171005155f7918bdf0bc65362942b66a7e",
    "width": 1280
   },
   "ai-158-orbital-speed-comparison": {
-   "bytes": 48096,
+   "bytes": 27426,
    "file": "art/ai-158-orbital-speed-comparison.webp",
-   "height": 796,
-   "sha256": "b1c68bed9a4b7693656188546bdd5ca9378f58bd345cab2d712f79c82349e311",
+   "height": 800,
+   "sha256": "b1f0c3dd042e8ec23fbba6be120dc871f0921bd68cdc2b1b0e4d2c5cc1615f8c",
    "width": 1280
   },
   "ai-159-centripetal-loop-track": {
-   "bytes": 14046,
+   "bytes": 18400,
    "file": "art/ai-159-centripetal-loop-track.webp",
-   "height": 796,
-   "sha256": "b2d7185da7ed3e7b0e2afd623674ac7b42423114baf48c978f0cdb81e4022402",
+   "height": 800,
+   "sha256": "ea6bfadeb89e6e7ff63b439f33b91a07cc28be26280173243ea3b00b88399e81",
    "width": 1280
   },
   "ai-160-gravity-assist-probe": {
-   "bytes": 43844,
+   "bytes": 33244,
    "file": "art/ai-160-gravity-assist-probe.webp",
-   "height": 796,
-   "sha256": "22b9ea49c9aafff47d1beea644d131c373285a38692b0a079ec0de8fca826aa0",
+   "height": 800,
+   "sha256": "d3e39adb87a17d392b011cbe22b7849cdbdb75079c37245cb1b85e5813040de0",
    "width": 1280
   },
   "ai-161-damped-oscillation": {
-   "bytes": 11054,
+   "bytes": 24262,
    "file": "art/ai-161-damped-oscillation.webp",
-   "height": 796,
-   "sha256": "3fd9ae2adf376aa7d0f52fc9a3719bc79f96e19e7bdcf3f68cd9120c817563db",
+   "height": 800,
+   "sha256": "99414ebf3f8c7fe1835bf40ee58b21607b57e47a9e0e64b87f3093a53bf56988",
    "width": 1280
   },
   "ai-162-resonance-tuning-fork": {
-   "bytes": 21644,
+   "bytes": 14282,
    "file": "art/ai-162-resonance-tuning-fork.webp",
-   "height": 796,
-   "sha256": "f3bfe98248b43342a6a7c123950e8e3fe897aa13561c08a01a49f7160dc6696b",
+   "height": 800,
+   "sha256": "a0a300f46420a90cbdf5942f46ba5c351ec6e2fe9b41f701ccaad7180ddbab90",
    "width": 1280
   },
   "ai-163-beat-frequency-waves": {
