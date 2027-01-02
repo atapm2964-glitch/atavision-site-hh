@@ -77,7 +77,6 @@ jobs:
 
       - name: Publish AtaVision 888 at site root
         run: |
-          cp v888/dist/index.html platform-dist/index.html
           cp v888/dist/atavision-888.html platform-dist/atavision-888.html
           cp v888/dist/SHA256SUMS.txt platform-dist/SHA256SUMS.txt
 
