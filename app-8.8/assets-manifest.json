@@ -715,73 +715,73 @@
    "width": 1280
   },
   "ai-103-dimensional-analysis": {
-   "bytes": 34308,
+   "bytes": 17492,
    "file": "art/ai-103-dimensional-analysis.webp",
-   "height": 796,
-   "sha256": "a8383d157a522636a0f05afaa194673798fb9faef9b0f78e587d56241d207bb0",
+   "height": 800,
+   "sha256": "e3a32c049160f186b50ccfb421226c60ef87bc3309b699dd7c5a79e5cbf34bf6",
    "width": 1280
   },
   "ai-104-calibrated-balance": {
-   "bytes": 18748,
+   "bytes": 17368,
    "file": "art/ai-104-calibrated-balance.webp",
-   "height": 796,
-   "sha256": "1ef1e6903b3efcbb98bd1b0232b98e194ac5d9b9189af74d04aec950c23e2c22",
+   "height": 800,
+   "sha256": "7f8b70ee3aac41fe800e3971c02dd6e99e2c6f152ef6cdc0d5f0ecd8032da6f8",
    "width": 1280
   },
   "ai-105-significant-figures": {
-   "bytes": 15902,
+   "bytes": 12460,
    "file": "art/ai-105-significant-figures.webp",
-   "height": 796,
-   "sha256": "47bf8c33e4cd6b1058574546ffd4f9dd49d77d22bff0111031cf2d29b86e3986",
+   "height": 800,
+   "sha256": "c0c3be90ddcc409f84f3186b3141b4f32c5f34488c354f0c503b1d6b5c4ef7d7",
    "width": 1280
   },
   "ai-106-capillary-action": {
-   "bytes": 11334,
+   "bytes": 16456,
    "file": "art/ai-106-capillary-action.webp",
-   "height": 796,
-   "sha256": "3583aaca00bea8059351b6b8e78f269e2724ec615f45ddfd8dbb7cc649611993",
+   "height": 800,
+   "sha256": "f0f25c8262c750abff493a124f610da8ed447249bd3e85e13b2fc27832d7efb7",
    "width": 1280
   },
   "ai-107-viscosity-flow": {
-   "bytes": 16680,
+   "bytes": 43510,
    "file": "art/ai-107-viscosity-flow.webp",
-   "height": 796,
-   "sha256": "b72a908be0dcb589ed9c901fa7874cec9ca23a082df7e4405fce7e4bb8feeaaa",
+   "height": 800,
+   "sha256": "108f3b4d09101b519f1942d3731a06b5a4810301d2222581c2a324257b155204",
    "width": 1280
   },
   "ai-108-terminal-velocity-fluid": {
-   "bytes": 16226,
+   "bytes": 24996,
    "file": "art/ai-108-terminal-velocity-fluid.webp",
-   "height": 796,
-   "sha256": "b45a8a5b017ce1f27a2baa98d1a51682678d6e6738749b78c6a191f1d283d5f5",
+   "height": 800,
+   "sha256": "03bb5c213dc3b9f1138745f8ce6e6d73b99c6743405ef505085c5ee3b4147b20",
    "width": 1280
   },
   "ai-109-surface-tension-droplet": {
-   "bytes": 23114,
+   "bytes": 22744,
    "file": "art/ai-109-surface-tension-droplet.webp",
-   "height": 796,
-   "sha256": "9b79e803ee5be33f4d6e1083690e4ec61c801908f42aad5856ddf485b67be724",
+   "height": 800,
+   "sha256": "3415ed691a6c689a2e5e6c47d5a60afe7c2599358939aea22134686688ca5ae3",
    "width": 1280
   },
   "ai-110-hydraulic-lift": {
-   "bytes": 23198,
+   "bytes": 20482,
    "file": "art/ai-110-hydraulic-lift.webp",
-   "height": 796,
-   "sha256": "bb67c8e659f4f82d02c7a84a3509da355f27d6571260ea8b39f7eedfbc7bd1a1",
+   "height": 800,
+   "sha256": "86f11c70c8820e2435ec2b3b5bc5c5b302f125d591085174ad3687e5686dbad0",
    "width": 1280
   },
   "ai-111-kinetic-energy-rolling": {
-   "bytes": 23416,
+   "bytes": 25940,
    "file": "art/ai-111-kinetic-energy-rolling.webp",
-   "height": 796,
-   "sha256": "264437dcaa8f52797879a2b0b3edd1d1402277d81794ded143ab1e87c9dcc800",
+   "height": 800,
+   "sha256": "cfa313d66e8731cb4995790768645345f1d46da4931b6c4c3c1147ff738858c2",
    "width": 1280
   },
   "ai-112-spring-energy-storage": {
-   "bytes": 18970,
+   "bytes": 15194,
    "file": "art/ai-112-spring-energy-storage.webp",
-   "height": 796,
-   "sha256": "ca195879a39248d76585bd6bf5879c807cbf286001684427a31c2575ac87b23e",
+   "height": 800,
+   "sha256": "b48bf2f41e32ceceffc27d79d4e314fa9ef32956b2d5cf8f3ab4cc0b74aa7c91",
    "width": 1280
   },
   "ai-113-work-energy-ramp": {

@@ -174,3 +174,5 @@ npm --prefix app-8.8 test
 - دستهٔ ۱۸ (۱۰ تصویر): `ai-083-satellite-orbit`، `ai-084-inertia-seatbelt`، `ai-085-inclined-plane-forces`، `ai-086-pulley-mechanical-advantage`، `ai-087-spring-potential-energy`، `ai-088-specific-heat-capacity`، `ai-089-phase-change-latent-heat`، `ai-090-conduction-thermal-equilibrium`، `ai-091-continuity-equation-pipe`، `ai-092-manometer-pressure` — مجموع تا اینجا: ۱۸۰ از ۸۸۸.
 
 - دستهٔ ۱۹ (۱۰ تصویر): `ai-093-longitudinal-wave-spring`، `ai-094-resonance-tube`، `ai-095-reflection-plane-mirror`، `ai-096-concave-mirror-image`، `ai-097-photon-transition`، `ai-098-cloud-chamber-tracks`، `ai-099-photovoltaic-solar-cell`، `ai-100-electron-diffraction`، `ai-101-measurement-uncertainty`، `ai-102-parallax-reading` — مجموع تا اینجا: ۱۹۰ از ۸۸۸.
+
+- دستهٔ ۲۰ (۱۰ تصویر): `ai-103-dimensional-analysis`، `ai-104-calibrated-balance`، `ai-105-significant-figures`، `ai-106-capillary-action`، `ai-107-viscosity-flow`، `ai-108-terminal-velocity-fluid`، `ai-109-surface-tension-droplet`، `ai-110-hydraulic-lift`، `ai-111-kinetic-energy-rolling`، `ai-112-spring-energy-storage` — مجموع تا اینجا: ۲۰۰ از ۸۸۸.
