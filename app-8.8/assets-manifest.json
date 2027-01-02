@@ -1205,73 +1205,73 @@
    "width": 1280
   },
   "ai-173-atomic-absorption-emission": {
-   "bytes": 32636,
+   "bytes": 32784,
    "file": "art/ai-173-atomic-absorption-emission.webp",
-   "height": 796,
-   "sha256": "6aafb3c32fcf932ec05e17baca98701d388afa3b49daeeb2fa9ba282440deeff",
+   "height": 800,
+   "sha256": "0121f3f3453e3c8cbb398448f4bb54b3792f90ba3bd5192bc120df9f25e346b2",
    "width": 1280
   },
   "ai-174-photoelectric-cell": {
-   "bytes": 11006,
+   "bytes": 34148,
    "file": "art/ai-174-photoelectric-cell.webp",
-   "height": 796,
-   "sha256": "312fac38817f339be6d562316334034a08705a97f75fb886fd60f8150ceb68b1",
+   "height": 800,
+   "sha256": "4d070916fb648e7461008e58bc11dbfb7b9eed9533ce50e72b0f623e94f543ab",
    "width": 1280
   },
   "ai-175-laser-stimulated-emission": {
-   "bytes": 13148,
+   "bytes": 25416,
    "file": "art/ai-175-laser-stimulated-emission.webp",
-   "height": 796,
-   "sha256": "627642c604a31c3788984d297572efa979428cff86d5e627b19c5adea9a301b1",
+   "height": 800,
+   "sha256": "2700ab1d07b525a7480fc213a030bd5e10a66d199d6aee27a3a3fd3f7c57597a",
    "width": 1280
   },
   "ai-176-radiation-shielding": {
-   "bytes": 11646,
+   "bytes": 17810,
    "file": "art/ai-176-radiation-shielding.webp",
-   "height": 796,
-   "sha256": "df08b0f0f837e8d5fed2b3523825f76a5d4bbf3a2ea13e275ac297869b37e176",
+   "height": 800,
+   "sha256": "fecfd028e27d131ecaeed3d1794b626b2294c8e68664316ba357fd1d0812a06c",
    "width": 1280
   },
   "ai-177-half-life-decay-beads": {
-   "bytes": 36310,
+   "bytes": 20400,
    "file": "art/ai-177-half-life-decay-beads.webp",
-   "height": 796,
-   "sha256": "0f77f77cff908bf10de17ea8909ec186ba181a0ba2d20a8ae5b3ff01aaa34786",
+   "height": 800,
+   "sha256": "9792ad733194ec7d68255ec7b289f84e158157f72ff49e9c76d55e26db46648e",
    "width": 1280
   },
   "ai-178-nuclear-binding-energy": {
-   "bytes": 9624,
+   "bytes": 16412,
    "file": "art/ai-178-nuclear-binding-energy.webp",
-   "height": 796,
-   "sha256": "12dfe8f5be892fd5101d780485dd6b05931fd240cbebdb6d15867e4e972301fa",
+   "height": 800,
+   "sha256": "3abdb472af947effd48e4255ea07d5257d43c384bce4fa0ba6ddf97e8ef21c59",
    "width": 1280
   },
   "ai-179-fission-fragments": {
-   "bytes": 9972,
+   "bytes": 35938,
    "file": "art/ai-179-fission-fragments.webp",
-   "height": 796,
-   "sha256": "f57c40aa45e8803ff1a640bbd00296527acdee58da40ecb0dd9c1940c224f722",
+   "height": 800,
+   "sha256": "76d4bc0b528a8ae5e6e28de30c247e77630d549fc20e40ba86f7d826fa5bd92b",
    "width": 1280
   },
   "ai-180-fusion-plasma": {
-   "bytes": 10158,
+   "bytes": 24880,
    "file": "art/ai-180-fusion-plasma.webp",
-   "height": 796,
-   "sha256": "7c613f2a341fba15143190cfe1f31dbc9c552fe2f87d04df8e23d08bffe7ac13",
+   "height": 800,
+   "sha256": "50660aa83233dcb9aa847a20c44f33df0ab3cd414005fe663a9185c81212daf0",
    "width": 1280
   },
   "ai-181-measurement-error-bars": {
-   "bytes": 5730,
+   "bytes": 12832,
    "file": "art/ai-181-measurement-error-bars.webp",
-   "height": 796,
-   "sha256": "4cccf9487b336c5dc95001f68af7d90598dd7a9adf1af59bf40669e663631bfb",
+   "height": 800,
+   "sha256": "0f3ffac2250c1075d704cb175be52da3997b57907ab812f90bb16ab7447fe38e",
    "width": 1280
   },
   "ai-182-density-layered-fluids": {
-   "bytes": 7448,
+   "bytes": 14306,
    "file": "art/ai-182-density-layered-fluids.webp",
-   "height": 796,
-   "sha256": "68ca62202486a32eb10ad02cf64e8aad31950112347f258e3c49c2f0f15cd382",
+   "height": 800,
+   "sha256": "e5ca70f1ac3562658d0e7de84f512e1ca0e60247e2da91727fdcffdfc8dee275",
    "width": 1280
   },
   "ai-183-energy-pendulum-transfer": {
